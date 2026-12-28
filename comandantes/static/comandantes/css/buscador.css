@@ -197,7 +197,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 
 /* Los botones y motivos de una misma fila, a la misma altura. */
 .cartas:not(.fichas-carta) { row-gap: 0; }
-.cartas:not(.fichas-carta) article { grid-row: span 7; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 2rem; align-content: start; }
+.cartas:not(.fichas-carta) article { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 2rem; align-content: start; }
 
 /* Carga: los cinco símbolos giran sobre el círculo y se funden en el centro. */
 .carga { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; background: var(--velo); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; z-index: 3; }
@@ -262,22 +262,26 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 
 /* Compatibilidad: un rombo por cada cosa marcada, lleno si la cumple. */
 .afinidad { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin: .75rem 0 0; font-weight: 700; font-size: .95rem; }
-/* Carta por filas: imagen, artes, nombre y girar. Sin artes, el nombre sube junto a la imagen. */
-.cartas:not(.fichas-carta) .carta { grid-row: span 4; display: grid; grid-template: subgrid / minmax(0, 1fr); justify-items: center; }
-.cartas:not(.fichas-carta) .carta > * { grid-column: 1; }
-.lamina-carta { grid-row: 1; width: 100%; }
-.artes { grid-row: 2; }
-.rotulo { grid-row: 3; width: 100%; }
-.carta:not(:has(.artes)) .rotulo { grid-row: 2 / span 2; }
-.girar { grid-row: 4; }
-.artes { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; width: 100%; margin: 0 0 .3rem; text-align: center; }
-.paso-arte { position: relative; width: 1.8rem; height: 1.8rem; padding: 0; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font: 700 .8rem/1 Cinzel, serif; cursor: pointer; transition: border-color .2s; }
-.paso-arte::after { content: ""; position: absolute; inset: -.4rem; } /* más sitio para el dedo */
+/* Artes: sobre la ilustración, para que ninguna fila cambie de altura. No tapan ni el nombre ni el artista. */
+.carta { position: relative; }
+.artes { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 488 / 680; pointer-events: none; }
+.artes > * { position: absolute; pointer-events: auto; border: 1px solid var(--sepia); background: var(--papel); }
+.paso-arte { top: 33%; width: 1.9rem; height: 2.4rem; padding: 0; color: var(--granate); font: 700 .9rem/1 Cinzel, serif; cursor: pointer; transform: translateY(-50%); transition: opacity .2s, border-color .2s; }
+.paso-arte:first-child { left: 0; border-left: 0; border-radius: 0 4px 4px 0; }
+.paso-arte:last-child { right: 0; border-right: 0; border-radius: 4px 0 0 4px; }
+.paso-arte::after { content: ""; position: absolute; inset: -.5rem 0; } /* más sitio para el dedo */
 .paso-arte:hover { border-color: var(--granate); }
-.datos-arte { min-width: 0; padding: 0 .3rem; line-height: 1.15; }
-.cual { display: block; font-weight: 700; font-size: .85rem; }
-.de-donde { display: flex; justify-content: center; font-size: .75rem; color: var(--cuero); white-space: pre; }
+.datos-arte { top: 54%; left: 50%; display: flex; max-width: 86%; padding: .1rem .5rem; border-radius: 1rem; font-size: .8rem; line-height: 1.35; white-space: pre; transform: translate(-50%, -100%); }
+.cual { font-weight: 700; }
+/* De qué colección es: solo un momento, al cambiar. */
+.de-donde { display: none; min-width: 0; }
+.recien .de-donde { display: flex; }
 .coleccion { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Con ratón, las flechas salen al acercarse; en táctil están siempre. */
+@media (hover: hover) {
+  .paso-arte { opacity: 0; }
+  .carta:hover .paso-arte, .artes:focus-within .paso-arte { opacity: 1; }
+}
 .caras img, .lamina-carta img { transition: opacity .2s; }
 img.llegando { opacity: .55; }
 .afinidad span { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }

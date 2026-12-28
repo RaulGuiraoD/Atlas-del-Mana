@@ -1,4 +1,4 @@
-// Artes alternativos: flechas bajo la carta. El elegido se recuerda solo en este dispositivo.
+// Artes alternativos: flechas sobre la ilustración. El elegido se recuerda solo en este dispositivo.
 (() => {
   const CLAVE = "atlas-artes";
   const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -68,11 +68,12 @@
       boton.setAttribute("aria-label", texto);
       return boton;
     });
-    const deDonde = crear("span", "de-donde");
+    const deDonde = crear("span", "de-donde", " · ");
     deDonde.append(crear("span", "coleccion"), crear("span", "anio"));
     const datos = crear("div", "datos-arte");
+    datos.setAttribute("aria-hidden", "true");
     datos.append(crear("span", "cual"), deDonde);
-    caja.append(antes, datos, despues);
+    caja.append(antes, datos, crear("span", "solo-lector"), despues);
     nodo.querySelector(".lamina-carta").after(caja);
     return caja;
   }
@@ -88,10 +89,12 @@
     if (!nodo.querySelector(".lamina-carta")) return;
     const caja = nodo.querySelector(".artes") ?? mandos(nodo);
     const i = posicion(nodo, artes);
-    caja.querySelector(".cual").textContent = `Arte ${i + 1} de ${artes.length}`;
+    const origen = `${artes[i].coleccion}, ${artes[i].anio}`;
+    caja.querySelector(".cual").textContent = `${i + 1}/${artes.length}`;
     caja.querySelector(".coleccion").textContent = artes[i].coleccion;
-    caja.querySelector(".anio").textContent = ` · ${artes[i].anio}`;
-    caja.querySelector(".de-donde").dataset.pista = `${artes[i].coleccion}, ${artes[i].anio}`; // si no cabe entera
+    caja.querySelector(".anio").textContent = `, ${artes[i].anio}`;
+    caja.querySelector(".datos-arte").dataset.pista = origen;
+    caja.querySelector(".solo-lector").textContent = `Arte ${i + 1} de ${artes.length}: ${origen}`;
     mostrar(nodo, artes[i]);
   }
 
@@ -120,6 +123,7 @@
     }
   }
 
+  const relojes = new WeakMap();
   document.addEventListener("click", (e) => {
     const boton = e.target.closest(".paso-arte");
     if (!boton) return;
@@ -127,7 +131,11 @@
     const artes = lista(nodo);
     const paso = Number(boton.dataset.paso);
     const i = (posicion(nodo, artes) + paso + artes.length) % artes.length;
-    nodo.querySelector(".cual").setAttribute("aria-live", "polite");
+    const caja = boton.closest(".artes");
+    caja.querySelector(".solo-lector").setAttribute("aria-live", "polite");
+    caja.classList.add("recien");
+    clearTimeout(relojes.get(caja));
+    relojes.set(caja, setTimeout(() => caja.classList.remove("recien"), 2500));
     elegir(nodo.dataset.id, artes[i], i === 0);
     // La misma carta puede salir en varias parejas.
     for (const otra of document.querySelectorAll(".carta[data-id]")) {
