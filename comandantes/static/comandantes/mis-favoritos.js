@@ -3,6 +3,9 @@
   const rejilla = document.querySelector(".guardados");
   const vacio = document.querySelector(".sin-favoritos");
   const cuenta = document.querySelector(".total");
+  const porque = document.querySelector(".porque");
+  const FILAS = 3;
+  const POR_FILA = 6;
 
   function crear(etiqueta, propiedades = {}, ...hijos) {
     const nodo = Object.assign(document.createElement(etiqueta), propiedades);
@@ -21,12 +24,15 @@
   }
 
   // Mismo aspecto que un resultado, para que el corazón funcione igual.
-  function articulo(cartas) {
+  function articulo(cartas, coincide = []) {
     const corazon = crear("button", { type: "button", className: "corazon" });
     const parecidos = crear("a", { className: "ver-parecidos", textContent: "Parecidos" });
     parecidos.href = "/parecidos?carta=" + cartas.map((c) => c.id).join(",");
     const nodo = crear("article", { className: cartas.length === 2 ? "pareja" : "" }, ...cartas.map(carta),
       crear("div", { className: "enlaces" }, corazon, parecidos));
+    if (coincide.length) {
+      nodo.append(crear("p", { className: "motivos" }, crear("b", { textContent: "Coincide en: " }), coincide.join(" · ")));
+    }
     nodo.dataset.clave = Favoritos.clave(cartas);
     return nodo;
   }
@@ -46,6 +52,47 @@
     if (conFoco) setTimeout(() => document.querySelector(".aviso-favoritos button")?.focus());
   }
 
-  document.addEventListener("favoritos", listar);
-  document.addEventListener("DOMContentLoaded", listar);
+  async function pedir(cartas) {
+    try {
+      const respuesta = await fetch("/api/parecidos?carta=" + cartas.map((c) => c.id).join(","));
+      return respuesta.ok ? (await respuesta.json()).parecidos : [];
+    } catch {
+      return [];
+    }
+  }
+
+  // «Porque te ha gustado»: una fila por cada uno de los últimos, sin repetir cartas.
+  let pedidas = false;
+  async function recomendar() {
+    const favoritos = Favoritos.lista();
+    if (pedidas || !favoritos.length) return;
+    pedidas = true;
+    const ultimos = favoritos.slice(0, FILAS);
+    const respuestas = await Promise.all(ultimos.map((f) => pedir(f.cartas)));
+    const vistas = new Set(Favoritos.lista().flatMap((f) => f.cartas.map((c) => c.id)));
+    ultimos.forEach(({ cartas }, i) => {
+      const nuevas = respuestas[i].filter((p) => !vistas.has(p.carta.oracle_id)).slice(0, POR_FILA);
+      if (!nuevas.length) return;
+      nuevas.forEach((p) => vistas.add(p.carta.oracle_id));
+      const fila = crear("section", {},
+        crear("h2", { className: "portadilla", textContent: `Porque te ha gustado ${Favoritos.nombre(cartas)}` }),
+        crear("div", { className: "cartas guardados" }, ...nuevas.map(({ carta: c, coincide }) =>
+          articulo([{ id: c.oracle_id, nombre: c.nombre, imagen: c.imagen, url: c.url_scryfall }], coincide))));
+      fila.dataset.clave = Favoritos.clave(cartas);
+      porque.append(fila);
+    });
+    Favoritos.pintar();
+  }
+
+  function actualizar() {
+    listar();
+    // La fila se esconde si quitas su favorito, y vuelve con «Deshacer».
+    const claves = new Set(Favoritos.lista().map((f) => Favoritos.clave(f.cartas)));
+    for (const fila of porque.children) fila.hidden = !claves.has(fila.dataset.clave);
+    recomendar();
+  }
+
+  if (!Favoritos.disponible) vacio.querySelector("p").textContent = "Este navegador no deja guardar favoritos.";
+  document.addEventListener("favoritos", actualizar);
+  document.addEventListener("DOMContentLoaded", actualizar);
 })();

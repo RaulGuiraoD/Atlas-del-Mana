@@ -72,6 +72,9 @@ const Favoritos = (() => {
       // Vuelve a su sitio, sin perder lo que se haya guardado entretanto.
       const quitado = antes.find((f) => clave(f.cartas) === clave(cartas));
       if (quitado && !esta(cartas)) escribir([...lista(), quitado].sort((a, b) => b.fecha - a.fecha));
+      // El teclado vuelve al corazón de donde salió.
+      [...document.querySelectorAll(".corazon")]
+        .find((c) => clave(deArticulo(c.closest("article"))) === clave(cartas))?.focus();
     });
   }
 

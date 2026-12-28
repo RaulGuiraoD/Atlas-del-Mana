@@ -38,3 +38,6 @@ class Favoritos(TestCase):
         for _ in range(60):
             self.client.get("/favoritos")
         self.assertEqual(self.client.get("/favoritos").status_code, 429)
+
+    def test_hueco_para_porque_te_ha_gustado(self):
+        self.assertContains(self.client.get("/favoritos"), '<div class="porque"></div>', count=1)

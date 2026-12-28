@@ -11,7 +11,8 @@ Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) r
 - Buscar comandantes por filtros o por nombre, con «Ayúdame a elegir» si no sabes por dónde empezar.
 - Glosario de estilos, habilidades, mecánicas y razas.
 - Partida al azar: el azar decide con qué comandante juega cada uno.
-- API de solo lectura: `/api/comandantes`, `/api/filtros` y `/api/nombres`.
+- Favoritos guardados en el dispositivo, sin registro, y comandantes parecidos a cada uno.
+- API de solo lectura: `/api/comandantes`, `/api/filtros`, `/api/nombres` y `/api/parecidos`.
 
 ## Tecnología
 

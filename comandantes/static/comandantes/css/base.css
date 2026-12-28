@@ -72,6 +72,7 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
 /* Favoritos en la cabecera. */
 .lado { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .a-favoritos { position: relative; }
+.derecha .a-favoritos { margin-right: .8rem; }
 .icono-corazon { width: 1.25rem; height: 1.25rem; background: var(--granate); mask: url(../fondo/corazon.svg) center / contain no-repeat; }
 .cuenta-favoritos { position: absolute; top: -.55rem; right: -.55rem; min-width: 1.35rem; padding: 0 .3rem; border-radius: 1rem; background: var(--granate); color: var(--papel); font: 700 .8rem/1.35rem Alegreya, serif; text-align: center; }
 .aviso-favoritos { position: fixed; left: 50%; bottom: 1.25rem; translate: -50% 0; z-index: 6; display: flex; gap: 1rem; align-items: center; width: max-content; max-width: calc(100vw - 2rem); padding: .7rem 1.1rem; border-radius: 4px; background: var(--tinta); color: var(--papel); box-shadow: 0 6px 20px #39291f66; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }

@@ -15,3 +15,9 @@
 .corazon[aria-pressed="true"]::before { mask-image: url(../fondo/corazon-lleno.svg); }
 .corazon.late::before { animation: latido .5s ease-out; }
 @keyframes latido { 30% { transform: scale(1.4); } 55% { transform: scale(.9); } 75% { transform: scale(1.15); } }
+.porque section { margin-top: 1.5rem; padding-top: .5rem; border-top: 1px solid var(--linea); }
+.porque .cartas { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.porque .enlaces a { padding-inline: .3rem; }
+.sin-favoritos .boton { margin: .3rem; }
+@media (max-width: 1000px) { .porque .cartas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .porque .cartas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

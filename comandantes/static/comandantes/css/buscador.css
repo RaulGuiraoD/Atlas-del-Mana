@@ -152,7 +152,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 }
 
 /* Resultados */
-.resultados { max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem; }
+.resultados { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem; }
 .resultados > header { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; padding: .5rem 0 1.25rem; }
 .resultados > header h2 { margin: .5rem auto .5rem 0; }
 .cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 44%), 1fr)); gap: 2rem 1.25rem; align-items: start; }
