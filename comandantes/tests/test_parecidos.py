@@ -123,6 +123,7 @@ class PaginaYApi(Base):
             self.assertContains(self.client.get("/parecidos", {"carta": valor}), "Parecidos a Ana y Bea")
 
     def test_limite_de_peticiones(self):
+        self.addCleanup(cache.clear)
         for _ in range(60):
             self.client.get("/parecidos", {"carta": "x"})
         self.assertEqual(self.client.get("/parecidos", {"carta": "x"}).status_code, 429)

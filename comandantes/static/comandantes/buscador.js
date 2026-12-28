@@ -255,6 +255,7 @@ async function buscar(evento) {
     history.pushState(null, "", url);
     window.scrollTo(0, 0);
     preparar();
+    document.dispatchEvent(new Event("resultados")); // corazones de lo que acaba de llegar
     const titulo = vista.querySelector("h2");
     titulo.tabIndex = -1;
     titulo.focus({ preventScroll: true }); // el lector de pantalla sigue por aquí

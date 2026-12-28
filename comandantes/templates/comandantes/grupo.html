@@ -1,6 +1,6 @@
 <article{% if grupo.cartas|length == 2 %} class="pareja"{% endif %}>
   {% for carta in grupo.cartas %}
-  <div class="carta">
+  <div class="carta" data-id="{{ carta.oracle_id }}">
     <a href="{{ carta.url_scryfall }}" target="_blank" rel="noopener">
       {% if carta.imagen %}
       <span class="caras">
@@ -32,6 +32,7 @@
   {% endwith %}
   {% endif %}
   <div class="enlaces">
+    <button type="button" class="corazon" aria-pressed="false" hidden></button>
     <a class="edhrec" href="{{ grupo.edhrec }}" target="_blank" rel="noopener">Ver en EDHREC</a>
     {% if not sin_parecidos %}<a class="ver-parecidos" href="/parecidos?carta={% for carta in grupo.cartas %}{{ carta.oracle_id }}{% if not forloop.last %},{% endif %}{% endfor %}{% if lang == "en" %}&amp;lang=en{% endif %}">Parecidos</a>{% endif %}
   </div>

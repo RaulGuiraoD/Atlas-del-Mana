@@ -4,3 +4,14 @@
 .origen .cartas.una { grid-template-columns: minmax(0, 14rem); }
 .origen .cartas.una:has(.pareja) { grid-template-columns: minmax(0, 28rem); }
 .origen .cartas article { margin-bottom: 0; }
+.nota { margin: -.5rem 0 1.5rem; text-align: center; font-style: italic; color: var(--cuero); }
+.guardados { grid-template-columns: repeat(auto-fill, minmax(min(11rem, 44%), 1fr)); }
+.guardados article { min-width: 0; }
+
+/* Corazón: contorno, o relleno si está guardado. */
+.corazon { flex: none; width: 2.5rem; min-height: 2.4rem; display: grid; place-items: center; padding: 0; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); cursor: pointer; transition: border-color .2s; }
+.corazon:hover { border-color: var(--granate); }
+.corazon::before { content: ""; width: 1.4rem; height: 1.4rem; background: var(--granate); mask: url(../fondo/corazon.svg) center / contain no-repeat; }
+.corazon[aria-pressed="true"]::before { mask-image: url(../fondo/corazon-lleno.svg); }
+.corazon.late::before { animation: latido .5s ease-out; }
+@keyframes latido { 30% { transform: scale(1.4); } 55% { transform: scale(.9); } 75% { transform: scale(1.15); } }

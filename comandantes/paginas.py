@@ -107,6 +107,13 @@ def partida(request):
 
 
 @require_GET
+def favoritos(request):
+    if not AnonRateThrottle().allow_request(request, None):
+        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+    return render(request, "comandantes/favoritos.html")
+
+
+@require_GET
 def parecidos(request):
     if not AnonRateThrottle().allow_request(request, None):
         return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
