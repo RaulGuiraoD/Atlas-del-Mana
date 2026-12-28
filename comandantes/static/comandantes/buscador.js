@@ -52,8 +52,10 @@ function laminas() {
 
   function mostrar() {
     const columnas = getComputedStyle(rejilla).gridTemplateColumns.split(" ").length;
-    // En una pantalla baja, dos filas para que no se corten.
-    const filas = window.matchMedia("(min-width: 900px) and (max-height: 899px)").matches ? 2 : 3;
+    // Si caben pocas líneas, dos filas para que no se corten.
+    const letra = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const ancha = window.matchMedia("(min-width: 900px)").matches;
+    const filas = ancha && window.innerHeight / letra < 56 ? 2 : 3;
     const porPagina = Math.max(6, columnas * filas);
     const buscado = limpio(filtrar.value);
     const validas = opciones.filter((o) => limpio(o.textContent).includes(buscado));
@@ -66,7 +68,51 @@ function laminas() {
     hojear.querySelector(".cuenta").textContent = `${pagina + 1} de ${total}`;
     antes.disabled = pagina === 0;
     despues.disabled = pagina === total - 1;
+    rejilla.classList.toggle("arrastrable", total > 1);
   }
+
+  function pasar(paso) {
+    const anterior = pagina;
+    pagina += paso;
+    mostrar();
+    if (pagina === anterior) return;
+    rejilla.classList.remove("pasa", "atras");
+    void rejilla.offsetWidth; // reinicia la animación
+    rejilla.classList.add("pasa");
+    rejilla.classList.toggle("atras", paso < 0);
+  }
+
+  // Arrastrar con el ratón o el dedo pasa de página.
+  let origen = null;
+  let arrastrado = false;
+  rejilla.addEventListener("pointerdown", (e) => {
+    arrastrado = false;
+    if (e.button !== 0 || !rejilla.classList.contains("arrastrable")) return;
+    origen = e.clientX;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (origen === null) return;
+    const dx = e.clientX - origen;
+    if (Math.abs(dx) > 5) arrastrado = true;
+    if (!arrastrado) return;
+    rejilla.classList.add("arrastrando");
+    rejilla.style.transform = `translateX(${dx}px)`;
+  });
+  function soltar(e) {
+    if (origen === null) return;
+    const dx = e.clientX - origen;
+    origen = null;
+    rejilla.classList.remove("arrastrando");
+    rejilla.style.transform = "";
+    if (e.type === "pointerup" && Math.abs(dx) > 60) pasar(dx < 0 ? 1 : -1);
+  }
+  window.addEventListener("pointerup", soltar);
+  window.addEventListener("pointercancel", soltar);
+  // Soltar después de arrastrar no marca nada.
+  rejilla.addEventListener("click", (e) => {
+    if (arrastrado) e.preventDefault();
+    arrastrado = false;
+  }, true);
 
   function resumir() {
     const nombres = opciones.filter((o) => o.querySelector("input").checked)
@@ -79,7 +125,7 @@ function laminas() {
   filtrar.addEventListener("input", () => { pagina = 0; mostrar(); });
   filtrar.addEventListener("keydown", (e) => e.key === "Enter" && e.preventDefault());
   for (const flecha of [antes, despues]) {
-    flecha.addEventListener("click", () => { pagina += Number(flecha.dataset.paso); mostrar(); });
+    flecha.addEventListener("click", () => pasar(Number(flecha.dataset.paso)));
   }
   // Después de que se apliquen las exclusiones del formulario.
   zona.addEventListener("change", () => setTimeout(resumir));

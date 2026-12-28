@@ -93,7 +93,9 @@ cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no 
 Estilos en `static/comandantes/css`: `base` (común), `buscador`, `glosario`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
 Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término con su carta a la derecha; los relacionados
-son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. Adaptado a tablet y móvil.
+son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
+Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
+ Adaptado a tablet y móvil.
 
 ## Ideas para más adelante
 - Caja de sugerencias: cualquiera puede proponer un comandante y su estilo, u otra mejora. Con máximo de

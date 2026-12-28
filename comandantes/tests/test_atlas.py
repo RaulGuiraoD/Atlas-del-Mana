@@ -56,3 +56,10 @@ class Enciclopedia(Base):
         pagina = self.html("/glosario")
         for lema in ("Cómo se juega", "Rasgos de la carta", "Cómo se emparejan"):
             self.assertIn(lema, pagina)
+
+
+class Navegacion(Base):
+    def test_el_glosario_se_abre_en_la_misma_pestana(self):
+        pagina = self.html("/")
+        enlace = re.search(r'<a class="boton-glosario"[^>]*>', pagina).group()
+        self.assertNotIn("target", enlace)
