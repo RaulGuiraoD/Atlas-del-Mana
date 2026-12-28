@@ -6,6 +6,7 @@ from comandantes import paginas
 urlpatterns = [
     path("", paginas.inicio),
     path("glosario", paginas.glosario),
+    path("cuestionario", paginas.cuestionario),
     path("admin/", admin.site.urls),
     path("api/", include("comandantes.urls")),
 ]

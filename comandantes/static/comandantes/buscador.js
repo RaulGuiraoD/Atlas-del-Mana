@@ -237,5 +237,24 @@ vista.addEventListener("click", (e) => {
   boton.setAttribute("aria-pressed", girada);
 });
 
+// Compartir: hoja del móvil o enlace al portapapeles. Sin JavaScript es un enlace normal.
+vista.addEventListener("click", async (e) => {
+  const boton = e.target.closest(".compartir");
+  if (!boton) return;
+  e.preventDefault();
+  const url = new URL(boton.getAttribute("href"), location.origin + "/").href;
+  try {
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      await navigator.share({ title: document.title, url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      boton.textContent = "Enlace copiado";
+      setTimeout(() => (boton.textContent = "Compartir"), 2000);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") location.assign(url);
+  }
+});
+
 window.addEventListener("popstate", () => location.reload());
 preparar();

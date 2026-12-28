@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El Atlas del Maná · Compendio de Commander</title>
+  <meta property="og:title" content="El Atlas del Maná · Compendio de Commander">
+  <meta property="og:description" content="{% if resultados is None %}Encuentra tu próximo comandante de Magic respondiendo a unas preguntas.{% else %}{{ total }} comandante{{ total|pluralize }}{% for m in marcados %}{% if forloop.first %}: {% else %}, {% endif %}{{ m.texto }}{% endfor %}{% endif %}">
+  <meta property="og:image" content="{{ imagen_compartir }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/buscador.css' %}">
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
@@ -11,10 +17,11 @@
 <body>
 <header class="cabecera">
   <div class="marca-atlas">
-    {% include "comandantes/rosa.html" %}
+    {% include "comandantes/logo.html" %}
     <h1><a href="/">El Atlas del Maná</a></h1>
     <p>Compendio de Commander</p>
   </div>
+  <a class="boton-glosario boton-ayuda" href="/cuestionario">Ayúdame a elegir</a>
   <a class="boton-glosario" href="/glosario">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.200 6 4 3 5v14c3-1 6.500-.8 9 1 2.500-1.800 6-2 9-1V5c-3-1-6.500-.8-9 1zm0 0v14"/></svg>
     Glosario
