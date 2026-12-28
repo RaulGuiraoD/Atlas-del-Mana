@@ -47,6 +47,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
 - `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».
+- `comandantes/artes.py`, `static/comandantes/artes.js`: artes alternativos con flechas sobre la ilustración, para no cambiar la altura de las filas ni tapar nombre o artista (tabla `Arte`, una fila por ilustración; `principal` es el de siempre). El elegido se guarda en el navegador (`atlas-artes`). No salen en la partida ni en el glosario.
 - `static/comandantes/grimorio.js`, `css/grimorios.css`, `estanteria.html`: los grimorios (Atlas, Maldito, Abisal, Feérico, Estelar, Dracónico), su selector, sus colores y el cambio de uno a otro. Se guarda en el navegador (`atlas-grimorio`).
 - `static/comandantes/pase.js`: la transición propia de cada grimorio (tinta, fuego, agua, tallos, noche, zarpazo): tapa, cambia y destapa en 1,3 s. Usa el ruido de `fondo.js`. Sin WebGL se pasa la página; con movimiento reducido, cambia al momento.
 - `static/comandantes/avisos.js`, `css/avisos.css`: lo que el navegador pintaría a su manera: `Avisos.confirmar()`, avisos de campos, ayudas (`data-pista`, nunca `title`), desplegables y casillas.
@@ -75,6 +76,8 @@ Opcionales (varios valores separados por comas): `pareja`, `raza`, `habilidad`, 
 `GET /api/filtros?lang=es` devuelve los filtros en orden con sus valores.
 
 `GET /api/parecidos?carta=<oracle_id>` (o dos separados por coma, si son pareja): hasta 24 parecidos y en qué coinciden.
+
+`GET /api/artes?cartas=<oracle_id>,...` (1 a 50): los artes de cada carta que tenga más de uno; el primero es el de siempre. También van en `artes` dentro de cada carta.
 
 Dentro de un filtro los valores suman; entre filtros restringen. En parejas, los colores son la unión
 y en el resto de filtros basta con que una de las dos cartas lo cumpla.
@@ -129,8 +132,6 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
   caracteres, comprobación de que trata de Magic y protección contra inyección de datos y scripts.
   Ojo: hoy la API es de solo lectura; esto añade escritura.
 
-- Artes alternativos y expansiones de cada carta: necesita una tabla de impresiones, migración y recarga completa.
-
 - Sección competitiva (cEDH) unida a la popularidad, porque en cEDH se juega lo más popular. Posible fuente: EDHTop16,
   que ofrece API pública; revisar sus condiciones antes de usarla.
 
@@ -138,7 +139,7 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
-cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, web sencilla y glosario (textos pendientes de revisión de Raúl).
+cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, web sencilla y glosario (textos pendientes de revisión de Raúl).
 Falta: seguir revisando estilos (Combo solo se rellena a mano), pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.

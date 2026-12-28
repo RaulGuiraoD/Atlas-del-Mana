@@ -262,6 +262,30 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 
 /* Compatibilidad: un rombo por cada cosa marcada, lleno si la cumple. */
 .afinidad { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin: .75rem 0 0; font-weight: 700; font-size: .95rem; }
+/* Artes: sobre la ilustración, para que ninguna fila cambie de altura. No tapan ni el nombre ni el artista. */
+.carta { position: relative; }
+.artes { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; aspect-ratio: 488 / 680; pointer-events: none; }
+.artes > * { position: absolute; pointer-events: auto; border: 1px solid var(--sepia); background: var(--papel); }
+.paso-arte { top: 33%; width: 1.9rem; height: 2.4rem; padding: 0; color: var(--granate); font: 700 .9rem/1 Cinzel, serif; cursor: pointer; transform: translateY(-50%); transition: opacity .2s, border-color .2s; }
+.paso-arte:first-child { left: 0; border-left: 0; border-radius: 0 4px 4px 0; }
+.paso-arte:last-child { right: 0; border-right: 0; border-radius: 4px 0 0 4px; }
+.paso-arte::after { content: ""; position: absolute; inset: -.5rem 0; } /* más sitio para el dedo */
+.paso-arte:hover { border-color: var(--granate); }
+/* El número, bajo la carta: comparte línea con el nombre y no añade altura. */
+.artes .cual { top: calc(100% + .75rem); right: 0; padding: 0 .4rem; border-radius: 1rem; font-weight: 700; font-size: .85rem; line-height: 1.35; }
+.carta:has(.artes) strong { display: block; }
+.carta:has(.artes) strong::before { content: ""; float: right; width: 2.8rem; height: 1em; } /* solo aparta la primera línea */
+/* De qué colección es: solo un momento, al cambiar. */
+.artes .de-donde { top: 54%; left: 50%; display: none; max-width: 86%; padding: .1rem .6rem; border-radius: 1rem; font-size: .8rem; line-height: 1.35; white-space: pre; transform: translate(-50%, -100%); }
+.artes.recien .de-donde { display: flex; }
+.coleccion { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Con ratón, las flechas salen al acercarse; en táctil están siempre. */
+@media (hover: hover) {
+  .paso-arte { opacity: 0; }
+  .carta:hover .paso-arte, .artes:focus-within .paso-arte { opacity: 1; }
+}
+.caras img, .lamina-carta img { transition: opacity .2s; }
+img.llegando { opacity: .55; }
 .afinidad span { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
 .afinidad i { width: .6rem; height: .6rem; transform: rotate(45deg); border: 1px solid var(--granate); }
 .afinidad i.si { background: var(--granate); }
@@ -284,6 +308,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 @media (max-width: 599px) {
   .fichas-carta article { grid-template-columns: minmax(0, 1fr); }
   .fichas-carta .carta { grid-row: auto; width: min(17rem, 100%); margin-inline: auto; }
+  .fichas-carta .carta:has(.artes):not(:has(.girar)) { margin-bottom: 1.6rem; }
   .fichas-carta .enlaces { grid-column: 1; }
 }
 .texto-carta .mana { display: inline-block; width: .95em; height: .95em; vertical-align: -.1em; }

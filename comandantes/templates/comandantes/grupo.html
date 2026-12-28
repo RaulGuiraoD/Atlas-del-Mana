@@ -1,13 +1,15 @@
-<article{% if grupo.cartas|length == 2 %} class="pareja"{% endif %}>
+{% load atlas %}<article{% if grupo.cartas|length == 2 %} class="pareja"{% endif %}>
   {% for carta in grupo.cartas %}
-  <div class="carta" data-id="{{ carta.oracle_id }}">
-    <a href="{{ carta.url_scryfall }}" target="_blank" rel="noopener">
-      {% if carta.imagen %}
+  <div class="carta" data-id="{{ carta.oracle_id }}"{% if carta.artes %} data-artes="{{ carta.artes|en_json }}"{% endif %}>
+    {% if carta.imagen %}
+    <a class="lamina-carta" href="{{ carta.url_scryfall }}" target="_blank" rel="noopener" aria-label="{{ carta.nombre }} en Scryfall">
       <span class="caras">
         <img src="{{ carta.imagen }}" alt="" loading="lazy" width="488" height="680">
         {% if carta.imagen_dorso %}<img class="dorso" src="{{ carta.imagen_dorso }}" alt="" loading="lazy" width="488" height="680">{% endif %}
       </span>
-      {% endif %}
+    </a>
+    {% endif %}
+    <a class="rotulo" href="{{ carta.url_scryfall }}" target="_blank" rel="noopener"{% if carta.imagen %} tabindex="-1"{% endif %}>
       <strong>{{ carta.nombre }}</strong>
       <small>{{ carta.tipo }}</small>
     </a>

@@ -7,7 +7,7 @@ from itertools import combinations
 from django.db import transaction
 
 from . import estilos, rasgos, reglas
-from .models import Carta, Pareja, Rasgo
+from .models import Arte, Carta, Pareja, Rasgo
 
 
 def campos(carta):
@@ -43,6 +43,21 @@ def campos(carta):
     }
 
 
+def ilustraciones(carta):
+    """Los artes que trae una impresión."""
+    caras = carta.get("card_faces") or [carta]
+    datos = {"coleccion": carta.get("set_name", ""), "fecha": carta.get("released_at", "")}
+    # Una reversible es la misma carta por los dos lados.
+    if carta.get("layout") != "reversible_card":
+        caras = caras[:1]
+        datos["imagen_dorso"] = campos(carta)["imagen_dorso"]
+    for cara in caras:
+        ilustracion = cara.get("illustration_id") or carta.get("illustration_id")
+        imagen = (carta.get("image_uris") or cara.get("image_uris") or {}).get("normal")
+        if ilustracion and imagen:
+            yield {"ilustracion": ilustracion, "imagen": imagen, **datos}
+
+
 def interesa(carta):
     if reglas.es_comandante(carta):
         return True
@@ -52,7 +67,7 @@ def interesa(carta):
 
 @transaction.atomic
 def importar_cartas(cartas, catalogos=None):
-    nuevas, rasgos_de, descartadas = {}, {}, set()
+    nuevas, rasgos_de, artes, descartadas = {}, {}, {}, set()
     for carta in cartas:
         if not interesa(carta):
             descartadas.add(carta.get("oracle_id"))
@@ -60,6 +75,7 @@ def importar_cartas(cartas, catalogos=None):
             oracle_id = carta["oracle_id"]
             nuevas[oracle_id] = campos(carta)
             rasgos_de[oracle_id] = rasgos.de_carta(carta, catalogos)
+            artes[oracle_id] = next(ilustraciones(carta), None)
     # En bloque: la base de datos está lejos y carta a carta tarda horas.
     if nuevas:
         Carta.objects.bulk_create(
@@ -72,6 +88,14 @@ def importar_cartas(cartas, catalogos=None):
     ids = dict(Carta.objects.values_list("oracle_id", "pk"))
     propios = {ids[o]: r for o, r in rasgos_de.items()}
     _asignar(propios, rasgos.DE_CARTA)
+    Arte.objects.filter(carta__in=list(propios), principal=True).delete()
+    Arte.objects.bulk_create(
+        [Arte(carta_id=ids[o], principal=True, **a) for o, a in artes.items() if a],
+        update_conflicts=True,
+        unique_fields=["carta", "ilustracion"],
+        update_fields=["principal", "imagen", "imagen_dorso", "coleccion", "fecha"],
+        batch_size=500,
+    )
     # Las que ya no cumplen las reglas dejan de salir, sin borrarlas.
     antiguas = set(Carta.objects.values_list("oracle_id", flat=True)) & descartadas
     Carta.objects.filter(oracle_id__in=antiguas).update(puede_solo=False)
@@ -225,6 +249,26 @@ def importar_impresiones(cartas):
     _nombrar_razas(lineas)
     _nombrar_habilidades(votos)
     return len(ultimas)
+
+
+@transaction.atomic
+def importar_artes(cartas):
+    """Las demás ilustraciones en papel de cada carta."""
+    conocidas = dict(Carta.objects.values_list("oracle_id", "pk"))
+    vistas = set(Arte.objects.filter(principal=True).values_list("carta_id", "ilustracion"))
+    nuevos = []
+    for carta in cartas:
+        pk = conocidas.get(carta.get("oracle_id") or reglas.frontal(carta).get("oracle_id"))
+        if not pk or carta.get("digital"):
+            continue
+        for arte in ilustraciones(carta):
+            clave = (pk, arte["ilustracion"])
+            if clave not in vistas:
+                vistas.add(clave)
+                nuevos.append(Arte(carta_id=pk, **arte))
+    Arte.objects.filter(principal=False).delete()
+    Arte.objects.bulk_create(nuevos, batch_size=500)
+    return len(nuevos)
 
 
 def _candidatas(cartas):

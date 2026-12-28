@@ -7,4 +7,5 @@ urlpatterns = [
     path("filtros", views.filtros),
     path("nombres", views.nombres),
     path("parecidos", views.parecidos),
+    path("artes", views.artes),
 ]

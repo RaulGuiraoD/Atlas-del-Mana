@@ -3,12 +3,15 @@ from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
+from .artes import contexto as con_artes
+from .artes import de as artes_de
 from .busqueda import buscar
 from .catalogo import filtros as catalogo
 from .filtros import Filtros
+from .models import Carta
 from .motivos import motivos
 from .nombres import por_nombre
-from .parecidos import NoValida, leer
+from .parecidos import IDENTIFICADOR, NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
 from .serializers import CartaSerializer
 
@@ -19,7 +22,7 @@ def comandantes(request):
     filtros.is_valid(raise_exception=True)
     datos = filtros.validated_data
     total, grupos = buscar(datos)
-    contexto = {"lang": datos["lang"]}
+    contexto = con_artes(datos["lang"], [c for grupo in grupos for c in grupo])
     return Response(
         {
             "total": total,
@@ -66,7 +69,20 @@ def parecidos(request):
     if not cartas:
         raise NotFound("No existe esa carta o pareja.")
     # De sobra: la web descarta las que ya son favoritas.
+    hallados = buscar_parecidos(cartas, lang, 24)
+    contexto = con_artes(lang, [c for c, _ in hallados])
     return Response({"parecidos": [
-        {"carta": CartaSerializer(c, context={"lang": lang}).data, "coincide": coincide}
-        for c, coincide in buscar_parecidos(cartas, lang, 24)
+        {"carta": CartaSerializer(c, context=contexto).data, "coincide": coincide}
+        for c, coincide in hallados
     ]})
+
+
+@api_view(["GET"])
+def artes(request):
+    """Los artes de unas cartas, para los favoritos guardados en el navegador."""
+    claves = request.query_params.get("cartas", "").split(",")
+    if len(claves) > 50 or not all(IDENTIFICADOR.fullmatch(c) for c in claves):
+        raise ValidationError({"cartas": "Se esperan de 1 a 50 oracle_id separados por comas."})
+    cartas = list(Carta.objects.filter(oracle_id__in=claves).only("pk", "oracle_id"))
+    halladas = artes_de(cartas)
+    return Response({"artes": {c.oracle_id: halladas[c.pk] for c in cartas if c.pk in halladas}})

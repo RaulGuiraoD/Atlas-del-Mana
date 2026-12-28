@@ -58,6 +58,23 @@ class Carta(models.Model):
         return self.nombre_en
 
 
+class Arte(models.Model):
+    """Una ilustración distinta de una carta. Tabla derivada, como las parejas."""
+
+    carta = models.ForeignKey(Carta, models.CASCADE, related_name="artes")
+    ilustracion = models.CharField(max_length=36)
+    # El que sale si no se elige otro.
+    principal = models.BooleanField(default=False)
+    imagen = models.URLField(max_length=300)
+    imagen_dorso = models.URLField(max_length=300, blank=True)
+    coleccion = models.CharField(max_length=120)
+    fecha = models.CharField(max_length=10)
+
+    class Meta:
+        ordering = ["-principal", "-fecha", "pk"]
+        constraints = [models.UniqueConstraint(fields=["carta", "ilustracion"], name="arte_unico")]
+
+
 class Pareja(models.Model):
     """Tabla derivada: se recalcula en cada actualización."""
 

@@ -31,7 +31,7 @@ class Favoritos(TestCase):
         self.assertContains(pagina, "comandantes/mis-favoritos.js")
 
     def test_el_pie_lo_cuenta(self):
-        self.assertContains(self.client.get("/"), "Los favoritos, el grimorio elegido y la mesa de la partida al azar se guardan solo en tu dispositivo")
+        self.assertContains(self.client.get("/"), "Los favoritos, los artes y el grimorio que elijas y la mesa de la partida al azar se guardan solo en tu dispositivo")
 
     def test_limite_de_peticiones(self):
         self.addCleanup(cache.clear)
