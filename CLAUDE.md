@@ -98,12 +98,17 @@ son los que su descripción menciona. Animaciones sutiles; respetar movimiento r
 Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
  Adaptado a tablet y móvil.
 
+Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
+
 ## Ideas para más adelante
 - Caja de sugerencias: cualquiera puede proponer un comandante y su estilo, u otra mejora. Con máximo de
   caracteres, comprobación de que trata de Magic y protección contra inyección de datos y scripts.
   Ojo: hoy la API es de solo lectura; esto añade escritura.
 
 - Artes alternativos y expansiones de cada carta: necesita una tabla de impresiones, migración y recarga completa.
+
+- Sección competitiva (cEDH) unida a la popularidad, porque en cEDH se juega lo más popular. Posible fuente: EDHTop16,
+  que ofrece API pública; revisar sus condiciones antes de usarla.
 
 ## Estado
 Hecho: publicado en https://buscador-comandantes.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
