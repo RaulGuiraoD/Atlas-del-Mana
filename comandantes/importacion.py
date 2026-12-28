@@ -82,9 +82,14 @@ def importar_cartas(cartas, catalogos=None):
 def importar_estilos(etiquetas, correcciones):
     marcadas = estilos.por_etiquetas(etiquetas)
     propios, ids = {}, {}
-    for pk, oracle_id, nombre, texto in Carta.objects.values_list("pk", "oracle_id", "nombre_en", "texto_en"):
+    campos_ = ("pk", "oracle_id", "nombre_en", "texto_en", "palabras_clave")
+    for pk, oracle_id, nombre, texto, palabras in Carta.objects.values_list(*campos_):
         ids[nombre] = pk
-        propios[pk] = estilos.por_texto(texto) | marcadas.get(oracle_id, set())
+        leidos, etiquetados = estilos.por_texto(texto), marcadas.get(oracle_id, set())
+        # Tagger cuenta el «ward» como impuesto, pero eso no es jugar stax.
+        if "Ward" in palabras:
+            etiquetados = etiquetados - {"stax"}
+        propios[pk] = leidos | etiquetados
     for nombre, cambios in correcciones.items():
         anadir, quitar = set(cambios.get("añadir", [])), set(cambios.get("quitar", []))
         if nombre not in ids or (anadir | quitar) - set(estilos.ESTILOS):
