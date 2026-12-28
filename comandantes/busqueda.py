@@ -1,6 +1,7 @@
 from django.db.models import Q
 
-from .filtros import TRAMOS_MANA, subconjuntos
+from .filtros import GRUPOS, TRAMOS_MANA, subconjuntos
+from .rasgos import CUALQUIERA
 from .models import Carta, Pareja
 
 POR_PAGINA = 24
@@ -23,6 +24,25 @@ def _mana(tramos, prefijo=""):
     return condicion
 
 
+def _opcionales(filtros, sueltas, parejas):
+    """Cada filtro restringe; en una pareja basta con que una carta lo cumpla."""
+    for grupo in GRUPOS:
+        if valores := filtros.get(grupo):
+            if grupo == "raza":
+                valores = [*valores, CUALQUIERA]
+            ids = Carta.objects.filter(rasgos__grupo=grupo, rasgos__clave__in=valores).values("pk")
+            sueltas = sueltas.filter(pk__in=ids)
+            parejas = parejas.filter(Q(primera__in=ids) | Q(segunda__in=ids))
+    if tipos := filtros.get("pareja"):
+        sueltas = sueltas.none()
+        parejas = parejas.filter(Q(primera__tipo_pareja__in=tipos) | Q(segunda__tipo_pareja__in=tipos))
+    if valor := filtros.get("game_changer"):
+        alguna = Q(primera__game_changer=True) | Q(segunda__game_changer=True)
+        sueltas = sueltas.filter(game_changer=valor == "1")
+        parejas = parejas.filter(alguna if valor == "1" else ~alguna)
+    return sueltas, parejas
+
+
 def buscar(filtros):
     """Devuelve el total y las cartas de la página pedida, agrupadas."""
     sueltas = Carta.objects.none()
@@ -36,6 +56,7 @@ def buscar(filtros):
         mana = _mana(filtros["mv"], "primera__") | _mana(filtros["mv"], "segunda__")
         parejas = Pareja.objects.filter(_colores(filtros), mana).select_related("primera", "segunda")
 
+    sueltas, parejas = _opcionales(filtros, sueltas, parejas)
     total_sueltas = sueltas.count()
     total = total_sueltas + parejas.count()
     inicio = (filtros["pagina"] - 1) * POR_PAGINA

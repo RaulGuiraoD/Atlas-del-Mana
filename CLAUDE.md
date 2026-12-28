@@ -30,7 +30,9 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/reglas.py`: quién puede ser comandante y con quién se empareja.
 - `comandantes/scryfall.py`: descarga de datos.
 - `comandantes/importacion.py`: guardar cartas, textos en español y parejas.
+- `comandantes/rasgos.py`: razas, habilidades, mecánicas y demás valores filtrables.
 - `comandantes/filtros.py`: validación de parámetros.
+- `comandantes/catalogo.py`: lista de filtros y opciones para `/api/filtros`.
 - `comandantes/busqueda.py`: consultas.
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
 
@@ -46,7 +48,13 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 | lang | `es` o `en` | por defecto es |
 | pagina | 1 a 1000 | por defecto 1 |
 
-En parejas, los colores son la unión y basta con que una cumpla el valor de maná.
+Opcionales (varios valores separados por comas): `pareja`, `raza`, `habilidad`, `mecanica`, `tipo`,
+`rareza`, `fuerza`, `resistencia`, `game_changer` (`1`/`0`), `universo`, `coleccion`, `anio`.
+`GET /api/filtros?lang=es` devuelve los filtros en orden con sus valores.
+
+Dentro de un filtro los valores suman; entre filtros restringen. En parejas, los colores son la unión
+y en el resto de filtros basta con que una de las dos cartas lo cumpla.
+Rareza, colección y año miran todas las impresiones, cada filtro por separado.
 
 ## Decisiones
 - Datos propios importados de Scryfall (archivos JSONL). La actualización nunca borra ni pisa datos propios.
@@ -72,7 +80,8 @@ el nombre (Izzet, Jeskai...). Al terminar, animación mientras cargan las cartas
 Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDCUN
 
 ## Estado
-Hecho: importación, español, parejas y API con colores, maná y cantidad.
-Falta: resto de filtros, estilos, `/api/filtros`, web, glosario y despliegue.
-Hosting propuesto (sin confirmar): Vercel (web) + Neon (PostgreSQL) y GitHub Actions para actualizar cartas.
+Hecho: importación, español, parejas, API con todos los filtros menos estilo y `/api/filtros`.
+Falta: estilos de juego, web, glosario y despliegue.
+Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
+(necesita el secreto `DATABASE_URL`).
 Aún no comprobado: que las parejas cubran cualquier variante futura de Partner.

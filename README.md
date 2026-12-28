@@ -4,7 +4,7 @@ Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) r
 
 ## Estado
 
-En desarrollo. Ya funcionan la importación de cartas, las parejas y la búsqueda por colores, valor de maná y número de comandantes.
+En desarrollo. Ya funcionan la importación de cartas, las parejas y la búsqueda con todos los filtros salvo el estilo de juego.
 
 ## Tecnología
 

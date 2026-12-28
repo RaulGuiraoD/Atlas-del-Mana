@@ -1,6 +1,21 @@
 from django.db import models
 
 
+class Rasgo(models.Model):
+    """Valor por el que se puede filtrar: raza, habilidad, colección..."""
+
+    grupo = models.CharField(max_length=20)
+    clave = models.CharField(max_length=60)
+    nombre_en = models.CharField(max_length=120)
+    nombre_es = models.CharField(max_length=120, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["grupo", "clave"], name="rasgo_unico")]
+
+    def __str__(self):
+        return f"{self.grupo}: {self.nombre_en}"
+
+
 class Carta(models.Model):
     oracle_id = models.CharField(max_length=36, unique=True)
     nombre_en = models.CharField(max_length=200, db_index=True)
@@ -21,6 +36,8 @@ class Carta(models.Model):
     edicion = models.CharField(max_length=10)
     imagen = models.URLField(max_length=300, blank=True)
     url_scryfall = models.URLField(max_length=300)
+
+    rasgos = models.ManyToManyField(Rasgo, related_name="cartas", blank=True)
 
     # Falso en los trasfondos, que solo acompañan.
     puede_solo = models.BooleanField(default=True)

@@ -1,11 +1,13 @@
 """Pasa las cartas de Scryfall a la base de datos. No borra cartas."""
 
+import re
+from collections import Counter
 from itertools import combinations
 
 from django.db import transaction
 
-from . import reglas
-from .models import Carta, Pareja
+from . import rasgos, reglas
+from .models import Carta, Pareja, Rasgo
 
 
 def campos(carta):
@@ -45,12 +47,58 @@ def interesa(carta):
 
 @transaction.atomic
 def importar_cartas(cartas):
-    total = 0
+    propios = {}
     for carta in cartas:
         if interesa(carta):
-            Carta.objects.update_or_create(oracle_id=carta["oracle_id"], defaults=campos(carta))
-            total += 1
-    return total
+            guardada, _ = Carta.objects.update_or_create(oracle_id=carta["oracle_id"], defaults=campos(carta))
+            propios[guardada.pk] = rasgos.de_carta(carta)
+    _asignar(propios, rasgos.DE_CARTA)
+    return len(propios)
+
+
+def _asignar(por_carta, grupos, nombres=None):
+    """Sustituye los rasgos de esos grupos en las cartas dadas."""
+    enlace = Carta.rasgos.through
+    existentes = {(r.grupo, r.clave): r.pk for r in Rasgo.objects.all()}
+    for grupo, clave in set().union(*por_carta.values()) - set(existentes):
+        ingles, espanol = rasgos.nombres(grupo, clave)
+        if grupo == "coleccion":
+            ingles = (nombres or {}).get(clave, clave)
+        rasgo = Rasgo.objects.create(grupo=grupo, clave=clave, nombre_en=ingles, nombre_es=espanol)
+        existentes[grupo, clave] = rasgo.pk
+    enlace.objects.filter(carta_id__in=list(por_carta), rasgo__grupo__in=grupos).delete()
+    enlace.objects.bulk_create(
+        [enlace(carta_id=carta, rasgo_id=existentes[r]) for carta, propios in por_carta.items() for r in propios],
+        batch_size=1000,
+    )
+
+
+def _leer_raza(carta, lineas):
+    """Guarda cómo se imprimen en español las razas de una criatura."""
+    cara = reglas.frontal(carta)
+    tipo_en = (cara.get("type_line") or carta.get("type_line", "")).split(" // ")[0]
+    _, _, es = (cara.get("printed_type_line") or "").partition("—")
+    es = re.sub(r"\s*legendari[oa]", "", es).lower().split()
+    en = [s.lower() for s in rasgos.subtipos(tipo_en)]
+    if "Creature" in tipo_en and en and es:
+        lineas[tuple(en), tuple(es)] += 1
+
+
+def _nombrar_razas(lineas):
+    """Primero las líneas con una sola raza; el resto se deduce por descarte."""
+    nombres = {}
+    for _ in range(3):
+        votos = {}
+        for (en, es), veces in lineas.items():
+            if len(en) != len(es):
+                continue
+            nuevas = [e for e in en if e not in nombres]
+            libres = [s for s in es if s not in {nombres.get(e) for e in en}]
+            if len(nuevas) == 1 and len(libres) == 1:
+                votos.setdefault(nuevas[0], Counter())[libres[0]] += veces
+        nombres |= {clave: c.most_common(1)[0][0] for clave, c in votos.items()}
+    for clave, nombre in nombres.items():
+        Rasgo.objects.filter(grupo="raza", clave=clave).update(nombre_es=nombre.capitalize())
 
 
 def _impreso(carta, campo):
@@ -60,14 +108,24 @@ def _impreso(carta, campo):
 
 
 @transaction.atomic
-def importar_espanol(cartas):
-    conocidas = set(Carta.objects.values_list("oracle_id", flat=True))
-    ultimas = {}
+def importar_impresiones(cartas):
+    """Texto en español, rarezas, colecciones y años de cada carta."""
+    conocidas = dict(Carta.objects.values_list("oracle_id", "pk"))
+    ultimas, impresiones, colecciones, lineas = {}, {}, {}, Counter()
     for carta in cartas:
-        if carta.get("lang") != "es":
-            continue
+        if carta.get("lang") == "es":
+            _leer_raza(carta, lineas)
         oracle_id = carta.get("oracle_id") or reglas.frontal(carta).get("oracle_id")
-        if oracle_id not in conocidas or not _impreso(carta, "printed_name"):
+        if oracle_id not in conocidas:
+            continue
+        if not carta.get("digital") and carta.get("set"):
+            datos = {k: carta.get(k, "") for k in ("rarity", "set", "released_at")}
+            datos["promo_types"] = carta.get("promo_types", [])
+            # Una entrada por impresión, sin repetir por idioma.
+            clave = (datos["set"], datos["released_at"], datos["rarity"], "universesbeyond" in datos["promo_types"])
+            impresiones.setdefault(oracle_id, {})[clave] = datos
+            colecciones[datos["set"]] = carta.get("set_name", datos["set"])
+        if carta.get("lang") != "es" or not _impreso(carta, "printed_name"):
             continue
         fecha = carta.get("released_at", "")
         if oracle_id not in ultimas or fecha > ultimas[oracle_id][0]:
@@ -81,6 +139,9 @@ def importar_espanol(cartas):
             )
     for oracle_id, (_, datos) in ultimas.items():
         Carta.objects.filter(oracle_id=oracle_id).update(**datos)
+    propios = {conocidas[o]: rasgos.de_impresiones(list(i.values())) for o, i in impresiones.items()}
+    _asignar(propios, rasgos.DE_IMPRESIONES, colecciones)
+    _nombrar_razas(lineas)
     return len(ultimas)
 
 

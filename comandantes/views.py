@@ -2,6 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .busqueda import buscar
+from .catalogo import filtros as catalogo
 from .filtros import Filtros
 from .serializers import CartaSerializer
 
@@ -26,3 +27,9 @@ def comandantes(request):
             ],
         }
     )
+
+
+@api_view(["GET"])
+def filtros(request):
+    lang = "en" if request.query_params.get("lang") == "en" else "es"
+    return Response({"filtros": catalogo(lang)})
