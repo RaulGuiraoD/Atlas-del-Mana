@@ -4,9 +4,14 @@ Compendio de Commander.
 
 Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) respondiendo a unos filtros: colores, coste, uno o dos comandantes, estilo de juego y más. En español e inglés, gratis y sin registro.
 
-## Estado
+**Web:** https://buscador-comandantes.vercel.app
 
-En desarrollo. Ya funcionan la importación de cartas, las parejas, la búsqueda con todos los filtros y una web sencilla. Faltan el glosario, el diseño final y el despliegue.
+## Qué hace
+
+- Buscar comandantes por filtros o por nombre, con «Ayúdame a elegir» si no sabes por dónde empezar.
+- Glosario de estilos, habilidades, mecánicas y razas.
+- Partida al azar: el azar decide con qué comandante juega cada uno.
+- API de solo lectura: `/api/comandantes`, `/api/filtros` y `/api/nombres`.
 
 ## Tecnología
 
@@ -23,7 +28,7 @@ export DEBUG=1
 .venv/bin/python manage.py runserver
 ```
 
-En Windows basta con doble clic en `iniciar.bat`. A mano (PowerShell):
+En Windows (PowerShell):
 
 ```
 python -m venv .venv
