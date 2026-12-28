@@ -27,7 +27,8 @@ def es_trasfondo(carta):
 def es_comandante(carta):
     if carta.get("legalities", {}).get("commander") not in ("legal", "banned"):
         return False
-    if "paper" not in carta.get("games", []):
+    # Las cartas fusionadas no pueden ser comandante.
+    if any(p["component"] == "meld_result" and p["name"] == carta["name"] for p in carta.get("all_parts", [])):
         return False
     cara = frontal(carta)
     tipo = cara.get("type_line", "")

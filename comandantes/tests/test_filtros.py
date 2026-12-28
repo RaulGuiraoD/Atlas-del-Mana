@@ -96,3 +96,16 @@ class ListaDeFiltros(Base):
         self.assertEqual(raza("en")["elf"], "Elf")
         self.assertEqual(raza("es")["wizard"], "Hechicero")
         self.assertEqual(raza("es")["human"], "Humano")
+
+
+class NombresImpresos(TestCase):
+    def test_el_nombre_de_la_habilidad_sale_de_las_cartas(self):
+        catalogos = {"habilidad": {"Annihilator"}, "mecanica": set()}
+        importacion.importar_cartas(
+            [carta("Titan", keywords=["Annihilator"], oracle_text="Annihilator 2")], catalogos
+        )
+        importacion.importar_impresiones([
+            impresion("Titan", lang="es", oracle_text="Annihilator 2 (Texto.)",
+                      printed_text="Aniquilador 2 (Texto.)", printed_name="Titán"),
+        ])
+        self.assertEqual(Carta.objects.get().rasgos.get(grupo="habilidad").nombre_es, "Aniquilador")

@@ -38,7 +38,7 @@ class PuedeSerComandante(SimpleTestCase):
 
     def test_ilegal_o_solo_digital_no(self):
         self.assertFalse(reglas.es_comandante(carta("a", legalities={"commander": "not_legal"})))
-        self.assertFalse(reglas.es_comandante(carta("a", games=["arena"])))
+        self.assertFalse(reglas.es_comandante(carta("a", games=["arena"], legalities={"commander": "not_legal"})))
 
     def test_prohibida_se_guarda(self):
         self.assertTrue(reglas.es_comandante(carta("a", legalities={"commander": "banned"})))
@@ -62,3 +62,13 @@ class TipoDePareja(SimpleTestCase):
     def test_doctor_sin_otros_tipos(self):
         self.assertTrue(reglas.es_doctor(carta("a", type_line="Legendary Creature — Time Lord Doctor")))
         self.assertFalse(reglas.es_doctor(carta("a", type_line="Legendary Creature — Human Doctor")))
+
+
+class Cobertura(SimpleTestCase):
+    def test_vale_aunque_scryfall_envie_la_impresion_digital(self):
+        self.assertTrue(reglas.es_comandante(carta("Reina", games=["mtgo"], digital=True)))
+
+    def test_la_carta_fusionada_no_es_comandante(self):
+        partes = [{"component": "meld_part", "name": "Mitad"}, {"component": "meld_result", "name": "Fusion"}]
+        self.assertFalse(reglas.es_comandante(carta("Fusion", all_parts=partes)))
+        self.assertTrue(reglas.es_comandante(carta("Mitad", all_parts=partes)))

@@ -55,6 +55,8 @@ Opcionales (varios valores separados por comas): `pareja`, `raza`, `habilidad`, 
 Dentro de un filtro los valores suman; entre filtros restringen. En parejas, los colores son la unión
 y en el resto de filtros basta con que una de las dos cartas lo cumpla.
 Rareza, colección y año miran todas las impresiones, cada filtro por separado.
+Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mecánicas sin palabra clave
+(sacrificio, energía...) se detectan por el texto. Los trasfondos solo salen emparejados.
 
 ## Decisiones
 - Datos propios importados de Scryfall (archivos JSONL). La actualización nunca borra ni pisa datos propios.
@@ -82,6 +84,8 @@ Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDC
 ## Estado
 Hecho: importación, español, parejas, API con todos los filtros menos estilo y `/api/filtros`.
 Falta: estilos de juego, web, glosario y despliegue.
+Estilos: lista propuesta pendiente de revisión (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
+El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
 (necesita el secreto `DATABASE_URL`).
 Aún no comprobado: que las parejas cubran cualquier variante futura de Partner.
