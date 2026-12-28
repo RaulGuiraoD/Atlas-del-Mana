@@ -271,11 +271,13 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .paso-arte:last-child { right: 0; border-right: 0; border-radius: 4px 0 0 4px; }
 .paso-arte::after { content: ""; position: absolute; inset: -.5rem 0; } /* más sitio para el dedo */
 .paso-arte:hover { border-color: var(--granate); }
-.datos-arte { top: 54%; left: 50%; display: flex; max-width: 86%; padding: .1rem .5rem; border-radius: 1rem; font-size: .8rem; line-height: 1.35; white-space: pre; transform: translate(-50%, -100%); }
-.cual { font-weight: 700; }
+/* El número, bajo la carta: comparte línea con el nombre y no añade altura. */
+.artes .cual { top: calc(100% + .75rem); right: 0; padding: 0 .4rem; border-radius: 1rem; font-weight: 700; font-size: .85rem; line-height: 1.35; }
+.carta:has(.artes) strong { display: block; }
+.carta:has(.artes) strong::before { content: ""; float: right; width: 2.8rem; height: 1em; } /* solo aparta la primera línea */
 /* De qué colección es: solo un momento, al cambiar. */
-.de-donde { display: none; min-width: 0; }
-.recien .de-donde { display: flex; }
+.artes .de-donde { top: 54%; left: 50%; display: none; max-width: 86%; padding: .1rem .6rem; border-radius: 1rem; font-size: .8rem; line-height: 1.35; white-space: pre; transform: translate(-50%, -100%); }
+.artes.recien .de-donde { display: flex; }
 .coleccion { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* Con ratón, las flechas salen al acercarse; en táctil están siempre. */
 @media (hover: hover) {
@@ -306,6 +308,7 @@ img.llegando { opacity: .55; }
 @media (max-width: 599px) {
   .fichas-carta article { grid-template-columns: minmax(0, 1fr); }
   .fichas-carta .carta { grid-row: auto; width: min(17rem, 100%); margin-inline: auto; }
+  .fichas-carta .carta:has(.artes):not(:has(.girar)) { margin-bottom: 1.6rem; }
   .fichas-carta .enlaces { grid-column: 1; }
 }
 .texto-carta .mana { display: inline-block; width: .95em; height: .95em; vertical-align: -.1em; }

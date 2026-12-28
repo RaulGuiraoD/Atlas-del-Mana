@@ -68,12 +68,11 @@
       boton.setAttribute("aria-label", texto);
       return boton;
     });
-    const deDonde = crear("span", "de-donde", " · ");
+    const deDonde = crear("span", "de-donde");
     deDonde.append(crear("span", "coleccion"), crear("span", "anio"));
-    const datos = crear("div", "datos-arte");
-    datos.setAttribute("aria-hidden", "true");
-    datos.append(crear("span", "cual"), deDonde);
-    caja.append(antes, datos, crear("span", "solo-lector"), despues);
+    const cual = crear("span", "cual");
+    for (const visto of [cual, deDonde]) visto.setAttribute("aria-hidden", "true");
+    caja.append(antes, cual, deDonde, crear("span", "solo-lector"), despues);
     nodo.querySelector(".lamina-carta").after(caja);
     return caja;
   }
@@ -93,7 +92,7 @@
     caja.querySelector(".cual").textContent = `${i + 1}/${artes.length}`;
     caja.querySelector(".coleccion").textContent = artes[i].coleccion;
     caja.querySelector(".anio").textContent = `, ${artes[i].anio}`;
-    caja.querySelector(".datos-arte").dataset.pista = origen;
+    caja.querySelector(".cual").dataset.pista = origen;
     caja.querySelector(".solo-lector").textContent = `Arte ${i + 1} de ${artes.length}: ${origen}`;
     mostrar(nodo, artes[i]);
   }
