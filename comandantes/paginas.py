@@ -3,7 +3,6 @@
 from math import ceil
 from urllib.parse import urlencode
 
-from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.views.decorators.http import require_GET
@@ -19,7 +18,7 @@ from .filtros import Filtros
 from .glosario import secciones
 from .marcados import marcados
 from .motivos import afinidad, motivos
-from .nombres import por_nombre
+from .nombres import por_nombre, quiza
 from .parecidos import NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
 from .serializers import CartaSerializer
@@ -43,10 +42,15 @@ def _parametros(consulta):
     return datos
 
 
+def _demasiadas(request):
+    aviso = {"titulo": "Demasiadas peticiones", "texto": "Espera un minuto y vuelve a intentarlo."}
+    return render(request, "comandantes/aviso.html", aviso, status=429)
+
+
 @require_GET
 def inicio(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
 
     lang = "en" if request.GET.get("lang") == "en" else "es"
     filtros = catalogo(lang)
@@ -91,10 +95,13 @@ def inicio(request):
 
 
 def _por_nombre(texto, contexto):
-    cartas = por_nombre(texto, POR_PAGINA)
+    cartas = por_nombre(texto, POR_PAGINA + 1)
+    hay_mas = len(cartas) > POR_PAGINA
+    cartas = cartas[:POR_PAGINA]
     datos = CartaSerializer(cartas, many=True, context={"lang": contexto["lang"]}).data
     contexto.update(
-        nombre=texto, total=len(cartas), sorpresa=False, compartir=urlencode({"nombre": texto}),
+        nombre=texto, total=len(cartas), hay_mas=hay_mas, sorpresa=False, compartir=urlencode({"nombre": texto}),
+        quiza=[] if cartas else [(n, urlencode({"nombre": n})) for n in quiza(texto)],
         resultados=[{"cartas": [d], "edhrec": edhrec([c]), "ficha": ficha(c), "texto": con_simbolos(d["texto"])} for c, d in zip(cartas, datos)],
     )
 
@@ -102,21 +109,21 @@ def _por_nombre(texto, contexto):
 @require_GET
 def partida(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     return render(request, "comandantes/partida.html")
 
 
 @require_GET
 def favoritos(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     return render(request, "comandantes/favoritos.html")
 
 
 @require_GET
 def parecidos(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     lang = "en" if request.GET.get("lang") == "en" else "es"
     try:
         cartas, estado = leer(request.GET.get("carta", "")), 404
@@ -141,7 +148,7 @@ def parecidos(request):
 @require_GET
 def cuestionario(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     respuestas = elegidas(request.GET) if request.GET else None
     if respuestas:
         return redirect("/?" + urlencode(proponer(respuestas), doseq=True))
@@ -153,7 +160,7 @@ def cuestionario(request):
 @require_GET
 def glosario(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     buscado = request.GET.get("q", "")[:50]
     contexto = {"buscado": buscado, "secciones": secciones(buscado, request.GET.get("tipo", ""))}
     return render(request, "comandantes/glosario.html", contexto)

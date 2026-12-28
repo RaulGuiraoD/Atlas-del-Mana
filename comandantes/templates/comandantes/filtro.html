@@ -1,7 +1,7 @@
 {% if filtro.clave == "estilo" %}
 <div class="estilos">
   <label class="buscar-estilo" hidden>Buscar estilo
-    <input type="search" class="filtrar" placeholder="voltron, tokens, atacar…" maxlength="40">
+    <input type="search" autocomplete="off" spellcheck="false" class="filtrar" placeholder="voltron, tokens, atacar…" maxlength="40">
   </label>
   <p class="elegidos" aria-live="polite" hidden></p>
   {% include "comandantes/opciones.html" with clase="laminas" tipo="checkbox" %}
@@ -14,7 +14,7 @@
 </div>
 {% elif filtro.clave in carruseles %}
 <div class="carrusel">
-  {% if filtro.opciones|length > 30 %}<input type="search" class="filtrar" placeholder="Escribe para encontrar…" aria-label="Buscar en {{ filtro.nombre }}" maxlength="40" hidden>{% endif %}
+  {% if filtro.opciones|length > 30 %}<input type="search" autocomplete="off" spellcheck="false" class="filtrar" placeholder="Escribe para encontrar…" aria-label="Buscar en {{ filtro.nombre }}" maxlength="40" hidden>{% endif %}
   <button type="button" class="flecha" data-paso="-1" aria-label="Anteriores">‹</button>
   {% include "comandantes/opciones.html" with clase="pista" tipo="checkbox" %}
   <button type="button" class="flecha" data-paso="1" aria-label="Siguientes">›</button>

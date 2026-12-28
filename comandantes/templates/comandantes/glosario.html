@@ -9,9 +9,11 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
+  <script src="{% static 'comandantes/avisos.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/glosario.css' %}">
   <script src="{% static 'comandantes/glosario.js' %}" defer></script>
   <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
@@ -30,7 +32,7 @@
     <p>Enciclopedia · Glosario</p>
   </div>
   <form method="get" action="/glosario" role="search" class="buscador">
-    <input type="search" name="q" value="{{ buscado }}" maxlength="50" aria-label="Buscar en el glosario" placeholder="Arrolla, voltron, elfo...">
+    <input type="search" autocomplete="off" spellcheck="false" name="q" value="{{ buscado }}" maxlength="50" aria-label="Buscar en el glosario" placeholder="Arrolla, voltron, elfo...">
     <button type="submit" class="boton">Buscar</button>
     {% if buscado %}<a class="boton suave" href="/glosario">Ver todo</a>{% endif %}
   </form>

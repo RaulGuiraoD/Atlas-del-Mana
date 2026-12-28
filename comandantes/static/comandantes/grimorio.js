@@ -6,6 +6,11 @@
   const raiz = document.documentElement;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 
+  // La barra del navegador del móvil, del color de la página.
+  const barra = document.createElement("meta");
+  barra.name = "theme-color";
+  document.head.append(barra);
+
   function guardado() {
     try {
       const libro = localStorage.getItem(CLAVE);
@@ -19,6 +24,7 @@
   function poner(libro) {
     if (libro === "atlas") delete raiz.dataset.grimorio;
     else raiz.dataset.grimorio = libro;
+    barra.content = getComputedStyle(raiz).getPropertyValue("--pergamino").trim();
     for (const lomo of document.querySelectorAll(".lomo")) lomo.setAttribute("aria-pressed", lomo.dataset.libro === libro);
   }
   const parar = (si) => { if (si) raiz.dataset.quieto = ""; else delete raiz.dataset.quieto; };

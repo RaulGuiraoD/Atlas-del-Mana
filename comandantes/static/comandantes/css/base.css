@@ -7,7 +7,7 @@
 
 :root {
   --pergamino: #E8D5AD; --papel: #F3E6C9; --tinta: #39291F; --granate: #792D35; --sepia: #98764F; --cuero: #62442F;
-  --linea: #98764f66;
+  --linea: #98764f66; color-scheme: light;
   /* Botones y sellos: relleno, al pasar por encima y su texto. */
   --sello: #792D35; --sello-vivo: #652229; --sobre: #F3E6C9;
   --error: #a81f1f; --trazo: #62442fb3; --velo: #e8d5adf5; --ficha: #f3e6c9b3; --destaca: #ffe9a3;

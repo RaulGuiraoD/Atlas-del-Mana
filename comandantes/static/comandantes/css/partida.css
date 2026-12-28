@@ -10,7 +10,6 @@
 .cuantos button { min-width: 2.8rem; }
 .modo { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: center; }
 .modo legend { width: 100%; text-align: center; font-weight: 700; margin-bottom: .4rem; }
-.modo input { flex: none; accent-color: var(--granate); }
 .jugadores { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 22rem)); justify-content: center; align-items: start; }
 .final .jugadores { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 44%), 17rem)); }
 .jugador { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: var(--ficha); text-align: center; min-width: 0; overflow-wrap: anywhere; }

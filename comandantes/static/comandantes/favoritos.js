@@ -119,7 +119,7 @@ const Favoritos = (() => {
         corazon.hidden = false;
         corazon.setAttribute("aria-pressed", marcado);
         corazon.setAttribute("aria-label", `${nombre(cartas)} en favoritos`);
-        corazon.title = marcado ? "Quitar de favoritos" : "Guardar en favoritos";
+        corazon.dataset.pista = marcado ? "Quitar de favoritos" : "Guardar en favoritos";
       }
     }
     document.dispatchEvent(new Event("favoritos"));
