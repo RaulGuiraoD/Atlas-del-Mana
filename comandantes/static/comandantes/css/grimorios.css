@@ -17,7 +17,19 @@
   --linea: #bfcba040; --trazo: #bfcba080; --velo: #17251bf5; --ficha: #213528cc;
   --vela: #b9a24a; --vela-otra: #6fae4a; --destello: #e8ce72; --signo: #d6c25e; --marca: #9db56a;
 }
-/* Común a los tres oscuros. */
+:root[data-grimorio="estelar"] {
+  --pergamino: #10132A; --papel: #1B2044; --tinta: #E9EAF8; --granate: #F0D58A; --sepia: #5C649E; --cuero: #B9C0E4;
+  --sello: #514BA3; --sello-vivo: #5F59B5; --sobre: #FFFFFF; --error: #FFA3A3; --destaca: #3A3585;
+  --linea: #b9c0e440; --trazo: #b9c0e480; --velo: #10132af5; --ficha: #1b2044cc;
+  --vela: #4a49a8; --vela-otra: #7a4a9c; --marca: #aeb6e8;
+}
+:root[data-grimorio="draconico"] {
+  --pergamino: #22150E; --papel: #33211A; --tinta: #F6E4C8; --granate: #F2AE55; --sepia: #8A6040; --cuero: #DDBB95;
+  --sello: #99441A; --sello-vivo: #A94E20; --sobre: #FFF7E8; --error: #FF9F8A; --destaca: #7A3010;
+  --linea: #ddbb9540; --trazo: #ddbb9580; --velo: #22150ef5; --ficha: #33211acc;
+  --vela: #c0661e; --vela-otra: #8a4a1c; --marca: #c98a4a;
+}
+/* Común a los oscuros. */
 :root[data-grimorio] { color-scheme: dark; --pliegue: #0009; --pliegue-suave: #0004; --sombra: #000a; --lupa: url(../fondo/lupa-clara.svg); }
 [data-grimorio] [data-clave="estilo"] { --capitulo: #F0988A; }
 [data-grimorio] [data-clave="habilidad"] { --capitulo: #9CC6E4; }
@@ -59,16 +71,29 @@
 .lomo:hover, .lomo:focus-visible { transform: translateY(-.5rem); }
 .lomo[aria-pressed="true"] { height: 16.2rem; box-shadow: 0 0 0 2px var(--cinta); }
 .lomo:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-[data-libro="atlas"] { --piel: #792D35; --cinta: #F0DCAE; } [data-libro="maldito"] { --piel: #1d1212; --cinta: #EC6A58; height: 14.2rem; }
-[data-libro="abisal"] { --piel: #0b3a48; --cinta: #7FE3D6; } [data-libro="feerico"] { --piel: #2c5230; --cinta: #E8CE72; height: 14.5rem; }
+[data-libro="atlas"] { --piel: #792D35; --cinta: #F0DCAE; } [data-libro="maldito"] { --piel: #1d1212; --cinta: #EC6A58; }
+[data-libro="abisal"] { --piel: #0b3a48; --cinta: #7FE3D6; } [data-libro="feerico"] { --piel: #2c5230; --cinta: #E8CE72; }
+[data-libro="estelar"] { --piel: #252a63; --cinta: #F0D58A; } [data-libro="draconico"] { --piel: #7a3c1a; --cinta: #F7C67E; }
+.lomo:nth-child(2) { height: 14.2rem; } .lomo:nth-child(4) { height: 14.5rem; } .lomo:nth-child(6) { height: 14rem; }
 .quietud { display: block; margin: 0 0 1rem; cursor: pointer; }
 .quietud input { accent-color: var(--sello); }
 .frase { min-height: 2.9em; margin: 1rem 0 .75rem; font-style: italic; text-wrap: balance; }
 
-/* Las tapas al cambiar de libro. */
-.pase { position: fixed; inset: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; perspective: 160rem; }
-.pase i { background: linear-gradient(var(--sello), var(--sello)) padding-box, var(--sello); border: 1.2rem solid var(--papel); outline: 2px solid var(--destello, #c98a1c); outline-offset: -2.2rem; box-shadow: inset 0 0 6rem #0009; backface-visibility: visible; }
-.pase .izquierda { transform-origin: left; border-right: 0; } .pase .derecha { transform-origin: right; border-left: 0; }
+/* Cambio de libro: se cierra, gira hasta el lomo, cambia de piel y se abre. Lo mueve grimorio.js. */
+.pase { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow: hidden; perspective: 110rem; cursor: pointer; }
+.pase .mesa { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, #3a2a1e, #0d0907 72%); }
+.volumen { --canto: 2.4rem; position: relative; width: 100vw; height: 100dvh; transform-style: preserve-3d; transform-origin: 75% 50%; }
+.volumen > * { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; }
+.volumen .cara { position: absolute; inset: 0; backface-visibility: hidden; }
+.volumen .papel { background: linear-gradient(90deg, #0007, #0002 7%, transparent 22%), linear-gradient(var(--papel), var(--papel)); border: solid var(--sepia); border-width: 1px 1px 1px 0; }
+.volumen .papel.vuelta { transform: rotateY(180deg); background: linear-gradient(270deg, #0007, #0002 7%, transparent 22%), linear-gradient(var(--papel), var(--papel)); }
+.volumen .papel::after { content: ""; position: absolute; inset: 12% 14%; opacity: .3; background: repeating-linear-gradient(transparent 0 1.5rem, var(--sepia) 1.5rem calc(1.5rem + 1px)); }
+.volumen .piel { display: grid; place-content: center; justify-items: center; gap: 1.2rem; padding: 2rem; border-radius: 2px 8px 8px 2px; color: var(--cinta); background: radial-gradient(circle at 60% 35%, #ffffff1f, transparent 60%), linear-gradient(90deg, #0008, #0000 6%, #0004 8%, #0000 11%), var(--piel); box-shadow: inset 0 0 3rem #0007; transition: background-color .15s; }
+.volumen .piel::before, .volumen .piel::after { content: ""; position: absolute; inset: 1rem 1rem 1rem 1.9rem; border: 2px solid; border-radius: 4px; opacity: .85; }
+.volumen .piel::after { inset: 1.45rem 1.45rem 1.45rem 2.35rem; border-width: 1px; opacity: .5; }
+.volumen .piel svg { width: 6.5rem; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.volumen .piel b { font: 700 1.5rem Cinzel, Georgia, serif; letter-spacing: .06em; }
+.volumen .canto { width: var(--canto); transform: translateZ(calc(var(--canto) / -2)) rotateY(-90deg); background: linear-gradient(90deg, #0007, #ffffff24 45%, #0007), linear-gradient(var(--cinta), var(--cinta)) 0 14% / 100% 3px no-repeat, linear-gradient(var(--cinta), var(--cinta)) 0 86% / 100% 3px no-repeat, var(--piel); }
 
 @media (max-width: 899px) {
   .suelta .cabecera:has(.a-estanteria:not([hidden])) { grid-template-rows: auto auto; }

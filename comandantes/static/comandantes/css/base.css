@@ -111,6 +111,7 @@ main { flex: 1; min-height: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--granate); }
 
 @media (max-width: 899px) {
+  main { overflow-x: clip; } /* el brillo de los colores no ensancha la página */
   body { background: var(--pergamino); }
   body::before { content: ""; position: fixed; inset: 0 0 -10vh; z-index: -1; background: url(../fondo/marcas.svg) center / cover, var(--pergamino) url(../fondo/pergamino.jpg) center / cover; }
   .que-es, .pista-boton { display: none; }

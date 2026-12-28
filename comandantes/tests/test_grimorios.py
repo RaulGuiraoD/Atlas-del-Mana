@@ -6,7 +6,7 @@ from django.test import TestCase
 
 ESTATICOS = Path(__file__).parent.parent / "static" / "comandantes"
 PAGINAS = ["/", "/glosario", "/partida", "/cuestionario", "/favoritos", "/parecidos"]
-NUEVOS = ["maldito", "abisal", "feerico"]
+NUEVOS = ["maldito", "abisal", "feerico", "estelar", "draconico"]
 
 
 def paleta(nombre):
@@ -34,7 +34,7 @@ class Grimorios(TestCase):
         for ruta in PAGINAS:
             with self.subTest(ruta):
                 pagina = self.client.get(ruta).content.decode()
-                self.assertEqual(pagina.count('class="lomo"'), 4)
+                self.assertEqual(pagina.count('class="lomo"'), 6)
                 self.assertEqual(pagina.count("data-abre-estanteria"), 1)
                 self.assertIn("css/grimorios.css", pagina)
 

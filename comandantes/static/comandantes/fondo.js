@@ -115,6 +115,83 @@ void main() {
     float d = length(q - en), late = pow(.5 + .5 * sin(t * .55 + k * 2.4), 4.);
     luz(c, vec3(.95, .88, .35), late * (.9 * smoothstep(.0035, .001, d) + .3 * exp(-d * 70.)));
   }` },
+    // Carta celeste: nebulosa, estrellas, constelaciones en los lados y los círculos de un planisferio.
+    estelar: { escala: 1, cuadros: 24, codigo: `
+  vec2 giro = q + vec2(t * .0012, 0);
+  float velo1 = nube(vec3(giro * 1.7 + nube(vec3(giro * 2., 3.)) * .9, t * .006));
+  float via = exp(-pow((p.y - .25 - p.x * .5 + (velo1 - .5) * .5) * 3.2, 2.));
+  luz(c, mix(vec3(.12, .12, .42), vec3(.38, .16, .46), smoothstep(.35, .7, velo1)), .62 * smoothstep(.38, .85, velo1) * mix(.35, 1., lado));
+  luz(c, vec3(.3, .33, .62), .2 * via * nube(vec3(giro * 5., 9.)) * mix(.4, 1., lado));
+  for (int i = 0; i < 3; i++) {
+    float k = float(i), n = 16. + 15. * k;
+    vec2 z = giro * n + k * 31., id = floor(z), o = .15 + .7 * vec2(azar(id), azar(id + 7.));
+    float d = length(fract(z) - o) / n * tam.y, hay = step(.62 - .25 * via, azar(id + 3.));
+    float late = .65 + .35 * sin(t * (.4 + azar(id + 5.)) + azar(id) * 40.);
+    luz(c, mix(vec3(.75, .8, 1.), vec3(1., .86, .62), azar(id + 11.)), hay * late * (1. - .25 * k) * smoothstep(1.5 - .3 * k, .2, d) * mix(.35, 1., lado));
+  }
+  // Constelaciones: una estrella por celda, unida a algunas vecinas.
+  float n = 6.5 / corto; vec2 z = giro * n, id0 = floor(z);
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 id = id0 + vec2(i, j), a = id + .18 + .64 * vec2(azar(id + 50.), azar(id + 57.));
+    float da = length(z - a) / n * tam.y;
+    luz(c, vec3(1., .9, .66), (smoothstep(2.4, .6, da) + .16 * exp(-da * .16)) * mix(.12, .95, lado));
+    for (int v = 0; v < 2; v++) {
+      vec2 od = id + (v == 0 ? vec2(1, 0) : vec2(azar(id + 90.) > .5 ? 1. : 0., 1)), b = od + .18 + .64 * vec2(azar(od + 50.), azar(od + 57.));
+      float hay = step(.45, azar(id + 70. + float(v) * 9.)), viva = smoothstep(-.3, .5, sin(t * .09 + azar(id + 33.) * 6.3));
+      vec2 ab = b - a; float s = clamp(dot(z - a, ab) / dot(ab, ab), 0., 1.);
+      float dl = length(z - a - ab * s) / n * tam.y, hueco = smoothstep(.07, .12, s) * smoothstep(.93, .88, s);
+      luz(c, vec3(.85, .78, .55), hay * viva * hueco * .42 * smoothstep(1.2, .2, dl) * lado);
+    }
+  }
+  // Planisferio en una esquina, con sus graduaciones.
+  vec2 o = q - vec2(ancho + .02, -.05); float r = length(o) / corto, ang = atan(o.y, o.x) + t * .004, px = 1. / tam.y / corto;
+  float aros = 0.;
+  for (int i = 0; i < 4; i++) aros += smoothstep(1.3 * px, .2 * px, abs(r - .3 - .09 * float(i)));
+  aros += step(.57, r) * step(r, .585) * smoothstep(.12, .06, abs(fract(ang * 180. / 6.2832) - .5));
+  aros += step(.39, r) * step(r, .57) * smoothstep(1.2 * px, .2 * px, abs(fract(ang * 12. / 6.2832) - .5) * 6.2832 / 12. * r);
+  luz(c, vec3(.85, .76, .5), .15 * aros);
+  // Muy de vez en cuando, una estrella fugaz por arriba.
+  float turno = floor(t / 19.), u = fract(t / 19.) * 19.;
+  if (u < 1.1) {
+    vec2 ini = vec2(ancho * (.05 + .8 * azar(vec2(turno, 2.))), .98 - .1 * azar(vec2(turno, 5.))), dir = normalize(vec2(1., -.42));
+    vec2 w = q - ini - dir * u * .55; float detras = -dot(w, dir), fuera = abs(w.x * dir.y - w.y * dir.x);
+    luz(c, vec3(.9, .92, 1.), step(0., detras) * exp(-detras * 14.) * smoothstep(1.6 / tam.y, 0., fuera) * sin(u / 1.1 * 3.1416));
+  }` },
+    // Piel de dragón en los lados: escamas en relieve que respiran con el fuego por debajo.
+    draconico: { escala: .8, cuadros: 30, codigo: `
+  float orilla = min(q.x, ancho - q.x) / corto;
+  float limite = .13 + .07 * nube(vec3(p.y * 3., step(.5, p.x) * 9., 2.)) + .1 * pow(abs(p.y - .5) * 2., 3.);
+  float piel = 1. - smoothstep(limite - .075, limite, orilla);
+  echar(c, vec3(.05, .025, .012), .5 * (1. - smoothstep(0., limite * 1.9, orilla)));
+  if (piel > 0.) {
+    float n = 17. / corto, dir = p.x < .5 ? 1. : -1., aliento = .5 + .5 * sin(t * .45 - p.y * 2.);
+    vec2 z = vec2((p.x < .5 ? q.x : ancho - q.x) * n, q.y * n); z += (nube(vec3(q * 2., 6.)) - .5) * 1.1;
+    float paso = .62, fila = ceil(z.y / paso) + 2., sombra = 1.;
+    for (int i = 0; i < 4; i++, fila -= 1.) {
+      float col = floor(z.x + .5 * mod(fila, 2.)), x = z.x + .5 * mod(fila, 2.) - col - .5, y = z.y - fila * paso;
+      float hondo = 1.36 - 1.15 * pow(abs(x) * 2., 2.3) * .55 - .12 * abs(x);
+      float dentro = y + hondo;
+      if (y > 0.) continue;
+      if (dentro < 0.) { sombra = min(sombra, smoothstep(0., .22, -dentro)); continue; }
+      float s = azar(vec2(col, fila)), quilla = exp(-abs(x) * 22.) * smoothstep(0., .5, dentro);
+      vec3 nor = normalize(vec3(x * 1.7 + sign(x) * .12 * exp(-abs(x) * 9.), -(.55 - dentro) * .6, .8));
+      float da = max(0., dot(nor, normalize(vec3(-.45 * dir, .7, .6)))), br = pow(max(0., dot(reflect(vec3(0, 0, -1), nor), normalize(vec3(-.35 * dir, .75, .55)))), 14.);
+      vec3 cobre = mix(vec3(.2, .085, .035), vec3(.36, .18, .07), s) * (.25 + 1.05 * da);
+      cobre += vec3(.95, .6, .28) * br * .3 + vec3(.5, .28, .12) * quilla * .22;
+      cobre *= .82 + .36 * ruido(vec3(z * vec2(16., 5.), s * 9.));
+      cobre *= mix(.25, 1., smoothstep(0., .1, dentro)) * mix(.3, 1., sombra);
+      cobre += vec3(1., .36, .06) * (1. - sombra) * (.08 + .5 * aliento) * smoothstep(.35, .75, nube(vec3(q * 3., t * .06)));
+      echar(c, cobre * .82, piel);
+      break;
+    }
+  }
+  luz(c, vec3(.8, .3, .07), .16 * exp(-abs(orilla - limite) * 16.) * (.5 + .5 * sin(t * .45 - p.y * 2.)));
+  for (int i = 0; i < 7; i++) {
+    float k = float(i), vida = fract(t * (.022 + .012 * azar(vec2(k, 2.))) + azar(vec2(k, 8.)));
+    float x = (.05 + .2 * azar(vec2(k, 1.)) + .02 * sin(t * .5 + k * 3.)) * corto;
+    float d = length(q - vec2(mod(k, 2.) > .5 ? ancho - x : x, vida * 1.05));
+    luz(c, vec3(1., .5, .14), sin(vida * 3.1416) * (.9 * smoothstep(.0026, .0008, d) + .16 * exp(-d * 90.)));
+  }` },
   };
   const VERTICES = "#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }";
 
