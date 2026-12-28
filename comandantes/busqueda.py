@@ -1,3 +1,5 @@
+import random
+
 from django.db.models import Q
 
 from .filtros import GRUPOS, TRAMOS_MANA, subconjuntos
@@ -44,8 +46,8 @@ def _opcionales(filtros, sueltas, parejas):
     return sueltas, parejas
 
 
-def buscar(filtros):
-    """Devuelve el total y las cartas de la página pedida, agrupadas."""
+def buscar(filtros, al_azar=False):
+    """Devuelve el total y las cartas de la página pedida (o una al azar), agrupadas."""
     sueltas = Carta.objects.none()
     parejas = Pareja.objects.none()
     if filtros["cantidad"] in ("1", "any"):
@@ -61,5 +63,7 @@ def buscar(filtros):
     claves = ordenar(filtros, sueltas, parejas)
     inicio = (filtros["pagina"] - 1) * POR_PAGINA
     pagina = claves[inicio : inicio + POR_PAGINA]
+    if al_azar:
+        pagina = [random.choice(claves)] if claves else []
     cartas = Carta.objects.in_bulk({pk for ids in pagina for pk in ids})
     return len(claves), [[cartas[pk] for pk in ids] for ids in pagina]

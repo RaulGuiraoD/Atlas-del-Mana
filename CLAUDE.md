@@ -71,7 +71,8 @@ Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mec�
 - Datos propios importados de Scryfall (archivos JSONL). La actualización nunca borra ni pisa datos propios.
 - El español es el texto impreso, nunca una traducción propia.
 - Scryfall prohíbe cobrar por sus datos: la web es gratuita y sin registro.
-- Política de fans de Wizards: no usar símbolos de maná ni de gremio, ni logotipos. Iconos propios.
+- Símbolos de maná (decisión de Raúl): se usan los de `static/comandantes/mana` sabiendo que la política de fans de Wizards
+  restringe sus logotipos. Si Wizards lo pide, se cambian ahí. Sin logotipos ni símbolos de gremio.
 - Popularidad aplazada: las condiciones de EDHREC prohíben consultas automáticas.
 - Seguridad: solo ORM, parámetros contra listas cerradas, API de solo lectura con límite de peticiones, HTTPS.
 
@@ -88,6 +89,7 @@ Los estilos son datos propios, una carta puede tener varios.
 Mezcla de dos bocetos: estructura de «Cinco colores» (pentágono de colores y obligatorios juntos) con
 aspecto de «Grimorio» (libro, pergamino, granate). Al elegir colores, brillan y se conectan, y abajo sale
 el nombre (Izzet, Jeskai...). Al terminar, animación mientras cargan las cartas. Glosario accesible.
+La web entera es el grimorio (no un libro dentro de la página), con detalles de colores en las esquinas.
 Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDCUN
 
 ## Ideas para más adelante
@@ -96,8 +98,9 @@ Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDC
   Ojo: hoy la API es de solo lectura; esto añade escritura.
 
 ## Estado
-Hecho: importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, web sencilla y glosario (textos pendientes de revisión de Raúl).
-Falta: revisar estilos de los comandantes más jugados (Combo está vacío: solo se rellena a mano), diseño final y despliegue.
+Hecho: publicado en https://buscador-comandantes.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
+cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, web sencilla y glosario (textos pendientes de revisión de Raúl).
+Falta: revisar estilos de los comandantes más jugados (Combo está vacío: solo se rellena a mano), pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18

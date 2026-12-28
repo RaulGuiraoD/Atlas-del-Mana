@@ -13,6 +13,10 @@ from .models import Carta, Pareja, Rasgo
 def campos(carta):
     cara = reglas.frontal(carta)
     imagenes = carta.get("image_uris") or cara.get("image_uris") or {}
+    caras = carta.get("card_faces") or []
+    dorso = ""
+    if len(caras) > 1 and not carta.get("image_uris"):
+        dorso = (caras[1].get("image_uris") or {}).get("normal", "")
     tipo, detalle = reglas.tipo_pareja(carta)
     comandante = reglas.es_comandante(carta)
     return {
@@ -30,6 +34,7 @@ def campos(carta):
         "edicion": carta.get("set", ""),
         "imagen": imagenes.get("normal", ""),
         "url_scryfall": carta.get("scryfall_uri", ""),
+        "imagen_dorso": dorso,
         "puede_solo": comandante,
         "es_trasfondo": reglas.es_trasfondo(carta),
         "es_doctor": reglas.es_doctor(carta),
@@ -47,13 +52,25 @@ def interesa(carta):
 
 @transaction.atomic
 def importar_cartas(cartas, catalogos=None):
-    propios, descartadas = {}, set()
+    nuevas, rasgos_de, descartadas = {}, {}, set()
     for carta in cartas:
         if not interesa(carta):
             descartadas.add(carta.get("oracle_id"))
         else:
-            guardada, _ = Carta.objects.update_or_create(oracle_id=carta["oracle_id"], defaults=campos(carta))
-            propios[guardada.pk] = rasgos.de_carta(carta, catalogos)
+            oracle_id = carta["oracle_id"]
+            nuevas[oracle_id] = campos(carta)
+            rasgos_de[oracle_id] = rasgos.de_carta(carta, catalogos)
+    # En bloque: la base de datos está lejos y carta a carta tarda horas.
+    if nuevas:
+        Carta.objects.bulk_create(
+            [Carta(oracle_id=o, **datos) for o, datos in nuevas.items()],
+            update_conflicts=True,
+            unique_fields=["oracle_id"],
+            update_fields=list(next(iter(nuevas.values()))),
+            batch_size=500,
+        )
+    ids = dict(Carta.objects.values_list("oracle_id", "pk"))
+    propios = {ids[o]: r for o, r in rasgos_de.items()}
     _asignar(propios, rasgos.DE_CARTA)
     # Las que ya no cumplen las reglas dejan de salir, sin borrarlas.
     antiguas = set(Carta.objects.values_list("oracle_id", flat=True)) & descartadas
@@ -81,12 +98,13 @@ def _asignar(por_carta, grupos, nombres=None):
     """Sustituye los rasgos de esos grupos en las cartas dadas."""
     enlace = Carta.rasgos.through
     existentes = {(r.grupo, r.clave): r.pk for r in Rasgo.objects.all()}
+    nuevos = []
     for grupo, clave in set().union(*por_carta.values()) - set(existentes):
         ingles, espanol = rasgos.nombres(grupo, clave)
         if grupo == "coleccion":
             ingles = (nombres or {}).get(clave, clave)
-        rasgo = Rasgo.objects.create(grupo=grupo, clave=clave, nombre_en=ingles, nombre_es=espanol)
-        existentes[grupo, clave] = rasgo.pk
+        nuevos.append(Rasgo(grupo=grupo, clave=clave, nombre_en=ingles, nombre_es=espanol))
+    existentes |= {(r.grupo, r.clave): r.pk for r in Rasgo.objects.bulk_create(nuevos)}
     enlace.objects.filter(carta_id__in=list(por_carta), rasgo__grupo__in=grupos).delete()
     enlace.objects.bulk_create(
         [enlace(carta_id=carta, rasgo_id=existentes[r]) for carta, propios in por_carta.items() for r in propios],
@@ -192,8 +210,11 @@ def importar_impresiones(cartas):
                     "texto_es": _impreso(carta, "printed_text"),
                 },
             )
-    for oracle_id, (_, datos) in ultimas.items():
-        Carta.objects.filter(oracle_id=oracle_id).update(**datos)
+    Carta.objects.bulk_update(
+        [Carta(pk=conocidas[o], **datos) for o, (_, datos) in ultimas.items()],
+        ["nombre_es", "tipo_es", "texto_es"],
+        batch_size=200,
+    )
     propios = {conocidas[o]: rasgos.de_impresiones(list(i.values())) for o, i in impresiones.items()}
     _asignar(propios, rasgos.DE_IMPRESIONES, colecciones)
     _nombrar_razas(lineas)

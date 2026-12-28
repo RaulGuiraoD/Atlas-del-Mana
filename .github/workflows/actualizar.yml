@@ -3,6 +3,17 @@ on:
   schedule:
     - cron: "17 4 1,18 * *" # días 1 y 18, cada dos semanas y media
   workflow_dispatch:
+    inputs:
+      forzar:
+        description: Volver a importar todo
+        type: boolean
+        default: false
+  # Si cambia la base de datos, se migra y se rellena sin esperar.
+  push:
+    branches: [main]
+    paths: ["comandantes/migrations/**"]
+concurrency:
+  group: actualizar-cartas
 permissions:
   contents: read
 jobs:
@@ -11,6 +22,7 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       SECRET_KEY: solo-para-actualizar
+      FORZAR: ${{ (github.event_name == 'push' || inputs.forzar) && '--forzar' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,4 +36,4 @@ jobs:
           fi
           pip install -r requirements.txt
           python manage.py migrate
-          python manage.py actualizar_cartas
+          python manage.py actualizar_cartas $FORZAR

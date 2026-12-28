@@ -1,18 +1,34 @@
 <section class="resultados">
   <header>
-    <h2>{% if total == 1 %}1 comandante{% elif total %}{{ total }} comandantes{% else %}No hay ningún comandante con esos filtros{% endif %}</h2>
-    <a class="boton" href="?{{ editar }}">Cambiar filtros</a>
+    <h2>{% if sorpresa and total %}El destino ha elegido{% elif total == 1 %}1 comandante{% elif total %}{{ total }} comandantes{% else %}No hay ningún comandante con esos filtros{% endif %}</h2>
+    {% if sorpresa and total %}<a class="boton" href="?{{ otra }}">Otra sorpresa</a>{% endif %}
+    <a class="boton otro" href="?{{ editar }}">Cambiar filtros</a>
     <a href="/">Empezar de cero</a>
   </header>
-  <div class="cartas">
+  {% if marcados %}
+  <ul class="marcados" aria-label="Filtros marcados">
+    {% for marcado in marcados %}
+    <li><a href="?{{ marcado.quitar }}" aria-label="Quitar {{ marcado.texto }}">{{ marcado.texto }} <span aria-hidden="true">×</span></a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <div class="cartas{% if sorpresa %} una{% endif %}">
     {% for grupo in resultados %}
     <article{% if grupo.cartas|length == 2 %} class="pareja"{% endif %}>
       {% for carta in grupo.cartas %}
-      <a href="{{ carta.url_scryfall }}" target="_blank" rel="noopener">
-        {% if carta.imagen %}<img src="{{ carta.imagen }}" alt="" loading="lazy" width="488" height="680">{% endif %}
-        <strong>{{ carta.nombre }}</strong>
-        <small>{{ carta.tipo }}</small>
-      </a>
+      <div class="carta">
+        <a href="{{ carta.url_scryfall }}" target="_blank" rel="noopener">
+          {% if carta.imagen %}
+          <span class="caras">
+            <img src="{{ carta.imagen }}" alt="" loading="lazy" width="488" height="680">
+            {% if carta.imagen_dorso %}<img class="dorso" src="{{ carta.imagen_dorso }}" alt="" loading="lazy" width="488" height="680">{% endif %}
+          </span>
+          {% endif %}
+          <strong>{{ carta.nombre }}</strong>
+          <small>{{ carta.tipo }}</small>
+        </a>
+        {% if carta.imagen_dorso %}<button type="button" class="girar" aria-pressed="false" aria-label="Girar {{ carta.nombre }}">⟳ Girar</button>{% endif %}
+      </div>
       {% endfor %}
       <p class="motivos"><b>Sale por:</b> {{ grupo.motivos|join:" · " }}</p>
     </article>

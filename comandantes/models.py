@@ -36,6 +36,8 @@ class Carta(models.Model):
     edicion = models.CharField(max_length=10)
     imagen = models.URLField(max_length=300, blank=True)
     url_scryfall = models.URLField(max_length=300)
+    # db_default: una importación con el código anterior no falla.
+    imagen_dorso = models.URLField(max_length=300, blank=True, db_default="")
 
     rasgos = models.ManyToManyField(Rasgo, related_name="cartas", blank=True)
 

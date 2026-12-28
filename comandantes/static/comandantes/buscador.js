@@ -97,9 +97,9 @@ function avisar(texto) {
 // Buscar: los colores se juntan mientras llegan las cartas.
 async function buscar(evento) {
   evento.preventDefault();
-  const pendientes = faltan();
+  const pendientes = evento.submitter?.name === "sorpresa" ? [] : faltan();
   if (pendientes.length) return avisar(`Te falta marcar: ${pendientes.join(", ")}.`);
-  const url = "/?" + new URLSearchParams(new FormData(evento.target));
+  const url = "/?" + new URLSearchParams(new FormData(evento.target, evento.submitter));
   const carga = document.querySelector(".carga");
   carga.classList.add("activa");
   try {
@@ -130,6 +130,14 @@ function preparar() {
   pintarColores();
   carruseles();
 }
+
+// Cartas de dos caras.
+vista.addEventListener("click", (e) => {
+  const boton = e.target.closest(".girar");
+  if (!boton) return;
+  const girada = boton.closest(".carta").classList.toggle("girada");
+  boton.setAttribute("aria-pressed", girada);
+});
 
 window.addEventListener("popstate", () => location.reload());
 preparar();

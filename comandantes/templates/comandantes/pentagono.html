@@ -9,7 +9,7 @@
   <label class="gema {{ opcion.valor }}">
     <input type="checkbox" name="colores" value="{{ opcion.valor }}"{% if opcion.valor in filtro.marcados %} checked{% endif %}>
     <span>
-      {% if opcion.valor != "any" %}{% include "comandantes/icono.html" with color=opcion.valor %}{% endif %}
+      {% if opcion.valor != "any" %}<i class="mana mana-{{ opcion.valor }}" aria-hidden="true"></i>{% endif %}
       <b>{{ opcion.nombre }}</b>
     </span>
   </label>
