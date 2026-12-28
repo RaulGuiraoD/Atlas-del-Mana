@@ -36,6 +36,58 @@ function pintarColores() {
   }
 }
 
+const limpio = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+// Estilos: láminas que se pasan, buscador y lo elegido siempre a la vista.
+function laminas() {
+  const zona = document.querySelector(".estilos");
+  if (!zona) return;
+  const rejilla = zona.querySelector(".laminas");
+  const opciones = [...rejilla.children];
+  const filtrar = zona.querySelector(".filtrar");
+  const hojear = zona.querySelector(".hojear");
+  const [antes, despues] = hojear.querySelectorAll(".flecha");
+  const elegidos = zona.querySelector(".elegidos");
+  let pagina = 0;
+
+  function mostrar() {
+    const columnas = getComputedStyle(rejilla).gridTemplateColumns.split(" ").length;
+    // En una pantalla baja, dos filas para que no se corten.
+    const filas = window.matchMedia("(min-width: 900px) and (max-height: 899px)").matches ? 2 : 3;
+    const porPagina = Math.max(6, columnas * filas);
+    const buscado = limpio(filtrar.value);
+    const validas = opciones.filter((o) => limpio(o.textContent).includes(buscado));
+    const total = Math.max(1, Math.ceil(validas.length / porPagina));
+    pagina = Math.min(Math.max(pagina, 0), total - 1);
+    const visibles = new Set(validas.slice(pagina * porPagina, (pagina + 1) * porPagina));
+    opciones.forEach((o) => (o.hidden = !visibles.has(o)));
+    zona.querySelector(".sin-estilos").hidden = validas.length > 0;
+    hojear.hidden = total === 1;
+    hojear.querySelector(".cuenta").textContent = `${pagina + 1} de ${total}`;
+    antes.disabled = pagina === 0;
+    despues.disabled = pagina === total - 1;
+  }
+
+  function resumir() {
+    const nombres = opciones.filter((o) => o.querySelector("input").checked)
+      .map((o) => o.querySelector("span").firstChild.textContent.trim());
+    elegidos.hidden = !nombres.length;
+    elegidos.textContent = `Elegido: ${nombres.join(", ")}`;
+  }
+
+  zona.querySelector(".buscar-estilo").hidden = false;
+  filtrar.addEventListener("input", () => { pagina = 0; mostrar(); });
+  filtrar.addEventListener("keydown", (e) => e.key === "Enter" && e.preventDefault());
+  for (const flecha of [antes, despues]) {
+    flecha.addEventListener("click", () => { pagina += Number(flecha.dataset.paso); mostrar(); });
+  }
+  // Después de que se apliquen las exclusiones del formulario.
+  zona.addEventListener("change", () => setTimeout(resumir));
+  new ResizeObserver(mostrar).observe(zona);
+  mostrar();
+  resumir();
+}
+
 // Carruseles: flechas, arrastre con el ratón y buscador en las listas largas.
 function carruseles() {
   for (const carrusel of document.querySelectorAll(".carrusel")) {
@@ -66,7 +118,6 @@ function carruseles() {
     const filtrar = carrusel.querySelector(".filtrar");
     if (!filtrar) continue;
     filtrar.hidden = false;
-    const limpio = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     filtrar.addEventListener("input", () => {
       for (const opcion of pista.children) {
         opcion.hidden = !limpio(opcion.textContent).includes(limpio(filtrar.value));
@@ -129,6 +180,7 @@ function preparar() {
   formulario.addEventListener("submit", buscar);
   pintarColores();
   carruseles();
+  laminas();
 }
 
 // Cartas de dos caras.

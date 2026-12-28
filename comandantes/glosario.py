@@ -12,10 +12,10 @@ from .rasgos import CUALQUIERA
 DESCRIPCIONES = Path(__file__).with_name("glosario.json")
 SECCIONES = {
     "estilo": "Estilos de juego",
-    "pareja": "Tipos de pareja",
     "habilidad": "Habilidades",
     "mecanica": "Mecánicas",
     "raza": "Razas y clases",
+    "pareja": "Tipos de pareja",
 }
 PAREJAS = {
     "partner": "Partner",

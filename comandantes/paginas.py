@@ -16,7 +16,7 @@ from .serializers import CartaSerializer
 
 
 # Listas largas que se muestran en carrusel.
-CARRUSELES = ("estilo", "raza", "habilidad", "mecanica", "coleccion", "anio")
+CARRUSELES = ("raza", "habilidad", "mecanica", "coleccion", "anio")
 
 
 def _parametros(consulta):

@@ -1,9 +1,10 @@
 <div class="pentagono">
+  <svg class="astrolabio" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="48.500" class="grados"/>
+    <circle cx="50" cy="50" r="15" class="punteado"/><path d="M50 0V100M0 50H100" class="punteado"/>
+  </svg>
   <svg class="lazos" viewBox="0 0 100 100" aria-hidden="true">
-    <path data-par="WU" d="M50 11 88 39"/><path data-par="UB" d="M88 39 74 84"/><path data-par="BR" d="M74 84H26"/>
-    <path data-par="RG" d="M26 84 12 39"/><path data-par="WG" d="M12 39 50 11"/><path data-par="WB" d="M50 11 74 84"/>
-    <path data-par="WR" d="M50 11 26 84"/><path data-par="UR" d="M88 39 26 84"/><path data-par="UG" d="M88 39H12"/>
-    <path data-par="BG" d="M74 84 12 39"/>
+    <path data-par="WU" d="M50 11 87.1 37.9"/><path data-par="UB" d="M87.1 37.9 72.9 81.6"/><path data-par="BR" d="M72.9 81.6 27.1 81.6"/><path data-par="RG" d="M27.1 81.6 12.9 37.9"/><path data-par="WG" d="M50 11 12.9 37.9"/><path data-par="WB" d="M50 11 72.9 81.6"/><path data-par="WR" d="M50 11 27.1 81.6"/><path data-par="UR" d="M87.1 37.9 27.1 81.6"/><path data-par="UG" d="M87.1 37.9 12.9 37.9"/><path data-par="BG" d="M72.9 81.6 12.9 37.9"/>
   </svg>
   {% for opcion in filtro.opciones %}
   <label class="gema {{ opcion.valor }}">
