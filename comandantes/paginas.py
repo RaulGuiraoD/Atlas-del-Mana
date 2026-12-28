@@ -8,6 +8,7 @@ from rest_framework.throttling import AnonRateThrottle
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
 from .colores import tabla
+from .enlaces import edhrec
 from .filtros import Filtros
 from .glosario import secciones
 from .marcados import marcados
@@ -87,7 +88,7 @@ def _resultados(request, datos, contexto):
     idioma = {"lang": datos["lang"]}
     contexto["total"] = total
     contexto["resultados"] = [
-        {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones}
+        {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones, "edhrec": edhrec(g)}
         for g, razones in zip(grupos, motivos(datos, grupos))
     ]
     consulta = request.GET.copy()

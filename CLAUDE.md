@@ -41,6 +41,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/busqueda.py`: consultas.
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
 - `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
+- `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
 
@@ -102,10 +103,12 @@ Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma 
   caracteres, comprobación de que trata de Magic y protección contra inyección de datos y scripts.
   Ojo: hoy la API es de solo lectura; esto añade escritura.
 
+- Artes alternativos y expansiones de cada carta: necesita una tabla de impresiones, migración y recarga completa.
+
 ## Estado
 Hecho: publicado en https://buscador-comandantes.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
 cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, web sencilla y glosario (textos pendientes de revisión de Raúl).
-Falta: revisar estilos de los comandantes más jugados (Combo está vacío: solo se rellena a mano), pulir el diseño.
+Falta: seguir revisando estilos (Combo solo se rellena a mano), pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18

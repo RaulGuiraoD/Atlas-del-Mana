@@ -8,10 +8,10 @@ on:
         description: Volver a importar todo
         type: boolean
         default: false
-  # Si cambia la base de datos, se migra y se rellena sin esperar.
+  # Si cambia la base de datos o los estilos, se rellena sin esperar.
   push:
     branches: [main]
-    paths: ["comandantes/migrations/**"]
+    paths: ["comandantes/migrations/**", "comandantes/estilos.py", "comandantes/importacion.py", "comandantes/correcciones_estilos.json"]
 concurrency:
   group: actualizar-cartas
 permissions:

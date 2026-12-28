@@ -134,23 +134,35 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .cartas img { display: block; width: 100%; height: auto; border-radius: 4.75%; margin-bottom: .35rem; background: #0003; }
 .cartas small { display: block; opacity: .7; }
 .pareja { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; align-content: start; }
-.pareja .motivos { grid-column: 1 / -1; }
+.pareja .motivos, .pareja .edhrec { grid-column: 1 / -1; }
+.cartas .edhrec { display: block; text-align: center; margin-top: .4rem; padding: .3rem .6rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font-weight: 700; transition: background-color .2s, color .2s; }
+.cartas .edhrec:hover { background: var(--granate); color: var(--papel); }
 .motivos { margin: .4rem 0 0; padding: .4rem .6rem; border-radius: 6px; background: var(--papel); border-left: 2px solid var(--sepia); font-size: .95rem; }
 .paginas { display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
 
-/* Carga: los cinco colores se juntan sobre el mapa. */
-.carga { position: fixed; inset: 0; display: grid; place-items: center; background: #e8d5adf5; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; z-index: 3; }
+/* Carga: los cinco símbolos giran sobre el círculo y se funden en el centro. */
+.carga { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; background: #e8d5adf5; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; z-index: 3; }
 .carga.activa { visibility: visible; opacity: 1; }
-.carga p { font-family: Cinzel, serif; margin-top: 16rem; }
-.orbe { position: absolute; top: 50%; left: 50%; width: 2.6rem; height: 2.6rem; margin: -1.3rem; border-radius: 50%; background: var(--color); border: 1px solid var(--tinta); box-shadow: 0 0 14px 4px var(--color); }
-.carga .W { --x: 0; --y: -8rem; } .carga .U { --x: 7.6rem; --y: -2.5rem; } .carga .B { --x: 4.7rem; --y: 6.5rem; }
-.carga .R { --x: -4.7rem; --y: 6.5rem; } .carga .G { --x: -7.6rem; --y: -2.5rem; }
-.activa .orbe { animation: juntarse 1.4s ease-in-out infinite; }
+.carga p { font-family: Cinzel, serif; margin: 1rem 0 0; }
+.ritual { position: relative; width: 19rem; height: 19rem; }
+.circulo { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--sepia); stroke-width: .35; }
+.circulo .grados { stroke-width: 2; stroke-dasharray: .3 2.6; }
+.orbe { position: absolute; top: 50%; left: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem; display: grid; place-items: center; border-radius: 50%; background: var(--fondo); border: 2px solid var(--color); color: #111; box-shadow: 0 0 14px 3px var(--color); transform: rotate(var(--a)) translateY(-7.5rem) rotate(calc(0deg - var(--a))); }
+.orbe .mana { width: 1.9rem; height: 1.9rem; }
+.carga .W { --a: 0deg; --fondo: #f8f6d8; } .carga .U { --a: 72deg; --fondo: #c1d7e9; } .carga .B { --a: 144deg; --fondo: #bab1ab; }
+.carga .R { --a: 216deg; --fondo: #e49977; } .carga .G { --a: 288deg; --fondo: #a3c095; }
+.destello { position: absolute; top: 50%; left: 50%; width: 6rem; height: 6rem; margin: -3rem; border-radius: 50%; background: radial-gradient(circle, #fff8 0, var(--papel) 30%, #792d3533 55%, transparent 70%); opacity: 0; }
+.activa .orbe { animation: juntarse 1.5s cubic-bezier(.45, .05, .4, 1) infinite; }
+.activa .destello { animation: destello 1.5s ease-out infinite; }
+.activa .circulo { animation: gira 9s linear infinite; }
 @keyframes juntarse {
-  0% { transform: translate(var(--x), var(--y)); }
-  70% { transform: translate(0, 0) scale(1.2); }
-  100% { transform: translate(0, 0) scale(2); opacity: 0; }
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-7.5rem) rotate(calc(0deg - var(--a))) scale(.6); }
+  15% { opacity: 1; transform: rotate(calc(var(--a) + 25deg)) translateY(-7.5rem) rotate(calc(-25deg - var(--a))) scale(1); }
+  75% { opacity: 1; transform: rotate(calc(var(--a) + 215deg)) translateY(-2.2rem) rotate(calc(-215deg - var(--a))) scale(.85); }
+  92%, 100% { opacity: 0; transform: rotate(calc(var(--a) + 288deg)) translateY(0rem) rotate(calc(-288deg - var(--a))) scale(.3); }
 }
+@keyframes destello { 0%, 70% { opacity: 0; transform: scale(.3); } 86% { opacity: 1; } 100% { opacity: 0; transform: scale(2.2); } }
+@keyframes gira { to { transform: rotate(360deg); } }
 
 @media (max-width: 899px) {
   .acciones { gap: .5rem; padding: .5rem; }

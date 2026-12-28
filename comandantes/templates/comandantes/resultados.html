@@ -30,6 +30,7 @@
         {% if carta.imagen_dorso %}<button type="button" class="girar" aria-pressed="false" aria-label="Girar {{ carta.nombre }}">⟳ Girar</button>{% endif %}
       </div>
       {% endfor %}
+      <a class="edhrec" href="{{ grupo.edhrec }}" target="_blank" rel="noopener">Ver en EDHREC</a>
       <p class="motivos"><b>Sale por:</b> {{ grupo.motivos|join:" · " }}</p>
     </article>
     {% endfor %}
