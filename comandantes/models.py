@@ -1,0 +1,57 @@
+from django.db import models
+
+
+class Carta(models.Model):
+    oracle_id = models.CharField(max_length=36, unique=True)
+    nombre_en = models.CharField(max_length=200, db_index=True)
+    tipo_en = models.CharField(max_length=200)
+    texto_en = models.TextField(blank=True)
+    nombre_es = models.CharField(max_length=200, blank=True)
+    tipo_es = models.CharField(max_length=200, blank=True)
+    texto_es = models.TextField(blank=True)
+
+    identidad = models.CharField(max_length=5, blank=True, db_index=True)
+    valor_mana = models.PositiveSmallIntegerField(db_index=True)
+    fuerza = models.CharField(max_length=10, blank=True)
+    resistencia = models.CharField(max_length=10, blank=True)
+    rareza = models.CharField(max_length=20)
+    palabras_clave = models.JSONField(default=list)
+    game_changer = models.BooleanField(default=False)
+    prohibida = models.BooleanField(default=False)
+    edicion = models.CharField(max_length=10)
+    imagen = models.URLField(max_length=300, blank=True)
+    url_scryfall = models.URLField(max_length=300)
+
+    # Falso en los trasfondos, que solo acompañan.
+    puede_solo = models.BooleanField(default=True)
+    es_trasfondo = models.BooleanField(default=False)
+    es_doctor = models.BooleanField(default=False)
+    tipo_pareja = models.CharField(max_length=20, blank=True)
+    detalle_pareja = models.CharField(max_length=200, blank=True)
+
+    # Dato propio: la actualización nunca lo pisa.
+    pendiente_revision = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["nombre_en"]
+
+    def __str__(self):
+        return self.nombre_en
+
+
+class Pareja(models.Model):
+    """Tabla derivada: se recalcula en cada actualización."""
+
+    primera = models.ForeignKey(Carta, models.CASCADE, related_name="+")
+    segunda = models.ForeignKey(Carta, models.CASCADE, related_name="+")
+    identidad = models.CharField(max_length=5, blank=True, db_index=True)
+
+    class Meta:
+        ordering = ["primera__nombre_en", "segunda__nombre_en"]
+
+
+class Importacion(models.Model):
+    """Fecha de cada archivo de Scryfall ya importado."""
+
+    archivo = models.CharField(max_length=30, unique=True)
+    fecha = models.CharField(max_length=40)

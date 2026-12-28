@@ -1,0 +1,78 @@
+# Buscador de comandantes
+
+Web y API para encontrar comandantes de Magic: The Gathering (formato Commander) respondiendo a filtros.
+Este archivo es el contexto para cualquier IA o persona que continúe el proyecto.
+
+## Normas de trabajo
+- Responder a Raúl en español.
+- Código en español cuando se pueda (Django y Scryfall obligan a algunos nombres en inglés).
+- Comentarios cortos y solo los necesarios.
+- Commits y pull requests a nombre de Raúl Guirao, único colaborador. Sin coautores ni menciones a IA.
+- Primero la prueba, luego el código.
+- Primero que funcione; después diseño, UX y animaciones.
+- Separar como permite Django: cada archivo con una responsabilidad.
+
+## Tecnología
+Python 3.13, Django 6.1, Django REST framework. PostgreSQL en producción, SQLite en local.
+
+```
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+export DEBUG=1
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py actualizar_cartas   # --forzar para repetir
+.venv/bin/python manage.py test
+.venv/bin/python manage.py runserver
+```
+
+Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local).
+
+## Mapa
+- `comandantes/reglas.py`: quién puede ser comandante y con quién se empareja.
+- `comandantes/scryfall.py`: descarga de datos.
+- `comandantes/importacion.py`: guardar cartas, textos en español y parejas.
+- `comandantes/filtros.py`: validación de parámetros.
+- `comandantes/busqueda.py`: consultas.
+- `comandantes/serializers.py`, `views.py`, `urls.py`: API.
+
+## API
+`GET /api/comandantes?colores=BG&mv=3,4&cantidad=1`
+
+| Parámetro | Valores | |
+|---|---|---|
+| colores | letras de WUBRG, `C` (incoloro) o `any` | obligatorio |
+| mv | `1-2`, `3`, `4`, `5`, `6+` separados por comas, o `any` | obligatorio |
+| cantidad | `1`, `2` o `any` | obligatorio |
+| exacto | `1` (esos colores) o `0` (como mucho) | por defecto 1 |
+| lang | `es` o `en` | por defecto es |
+| pagina | 1 a 1000 | por defecto 1 |
+
+En parejas, los colores son la unión y basta con que una cumpla el valor de maná.
+
+## Decisiones
+- Datos propios importados de Scryfall (archivos JSONL). La actualización nunca borra ni pisa datos propios.
+- El español es el texto impreso, nunca una traducción propia.
+- Scryfall prohíbe cobrar por sus datos: la web es gratuita y sin registro.
+- Política de fans de Wizards: no usar símbolos de maná ni de gremio, ni logotipos. Iconos propios.
+- Popularidad aplazada: las condiciones de EDHREC prohíben consultas automáticas.
+- Seguridad: solo ORM, parámetros contra listas cerradas, API de solo lectura con límite de peticiones, HTTPS.
+
+## Orden de filtros
+(*) obligatorio, admite «Me da igual».
+1 Colores*, 2 Valor de maná*, 3 Uno o dos comandantes*, 4 Tipo de pareja, 5 Raza o clase,
+6 Habilidades, 7 Mecánicas, 8 Estilo de juego* (varios), 9 Tipo de carta, 10 Rareza,
+11 Fuerza y resistencia, 12 Game Changer, 13 Magic o Universes Beyond, 14 Colección o año.
+
+Estilo (cómo se juega: voltron), mecánica (sistema: energía) y habilidad (rasgo: volar) son filtros distintos.
+Los estilos son datos propios, una carta puede tener varios.
+
+## Diseño
+Mezcla de dos bocetos: estructura de «Cinco colores» (pentágono de colores y obligatorios juntos) con
+aspecto de «Grimorio» (libro, pergamino, granate). Al elegir colores, brillan y se conectan, y abajo sale
+el nombre (Izzet, Jeskai...). Al terminar, animación mientras cargan las cartas. Glosario accesible.
+Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDCUN
+
+## Estado
+Hecho: importación, español, parejas y API con colores, maná y cantidad.
+Falta: resto de filtros, estilos, `/api/filtros`, web, glosario y despliegue.
+Hosting propuesto (sin confirmar): Vercel (web) + Neon (PostgreSQL) y GitHub Actions para actualizar cartas.
+Aún no comprobado: que las parejas cubran cualquier variante futura de Partner.
