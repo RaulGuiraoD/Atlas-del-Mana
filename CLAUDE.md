@@ -47,6 +47,9 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
 - `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».
+- `static/comandantes/grimorio.js`, `css/grimorios.css`, `estanteria.html`: los grimorios (Atlas, Maldito, Abisal, Feérico, Estelar, Dracónico), su selector, sus colores y el cambio de uno a otro. Se guarda en el navegador (`atlas-grimorio`).
+- `static/comandantes/pase.js`: la transición propia de cada grimorio (tinta, fuego, agua, tallos, noche, zarpazo): tapa, cambia y destapa en 1,3 s. Usa el ruido de `fondo.js`. Sin WebGL se pasa la página; con movimiento reducido, cambia al momento.
+- `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
@@ -100,13 +103,17 @@ Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y en
 Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
 Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
-Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`. Fondo en `static/comandantes/fondo`.
+Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `grimorios`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
 Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término a la derecha con hasta tres cartas de ejemplo que se pasan con flechas; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
 Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
-El pentágono siempre se mueve: el astrolabio gira y dos luces recorren las diez líneas con el color del maná al que llegan. Al asignar un maná hay onda y chispas, y su zona se tiñe.
+El pentágono siempre se mueve: el astrolabio gira y dos luces recorren las diez líneas con el color del maná al que llegan. Al asignar un maná hay onda y chispas, y su zona se tiñe. Con algún color elegido manda la elección: crece un poco y brilla, y los demás y las luces se atenúan.
 Fondo vivo en todas las páginas (`fondo.html`, `css/fondo.css`): figuras que giran, signos que se escriben solos, motas y luz de vela, siempre detrás del contenido.
+Grimorios: el Atlas es el claro y por defecto; Maldito (la página arde por los bordes), Abisal (luz de agua y tentáculos en sombra), Feérico (hojas, sol y luciérnagas), Estelar (constelaciones y planisferio) y Dracónico (alas a contraluz de un fuego, sin escamas) son oscuros. El Atlas lleva un mapa de curvas de nivel que se redibuja.
+Los fondos son textura y atmósfera, no dibujos: van en los márgenes, lentos y tenues, y nunca compiten con los comandantes (decisión de Raúl). Se pueden parar en la estantería («Fondo en movimiento», `atlas-fondo-quieto`).
+Los colores van siempre en variables (`base.css`; cada grimorio las cambia): `--granate` es acento y texto, `--sello` y `--sobre` son relleno y texto de botones. Contraste mínimo 4,5, comprobado en `test_grimorios.py`.
+No cambian los colores de maná, las cartas ni el dorso. `grimorio.js` va sin `defer` para que la página no parpadee.
 Los buscadores son una línea sobre el pergamino, sin caja.
 Lo obligatorio sin marcar se señala en rojo en el título y en cada opción, nunca en todo el bloque.
 Dorso oficial de Magic en la partida al azar (decisión de Raúl).

@@ -1,0 +1,98 @@
+/* Grimorios: colores y fondo de cada uno. El Atlas es el de base.css. Los de maná no cambian. */
+:root[data-grimorio="maldito"] {
+  --pergamino: #171010; --papel: #251A18; --tinta: #EADBC3; --granate: #EC7F6E; --sepia: #7A5248; --cuero: #CDAA94;
+  --sello: #8E1F22; --sello-vivo: #A8282B; --sobre: #F8E9D6; --error: #FF8F8F; --destaca: #7A1518;
+  --linea: #cdaa9440; --trazo: #cdaa9480; --velo: #171010f5; --ficha: #251a18cc;
+  --vela: #8e1f22; --vela-otra: #b4471b; --destello: #ec4a3a; --signo: #d9483c; --marca: #a63a32;
+}
+:root[data-grimorio="abisal"] {
+  --pergamino: #071A22; --papel: #0F2A35; --tinta: #D8EFEB; --granate: #74DFD1; --sepia: #3B7480; --cuero: #9CC5C8;
+  --sello: #146D68; --sello-vivo: #0F5F6E; --sobre: #F0FFFC; --error: #FF9C8C; --destaca: #0B4F55;
+  --linea: #9cc5c840; --trazo: #9cc5c880; --velo: #071a22f5; --ficha: #0f2a35cc;
+  --vela: #1fa39a; --vela-otra: #2a6fb0; --destello: #6fe0d2; --signo: #58c9c4; --marca: #3fb8b0;
+}
+:root[data-grimorio="feerico"] {
+  --pergamino: #17251B; --papel: #213528; --tinta: #F0EACF; --granate: #E8CE72; --sepia: #6B8A5F; --cuero: #BFCBA0;
+  --sello: #456B2E; --sello-vivo: #3A6140; --sobre: #FFFDEE; --error: #FFA48A; --destaca: #35551F;
+  --linea: #bfcba040; --trazo: #bfcba080; --velo: #17251bf5; --ficha: #213528cc;
+  --vela: #b9a24a; --vela-otra: #6fae4a; --destello: #e8ce72; --signo: #d6c25e; --marca: #9db56a;
+}
+:root[data-grimorio="estelar"] {
+  --pergamino: #10132A; --papel: #1B2044; --tinta: #E9EAF8; --granate: #F0D58A; --sepia: #5C649E; --cuero: #B9C0E4;
+  --sello: #514BA3; --sello-vivo: #5F59B5; --sobre: #FFFFFF; --error: #FFA3A3; --destaca: #3A3585;
+  --linea: #b9c0e440; --trazo: #b9c0e480; --velo: #10132af5; --ficha: #1b2044cc;
+  --vela: #4a49a8; --vela-otra: #7a4a9c; --marca: #aeb6e8;
+}
+:root[data-grimorio="draconico"] {
+  --pergamino: #22150E; --papel: #33211A; --tinta: #F6E4C8; --granate: #F2AE55; --sepia: #8A6040; --cuero: #DDBB95;
+  --sello: #99441A; --sello-vivo: #A94E20; --sobre: #FFF7E8; --error: #FF9F8A; --destaca: #7A3010;
+  --linea: #ddbb9540; --trazo: #ddbb9580; --velo: #22150ef5; --ficha: #33211acc;
+  --vela: #c0661e; --vela-otra: #8a4a1c; --marca: #c98a4a;
+}
+/* Común a los oscuros. */
+:root[data-grimorio] { color-scheme: dark; --pliegue: #0009; --pliegue-suave: #0004; --sombra: #000a; --lupa: url(../fondo/lupa-clara.svg); }
+[data-grimorio] [data-clave="estilo"] { --capitulo: #F0988A; }
+[data-grimorio] [data-clave="habilidad"] { --capitulo: #9CC6E4; }
+[data-grimorio] [data-clave="mecanica"] { --capitulo: #BFCF8E; }
+[data-grimorio] [data-clave="raza"] { --capitulo: #DDB48E; }
+[data-grimorio] [data-clave="pareja"] { --capitulo: #D9A9D0; }
+[data-grimorio] .marca, [data-grimorio] .indice button[aria-current="true"] { background: color-mix(in srgb, var(--capitulo) 32%, var(--papel)); color: var(--tinta); }
+[data-grimorio] .marca[aria-current="true"] { background: color-mix(in srgb, var(--capitulo) 48%, var(--papel)); }
+/* El mismo pergamino, teñido. */
+[data-grimorio] body { background: var(--pergamino) url(../fondo/pergamino.jpg) center / cover fixed; background-blend-mode: multiply; }
+@media (max-width: 899px) {
+  [data-grimorio] body { background: var(--pergamino); }
+  [data-grimorio] body::before { background: var(--pergamino) url(../fondo/pergamino.jpg) center / cover; background-blend-mode: multiply; }
+}
+[data-grimorio] .magia::after { content: ""; position: absolute; inset: 0; background: var(--marca); mask: url(../fondo/marcas.svg) center / cover; opacity: .3; }
+[data-grimorio] .figura { stroke: var(--marca); }
+[data-grimorio] .logo { filter: drop-shadow(0 0 10px var(--marca)); }
+
+/* El fondo lo pinta fondo.js; aquí solo se aparta lo que le sobra. */
+[data-grimorio] .sigilo, [data-grimorio] .brillo, [data-grimorio] .magia i { display: none; }
+[data-grimorio] .figura { opacity: .16; }
+
+/* Sin sitio para todo, favoritos y grimorio se quedan en su icono. */
+@media (max-width: 1250px) { .a-favoritos span, .a-estanteria span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* Estantería: un lomo por grimorio, cada uno con sus colores. */
+.a-estanteria { position: relative; }
+.suelta .a-estanteria { padding-inline: .7rem; }
+.suelta .a-estanteria span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.con-pista .a-estanteria { grid-column: auto; margin-left: .3rem; }
+.estanteria { width: min(34rem, calc(100vw - 1.5rem)); padding: 1.25rem 1.25rem 1.5rem; border: 1px solid var(--sepia); border-radius: 6px; background: var(--papel); color: var(--tinta); text-align: center; box-shadow: 0 18px 50px #000a; }
+.estanteria::backdrop { background: #0009; }
+.estanteria[open] { animation: asoma .3s ease-out; }
+@keyframes asoma { from { opacity: 0; transform: translateY(1rem); } }
+.estanteria h2 { margin: 0 0 1.5rem; font-size: 1.3rem; color: var(--granate); }
+.balda { display: flex; justify-content: center; align-items: flex-end; gap: .35rem; padding: 0 .5rem; border-bottom: .8rem solid #6b4a2e; }
+.lomo { --cinta: #c9a24d; flex: 0 1 5rem; min-width: 0; height: 15rem; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: .5rem; padding: 1.6rem .25rem 1.4rem; border: 0; border-radius: 5px 5px 0 0; cursor: pointer; color: var(--cinta); font: 700 1.25rem Cinzel, Georgia, serif; background: linear-gradient(var(--cinta), var(--cinta)) 0 .8rem / 100% 2px no-repeat, linear-gradient(var(--cinta), var(--cinta)) 0 calc(100% - .8rem) / 100% 2px no-repeat, linear-gradient(90deg, #0006, transparent 25% 75%, #0006), var(--piel); transition: transform .25s, height .25s; }
+.lomo b { writing-mode: vertical-rl; letter-spacing: .06em; }
+.lomo svg { width: 2.4rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.lomo:hover, .lomo:focus-visible { transform: translateY(-.5rem); }
+.lomo[aria-pressed="true"] { height: 16.2rem; box-shadow: 0 0 0 2px var(--cinta); }
+.lomo:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+[data-libro="atlas"] { --piel: #792D35; --cinta: #F0DCAE; } [data-libro="maldito"] { --piel: #1d1212; --cinta: #EC6A58; }
+[data-libro="abisal"] { --piel: #0b3a48; --cinta: #7FE3D6; } [data-libro="feerico"] { --piel: #2c5230; --cinta: #E8CE72; }
+[data-libro="estelar"] { --piel: #252a63; --cinta: #F0D58A; } [data-libro="draconico"] { --piel: #7a3c1a; --cinta: #F7C67E; }
+.lomo:nth-child(2) { height: 14.2rem; } .lomo:nth-child(4) { height: 14.5rem; } .lomo:nth-child(6) { height: 14rem; }
+.quietud { display: block; margin: 0 0 1rem; cursor: pointer; }
+.quietud input { accent-color: var(--sello); }
+.frase { min-height: 2.9em; margin: 1rem 0 .75rem; font-style: italic; text-wrap: balance; }
+
+/* Cambio de grimorio: lo dibuja pase.js. Sin WebGL, la página se pasa y descubre el estilo nuevo. */
+.pase { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; }
+::view-transition { background: var(--pergamino); }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation-duration: .7s; animation-fill-mode: both; }
+::view-transition-old(root) { z-index: 1; transform-origin: 0 50%; backface-visibility: hidden; animation-name: pasa-hoja; animation-timing-function: cubic-bezier(.55, .1, .5, 1); }
+::view-transition-new(root) { animation-name: descubre; animation-timing-function: ease-out; }
+@keyframes pasa-hoja { from { transform: perspective(180vmax) rotateY(0); } to { transform: perspective(180vmax) rotateY(-92deg); filter: brightness(.65); } }
+@keyframes descubre { from { filter: brightness(.55); } }
+
+@media (max-width: 899px) {
+  .suelta .cabecera:has(.a-estanteria:not([hidden])) { grid-template-rows: auto auto; }
+  .suelta .a-estanteria { grid-column: 3; grid-row: 2; justify-self: end; width: 2.6rem; height: 2.6rem; padding: 0; }
+  .suelta .cabecera .marca-atlas, .suelta .cabecera .volver { grid-row: 1 / span 2; align-self: center; }
+  .suelta header.cabecera > .buscador { grid-row: 3; }
+  .suelta .cabecera { row-gap: .3rem; }
+  .a-estanteria span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

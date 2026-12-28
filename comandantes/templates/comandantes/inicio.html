@@ -12,6 +12,10 @@
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
+  <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/fondo.js' %}" defer></script>
+  <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/buscador.css' %}">
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/favoritos.css' %}">
@@ -26,17 +30,22 @@
     <p>Compendio de Commander</p>
   </div>
   <div class="con-pista izquierda">
+    <span class="con-ayuda">
     <a class="boton-glosario boton-ayuda" href="/partida">Partida al azar</a>
     <button type="button" class="que-es" aria-label="Qué es la partida al azar" aria-describedby="pista-partida">?</button>
+    </span>
     <span class="pista-boton" role="tooltip" id="pista-partida">Apuntad los comandantes que habéis traído y el azar decide con cuál juega cada uno.</span>
+    {% include "comandantes/estanteria.html" %}
   </div>
   <div class="con-pista derecha">
     {% include "comandantes/enlace_favoritos.html" %}
-    <button type="button" class="que-es" aria-label="Qué es el glosario" aria-describedby="pista-glosario">?</button>
+    <span class="con-ayuda">
     <a class="boton-glosario" href="/glosario">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.200 6 4 3 5v14c3-1 6.500-.8 9 1 2.500-1.800 6-2 9-1V5c-3-1-6.500-.8-9 1zm0 0v14"/></svg>
       Glosario
     </a>
+    <button type="button" class="que-es" aria-label="Qué es el glosario" aria-describedby="pista-glosario">?</button>
+    </span>
     <span class="pista-boton" role="tooltip" id="pista-glosario">Qué significa cada estilo, habilidad, mecánica y raza, con una carta de ejemplo.</span>
   </div>
 </header>

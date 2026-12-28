@@ -13,7 +13,7 @@
 .modo input { flex: none; accent-color: var(--granate); }
 .jugadores { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 22rem)); justify-content: center; align-items: start; }
 .final .jugadores { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 44%), 17rem)); }
-.jugador { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: #f3e6c9b3; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.jugador { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: var(--ficha); text-align: center; min-width: 0; overflow-wrap: anywhere; }
 .partida .jugador .nombre { font-weight: 700; text-align: center; }
 .partida .nombre::placeholder { font-style: normal; }
 .traidos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
@@ -34,7 +34,7 @@
 .mandos { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; align-items: center; }
 .aviso { color: var(--granate); font-weight: 700; }
 @keyframes saca { from { transform: rotateY(90deg) scale(1.08); } }
-.partida .cuantos .boton[aria-pressed="true"] { background: var(--granate); color: var(--papel); }
+.partida .cuantos .boton[aria-pressed="true"] { background: var(--sello); color: var(--sobre); }
 .cabecera > .boton { justify-self: start; }
 @keyframes izquierda { from { transform: rotate(-4deg); } to { transform: translateX(-30%) rotate(-12deg); } }
 @keyframes derecha { from { transform: rotate(3deg); } to { transform: translateX(30%) rotate(12deg); } }

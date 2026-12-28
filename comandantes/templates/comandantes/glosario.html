@@ -8,6 +8,10 @@
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
+  <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/fondo.js' %}" defer></script>
+  <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/glosario.css' %}">
   <script src="{% static 'comandantes/glosario.js' %}" defer></script>
   <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
@@ -18,6 +22,7 @@
   <div class="lado">
     <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
     {% include "comandantes/enlace_favoritos.html" %}
+    {% include "comandantes/estanteria.html" %}
   </div>
   <div class="marca-atlas">
     {% include "comandantes/logo.html" %}
