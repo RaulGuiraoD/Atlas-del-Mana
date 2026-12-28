@@ -1,0 +1,59 @@
+"""Explica por qué sale cada resultado."""
+
+from .colores import nombre_colores
+from .filtros import TRAMOS_MANA
+from .models import Rasgo
+from .orden import FILTROS_CON_RASGOS, cumplidos
+from .rasgos import CUALQUIERA
+
+PAREJAS = {"partner": "Partner", "partner_con": "Partner", "partner_grupo": "Partner",
+           "trasfondo": "Trasfondo", "doctor": "Acompañante del Doctor"}
+
+
+def motivos(filtros, grupos):
+    """Una lista de motivos por cada grupo de cartas."""
+    lang = filtros["lang"]
+    marcados = cumplidos(filtros)
+    campo = "nombre_es" if lang == "es" else "nombre_en"
+    nombres = {
+        (r.grupo, r.clave): getattr(r, campo) or r.nombre_en
+        for r in Rasgo.objects.filter(grupo__in=FILTROS_CON_RASGOS)
+    }
+    orden = [(g, v) for g in FILTROS_CON_RASGOS for v in filtros.get(g) or []]
+    return [_de_grupo(filtros, cartas, marcados, nombres, orden) for cartas in grupos]
+
+
+def _de_grupo(filtros, cartas, marcados, nombres, orden):
+    es = filtros["lang"] == "es"
+    colores = "".join(c.identidad for c in cartas)
+    lista = [nombre_colores(colores, filtros["lang"])]
+    if tramos := filtros.get("mv"):
+        for carta in cartas:
+            if any(_en_tramo(carta.valor_mana, t) for t in tramos):
+                lista.append(f"{'Valor de maná' if es else 'Mana value'} {carta.valor_mana}")
+                break
+    if len(cartas) == 2:
+        tipo = next(c.tipo_pareja for c in cartas if c.tipo_pareja)
+        lista.append(f"{'Pareja por' if es else 'Paired by'} {PAREJAS[tipo]}")
+    juntos = set().union(*(marcados.get(c.pk, set()) for c in cartas))
+    lista += [nombres[rasgo] for rasgo in orden if rasgo in juntos and rasgo in nombres]
+    if filtros.get("raza") and ("raza", CUALQUIERA) in _todos(cartas):
+        lista.append("Es de todas las razas" if es else "Every creature type")
+    if filtros.get("game_changer") == "1":
+        lista.append("Game Changer")
+    return lista
+
+
+def _en_tramo(valor, tramo):
+    campo, limite = TRAMOS_MANA[tramo].children[0]
+    if campo.endswith("lte"):
+        return valor <= limite
+    if campo.endswith("gte"):
+        return valor >= limite
+    return valor == limite
+
+
+def _todos(cartas):
+    return {
+        (g, v) for c in cartas for g, v in c.rasgos.filter(grupo="raza").values_list("grupo", "clave")
+    }

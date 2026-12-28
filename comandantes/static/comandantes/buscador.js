@@ -1,0 +1,143 @@
+// Mejoras sobre el formulario; sin JavaScript sigue funcionando.
+const vista = document.getElementById("vista");
+
+function marcadas(nombre) {
+  return [...document.querySelectorAll(`input[name="${nombre}"]:checked`)].map((c) => c.value);
+}
+
+// «Me da igual» y «Incoloro» no se mezclan con el resto.
+function excluir(casilla) {
+  if (!casilla.checked || casilla.type !== "checkbox") return;
+  const sola = (v) => v === "any" || v === "C";
+  for (const otra of document.getElementsByName(casilla.name)) {
+    if (otra !== casilla && (sola(casilla.value) || sola(otra.value))) otra.checked = false;
+  }
+}
+
+function pintarColores() {
+  const datos = document.getElementById("nombres-colores");
+  if (!datos) return;
+  const nombres = JSON.parse(datos.textContent);
+  const elegidos = marcadas("colores");
+  const letras = [..."WUBRG"].filter((c) => elegidos.includes(c));
+  let nombre = "Elige tus colores";
+  if (elegidos.includes("any")) nombre = "Me da igual";
+  else if (elegidos.includes("C")) nombre = nombres[""];
+  else if (letras.length) nombre = nombres[letras.join("")];
+  const texto = document.querySelector(".nombre-colores");
+  if (texto.textContent !== nombre) {
+    texto.textContent = nombre;
+    texto.classList.remove("aparece");
+    void texto.offsetWidth; // reinicia la animación
+    texto.classList.add("aparece");
+  }
+  for (const lazo of document.querySelectorAll(".lazos path")) {
+    lazo.classList.toggle("activa", [...lazo.dataset.par].every((c) => letras.includes(c)));
+  }
+}
+
+// Carruseles: flechas, arrastre con el ratón y buscador en las listas largas.
+function carruseles() {
+  for (const carrusel of document.querySelectorAll(".carrusel")) {
+    const pista = carrusel.querySelector(".pista");
+    for (const flecha of carrusel.querySelectorAll(".flecha")) {
+      flecha.addEventListener("click", () =>
+        pista.scrollBy({ left: flecha.dataset.paso * pista.clientWidth * 0.85, behavior: "smooth" }));
+    }
+    let origen = null;
+    let arrastrado = false;
+    pista.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      origen = { x: e.clientX, scroll: pista.scrollLeft };
+      arrastrado = false;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!origen) return;
+      if (Math.abs(e.clientX - origen.x) > 5) arrastrado = true;
+      if (arrastrado) pista.scrollLeft = origen.scroll - (e.clientX - origen.x);
+    });
+    window.addEventListener("pointerup", () => (origen = null));
+    // Soltar después de arrastrar no marca nada.
+    pista.addEventListener("click", (e) => {
+      if (arrastrado) e.preventDefault();
+      arrastrado = false;
+    }, true);
+
+    const filtrar = carrusel.querySelector(".filtrar");
+    if (!filtrar) continue;
+    filtrar.hidden = false;
+    const limpio = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    filtrar.addEventListener("input", () => {
+      for (const opcion of pista.children) {
+        opcion.hidden = !limpio(opcion.textContent).includes(limpio(filtrar.value));
+      }
+      pista.scrollLeft = 0;
+    });
+    filtrar.addEventListener("keydown", (e) => e.key === "Enter" && e.preventDefault());
+  }
+}
+
+function faltan() {
+  const obligatorios = [["colores", "Colores"], ["mv", "Valor de maná"],
+    ["cantidad", "Uno o dos comandantes"], ["estilo", "Estilo de juego"]];
+  return obligatorios.filter(([n]) => !marcadas(n).length).map(([, texto]) => texto);
+}
+
+function avisar(texto) {
+  let aviso = document.querySelector(".aviso");
+  if (!aviso) {
+    aviso = Object.assign(document.createElement("p"), { className: "aviso" });
+    aviso.setAttribute("role", "alert");
+    document.querySelector(".filtros").prepend(aviso);
+  }
+  aviso.textContent = texto;
+  aviso.scrollIntoView({ block: "nearest" });
+}
+
+// Buscar: los colores se juntan mientras llegan las cartas.
+async function buscar(evento) {
+  evento.preventDefault();
+  const pendientes = evento.submitter?.name === "sorpresa" ? [] : faltan();
+  if (pendientes.length) return avisar(`Te falta marcar: ${pendientes.join(", ")}.`);
+  const url = "/?" + new URLSearchParams(new FormData(evento.target, evento.submitter));
+  const carga = document.querySelector(".carga");
+  carga.classList.add("activa");
+  try {
+    const minimo = new Promise((ok) => setTimeout(ok, 1400));
+    const [respuesta] = await Promise.all([fetch(url), minimo]);
+    if (!respuesta.ok) throw new Error(respuesta.status);
+    const pagina = new DOMParser().parseFromString(await respuesta.text(), "text/html");
+    vista.replaceChildren(...pagina.getElementById("vista").children);
+    history.pushState(null, "", url);
+    window.scrollTo(0, 0);
+    preparar();
+  } catch {
+    location.assign(url); // que el navegador muestre lo que haya pasado
+  } finally {
+    carga.classList.remove("activa");
+  }
+}
+
+function preparar() {
+  const formulario = document.querySelector(".libro");
+  document.body.classList.toggle("fija", Boolean(formulario));
+  if (!formulario) return;
+  formulario.addEventListener("change", (e) => {
+    excluir(e.target);
+    pintarColores();
+  });
+  formulario.addEventListener("submit", buscar);
+  pintarColores();
+  carruseles();
+}
+
+// Cartas de dos caras.
+vista.addEventListener("click", (e) => {
+  const boton = e.target.closest(".girar");
+  if (!boton) return;
+  const girada = boton.closest(".carta").classList.toggle("girada");
+  boton.setAttribute("aria-pressed", girada);
+});
+
+window.addEventListener("popstate", () => location.reload());
+preparar();

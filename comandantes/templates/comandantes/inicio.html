@@ -5,85 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buscador de comandantes</title>
   <link rel="stylesheet" href="{% static 'comandantes/estilo.css' %}">
+  <script src="{% static 'comandantes/buscador.js' %}" defer></script>
 </head>
 <body>
-<main>
-  <h1>Buscador de comandantes</h1>
-  <p>Marca lo que buscas. Lo obligatorio admite «Me da igual».</p>
-  <p><a href="/glosario" target="_blank" rel="noopener">¿No conoces algún término? Abre el glosario</a></p>
-
-  <form method="get" action="/">
-    {% for filtro in obligatorios %}
-    <fieldset>
-      <legend>{{ filtro.nombre }}</legend>
-      {% if filtro.clave == "estilo" %}
-      <details{% if filtro.marcados and "any" not in filtro.marcados %} open{% endif %}>
-        <summary>Elegir estilos</summary>
-        {% include "comandantes/filtro.html" %}
-      </details>
-      {% else %}
-      {% include "comandantes/filtro.html" %}
-      {% endif %}
-      {% if filtro.clave == "colores" %}
-      <label class="suelta">Colores
-        <select name="exacto">
-          <option value="1">exactamente esos</option>
-          <option value="0"{% if exacto == "0" %} selected{% endif %}>como mucho esos</option>
-        </select>
-      </label>
-      {% endif %}
-    </fieldset>
-    {% endfor %}
-
-    <h2>Opcionales</h2>
-    {% for filtro in opcionales %}
-    <details{% if filtro.marcados %} open{% endif %}>
-      <summary>{{ filtro.nombre }}</summary>
-      {% include "comandantes/filtro.html" %}
-    </details>
-    {% endfor %}
-
-    <label class="suelta">Idioma de las cartas
-      <select name="lang">
-        <option value="es">Español</option>
-        <option value="en"{% if lang == "en" %} selected{% endif %}>English</option>
-      </select>
-    </label>
-    <div class="acciones">
-      <button type="submit">Buscar</button>
-      <a href="/">Empezar de cero</a>
-    </div>
-  </form>
-
-  {% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}
-
-  {% if resultados is not None %}
-  <section id="resultados">
-    <h2>{% if total %}Resultados: {{ total }}{% else %}No hay ningún comandante con esos filtros{% endif %}</h2>
-    <div class="cartas">
-      {% for grupo in resultados %}
-      <article{% if grupo|length == 2 %} class="pareja"{% endif %}>
-        {% for carta in grupo %}
-        <a href="{{ carta.url_scryfall }}" target="_blank" rel="noopener">
-          {% if carta.imagen %}<img src="{{ carta.imagen }}" alt="" loading="lazy" width="488" height="680">{% endif %}
-          <strong>{{ carta.nombre }}</strong>
-          <small>{{ carta.tipo }}</small>
-        </a>
-        {% endfor %}
-      </article>
-      {% endfor %}
-    </div>
-    <nav class="acciones">
-      {% if anterior %}<a href="?{{ anterior }}#resultados">Anteriores</a>{% endif %}
-      {% if siguiente %}<a href="?{{ siguiente }}#resultados">Siguientes</a>{% endif %}
-    </nav>
-  </section>
+<div class="esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="cabecera">
+  <h1><a href="/">Buscador de comandantes</a></h1>
+  <a href="/glosario" target="_blank" rel="noopener">Glosario</a>
+</header>
+<main id="vista">
+  {% if resultados is None %}
+  {% include "comandantes/formulario.html" %}
+  {% else %}
+  {% include "comandantes/resultados.html" %}
   {% endif %}
 </main>
-<footer>
-  <p>Contenido de fans no oficial, permitido por la Fan Content Policy. No aprobado ni respaldado por Wizards.
-  Parte del material es propiedad de Wizards of the Coast. ©Wizards of the Coast LLC.</p>
-  <p>Datos e imágenes de Scryfall.</p>
+<footer class="pie">
+  Contenido de fans no oficial, permitido por la Fan Content Policy. No aprobado ni respaldado por Wizards.
+  Parte del material es propiedad de Wizards of the Coast. ©Wizards of the Coast LLC. Datos e imágenes de Scryfall.
 </footer>
+<div class="carga" aria-hidden="true">
+  <i class="orbe W"></i><i class="orbe U"></i><i class="orbe B"></i><i class="orbe R"></i><i class="orbe G"></i>
+  <p>Consultando el grimorio…</p>
+</div>
 </body>
 </html>

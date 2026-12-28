@@ -7,9 +7,16 @@ from rest_framework.throttling import AnonRateThrottle
 
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
+from .colores import tabla
 from .filtros import Filtros
 from .glosario import secciones
+from .marcados import marcados
+from .motivos import motivos
 from .serializers import CartaSerializer
+
+
+# Listas largas que se muestran en carrusel.
+CARRUSELES = ("estilo", "raza", "habilidad", "mecanica", "coleccion", "anio")
 
 
 def _parametros(consulta):
@@ -41,10 +48,18 @@ def inicio(request):
         "obligatorios": [f for f in filtros if f["obligatorio"]],
         "opcionales": [f for f in filtros if not f["obligatorio"]],
         "resultados": None,
+        "carruseles": CARRUSELES,
+        "nombres_colores": tabla(),
     }
 
     datos = _parametros(request.GET)
-    if set(datos) - {"lang", "exacto"}:
+    editando = datos.pop("editar", None)
+    sorpresa = datos.pop("sorpresa", None) and not editando
+    if sorpresa:
+        # Lo que no se haya marcado da igual.
+        for filtro in contexto["obligatorios"]:
+            datos.setdefault(filtro["clave"], "any")
+    if not editando and set(datos) - {"lang", "exacto"}:
         faltan = [f["nombre"] for f in contexto["obligatorios"] if f["clave"] not in datos]
         formulario = Filtros(data=datos)
         if faltan:
@@ -52,6 +67,8 @@ def inicio(request):
         elif not formulario.is_valid():
             contexto["error"] = "Hay alguna opción que no es válida. Revisa los filtros."
         else:
+            contexto["sorpresa"] = bool(sorpresa)
+            contexto["marcados"] = marcados(request.GET, filtros)
             _resultados(request, formulario.validated_data, contexto)
     return render(request, "comandantes/inicio.html", contexto)
 
@@ -66,15 +83,24 @@ def glosario(request):
 
 
 def _resultados(request, datos, contexto):
-    total, grupos = buscar(datos)
+    total, grupos = buscar(datos, al_azar=contexto["sorpresa"])
     idioma = {"lang": datos["lang"]}
     contexto["total"] = total
-    contexto["resultados"] = [CartaSerializer(g, many=True, context=idioma).data for g in grupos]
+    contexto["resultados"] = [
+        {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones}
+        for g, razones in zip(grupos, motivos(datos, grupos))
+    ]
     consulta = request.GET.copy()
+    consulta.pop("pagina", None)
+    consulta.pop("sorpresa", None)
+    contexto["otra"] = f"{consulta.urlencode()}&sorpresa=1"
+    consulta["editar"] = "1"
+    contexto["editar"] = consulta.urlencode()
+    del consulta["editar"]
     for nombre, pagina, hay in (
         ("anterior", datos["pagina"] - 1, datos["pagina"] > 1),
         ("siguiente", datos["pagina"] + 1, datos["pagina"] * POR_PAGINA < total),
     ):
-        if hay:
+        if hay and not contexto["sorpresa"]:
             consulta["pagina"] = pagina
             contexto[nombre] = consulta.urlencode()

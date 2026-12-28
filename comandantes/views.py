@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from .busqueda import buscar
 from .catalogo import filtros as catalogo
 from .filtros import Filtros
+from .motivos import motivos
 from .serializers import CartaSerializer
 
 
@@ -22,8 +23,9 @@ def comandantes(request):
                 {
                     "pareja": len(grupo) == 2,
                     "cartas": CartaSerializer(grupo, many=True, context=contexto).data,
+                    "motivos": razones,
                 }
-                for grupo in grupos
+                for grupo, razones in zip(grupos, motivos(datos, grupos))
             ],
         }
     )

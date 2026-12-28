@@ -1,1 +1,12 @@
-{% if filtro.clave == "cantidad" or filtro.clave == "game_changer" %}{% with tipo="radio" %}{% include "comandantes/opciones.html" %}{% endwith %}{% else %}{% with tipo="checkbox" %}{% include "comandantes/opciones.html" %}{% endwith %}{% endif %}
+{% if filtro.clave in carruseles %}
+<div class="carrusel">
+  {% if filtro.opciones|length > 30 %}<input type="search" class="filtrar" placeholder="Escribe para encontrar…" aria-label="Buscar en {{ filtro.nombre }}" maxlength="40" hidden>{% endif %}
+  <button type="button" class="flecha" data-paso="-1" aria-label="Anteriores">‹</button>
+  {% include "comandantes/opciones.html" with clase="pista" tipo="checkbox" %}
+  <button type="button" class="flecha" data-paso="1" aria-label="Siguientes">›</button>
+</div>
+{% elif filtro.clave == "cantidad" or filtro.clave == "game_changer" %}
+{% include "comandantes/opciones.html" with clase="fichas" tipo="radio" %}
+{% else %}
+{% include "comandantes/opciones.html" with clase="fichas" tipo="checkbox" %}
+{% endif %}

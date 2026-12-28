@@ -13,7 +13,7 @@ class CartaSerializer(serializers.ModelSerializer):
         model = Carta
         fields = [
             "oracle_id", "nombre", "nombre_en", "nombre_es", "tipo", "texto",
-            "sin_espanol", "identidad", "valor_mana", "imagen", "url_scryfall",
+            "sin_espanol", "identidad", "valor_mana", "imagen", "imagen_dorso", "url_scryfall",
         ]
 
     def _idioma(self, carta, campo):
