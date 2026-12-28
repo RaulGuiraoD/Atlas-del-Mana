@@ -63,6 +63,9 @@ RAREZAS = {
 TRAMOS = ["0-2", "3-4", "5-6", "7+", "variable"]
 UNIVERSOS = {"magic": ("Magic", "Magic"), "ub": ("Universes Beyond", "Universes Beyond")}
 
+# Van en el filtro de tipo de pareja.
+DE_PAREJA = {"partner", "partner with", "choose a background", "doctor's companion", "friends forever"}
+
 DE_CARTA = ("raza", "habilidad", "mecanica", "tipo", "fuerza", "resistencia")
 DE_IMPRESIONES = ("rareza", "coleccion", "anio", "universo")
 
@@ -79,8 +82,9 @@ def _tramo(valor):
     return "0-2" if numero <= 2 else "3-4" if numero <= 4 else "5-6" if numero <= 6 else "7+"
 
 
-def de_carta(carta):
-    """{(grupo, clave)}"""
+def de_carta(carta, catalogos=None):
+    """{(grupo, clave)}. Los catálogos son las listas oficiales de Scryfall."""
+    catalogos = catalogos or {}
     cara = reglas.frontal(carta)
     tipo = cara.get("type_line") or carta.get("type_line", "")
     palabras = set(carta.get("keywords", []))
@@ -96,6 +100,11 @@ def de_carta(carta):
     for clave, (_, _, propias, patron) in MECANICAS.items():
         if palabras.intersection(propias) or (patron and re.search(patron, texto)):
             rasgos.add(("mecanica", clave))
+    cubiertas = {p for _, _, propias, _ in MECANICAS.values() for p in propias}
+    for grupo in ("habilidad", "mecanica"):
+        for palabra in palabras & catalogos.get(grupo, set()) - cubiertas:
+            if palabra.lower() not in DE_PAREJA:
+                rasgos.add((grupo, palabra.lower()))
     for grupo, campo in (("fuerza", "power"), ("resistencia", "toughness")):
         if valor := cara.get(campo) or carta.get(campo):
             rasgos.add((grupo, _tramo(valor)))
@@ -115,11 +124,13 @@ def de_impresiones(impresiones):
 
 def nombres(grupo, clave):
     """(inglés, español) de los rasgos con nombre fijo."""
-    if grupo == "habilidad":
-        ingles = next(h for h in HABILIDADES if h.lower() == clave)
-        return ingles, HABILIDADES[ingles]
-    if grupo == "mecanica":
+    if grupo == "mecanica" and clave in MECANICAS:
         return MECANICAS[clave][:2]
+    if grupo in ("habilidad", "mecanica"):
+        for ingles, espanol in HABILIDADES.items():
+            if ingles.lower() == clave:
+                return ingles, espanol
+        return clave.capitalize(), ""
     fijos = {"tipo": TIPOS, "rareza": RAREZAS, "universo": UNIVERSOS}
     if clave in fijos.get(grupo, {}):
         return fijos[grupo][clave]

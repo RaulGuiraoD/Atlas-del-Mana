@@ -15,16 +15,17 @@ ARCHIVOS = {
 
 
 # Se sustituye solo la red.
+@mock.patch("comandantes.scryfall.catalogo", return_value=set())
 @mock.patch("comandantes.scryfall.indice", return_value=INDICE)
 @mock.patch("comandantes.scryfall.cartas", side_effect=lambda url: iter(ARCHIVOS[url]))
 class ActualizarCartas(TestCase):
-    def test_importa_y_no_repite_si_no_hay_cambios(self, cartas, indice):
+    def test_importa_y_no_repite_si_no_hay_cambios(self, cartas, indice, catalogo):
         call_command("actualizar_cartas", verbosity=0)
         self.assertEqual(Carta.objects.get().nombre_es, "Líder")
         call_command("actualizar_cartas", verbosity=0)
         self.assertEqual(cartas.call_count, 2)
 
-    def test_forzar(self, cartas, indice):
+    def test_forzar(self, cartas, indice, catalogo):
         call_command("actualizar_cartas", verbosity=0)
         call_command("actualizar_cartas", forzar=True, verbosity=0)
         self.assertEqual(cartas.call_count, 4)

@@ -42,17 +42,22 @@ def interesa(carta):
     if reglas.es_comandante(carta):
         return True
     legal = carta.get("legalities", {}).get("commander") in ("legal", "banned")
-    return legal and "paper" in carta.get("games", []) and reglas.es_trasfondo(carta)
+    return legal and reglas.es_trasfondo(carta)
 
 
 @transaction.atomic
-def importar_cartas(cartas):
-    propios = {}
+def importar_cartas(cartas, catalogos=None):
+    propios, descartadas = {}, set()
     for carta in cartas:
-        if interesa(carta):
+        if not interesa(carta):
+            descartadas.add(carta.get("oracle_id"))
+        else:
             guardada, _ = Carta.objects.update_or_create(oracle_id=carta["oracle_id"], defaults=campos(carta))
-            propios[guardada.pk] = rasgos.de_carta(carta)
+            propios[guardada.pk] = rasgos.de_carta(carta, catalogos)
     _asignar(propios, rasgos.DE_CARTA)
+    # Las que ya no cumplen las reglas dejan de salir, sin borrarlas.
+    antiguas = set(Carta.objects.values_list("oracle_id", flat=True)) & descartadas
+    Carta.objects.filter(oracle_id__in=antiguas).update(puede_solo=False)
     return len(propios)
 
 
@@ -101,6 +106,38 @@ def _nombrar_razas(lineas):
         Rasgo.objects.filter(grupo="raza", clave=clave).update(nombre_es=nombre.capitalize())
 
 
+def _sin_nombre_en_espanol():
+    faltan = Rasgo.objects.filter(grupo__in=("habilidad", "mecanica"), nombre_es="")
+    return {r.nombre_en.lower(): r.pk for r in faltan}
+
+
+def _leer_habilidades(carta, palabras, votos):
+    """Compara línea a línea el texto en inglés con el impreso en español."""
+    for cara in carta.get("card_faces") or [carta]:
+        ingles = (cara.get("oracle_text") or "").split("\n")
+        impreso = (cara.get("printed_text") or "").split("\n")
+        if len(ingles) != len(impreso):
+            continue
+        for en, es in zip(ingles, impreso):
+            clave = _inicio(en).lower()
+            if clave in palabras and (nombre := _inicio(es)):
+                votos.setdefault(palabras[clave], Counter())[nombre] += 1
+
+
+def _inicio(linea):
+    """La palabra clave con la que empieza una línea, sin coste ni número."""
+    nombre = re.split(r"\s*(?:[({—,.:;]|\s[-–]\s|\d|\bX\b)", linea, maxsplit=1)[0].strip()
+    return "" if nombre.startswith("¡") and not nombre.endswith("!") else nombre
+
+
+def _nombrar_habilidades(votos):
+    for pk, contador in votos.items():
+        nombre, veces = contador.most_common(1)[0]
+        # Sin una mayoría clara se queda en inglés.
+        if veces * 2 > contador.total() and len(nombre) <= 40:
+            Rasgo.objects.filter(pk=pk).update(nombre_es=nombre)
+
+
 def _impreso(carta, campo):
     caras = carta.get("card_faces") or [carta]
     separador = "\n" if campo == "printed_text" else " // "
@@ -112,9 +149,11 @@ def importar_impresiones(cartas):
     """Texto en español, rarezas, colecciones y años de cada carta."""
     conocidas = dict(Carta.objects.values_list("oracle_id", "pk"))
     ultimas, impresiones, colecciones, lineas = {}, {}, {}, Counter()
+    votos, palabras = {}, _sin_nombre_en_espanol()
     for carta in cartas:
         if carta.get("lang") == "es":
             _leer_raza(carta, lineas)
+            _leer_habilidades(carta, palabras, votos)
         oracle_id = carta.get("oracle_id") or reglas.frontal(carta).get("oracle_id")
         if oracle_id not in conocidas:
             continue
@@ -142,6 +181,7 @@ def importar_impresiones(cartas):
     propios = {conocidas[o]: rasgos.de_impresiones(list(i.values())) for o, i in impresiones.items()}
     _asignar(propios, rasgos.DE_IMPRESIONES, colecciones)
     _nombrar_razas(lineas)
+    _nombrar_habilidades(votos)
     return len(ultimas)
 
 

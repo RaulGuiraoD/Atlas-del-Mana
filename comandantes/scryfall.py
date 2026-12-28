@@ -26,3 +26,8 @@ def cartas(url):
         for linea in lineas:
             if linea.strip():
                 yield json.loads(linea)
+
+
+def catalogo(nombre):
+    with _abrir(f"https://api.scryfall.com/catalog/{nombre}") as respuesta:
+        return set(json.load(respuesta)["data"])

@@ -12,8 +12,15 @@ class Command(BaseCommand):
 
     def handle(self, *args, forzar, **opciones):
         indice = scryfall.indice()
+        def importar_cartas(cartas):
+            catalogos = {
+                "habilidad": scryfall.catalogo("keyword-abilities"),
+                "mecanica": scryfall.catalogo("keyword-actions") | scryfall.catalogo("ability-words"),
+            }
+            return importacion.importar_cartas(cartas, catalogos)
+
         pasos = [
-            ("oracle_cards", importacion.importar_cartas),
+            ("oracle_cards", importar_cartas),
             ("all_cards", importacion.importar_impresiones),
         ]
         nuevas_cartas = False
