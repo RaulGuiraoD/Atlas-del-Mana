@@ -1,0 +1,27 @@
+name: Actualizar cartas
+on:
+  schedule:
+    - cron: "17 4 1,18 * *" # días 1 y 18, cada dos semanas y media
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SECRET_KEY: solo-para-actualizar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Importar
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::notice::Falta el secreto DATABASE_URL; no se actualiza."
+            exit 0
+          fi
+          pip install -r requirements.txt
+          python manage.py migrate
+          python manage.py actualizar_cartas

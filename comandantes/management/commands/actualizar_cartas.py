@@ -14,7 +14,7 @@ class Command(BaseCommand):
         indice = scryfall.indice()
         pasos = [
             ("oracle_cards", importacion.importar_cartas),
-            ("all_cards", importacion.importar_espanol),
+            ("all_cards", importacion.importar_impresiones),
         ]
         nuevas_cartas = False
         for archivo, importar in pasos:

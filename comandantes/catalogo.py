@@ -1,0 +1,69 @@
+"""Lista de filtros en orden, con sus opciones."""
+
+from .filtros import TIPOS_PAREJA, TRAMOS_MANA
+from .models import Rasgo
+from .rasgos import CUALQUIERA, RAREZAS, TRAMOS
+
+# (clave, inglés, español, obligatorio)
+FILTROS = [
+    ("colores", "Colours", "Colores", True),
+    ("mv", "Mana value", "Valor de maná", True),
+    ("cantidad", "Number of commanders", "Uno o dos comandantes", True),
+    ("pareja", "Pairing", "Tipo de pareja", False),
+    ("raza", "Creature type", "Raza o clase", False),
+    ("habilidad", "Abilities", "Habilidades", False),
+    ("mecanica", "Mechanics", "Mecánicas", False),
+    ("tipo", "Card type", "Tipo de carta", False),
+    ("rareza", "Rarity", "Rareza", False),
+    ("fuerza", "Power", "Fuerza", False),
+    ("resistencia", "Toughness", "Resistencia", False),
+    ("game_changer", "Game Changer", "Game Changer", False),
+    ("universo", "Universe", "Magic o Universes Beyond", False),
+    ("coleccion", "Set", "Colección", False),
+    ("anio", "Year", "Año", False),
+]
+
+# valor: (inglés, español)
+CUALQUIER = ("Any", "Me da igual")
+FIJAS = {
+    "colores": {
+        "W": ("White", "Blanco"), "U": ("Blue", "Azul"), "B": ("Black", "Negro"),
+        "R": ("Red", "Rojo"), "G": ("Green", "Verde"), "C": ("Colorless", "Incoloro"), "any": CUALQUIER,
+    },
+    "mv": {**{t: (t, t) for t in TRAMOS_MANA}, "any": CUALQUIER},
+    "cantidad": {"1": ("One", "Uno"), "2": ("Two", "Dos"), "any": CUALQUIER},
+    "pareja": dict(zip(TIPOS_PAREJA, [
+        ("Partner", "Partner"), ("Partner with", "Partner con una carta concreta"),
+        ("Partner group", "Partner de un grupo"), ("Background", "Trasfondo"),
+        ("Doctor's companion", "Acompañante del Doctor"),
+    ])),
+    "game_changer": {"1": ("Yes", "Sí"), "0": ("No", "No")},
+}
+
+
+def _guardadas(grupo, lang):
+    opciones = [
+        (r.clave, (r.nombre_es if lang == "es" else "") or r.nombre_en)
+        for r in Rasgo.objects.filter(grupo=grupo, cartas__isnull=False).exclude(clave=CUALQUIERA).distinct()
+    ]
+    orden = {"rareza": list(RAREZAS), "fuerza": TRAMOS, "resistencia": TRAMOS}.get(grupo)
+    if orden:
+        return sorted(opciones, key=lambda o: orden.index(o[0]))
+    return sorted(opciones, key=lambda o: o[1], reverse=grupo == "anio")
+
+
+def filtros(lang):
+    indice = 1 if lang == "es" else 0
+    resultado = []
+    for clave, en, es, obligatorio in FILTROS:
+        if clave in FIJAS:
+            opciones = [(valor, textos[indice]) for valor, textos in FIJAS[clave].items()]
+        else:
+            opciones = _guardadas(clave, lang)
+        resultado.append({
+            "clave": clave,
+            "nombre": (en, es)[indice],
+            "obligatorio": obligatorio,
+            "opciones": [{"valor": v, "nombre": n} for v, n in opciones],
+        })
+    return resultado

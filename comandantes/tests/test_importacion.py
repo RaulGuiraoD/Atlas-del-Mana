@@ -29,7 +29,7 @@ class Importar(TestCase):
     def test_espanol_usa_la_edicion_mas_reciente(self):
         importacion.importar_cartas([carta("Lider")])
         base = {"oracle_id": "id-Lider", "lang": "es"}
-        importacion.importar_espanol([
+        importacion.importar_impresiones([
             {**base, "released_at": "2022-01-01", "printed_name": "Nuevo", "printed_text": "Vuela"},
             {**base, "released_at": "2019-01-01", "printed_name": "Viejo"},
             {**base, "lang": "fr", "released_at": "2025-01-01", "printed_name": "Chef"},
