@@ -110,9 +110,9 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 
 /* Resultados */
 .resultados { max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem; }
-.resultados > header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.resultados > header { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; padding: .5rem 0 1.25rem; }
 .resultados > header h2 { margin: .5rem auto .5rem 0; }
-.cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 44%), 1fr)); gap: 1.25rem; align-items: start; }
+.cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 44%), 1fr)); gap: 2rem 1.25rem; align-items: start; }
 .cartas article { animation: reparte .5s ease-out backwards; }
 .cartas article:nth-child(2) { animation-delay: .08s; } .cartas article:nth-child(3) { animation-delay: .16s; }
 .cartas article:nth-child(4) { animation-delay: .24s; } .cartas article:nth-child(n+5) { animation-delay: .32s; }
@@ -135,9 +135,9 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .cartas small { display: block; opacity: .7; }
 .pareja { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; align-content: start; }
 .pareja .motivos, .pareja .edhrec { grid-column: 1 / -1; }
-.cartas .edhrec { display: block; text-align: center; margin-top: .4rem; padding: .3rem .6rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font-weight: 700; transition: background-color .2s, color .2s; }
+.cartas .edhrec { display: block; text-align: center; margin-top: .75rem; padding: .4rem .6rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font-weight: 700; transition: background-color .2s, color .2s; }
 .cartas .edhrec:hover { background: var(--granate); color: var(--papel); }
-.motivos { margin: .4rem 0 0; padding: .4rem .6rem; border-radius: 6px; background: var(--papel); border-left: 2px solid var(--sepia); font-size: .95rem; }
+.motivos { margin: .6rem 0 0; padding: .4rem .6rem; border-radius: 6px; background: var(--papel); border-left: 2px solid var(--sepia); font-size: .95rem; }
 .paginas { display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
 
 /* Carga: los cinco símbolos giran sobre el círculo y se funden en el centro. */
@@ -173,4 +173,10 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
   .filtros { padding-top: .5rem; }
   .filtros fieldset { margin-bottom: .75rem; }
   .filtros legend { margin-bottom: .35rem; }
+}
+
+/* En el móvil el total va en su línea y los botones, a la par. */
+@media (max-width: 599px) {
+  .resultados > header h2 { flex-basis: 100%; }
+  .resultados > header .boton { flex: 1; text-align: center; white-space: nowrap; font-size: .85rem; padding-inline: .5rem; }
 }
