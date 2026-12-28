@@ -1,0 +1,6 @@
+/* Parecidos y favoritos. */
+.portadilla { margin: 1rem 0; text-align: center; font-size: 1.45rem; color: var(--granate); text-wrap: balance; }
+.origen { padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--linea); }
+.origen .cartas.una { grid-template-columns: minmax(0, 14rem); }
+.origen .cartas.una:has(.pareja) { grid-template-columns: minmax(0, 28rem); }
+.origen .cartas article { margin-bottom: 0; }

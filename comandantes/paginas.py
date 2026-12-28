@@ -20,6 +20,8 @@ from .glosario import secciones
 from .marcados import marcados
 from .motivos import afinidad, motivos
 from .nombres import por_nombre
+from .parecidos import NoValida, leer
+from .parecidos import parecidos as buscar_parecidos
 from .serializers import CartaSerializer
 
 
@@ -102,6 +104,31 @@ def partida(request):
     if not AnonRateThrottle().allow_request(request, None):
         return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
     return render(request, "comandantes/partida.html")
+
+
+@require_GET
+def parecidos(request):
+    if not AnonRateThrottle().allow_request(request, None):
+        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+    lang = "en" if request.GET.get("lang") == "en" else "es"
+    try:
+        cartas, estado = leer(request.GET.get("carta", "")), 404
+    except NoValida:
+        cartas, estado = None, 400
+    if not cartas:
+        return render(request, "comandantes/parecidos.html", status=estado)
+    idioma = {"lang": lang}
+    datos = CartaSerializer(cartas, many=True, context=idioma).data
+    contexto = {
+        "lang": lang,
+        "nombre": " y ".join(c["nombre"] for c in datos),
+        "origen": {"cartas": datos, "edhrec": edhrec(cartas)},
+        "resultados": [
+            {"cartas": [CartaSerializer(c, context=idioma).data], "edhrec": edhrec([c]), "coincide": coincide}
+            for c, coincide in buscar_parecidos(cartas, lang, 12)
+        ],
+    }
+    return render(request, "comandantes/parecidos.html", contexto)
 
 
 @require_GET

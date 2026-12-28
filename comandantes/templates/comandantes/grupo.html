@@ -1,0 +1,43 @@
+<article{% if grupo.cartas|length == 2 %} class="pareja"{% endif %}>
+  {% for carta in grupo.cartas %}
+  <div class="carta">
+    <a href="{{ carta.url_scryfall }}" target="_blank" rel="noopener">
+      {% if carta.imagen %}
+      <span class="caras">
+        <img src="{{ carta.imagen }}" alt="" loading="lazy" width="488" height="680">
+        {% if carta.imagen_dorso %}<img class="dorso" src="{{ carta.imagen_dorso }}" alt="" loading="lazy" width="488" height="680">{% endif %}
+      </span>
+      {% endif %}
+      <strong>{{ carta.nombre }}</strong>
+      <small>{{ carta.tipo }}</small>
+    </a>
+    {% if carta.imagen_dorso %}<button type="button" class="girar" aria-pressed="false" aria-label="Girar {{ carta.nombre }}">⟳ Girar</button>{% endif %}
+  </div>
+  {% endfor %}
+  {% if grupo.ficha %}
+  {% with carta=grupo.cartas.0 datos=grupo.ficha %}
+  <div class="ficha">
+    <h3>{{ carta.nombre }}</h3>
+    <p class="linea-tipo">{{ carta.tipo }}</p>
+    <p class="texto-carta">{{ grupo.texto }}</p>
+    <dl>
+      <dt>Valor de maná</dt><dd>{{ datos.mana }}</dd>
+      <dt>Colores</dt><dd>{% for c in datos.colores %}<i class="mana mana-{{ c }}" role="img" aria-label="{{ c }}"></i>{% endfor %}</dd>
+      {% if datos.combate %}<dt>Fuerza y resistencia</dt><dd>{{ datos.combate }}</dd>{% endif %}
+      <dt>Rareza</dt><dd>{{ datos.rareza }}</dd>
+      {% if datos.estilos %}<dt>Estilo de juego</dt><dd>{{ datos.estilos|join:", " }}</dd>{% endif %}
+      {% if datos.game_changer %}<dt>Game Changer</dt><dd>Sí</dd>{% endif %}
+    </dl>
+  </div>
+  {% endwith %}
+  {% endif %}
+  <div class="enlaces">
+    <a class="edhrec" href="{{ grupo.edhrec }}" target="_blank" rel="noopener">Ver en EDHREC</a>
+    {% if not sin_parecidos %}<a class="ver-parecidos" href="/parecidos?carta={% for carta in grupo.cartas %}{{ carta.oracle_id }}{% if not forloop.last %},{% endif %}{% endfor %}{% if lang == "en" %}&amp;lang=en{% endif %}">Parecidos</a>{% endif %}
+  </div>
+  {% if grupo.afinidad %}
+  <p class="afinidad"><span aria-hidden="true">{% for si in grupo.afinidad.marcas %}<i{% if si %} class="si"{% endif %}></i>{% endfor %}</span> Coincide en {{ grupo.afinidad.hechos }} de {{ grupo.afinidad.total }}</p>
+  {% endif %}
+  {% if grupo.motivos %}<p class="motivos"><b>Sale por:</b> {{ grupo.motivos|join:" · " }}</p>{% endif %}
+  {% if grupo.coincide %}<p class="motivos"><b>Coincide en:</b> {{ grupo.coincide|join:" · " }}</p>{% endif %}
+</article>
