@@ -18,7 +18,7 @@ from .filtros import Filtros
 from .glosario import secciones
 from .marcados import marcados
 from .motivos import afinidad, motivos
-from .nombres import por_nombre
+from .nombres import por_nombre, quiza
 from .parecidos import NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
 from .serializers import CartaSerializer
@@ -95,10 +95,13 @@ def inicio(request):
 
 
 def _por_nombre(texto, contexto):
-    cartas = por_nombre(texto, POR_PAGINA)
+    cartas = por_nombre(texto, POR_PAGINA + 1)
+    hay_mas = len(cartas) > POR_PAGINA
+    cartas = cartas[:POR_PAGINA]
     datos = CartaSerializer(cartas, many=True, context={"lang": contexto["lang"]}).data
     contexto.update(
-        nombre=texto, total=len(cartas), sorpresa=False, compartir=urlencode({"nombre": texto}),
+        nombre=texto, total=len(cartas), hay_mas=hay_mas, sorpresa=False, compartir=urlencode({"nombre": texto}),
+        quiza=[] if cartas else [(n, urlencode({"nombre": n})) for n in quiza(texto)],
         resultados=[{"cartas": [d], "edhrec": edhrec([c]), "ficha": ficha(c), "texto": con_simbolos(d["texto"])} for c, d in zip(cartas, datos)],
     )
 

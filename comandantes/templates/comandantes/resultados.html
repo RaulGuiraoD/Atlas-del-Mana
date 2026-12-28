@@ -1,7 +1,7 @@
 <section class="resultados">
   <header>
     {% if nombre is not None %}
-    <h2>{% if total %}{{ total }} comandante{{ total|pluralize }} con «{{ nombre }}»{% else %}Ningún comandante se llama así{% endif %}</h2>
+    <h2>{% if hay_mas %}Los {{ total }} primeros comandantes con{% elif total %}{{ total }} comandante{{ total|pluralize }} con «{{ nombre }}»{% else %}Ningún comandante se llama así{% endif %}</h2>
     {% else %}
     <h2>{% if sorpresa and total %}El destino ha elegido{% elif total == 1 %}1 comandante{% elif total %}{{ total }} comandantes{% else %}No hay ningún comandante con esos filtros{% endif %}</h2>
     {% if sorpresa and total %}<a class="boton" href="?{{ otra }}">Otra sorpresa</a>{% endif %}
@@ -16,6 +16,20 @@
     <li><a href="?{{ marcado.quitar }}" aria-label="Quitar {{ marcado.texto }}">{{ marcado.texto }} <span aria-hidden="true">×</span></a></li>
     {% endfor %}
   </ul>
+  {% endif %}
+  {% if not total and nombre is not None %}
+  <div class="vacio">
+    {% if quiza %}
+    <p>¿Buscabas alguno de estos?</p>
+    <p class="quiza">{% for texto, consulta in quiza %}<a class="boton suave" href="/?{{ consulta }}">{{ texto }}</a>{% endfor %}</p>
+    {% else %}
+    <p>Prueba con otra palabra del nombre, en español o en inglés.</p>
+    {% endif %}
+    <form class="por-nombre" method="get" action="/">
+      <input type="search" autocomplete="off" spellcheck="false" name="nombre" value="{{ nombre }}" required minlength="2" maxlength="60" aria-label="Buscar por nombre">
+      <button class="boton otro">Buscar</button>
+    </form>
+  </div>
   {% endif %}
   {% if not total and nombre is None %}
   <div class="vacio">

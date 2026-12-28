@@ -43,7 +43,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
 - `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
 - `comandantes/ficha.py`: características que acompañan a la búsqueda por nombre.
-- `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`).
+- `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`) y qué proponer si no sale ninguno (`quiza`).
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
 - `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».

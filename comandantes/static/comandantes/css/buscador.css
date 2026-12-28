@@ -256,6 +256,8 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 /* Cuántas hay marcadas en un filtro plegado. */
 .marcadas { display: inline-block; min-width: 1.5rem; margin-left: .5rem; padding: 0 .4rem; border-radius: 1rem; background: var(--sello); color: var(--sobre); font: 700 .85rem/1.5rem Alegreya, Georgia, serif; text-align: center; }
 .vacio { text-align: center; padding: 2rem 0; }
+.vacio .por-nombre { margin: 1.5rem auto 0; }
+.quiza { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
 .resultados h2:focus { outline: none; }
 
 /* Compatibilidad: un rombo por cada cosa marcada, lleno si la cumple. */
