@@ -31,8 +31,29 @@ function pintarColores() {
     void texto.offsetWidth; // reinicia la animación
     texto.classList.add("aparece");
   }
-  for (const lazo of document.querySelectorAll(".lazos path")) {
+  for (const lazo of document.querySelectorAll(".lazos [data-par]")) {
     lazo.classList.toggle("activa", [...lazo.dataset.par].every((c) => letras.includes(c)));
+  }
+}
+
+// Al asignar un maná: una onda y chispas de su color.
+function invocar(casilla) {
+  if (!casilla.checked || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const pentagono = casilla.closest(".pentagono");
+  const colores = casilla.value === "any" ? [..."WUBRG"] : [casilla.value];
+  const chispas = casilla.value === "any" ? 4 : 12;
+  for (const color of colores) {
+    const efecto = document.createElement("i");
+    efecto.className = `invocacion ${color}`;
+    efecto.setAttribute("aria-hidden", "true");
+    for (let n = 0; n < chispas; n++) {
+      const chispa = document.createElement("b");
+      chispa.style.setProperty("--giro", `${(360 / chispas) * n + Math.random() * 20}deg`);
+      chispa.style.setProperty("--lejos", `${3.5 + Math.random() * 2.5}rem`);
+      efecto.append(chispa);
+    }
+    pentagono.append(efecto);
+    setTimeout(() => efecto.remove(), 1000);
   }
 }
 
@@ -186,8 +207,35 @@ function senalar(grupos) {
     aviso.setAttribute("role", "alert");
     document.querySelector(".filtros").prepend(aviso);
   }
+  document.querySelector(".resto").hidden = false;
   aviso.textContent = `Te falta marcar: ${grupos.map((g) => g.querySelector("legend").firstChild.textContent.trim()).join(", ")}.`;
   grupos[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+// Marca «Me da igual» en lo que falta y busca.
+function darIgual() {
+  for (const grupo of sinMarcar()) {
+    const casilla = grupo.querySelector('input[value="any"]');
+    casilla.checked = true;
+    casilla.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  document.querySelector(".libro").requestSubmit();
+}
+
+// Cuántas opciones hay marcadas en cada filtro plegado.
+function contar() {
+  for (const filtro of document.querySelectorAll(".filtros details")) {
+    const total = filtro.querySelectorAll("input:checked").length;
+    const titulo = filtro.querySelector("summary");
+    let cuenta = titulo.querySelector(".marcadas");
+    if (!cuenta) {
+      cuenta = Object.assign(document.createElement("span"), { className: "marcadas" });
+      titulo.append(cuenta);
+    }
+    cuenta.hidden = !total;
+    cuenta.textContent = total;
+    cuenta.setAttribute("aria-label", `${total} marcadas`);
+  }
 }
 
 // Buscar: los colores se juntan mientras llegan las cartas.
@@ -207,6 +255,9 @@ async function buscar(evento) {
     history.pushState(null, "", url);
     window.scrollTo(0, 0);
     preparar();
+    const titulo = vista.querySelector("h2");
+    titulo.tabIndex = -1;
+    titulo.focus({ preventScroll: true }); // el lector de pantalla sigue por aquí
   } catch {
     location.assign(url); // que el navegador muestre lo que haya pasado
   } finally {
@@ -218,14 +269,21 @@ function preparar() {
   const formulario = document.querySelector(".libro");
   document.body.classList.toggle("fija", Boolean(formulario));
   if (!formulario) return;
+  const resto = formulario.querySelector(".resto");
+  resto.hidden = !formulario.querySelector(".falta");
+  resto.addEventListener("click", darIgual);
   formulario.addEventListener("change", (e) => {
     excluir(e.target);
     pintarColores();
+    contar();
+    if (e.target.name === "colores" && e.isTrusted) invocar(e.target);
     const grupo = e.target.closest("[data-obligatorio]");
     if (grupo && marcadas(grupo.dataset.obligatorio).length) grupo.classList.remove("falta");
+    if (!sinMarcar().length) resto.hidden = true;
   });
   formulario.addEventListener("submit", buscar);
   pintarColores();
+  contar();
   carruseles();
   laminas();
 }

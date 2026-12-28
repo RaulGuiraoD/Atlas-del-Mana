@@ -1,5 +1,6 @@
 """Páginas web. Reutilizan la validación y la búsqueda de la API."""
 
+from math import ceil
 from urllib.parse import urlencode
 
 from django.http import HttpResponse
@@ -141,6 +142,11 @@ def _resultados(request, datos, contexto):
     consulta["editar"] = "1"
     contexto["editar"] = consulta.urlencode()
     del consulta["editar"]
+    if not total and datos["colores"] is not None and datos["exacto"] == "1":
+        consulta["exacto"] = "0"
+        contexto["ampliar"] = consulta.urlencode()
+    if not contexto["sorpresa"]:
+        contexto["pagina"], contexto["paginas"] = datos["pagina"], ceil(total / POR_PAGINA)
     for nombre, pagina, hay in (
         ("anterior", datos["pagina"] - 1, datos["pagina"] > 1),
         ("siguiente", datos["pagina"] + 1, datos["pagina"] * POR_PAGINA < total),

@@ -27,7 +27,6 @@
         </p>
         <a class="boton suave" href="/cuestionario">¿No sabes por dónde empezar? Ayúdame a elegir</a>
       </div>
-      <p class="leyenda">* obligatorio</p>
       {% if error %}<p class="{% if faltan %}solo-lector{% else %}aviso{% endif %}" role="alert">{{ error }}</p>{% endif %}
       {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
       <fieldset data-obligatorio="{{ filtro.clave }}"{% if filtro.clave in faltan %} class="falta"{% endif %}>
@@ -36,7 +35,10 @@
       </fieldset>
       {% endif %}{% endfor %}
 
-      <h2>Si quieres afinar</h2>
+      <header class="afinar">
+        <h2>Si quieres afinar</h2>
+        <p>Opcional: abre solo lo que te interese</p>
+      </header>
       {% for filtro in opcionales %}
       <details{% if filtro.marcados %} open{% endif %}>
         <summary>{{ filtro.nombre }}</summary>
@@ -53,6 +55,7 @@
       </div>
     </div>
     <div class="acciones">
+      <button type="button" class="boton otro resto" hidden>El resto me da igual</button>
       <button type="submit" class="boton">Buscar comandante</button>
       <button type="submit" class="boton otro" name="sorpresa" value="1">Sorpréndeme</button>
       <a class="boton suave" href="/">Empezar de cero</a>

@@ -7,10 +7,12 @@
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/glosario.css' %}">
   <script src="{% static 'comandantes/glosario.js' %}" defer></script>
 </head>
 <body class="suelta">
+{% include "comandantes/fondo.html" %}
 <header class="cabecera">
   <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
   <div class="marca-atlas">

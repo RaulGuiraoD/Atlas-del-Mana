@@ -5,7 +5,7 @@ import json
 from urllib.request import Request, urlopen
 
 INDICE = "https://api.scryfall.com/bulk-data"
-CABECERAS = {"User-Agent": "buscador-comandantes/0.1", "Accept": "application/json"}
+CABECERAS = {"User-Agent": "el-atlas-del-mana/0.1", "Accept": "application/json"}
 
 
 def _abrir(url):
