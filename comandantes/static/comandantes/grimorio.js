@@ -27,10 +27,12 @@
   addEventListener("pageshow", (e) => e.persisted && poner(guardado()));
   addEventListener("storage", (e) => (e.key === CLAVE || e.key === null) && poner(guardado()));
 
-  // La página se pasa y debajo está la misma con el otro estilo (animación en grimorios.css).
+  // Cada grimorio llega a su manera (pase.js). Sin WebGL, la página se pasa como una hoja (grimorios.css).
   function cambiar(libro) {
     try { localStorage.setItem(CLAVE, libro); } catch { /* sin permiso, dura lo que la página */ }
-    if (quieto.matches || !document.startViewTransition) return poner(libro);
+    if (quieto.matches) return poner(libro);
+    if (window.Pase?.pasar(libro, () => poner(libro))) return;
+    if (!document.startViewTransition) return poner(libro);
     document.startViewTransition(() => poner(libro));
   }
 
@@ -51,8 +53,9 @@
       elegido().focus();
     });
     for (const lomo of lomos) {
-      lomo.addEventListener("pointerenter", () => contar(lomo));
-      lomo.addEventListener("focus", () => contar(lomo));
+      const mirar = () => { contar(lomo); window.Pase?.preparar(lomo.dataset.libro); };
+      lomo.addEventListener("pointerenter", mirar);
+      lomo.addEventListener("focus", mirar);
       lomo.addEventListener("click", () => {
         estanteria.close();
         if (lomo.dataset.libro !== actual()) cambiar(lomo.dataset.libro);

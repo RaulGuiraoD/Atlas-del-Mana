@@ -60,6 +60,13 @@ class Grimorios(TestCase):
             self.assertRegex(codigo, rf"\n    {nombre}: \{{ escala")
         self.assertIn("comandantes/fondo.js", self.client.get("/").content.decode())
 
+    def test_cada_grimorio_llega_a_su_manera(self):
+        codigo = (ESTATICOS / "pase.js").read_text(encoding="utf-8")
+        for nombre in ["atlas", *NUEVOS]:
+            self.assertRegex(codigo, rf"\n    {nombre}: `")
+        for ruta in PAGINAS:
+            self.assertRegex(self.client.get(ruta).content.decode(), r"(?s)fondo\.js.*pase\.js")
+
     def test_el_fondo_se_puede_parar(self):
         self.assertContains(self.client.get("/"), 'class="fondo-vivo"', count=1)
 

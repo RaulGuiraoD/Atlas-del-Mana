@@ -157,43 +157,47 @@ void main() {
     vec2 w = q - ini - dir * u * .55; float detras = -dot(w, dir), fuera = abs(w.x * dir.y - w.y * dir.x);
     luz(c, vec3(.9, .92, 1.), step(0., detras) * exp(-detras * 14.) * smoothstep(1.6 / tam.y, 0., fuera) * sin(u / 1.1 * 3.1416));
   }` },
-    // Piel de dragón en los lados: escamas en relieve que respiran con el fuego por debajo.
-    draconico: { escala: .5, cuadros: 30, codigo: `
-  float orilla = min(q.x, ancho - q.x) / corto;
-  float limite = .13 + .07 * nube(vec3(p.y * 3., step(.5, p.x) * 9., 2.)) + .1 * pow(abs(p.y - .5) * 2., 3.);
-  float piel = .5 * pow(1. - smoothstep(0., limite * 1.15, orilla), 1.3);
-  echar(c, vec3(.05, .025, .012), .5 * (1. - smoothstep(0., limite * 1.9, orilla)));
-  if (piel > 0.) {
-    float n = 17. / corto, dir = p.x < .5 ? 1. : -1., aliento = .5 + .5 * sin(t * .45 - p.y * 2.);
-    vec2 z = vec2((p.x < .5 ? q.x : ancho - q.x) * n, q.y * n); z += (nube(vec3(q * 2., 6.)) - .5) * 1.1;
-    float paso = .62, fila = ceil(z.y / paso) + 2., sombra = 1.;
-    for (int i = 0; i < 4; i++, fila -= 1.) {
-      float col = floor(z.x + .5 * mod(fila, 2.)), x = z.x + .5 * mod(fila, 2.) - col - .5, y = z.y - fila * paso;
-      float hondo = 1.36 - 1.15 * pow(abs(x) * 2., 2.3) * .55 - .12 * abs(x);
-      float dentro = y + hondo;
-      if (y > 0.) continue;
-      if (dentro < 0.) { sombra = min(sombra, smoothstep(0., .22, -dentro)); continue; }
-      float s = azar(vec2(col, fila)), quilla = exp(-abs(x) * 22.) * smoothstep(0., .5, dentro);
-      vec3 nor = normalize(vec3(x * 1.7 + sign(x) * .12 * exp(-abs(x) * 9.), -(.55 - dentro) * .6, .8));
-      float da = max(0., dot(nor, normalize(vec3(-.45 * dir, .7, .6)))), br = pow(max(0., dot(reflect(vec3(0, 0, -1), nor), normalize(vec3(-.35 * dir, .75, .55)))), 14.);
-      vec3 cobre = mix(vec3(.2, .085, .035), vec3(.36, .18, .07), s) * (.25 + 1.05 * da);
-      cobre += vec3(.95, .6, .28) * br * .1 + vec3(.5, .28, .12) * quilla * .22;
-      cobre *= .82 + .36 * ruido(vec3(z * vec2(16., 5.), s * 9.));
-      cobre *= mix(.25, 1., smoothstep(0., .1, dentro)) * mix(.3, 1., sombra);
-      cobre += vec3(1., .36, .06) * (1. - sombra) * (.06 + .3 * aliento) * smoothstep(.35, .75, nube(vec3(q * 3., t * .06)));
-      echar(c, cobre * .82, piel);
-      break;
-    }
+    // Alas de dragón plegadas en los márgenes, a contraluz de un fuego que respira.
+    draconico: { escala: .6, cuadros: 30, codigo: `
+  float aliento = .5 + .5 * sin(t * .42), der = step(.5, p.x);
+  float humo = nube(vec3(q * 2. + vec2(nube(vec3(q * 2., t * .04)), -t * .04), t * .03));
+  luz(c, vec3(.75, .27, .06), (.12 + .1 * aliento) * exp(-p.y * 3.2) * mix(.3, 1., lado) * (.5 + humo));
+  // La muñeca del ala queda arriba, fuera de la hoja; de ella salen los dedos.
+  vec2 w = vec2(min(q.x, ancho - q.x), p.y - 1.) / vec2(corto, mix(1., corto, .35)) - vec2(-.05, .06);
+  w += (nube(vec3(q * 1.6, 3. + der * 5.)) - .5) * .05;
+  float r = length(w), abre = 1. + .07 * sin(t * .3 + der * .8);
+  float a = atan(w.x, -w.y) / abre + .16 * r * r;
+  vec4 dedo = vec4(.06, .27, .5, .78), largo = vec4(1.02, .9, .68, .46);
+  float hueso = 9., membrana = 0., centro = 0.;
+  for (int i = 0; i < 4; i++) {
+    float grueso = .013 * (1. - .75 * r / largo[i]);
+    hueso = min(hueso, max(abs(a - dedo[i]) * r - grueso, r - largo[i]));
+    float antes = i == 0 ? -.2 : dedo[i - 1], tope = i == 0 ? 1.1 : largo[i - 1], x = (a - antes) / (dedo[i] - antes);
+    if (x < 0. || x > 1.) continue;
+    // Entre dedo y dedo la piel cuelga en arco.
+    float filo = mix(tope, largo[i], x) - .17 * largo[i] * pow(sin(3.1416 * x), .8);
+    membrana = 1. - smoothstep(-.012, .012, r - filo);
+    centro = sin(3.1416 * x) * smoothstep(0., .35, r);
   }
-  luz(c, vec3(.8, .3, .07), .07 * exp(-abs(orilla - limite) * 12.) * (.5 + .5 * sin(t * .45 - p.y * 2.)));
-  for (int i = 0; i < 7; i++) {
+  float vena = pow(1. - abs(nube(vec3(a * 9., r * 5. - a * 3., 2. + der)) * 2. - 1.), 9.);
+  vec3 piel = mix(vec3(.05, .016, .01), vec3(.36, .115, .035), centro * (.45 + .4 * aliento) * smoothstep(.1, .9, r));
+  piel *= .8 + .4 * nube(vec3(w * 14., 4.)); piel *= 1. - .5 * vena;
+  float tenue = mix(.35, .85, lado);
+  echar(c, piel, membrana * .72 * tenue);
+  echar(c, vec3(.028, .012, .009), (1. - smoothstep(-.004, .005, hueso)) * .8 * tenue);
+  luz(c, vec3(.8, .34, .1), .16 * exp(-abs(hueso - .003) * 240.) * membrana * tenue);
+  echar(c, vec3(.2, .08, .045), .28 * smoothstep(.5, .85, humo) * mix(.3, 1., lado));
+  for (int i = 0; i < 9; i++) {
     float k = float(i), vida = fract(t * (.022 + .012 * azar(vec2(k, 2.))) + azar(vec2(k, 8.)));
     float x = (.05 + .2 * azar(vec2(k, 1.)) + .02 * sin(t * .5 + k * 3.)) * corto;
     float d = length(q - vec2(mod(k, 2.) > .5 ? ancho - x : x, vida * 1.05));
     luz(c, vec3(1., .5, .14), sin(vida * 3.1416) * (.9 * smoothstep(.0026, .0008, d) + .16 * exp(-d * 90.)));
   }` },
   };
+  // pase.js usa el mismo ruido y los mismos vértices.
   const VERTICES = "#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4. - 1., 0, 1); }";
+
+  Object.assign(window, { SOMBRAS: COMUN, VERTICES });
 
   const magia = document.querySelector(".magia");
   if (!magia) return;
