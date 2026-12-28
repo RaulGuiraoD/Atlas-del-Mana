@@ -8,6 +8,7 @@ from rest_framework.throttling import AnonRateThrottle
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
 from .filtros import Filtros
+from .glosario import secciones
 from .serializers import CartaSerializer
 
 
@@ -53,6 +54,15 @@ def inicio(request):
         else:
             _resultados(request, formulario.validated_data, contexto)
     return render(request, "comandantes/inicio.html", contexto)
+
+
+@require_GET
+def glosario(request):
+    if not AnonRateThrottle().allow_request(request, None):
+        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+    buscado = request.GET.get("q", "")[:50]
+    contexto = {"buscado": buscado, "secciones": secciones(buscado, request.GET.get("tipo", ""))}
+    return render(request, "comandantes/glosario.html", contexto)
 
 
 def _resultados(request, datos, contexto):

@@ -1,0 +1,34 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glosario · Buscador de comandantes</title>
+  <link rel="stylesheet" href="{% static 'comandantes/estilo.css' %}">
+</head>
+<body>
+<main>
+  <p><a href="/">Volver al buscador</a></p>
+  <h1>Glosario</h1>
+  <form method="get" action="/glosario" role="search" class="acciones">
+    <input type="search" name="q" value="{{ buscado }}" maxlength="50" aria-label="Buscar en el glosario" placeholder="Arrolla, voltron, elfo...">
+    <button type="submit">Buscar</button>
+    {% if buscado %}<a href="/glosario">Ver todo</a>{% endif %}
+  </form>
+
+  {% for seccion in secciones %}
+  <details{% if seccion.abierta %} open{% endif %}>
+    <summary>{{ seccion.titulo }} ({{ seccion.terminos|length }})</summary>
+    {% for termino in seccion.terminos %}
+    <details class="termino"{% if buscado and seccion.terminos|length < 6 %} open{% endif %}>
+      <summary>{{ termino.nombre }}{% if termino.ingles and termino.ingles != termino.nombre %} <span>({{ termino.ingles }})</span>{% endif %}</summary>
+      <p>{{ termino.descripcion }}</p>
+    </details>
+    {% endfor %}
+  </details>
+  {% empty %}
+  <p class="aviso">No hay nada que coincida. Prueba con parte del nombre, en español o en inglés.</p>
+  {% endfor %}
+</main>
+</body>
+</html>

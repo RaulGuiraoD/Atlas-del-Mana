@@ -38,6 +38,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/busqueda.py`: consultas.
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
 - `comandantes/paginas.py`, `templates/`, `static/`: la web (provisional, sin el diseño final).
+- `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
 
 ## API
 `GET /api/comandantes?colores=BG&mv=3,4&cantidad=1`
@@ -91,8 +92,8 @@ Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDC
   Ojo: hoy la API es de solo lectura; esto añade escritura.
 
 ## Estado
-Hecho: importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros` y web sencilla.
-Falta: revisar estilos de los comandantes más jugados (Combo está vacío: solo se rellena a mano), glosario, diseño final y despliegue.
+Hecho: importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, web sencilla y glosario (textos pendientes de revisión de Raúl).
+Falta: revisar estilos de los comandantes más jugados (Combo está vacío: solo se rellena a mano), diseño final y despliegue.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
