@@ -20,15 +20,15 @@ details[open] { padding-bottom: .75rem; }
 /* Pentágono sobre su astrolabio */
 .pentagono { position: relative; width: min(100%, 23rem, 52dvh); min-width: 16rem; aspect-ratio: 1; margin: .5rem auto 2.75rem; }
 .astrolabio, .lazos { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; overflow: visible; }
-.astrolabio { stroke: var(--sepia); stroke-width: .25; opacity: .65; }
+.astrolabio { stroke: var(--cuero); stroke-width: .28; opacity: .75; }
 .astrolabio .grados { stroke-width: 1.6; stroke-dasharray: .25 2.29; }
 .astrolabio .punteado { stroke-dasharray: .6 1.4; }
-.lazos path { stroke: #98764f88; stroke-width: .3; }
+.lazos path { stroke: #62442fb3; stroke-width: .45; }
 .lazos path.activa { stroke: var(--granate); stroke-width: .8; stroke-dasharray: 100; animation: trazo .7s ease-out; }
 @keyframes trazo { from { stroke-dashoffset: 100; } }
 .gema { position: absolute; transform: translate(-50%, -50%); cursor: pointer; }
 .gema input, .opciones input { position: absolute; opacity: 0; pointer-events: none; }
-.gema span { position: relative; display: grid; place-items: center; width: 3.9rem; height: 3.9rem; border-radius: 50%; background: var(--fondo); border: 2px solid var(--color); color: #111; transition: box-shadow .25s, transform .18s; }
+.gema span { position: relative; display: grid; place-items: center; width: 3.9rem; height: 3.9rem; border-radius: 50%; background: var(--fondo); border: 2px solid var(--borde, var(--color)); color: #111; transition: box-shadow .25s, transform .18s; }
 .mana { display: block; width: 2rem; height: 2rem; background: currentColor; mask: var(--icono) center / contain no-repeat; }
 .mana-W { --icono: url(../mana/w.svg); } .mana-U { --icono: url(../mana/u.svg); } .mana-B { --icono: url(../mana/b.svg); }
 .mana-R { --icono: url(../mana/r.svg); } .mana-G { --icono: url(../mana/g.svg); } .mana-C { --icono: url(../mana/c.svg); }
@@ -40,8 +40,9 @@ details[open] { padding-bottom: .75rem; }
 .G { --color: var(--G); left: 12.9%; top: 37.9%; } .C { --color: var(--C); left: 50%; top: 50%; }
 .gema.C span { width: 3.2rem; height: 3.2rem; }
 /* La «C» de incoloro y la clase del color van en la misma etiqueta. */
-.gema.W { --fondo: #f8f6d8; } .gema.U { --fondo: #c1d7e9; } .gema.B { --fondo: #bab1ab; }
-.gema.R { --fondo: #e49977; } .gema.G { --fondo: #a3c095; } .gema.C { --fondo: #cac5c0; }
+/* Aros oscuros: el claro del blanco se perdía en el pergamino. */
+.gema.W { --fondo: #f8f6d8; --borde: #9a7a24; } .gema.U { --fondo: #c1d7e9; --borde: #1f5c8c; } .gema.B { --fondo: #bab1ab; --borde: #3d3046; }
+.gema.R { --fondo: #e49977; --borde: #963720; } .gema.G { --fondo: #a3c095; --borde: #23663e; } .gema.C { --fondo: #cac5c0; --borde: #66666f; }
 .gema.any { --color: transparent; left: 50%; top: 108%; }
 .gema.any span { background: var(--papel); border: 1px solid var(--sepia); width: auto; height: auto; border-radius: 3px; padding: .2rem .9rem; }
 .gema.any b { position: static; text-shadow: none; }
@@ -185,7 +186,11 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .atajos { display: grid; gap: .35rem; justify-items: center; margin-bottom: .75rem; }
 .por-nombre { display: flex; gap: .5rem; width: min(28rem, 100%); margin: 0; }
 .por-nombre input { font: inherit; flex: 1; min-width: 0; padding: .4rem .7rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--tinta); }
-.atajos a { color: var(--granate); font-size: .95rem; }
+.atajos .boton { font-size: .82rem; padding: .35rem .8rem; }
+.leyenda { margin: 0 0 .5rem; font-size: .85rem; color: var(--granate); }
+.obligatorio { color: var(--granate); }
+fieldset.falta { outline: 2px solid #a81f1f; outline-offset: 4px; border-radius: 4px; background: #a81f1f14; }
+fieldset.falta legend { color: #a81f1f; }
 
 /* Compatibilidad: un rombo por cada cosa marcada, lleno si la cumple. */
 .afinidad { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin: .75rem 0 0; font-weight: 700; font-size: .95rem; }
@@ -193,3 +198,25 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .afinidad i { width: .6rem; height: .6rem; transform: rotate(45deg); border: 1px solid var(--granate); }
 .afinidad i.si { background: var(--granate); }
 .pareja .afinidad { grid-column: 1 / -1; }
+
+/* Búsqueda por nombre: la carta y, al lado, su ficha. */
+.cartas.fichas-carta { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; max-width: 56rem; margin-inline: auto; }
+.fichas-carta article { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: .75rem 1.5rem; align-content: start; }
+.fichas-carta .carta { grid-row: span 2; }
+.fichas-carta .carta strong, .fichas-carta .carta small { display: none; }
+.fichas-carta .edhrec { grid-column: 2; align-self: start; margin-top: 0; }
+.ficha { padding: 1rem 1.25rem; border: 1px solid var(--linea); border-radius: 6px; background: #f3e6c9b3; overflow-wrap: anywhere; }
+.ficha h3 { margin: 0; font: 700 1.3rem Cinzel, Georgia, serif; }
+.linea-tipo { margin: .2rem 0 .75rem; font-style: italic; color: var(--cuero); }
+.texto-carta { margin: 0 0 1rem; }
+.ficha dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0; border-top: 1px solid var(--linea); padding-top: .75rem; }
+.ficha dt { font-weight: 700; }
+.ficha dd { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+.ficha .mana { width: 1.1rem; height: 1.1rem; }
+@media (max-width: 599px) {
+  .fichas-carta article { grid-template-columns: minmax(0, 1fr); }
+  .fichas-carta .carta { grid-row: auto; width: min(17rem, 100%); margin-inline: auto; }
+  .fichas-carta .edhrec { grid-column: 1; }
+}
+.texto-carta .mana { display: inline-block; width: .95em; height: .95em; vertical-align: -.1em; }
+.simbolo { display: inline-block; min-width: 1.15em; padding: 0 .15em; border: 1px solid currentColor; border-radius: 1em; font-size: .85em; line-height: 1.15; text-align: center; }

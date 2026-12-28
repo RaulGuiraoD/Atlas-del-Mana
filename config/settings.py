@@ -85,7 +85,7 @@ USE_TZ = True
 # Solo recursos propios y las imágenes de las cartas.
 SECURE_CSP = {
     "default-src": [CSP.SELF],
-    "img-src": [CSP.SELF, "https://cards.scryfall.io"],
+    "img-src": [CSP.SELF, "https://cards.scryfall.io", "https://backs.scryfall.io"],
     "object-src": [CSP.NONE],
     "base-uri": [CSP.NONE],
     "form-action": [CSP.SELF],

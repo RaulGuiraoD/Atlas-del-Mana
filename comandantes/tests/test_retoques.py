@@ -1,0 +1,71 @@
+from django.core.cache import cache
+from django.test import TestCase
+
+from comandantes import importacion
+
+from .cartas import carta
+
+PAGINAS = ("/", "/partida", "/glosario", "/cuestionario")
+
+
+class Base(TestCase):
+    def setUp(self):
+        cache.clear()
+        importacion.importar_cartas([carta("Ave Sabia", oracle_text="Vuela.\nRoba una carta.", power="2", toughness="3")])
+        importacion.importar_estilos([], {"Ave Sabia": {"añadir": ["voltron"]}})
+
+    def pagina(self, url, datos=None):
+        return self.client.get(url, datos).content.decode()
+
+
+class Comunes(Base):
+    def test_titulo_y_logo_llevan_al_inicio(self):
+        for url in PAGINAS:
+            pagina = self.pagina(url)
+            self.assertIn('<h1><a href="/">El Atlas del Maná</a></h1>', pagina, url)
+            self.assertIn('class="logo-enlace" href="/"', pagina, url)
+
+    def test_pie_legal_en_todas(self):
+        for url in PAGINAS:
+            pagina = self.pagina(url)
+            self.assertIn('class="pie"', pagina, url)
+            self.assertIn("Sin relación con Scryfall ni EDHREC", pagina, url)
+
+    def test_se_permite_el_dorso_de_las_cartas(self):
+        politica = self.client.get("/partida").headers["Content-Security-Policy"]
+        self.assertIn("https://backs.scryfall.io", politica)
+
+
+class Portada(Base):
+    def test_los_obligatorios_llevan_asterisco(self):
+        pagina = self.pagina("/")
+        self.assertEqual(pagina.count('class="obligatorio"'), 4)
+        self.assertNotIn("falta", pagina.split('<main id="vista">')[1].split("</main>")[0].lower())
+
+    def test_se_marca_lo_que_falta(self):
+        pagina = self.pagina("/", {"colores": "G", "mv": "any"})
+        self.assertEqual(pagina.count('data-obligatorio="cantidad" class="falta"'), 1)
+        self.assertEqual(pagina.count('data-obligatorio="estilo" class="falta"'), 1)
+        self.assertNotIn('data-obligatorio="mv" class="falta"', pagina)
+
+    def test_los_botones_explican_adonde_llevan(self):
+        self.assertEqual(self.pagina("/").count('role="tooltip"'), 2)
+
+    def test_el_cuestionario_es_un_boton(self):
+        self.assertIn('class="boton suave" href="/cuestionario"', self.pagina("/"))
+
+
+class FichaPorNombre(Base):
+    def test_muestra_texto_y_caracteristicas(self):
+        pagina = self.pagina("/", {"nombre": "sabia"})
+        for trozo in ("Vuela.<br>Roba una carta.", "Legendary Creature", "Valor de maná", "2/3", "Rara", "Voltron"):
+            self.assertIn(trozo, pagina)
+
+
+class Simbolos(TestCase):
+    def test_los_simbolos_se_ven_y_el_texto_va_escapado(self):
+        from comandantes.ficha import con_simbolos
+
+        html = con_simbolos("{T}: Añade {G} o {2}. <b>\nFin")
+        for trozo in ('class="mana mana-G"', "⟳", '<b class="simbolo">2</b>', "&lt;b&gt;<br>Fin"):
+            self.assertIn(trozo, html)

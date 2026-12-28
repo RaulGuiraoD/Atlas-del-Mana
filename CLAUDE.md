@@ -24,7 +24,7 @@ export DEBUG=1
 .venv/bin/python manage.py runserver
 ```
 
-En Windows: `iniciar.bat` lo hace todo (`iniciar.bat actualizar` trae cartas nuevas).
+En Windows (PowerShell): `.venv\Scripts\python` en lugar de `.venv/bin/python` y `$env:DEBUG="1"`.
 Despliegue: `vercel.json` (región fra1) y `.python-version`; las migraciones y cartas las pone GitHub Actions.
 
 Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local).
@@ -42,6 +42,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
 - `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
 - `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
+- `comandantes/ficha.py`: características que acompañan a la búsqueda por nombre.
 - `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`).
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).

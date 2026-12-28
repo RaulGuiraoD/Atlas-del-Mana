@@ -13,6 +13,7 @@ from .catalogo import filtros as catalogo
 from .colores import tabla
 from .cuestionario import PREGUNTAS, elegidas, proponer
 from .enlaces import edhrec
+from .ficha import con_simbolos, ficha
 from .filtros import Filtros
 from .glosario import secciones
 from .marcados import marcados
@@ -71,7 +72,9 @@ def inicio(request):
         for filtro in contexto["obligatorios"]:
             datos.setdefault(filtro["clave"], "any")
     if not editando and set(datos) - {"lang", "exacto"}:
-        faltan = [f["nombre"] for f in contexto["obligatorios"] if f["clave"] not in datos]
+        sin_marcar = [f for f in contexto["obligatorios"] if f["clave"] not in datos]
+        faltan = [f["nombre"] for f in sin_marcar]
+        contexto["faltan"] = [f["clave"] for f in sin_marcar]
         formulario = Filtros(data=datos)
         if faltan:
             contexto["error"] = f"Te falta marcar: {', '.join(faltan)}."
@@ -89,7 +92,7 @@ def _por_nombre(texto, contexto):
     datos = CartaSerializer(cartas, many=True, context={"lang": contexto["lang"]}).data
     contexto.update(
         nombre=texto, total=len(cartas), sorpresa=False, compartir=urlencode({"nombre": texto}),
-        resultados=[{"cartas": [d], "edhrec": edhrec([c])} for c, d in zip(cartas, datos)],
+        resultados=[{"cartas": [d], "edhrec": edhrec([c]), "ficha": ficha(c), "texto": con_simbolos(d["texto"])} for c, d in zip(cartas, datos)],
     )
 
 
