@@ -84,6 +84,11 @@ aspecto de «Grimorio» (libro, pergamino, granate). Al elegir colores, brillan 
 el nombre (Izzet, Jeskai...). Al terminar, animación mientras cargan las cartas. Glosario accesible.
 Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDCUN
 
+## Ideas para más adelante
+- Caja de sugerencias: cualquiera puede proponer un comandante y su estilo, u otra mejora. Con máximo de
+  caracteres, comprobación de que trata de Magic y protección contra inyección de datos y scripts.
+  Ojo: hoy la API es de solo lectura; esto añade escritura.
+
 ## Estado
 Hecho: importación, español, parejas, API con todos los filtros (incluido estilo) y `/api/filtros`.
 Falta: revisar estilos de los comandantes más jugados (Combo está vacío: solo se rellena a mano), web, glosario y despliegue.
