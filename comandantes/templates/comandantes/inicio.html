@@ -8,10 +8,14 @@
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
 </head>
 <body>
+<div class="fondo" aria-hidden="true"><i class="marcas"></i><i class="bordes"></i></div>
 <div class="esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="cabecera">
   <h1><a href="/">Buscador de comandantes</a></h1>
-  <a href="/glosario" target="_blank" rel="noopener">Glosario</a>
+  <a class="boton-glosario" href="/glosario" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.2 6 4 3 5v14c3-1 6.500-.8 9 1 2.500-1.800 6-2 9-1V5c-3-1-6.500-.8-9 1zm0 0v14"/></svg>
+    Glosario
+  </a>
 </header>
 <main id="vista">
   {% if resultados is None %}

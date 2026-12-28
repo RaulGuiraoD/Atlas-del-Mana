@@ -1,7 +1,7 @@
 <form class="libro" method="get" action="/">
   <section class="pagina-izquierda">
     {% for filtro in obligatorios %}{% if filtro.clave == "colores" %}
-    <fieldset class="colores">
+    <fieldset class="colores centro">
       <legend>{{ filtro.nombre }}</legend>
       {% include "comandantes/pentagono.html" %}
       <p class="nombre-colores" aria-live="polite">Elige tus colores</p>
@@ -18,6 +18,7 @@
 
   <section class="pagina-derecha">
     <div class="filtros">
+      <div class="centro">
       {% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}
       {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
       <fieldset>
@@ -40,11 +41,12 @@
           <option value="en"{% if lang == "en" %} selected{% endif %}>English</option>
         </select>
       </label>
+      </div>
     </div>
     <div class="acciones">
       <button type="submit" class="boton">Buscar comandante</button>
       <button type="submit" class="boton otro" name="sorpresa" value="1">Sorpréndeme</button>
-      <a href="/">Empezar de cero</a>
+      <a class="boton suave" href="/">Empezar de cero</a>
     </div>
   </section>
 </form>
