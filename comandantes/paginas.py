@@ -7,9 +7,15 @@ from rest_framework.throttling import AnonRateThrottle
 
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
+from .colores import tabla
 from .filtros import Filtros
 from .glosario import secciones
+from .motivos import motivos
 from .serializers import CartaSerializer
+
+
+# Listas largas que se muestran en carrusel.
+CARRUSELES = ("estilo", "raza", "habilidad", "mecanica", "coleccion", "anio")
 
 
 def _parametros(consulta):
@@ -41,10 +47,13 @@ def inicio(request):
         "obligatorios": [f for f in filtros if f["obligatorio"]],
         "opcionales": [f for f in filtros if not f["obligatorio"]],
         "resultados": None,
+        "carruseles": CARRUSELES,
+        "nombres_colores": tabla(),
     }
 
     datos = _parametros(request.GET)
-    if set(datos) - {"lang", "exacto"}:
+    editando = datos.pop("editar", None)
+    if not editando and set(datos) - {"lang", "exacto"}:
         faltan = [f["nombre"] for f in contexto["obligatorios"] if f["clave"] not in datos]
         formulario = Filtros(data=datos)
         if faltan:
@@ -69,8 +78,15 @@ def _resultados(request, datos, contexto):
     total, grupos = buscar(datos)
     idioma = {"lang": datos["lang"]}
     contexto["total"] = total
-    contexto["resultados"] = [CartaSerializer(g, many=True, context=idioma).data for g in grupos]
+    contexto["resultados"] = [
+        {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones}
+        for g, razones in zip(grupos, motivos(datos, grupos))
+    ]
     consulta = request.GET.copy()
+    consulta.pop("pagina", None)
+    consulta["editar"] = "1"
+    contexto["editar"] = consulta.urlencode()
+    del consulta["editar"]
     for nombre, pagina, hay in (
         ("anterior", datos["pagina"] - 1, datos["pagina"] > 1),
         ("siguiente", datos["pagina"] + 1, datos["pagina"] * POR_PAGINA < total),

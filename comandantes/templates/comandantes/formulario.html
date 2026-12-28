@@ -1,0 +1,49 @@
+<form class="libro" method="get" action="/">
+  <section class="pagina-izquierda">
+    {% for filtro in obligatorios %}{% if filtro.clave == "colores" %}
+    <fieldset class="colores">
+      <legend>{{ filtro.nombre }}</legend>
+      {% include "comandantes/pentagono.html" %}
+      <p class="nombre-colores" aria-live="polite">Elige tus colores</p>
+      <label class="exacto">Buscar
+        <select name="exacto">
+          <option value="1">exactamente esos</option>
+          <option value="0"{% if exacto == "0" %} selected{% endif %}>como mucho esos</option>
+        </select>
+      </label>
+    </fieldset>
+    {% endif %}{% endfor %}
+    {{ nombres_colores|json_script:"nombres-colores" }}
+  </section>
+
+  <section class="pagina-derecha">
+    <div class="filtros">
+      {% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}
+      {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
+      <fieldset>
+        <legend>{{ filtro.nombre }}</legend>
+        {% include "comandantes/filtro.html" %}
+      </fieldset>
+      {% endif %}{% endfor %}
+
+      <h2>Si quieres afinar</h2>
+      {% for filtro in opcionales %}
+      <details{% if filtro.marcados %} open{% endif %}>
+        <summary>{{ filtro.nombre }}</summary>
+        {% include "comandantes/filtro.html" %}
+      </details>
+      {% endfor %}
+
+      <label class="idioma">Idioma de las cartas
+        <select name="lang">
+          <option value="es">Español</option>
+          <option value="en"{% if lang == "en" %} selected{% endif %}>English</option>
+        </select>
+      </label>
+    </div>
+    <div class="acciones">
+      <button type="submit" class="boton">Buscar comandante</button>
+      <a href="/">Empezar de cero</a>
+    </div>
+  </section>
+</form>

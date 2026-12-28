@@ -40,7 +40,8 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/catalogo.py`: lista de filtros y opciones para `/api/filtros`.
 - `comandantes/busqueda.py`: consultas.
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
-- `comandantes/paginas.py`, `templates/`, `static/`: la web (provisional, sin el diseño final).
+- `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
+- `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
 
 ## API

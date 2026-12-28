@@ -3,6 +3,7 @@ from django.db.models import Q
 from .filtros import GRUPOS, TRAMOS_MANA, subconjuntos
 from .rasgos import CUALQUIERA
 from .models import Carta, Pareja
+from .orden import ordenar
 
 POR_PAGINA = 24
 
@@ -54,16 +55,11 @@ def buscar(filtros):
     if filtros["cantidad"] in ("2", "any"):
         # Basta con que una de las dos cumpla el valor de maná.
         mana = _mana(filtros["mv"], "primera__") | _mana(filtros["mv"], "segunda__")
-        parejas = Pareja.objects.filter(_colores(filtros), mana).select_related("primera", "segunda")
+        parejas = Pareja.objects.filter(_colores(filtros), mana)
 
     sueltas, parejas = _opcionales(filtros, sueltas, parejas)
-    total_sueltas = sueltas.count()
-    total = total_sueltas + parejas.count()
+    claves = ordenar(filtros, sueltas, parejas)
     inicio = (filtros["pagina"] - 1) * POR_PAGINA
-    fin = inicio + POR_PAGINA
-    grupos = [[c] for c in sueltas[inicio:fin]]
-    grupos += [
-        [p.primera, p.segunda]
-        for p in parejas[max(inicio - total_sueltas, 0) : max(fin - total_sueltas, 0)]
-    ]
-    return total, grupos
+    pagina = claves[inicio : inicio + POR_PAGINA]
+    cartas = Carta.objects.in_bulk({pk for ids in pagina for pk in ids})
+    return len(claves), [[cartas[pk] for pk in ids] for ids in pagina]
