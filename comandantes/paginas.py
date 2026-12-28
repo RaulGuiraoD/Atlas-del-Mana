@@ -16,7 +16,8 @@ from .enlaces import edhrec
 from .filtros import Filtros
 from .glosario import secciones
 from .marcados import marcados
-from .motivos import motivos
+from .motivos import afinidad, motivos
+from .nombres import por_nombre
 from .serializers import CartaSerializer
 
 
@@ -58,6 +59,10 @@ def inicio(request):
         "imagen_compartir": request.build_absolute_uri(static("comandantes/logo/compartir.png")),
     }
 
+    if "nombre" in request.GET:
+        _por_nombre(request.GET["nombre"][:60], contexto)
+        return render(request, "comandantes/inicio.html", contexto)
+
     datos = _parametros(request.GET)
     editando = datos.pop("editar", None)
     sorpresa = datos.pop("sorpresa", None) and not editando
@@ -77,6 +82,22 @@ def inicio(request):
             contexto["marcados"] = marcados(request.GET, filtros)
             _resultados(request, formulario.validated_data, contexto)
     return render(request, "comandantes/inicio.html", contexto)
+
+
+def _por_nombre(texto, contexto):
+    cartas = por_nombre(texto, POR_PAGINA)
+    datos = CartaSerializer(cartas, many=True, context={"lang": contexto["lang"]}).data
+    contexto.update(
+        nombre=texto, total=len(cartas), sorpresa=False, compartir=urlencode({"nombre": texto}),
+        resultados=[{"cartas": [d], "edhrec": edhrec([c])} for c, d in zip(cartas, datos)],
+    )
+
+
+@require_GET
+def partida(request):
+    if not AnonRateThrottle().allow_request(request, None):
+        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+    return render(request, "comandantes/partida.html")
 
 
 @require_GET
@@ -105,8 +126,9 @@ def _resultados(request, datos, contexto):
     idioma = {"lang": datos["lang"]}
     contexto["total"] = total
     contexto["resultados"] = [
-        {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones, "edhrec": edhrec(g)}
-        for g, razones in zip(grupos, motivos(datos, grupos))
+        {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones,
+         "afinidad": cuanto, "edhrec": edhrec(g)}
+        for g, razones, cuanto in zip(grupos, motivos(datos, grupos), afinidad(datos, grupos))
     ]
     consulta = request.GET.copy()
     consulta.pop("pagina", None)

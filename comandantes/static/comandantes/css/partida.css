@@ -1,0 +1,20 @@
+.partida { align-content: start; box-sizing: border-box; width: 100%; max-width: 70rem; margin: 0 auto; padding: 1rem 1rem 2.5rem; display: grid; gap: 1.25rem; }
+.partida [hidden] { display: none; }
+.partida p { margin: 0; text-align: center; }
+.partida input { font: inherit; min-width: 0; flex: 1; padding: .5rem .7rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--tinta); }
+.nuevo-jugador, .traer { display: flex; gap: .5rem; }
+.nuevo-jugador { justify-self: center; width: min(28rem, 100%); }
+.jugadores { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 22rem)); justify-content: center; align-items: start; }
+.jugadores.sorteo { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 44%), 17rem)); }
+.jugador { position: relative; display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: #f3e6c9b3; text-align: center; }
+.jugador h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; padding: 0 1.5rem; }
+.jugador img { display: block; width: 100%; height: auto; border-radius: 4.75%; background: #0003; animation: saca .5s ease-out; }
+.jugador .elegido { overflow-wrap: anywhere; }
+.quitar { position: absolute; top: .5rem; right: .5rem; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--granate); cursor: pointer; }
+.traidos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.traidos:empty { display: none; }
+.traidos button { font: inherit; font-size: .9rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--tinta); padding: .2rem .5rem; cursor: pointer; }
+.mandos { align-items: center; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+.aviso { color: var(--granate); font-weight: 700; }
+@keyframes saca { from { opacity: 0; transform: translateY(1rem) scale(.95); } }
+.cabecera > .boton { justify-self: start; }

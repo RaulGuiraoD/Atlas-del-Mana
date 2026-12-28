@@ -42,6 +42,8 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
 - `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
 - `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
+- `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`).
+- `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador, un reroll por jugador.
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
@@ -110,6 +112,8 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 
 - Sección competitiva (cEDH) unida a la popularidad, porque en cEDH se juega lo más popular. Posible fuente: EDHTop16,
   que ofrece API pública; revisar sus condiciones antes de usarla.
+
+- Favoritos y «parecidos a este» / «porque te ha gustado», guardados en el dispositivo; el inicio de sesión, más adelante.
 
 ## Estado
 Hecho: publicado en https://buscador-comandantes.vercel.app, diseño de grimorio, sorpresa, filtros marcados,

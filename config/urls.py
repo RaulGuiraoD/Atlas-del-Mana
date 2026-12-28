@@ -7,6 +7,7 @@ urlpatterns = [
     path("", paginas.inicio),
     path("glosario", paginas.glosario),
     path("cuestionario", paginas.cuestionario),
+    path("partida", paginas.partida),
     path("admin/", admin.site.urls),
     path("api/", include("comandantes.urls")),
 ]

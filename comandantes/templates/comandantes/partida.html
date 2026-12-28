@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partida al azar · El Atlas del Maná</title>
+  <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/partida.css' %}">
+  <script src="{% static 'comandantes/partida.js' %}" defer></script>
+</head>
+<body class="suelta">
+<header class="cabecera">
+  <a class="boton suave" href="/">❮ Volver al buscador</a>
+  <div class="marca-atlas">
+    {% include "comandantes/logo.html" %}
+    <h1>El Atlas del Maná</h1>
+    <p>Partida al azar</p>
+  </div>
+</header>
+<main class="partida">
+  <p class="explica">Apunta quién juega y qué comandantes ha traído. El azar elige el de cada uno, con un reroll por persona.</p>
+  <noscript><p class="aviso">Esta página necesita JavaScript.</p></noscript>
+  <form class="nuevo-jugador">
+    <input name="jugador" required maxlength="30" autocomplete="off" aria-label="Nombre del jugador" placeholder="Nombre del jugador">
+    <button class="boton otro">Añadir jugador</button>
+  </form>
+  <ul class="jugadores"></ul>
+  <p class="aviso" role="alert" hidden></p>
+  <div class="mandos">
+    <button type="button" class="boton sortear">Sortear</button>
+    <button type="button" class="boton suave vaciar">Vaciar la mesa</button>
+  </div>
+  <datalist id="sugerencias"></datalist>
+</main>
+</body>
+</html>
