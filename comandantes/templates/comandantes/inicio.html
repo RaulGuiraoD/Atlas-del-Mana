@@ -12,6 +12,8 @@
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
+  <script src="{% static 'comandantes/grimorio.js' %}"></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/buscador.css' %}">
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/favoritos.css' %}">
@@ -29,6 +31,7 @@
     <a class="boton-glosario boton-ayuda" href="/partida">Partida al azar</a>
     <button type="button" class="que-es" aria-label="Qué es la partida al azar" aria-describedby="pista-partida">?</button>
     <span class="pista-boton" role="tooltip" id="pista-partida">Apuntad los comandantes que habéis traído y el azar decide con cuál juega cada uno.</span>
+    {% include "comandantes/estanteria.html" %}
   </div>
   <div class="con-pista derecha">
     {% include "comandantes/enlace_favoritos.html" %}

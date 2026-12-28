@@ -47,6 +47,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
 - `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».
+- `static/comandantes/grimorio.js`, `css/grimorios.css`, `estanteria.html`, `escenas.html`: los grimorios (Atlas, Maldito, Abisal, Feérico): selector, colores y fondo de cada uno. Se guarda en el navegador (`atlas-grimorio`).
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
@@ -100,13 +101,16 @@ Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y en
 Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
 Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
-Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`. Fondo en `static/comandantes/fondo`.
+Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `grimorios`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
 Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término a la derecha con hasta tres cartas de ejemplo que se pasan con flechas; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
 Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
 El pentágono siempre se mueve: el astrolabio gira y dos luces recorren las diez líneas con el color del maná al que llegan. Al asignar un maná hay onda y chispas, y su zona se tiñe.
 Fondo vivo en todas las páginas (`fondo.html`, `css/fondo.css`): figuras que giran, signos que se escriben solos, motas y luz de vela, siempre detrás del contenido.
+Grimorios: el Atlas es el claro y por defecto; Maldito (ojos que siguen al puntero y sangre), Abisal (tentáculos y medusas) y Feérico (ramas, setas y luciérnagas) son oscuros.
+Los colores van siempre en variables (`base.css`; cada grimorio las cambia): `--granate` es acento y texto, `--sello` y `--sobre` son relleno y texto de botones. Contraste mínimo 4,5, comprobado en `test_grimorios.py`.
+No cambian los colores de maná, las cartas ni el dorso. `grimorio.js` va sin `defer` para que la página no parpadee. Ideas pendientes: Estelar y Dracónico.
 Los buscadores son una línea sobre el pergamino, sin caja.
 Lo obligatorio sin marcar se señala en rojo en el título y en cada opción, nunca en todo el bloque.
 Dorso oficial de Magic en la partida al azar (decisión de Raúl).
