@@ -1,7 +1,7 @@
 .partida { align-content: start; box-sizing: border-box; width: 100%; max-width: 70rem; margin: 0 auto; padding: 1rem 1rem 2.5rem; display: grid; gap: 1.25rem; }
 .partida [hidden] { display: none; }
 .partida p, .partida h2, .partida h3 { margin: 0; text-align: center; }
-.partida input { font: inherit; min-width: 0; flex: 1; padding: .5rem .7rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--tinta); }
+.partida input { min-width: 0; flex: 1; }
 .traer { display: flex; gap: .5rem; }
 .preparar, .turno, .final { display: grid; gap: 1.25rem; }
 .turno { justify-items: center; text-align: center; }
@@ -15,6 +15,7 @@
 .final .jugadores { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 44%), 17rem)); }
 .jugador { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: #f3e6c9b3; text-align: center; min-width: 0; overflow-wrap: anywhere; }
 .partida .jugador .nombre { font-weight: 700; text-align: center; }
+.partida .nombre::placeholder { font-style: normal; }
 .traidos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .traidos:empty { display: none; }
 .traidos li { position: relative; }

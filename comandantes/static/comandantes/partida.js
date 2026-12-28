@@ -60,7 +60,7 @@ function apuntar(jugador, texto, carta) {
 
 // Campo con desplegable propio: cada opción, con su carta en pequeño.
 function traer(jugador, i) {
-  const campo = crear("input", { maxLength: 100, required: true, autocomplete: "off", placeholder: "Comandante que ha traído" });
+  const campo = crear("input", { className: "linea", maxLength: 100, required: true, autocomplete: "off", placeholder: "Comandante que ha traído" });
   const desplegable = crear("ul", { className: "opciones-carta", id: `opciones-${i}`, hidden: true });
   desplegable.setAttribute("role", "listbox");
   campo.setAttribute("role", "combobox");
@@ -145,7 +145,7 @@ function naipe(carta) {
 }
 
 function ficha(jugador, i) {
-  const nombre = crear("input", { className: "nombre", value: jugador.nombre, maxLength: 30, placeholder: `Jugador ${i + 1}` });
+  const nombre = crear("input", { className: "linea nombre", value: jugador.nombre, maxLength: 30, placeholder: `Jugador ${i + 1}` });
   nombre.setAttribute("aria-label", `Nombre del jugador ${i + 1}`);
   nombre.addEventListener("change", () => { jugador.nombre = nombre.value.trim(); guardar(); });
   const suyos = crear("ul", { className: "traidos" }, ...jugador.comandantes.map((c, n) => {

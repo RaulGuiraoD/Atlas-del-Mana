@@ -17,6 +17,12 @@
     {% endfor %}
   </ul>
   {% endif %}
+  {% if not total and nombre is None %}
+  <div class="vacio">
+    <p>Quita algún filtro de los de arriba o cámbialos.</p>
+    {% if ampliar %}<a class="boton" href="?{{ ampliar }}">Buscar también con menos colores</a>{% endif %}
+  </div>
+  {% endif %}
   <div class="cartas{% if sorpresa %} una{% endif %}{% if nombre is not None %} fichas-carta{% endif %}">
     {% for grupo in resultados %}
     <article{% if grupo.cartas|length == 2 %} class="pareja"{% endif %}>
@@ -62,6 +68,7 @@
   </div>
   <nav class="paginas">
     {% if anterior %}<a class="boton" href="?{{ anterior }}">Anteriores</a>{% endif %}
+    {% if paginas > 1 %}<span>Página {{ pagina }} de {{ paginas }}</span>{% endif %}
     {% if siguiente %}<a class="boton" href="?{{ siguiente }}">Siguientes</a>{% endif %}
   </nav>
 </section>

@@ -43,10 +43,22 @@ a { color: inherit; }
 .boton-ayuda { grid-column: 1; justify-self: start; }
 .boton-glosario svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
 
-select, input[type=search] { font: inherit; background: var(--papel); color: var(--tinta); border: 1px solid var(--sepia); border-radius: 3px; padding: .35rem .6rem; transition: border-color .2s, box-shadow .2s; }
+select { font: inherit; background: var(--papel); color: var(--tinta); border: 1px solid var(--sepia); border-radius: 3px; padding: .35rem .6rem; transition: border-color .2s, box-shadow .2s; }
 select { cursor: pointer; }
-select:hover, input[type=search]:hover { border-color: var(--cuero); }
-select:focus, input[type=search]:focus { box-shadow: 0 0 0 2px #792d3555; }
+select:hover { border-color: var(--cuero); }
+select:focus { box-shadow: 0 0 0 2px #792d3555; }
+/* Buscadores: una línea escrita sobre el pergamino; al entrar, la tinta la recorre. */
+input[type=search], .linea {
+  font: inherit; color: var(--tinta); border: 0; border-radius: 0; padding: .35rem .3rem .35rem 1.9rem; appearance: none;
+  background: url(../fondo/lupa.svg) .2rem 50% / 1.15rem no-repeat, linear-gradient(var(--granate), var(--granate)) 50% 100% / 0 2px no-repeat, linear-gradient(var(--sepia), var(--sepia)) 0 100% / 100% 1px no-repeat;
+  transition: background-size .4s ease-out;
+}
+input[type=search]::placeholder, .linea::placeholder { color: var(--cuero); opacity: .85; font-style: italic; }
+input[type=search]:hover, .linea:hover { background-size: 1.15rem, 40% 2px, 100% 1px; }
+input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100% 1px; outline: 2px solid transparent; }
+.linea.nombre { padding-inline: .3rem; background-image: none, linear-gradient(var(--granate), var(--granate)), linear-gradient(var(--sepia), var(--sepia)); }
+.por-nombre .boton, .buscador .boton, .traer .boton { background: none; border-color: transparent; color: var(--granate); padding-inline: .6rem; }
+.por-nombre .boton:hover, .buscador .boton:hover, .traer .boton:hover { background: none; text-decoration: underline; text-underline-offset: .3em; }
 .aviso { border-left: 3px solid var(--granate); background: var(--papel); padding: .5rem .75rem; margin-top: 0; }
 .pie { font-size: .72rem; line-height: 1.35; text-align: center; margin-top: 1.25rem; padding: .5rem 1.5rem .4rem; border-top: 1px solid var(--linea); color: var(--cuero); text-wrap: balance; }
 .pie p { margin: 0 auto .15rem; max-width: 75rem; }

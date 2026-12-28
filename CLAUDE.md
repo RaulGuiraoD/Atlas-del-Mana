@@ -1,4 +1,4 @@
-# El Atlas del Maná (buscador de comandantes)
+# El Atlas del Maná
 
 Web y API para encontrar comandantes de Magic: The Gathering (formato Commander) respondiendo a filtros.
 Este archivo es el contexto para cualquier IA o persona que continúe el proyecto.
@@ -95,11 +95,16 @@ Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y en
 Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
 Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
-Estilos en `static/comandantes/css`: `base` (común), `buscador`, `glosario`. Fondo en `static/comandantes/fondo`.
+Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
 Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término con su carta a la derecha; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
 Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
+El pentágono siempre se mueve: el astrolabio gira y dos luces recorren las diez líneas con el color del maná al que llegan. Al asignar un maná hay onda y chispas, y su zona se tiñe.
+Fondo vivo en todas las páginas (`fondo.html`, `css/fondo.css`): figuras que giran, signos que se escriben solos, motas y luz de vela, siempre detrás del contenido.
+Los buscadores son una línea sobre el pergamino, sin caja.
+Lo obligatorio sin marcar se señala en rojo en el título y en cada opción, nunca en todo el bloque.
+Dorso oficial de Magic en la partida al azar (decisión de Raúl).
  Adaptado a tablet y móvil.
 
 Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
@@ -117,7 +122,7 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 - Favoritos y «parecidos a este» / «porque te ha gustado», guardados en el dispositivo; el inicio de sesión, más adelante.
 
 ## Estado
-Hecho: publicado en https://buscador-comandantes.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
+Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
 cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, web sencilla y glosario (textos pendientes de revisión de Raúl).
 Falta: seguir revisando estilos (Combo solo se rellena a mano), pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).

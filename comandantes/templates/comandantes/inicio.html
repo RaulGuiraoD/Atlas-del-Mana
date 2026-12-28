@@ -11,10 +11,12 @@
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/buscador.css' %}">
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
 </head>
 <body>
+{% include "comandantes/fondo.html" %}
 <header class="cabecera">
   <div class="marca-atlas">
     {% include "comandantes/logo.html" %}
