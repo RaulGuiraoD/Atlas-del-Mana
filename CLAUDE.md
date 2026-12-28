@@ -24,6 +24,9 @@ export DEBUG=1
 .venv/bin/python manage.py runserver
 ```
 
+En Windows: `iniciar.bat` lo hace todo (`iniciar.bat actualizar` trae cartas nuevas).
+Despliegue: `vercel.json` (región fra1) y `.python-version`; las migraciones y cartas las pone GitHub Actions.
+
 Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local).
 
 ## Mapa

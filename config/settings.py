@@ -19,6 +19,8 @@ if not SECRET_KEY:
     SECRET_KEY = "solo-para-desarrollo"
 
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+if os.environ.get("VERCEL"):
+    ALLOWED_HOSTS.append(".vercel.app")
 
 INSTALLED_APPS = [
     "django.contrib.admin",

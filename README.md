@@ -21,7 +21,7 @@ export DEBUG=1
 .venv/bin/python manage.py runserver
 ```
 
-En Windows (PowerShell):
+En Windows basta con doble clic en `iniciar.bat`. A mano (PowerShell):
 
 ```
 python -m venv .venv
