@@ -31,6 +31,8 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/scryfall.py`: descarga de datos.
 - `comandantes/importacion.py`: guardar cartas, textos en español y parejas.
 - `comandantes/rasgos.py`: razas, habilidades, mecánicas y demás valores filtrables.
+- `comandantes/estilos.py`: los 31 estilos, sus descripciones y cómo se asignan.
+- `comandantes/correcciones_estilos.json`: ajustes a mano (`{"Nombre en inglés": {"añadir": [], "quitar": []}}`); tras editarlo, `actualizar_cartas --forzar`.
 - `comandantes/filtros.py`: validación de parámetros.
 - `comandantes/catalogo.py`: lista de filtros y opciones para `/api/filtros`.
 - `comandantes/busqueda.py`: consultas.
@@ -44,6 +46,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 | colores | letras de WUBRG, `C` (incoloro) o `any` | obligatorio |
 | mv | `1-2`, `3`, `4`, `5`, `6+` separados por comas, o `any` | obligatorio |
 | cantidad | `1`, `2` o `any` | obligatorio |
+| estilo | claves de `estilos.py` separadas por comas, o `any` | obligatorio |
 | exacto | `1` (esos colores) o `0` (como mucho) | por defecto 1 |
 | lang | `es` o `en` | por defecto es |
 | pagina | 1 a 1000 | por defecto 1 |
@@ -82,9 +85,9 @@ el nombre (Izzet, Jeskai...). Al terminar, animación mientras cargan las cartas
 Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDCUN
 
 ## Estado
-Hecho: importación, español, parejas, API con todos los filtros menos estilo y `/api/filtros`.
-Falta: estilos de juego, web, glosario y despliegue.
-Estilos: lista propuesta pendiente de revisión (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
+Hecho: importación, español, parejas, API con todos los filtros (incluido estilo) y `/api/filtros`.
+Falta: revisar estilos de los comandantes más jugados (Combo está vacío: solo se rellena a mano), web, glosario y despliegue.
+Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
 (necesita el secreto `DATABASE_URL`).

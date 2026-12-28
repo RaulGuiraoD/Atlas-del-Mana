@@ -26,7 +26,7 @@ def _mana(tramos, prefijo=""):
 
 def _opcionales(filtros, sueltas, parejas):
     """Cada filtro restringe; en una pareja basta con que una carta lo cumpla."""
-    for grupo in GRUPOS:
+    for grupo in ("estilo", *GRUPOS):
         if valores := filtros.get(grupo):
             if grupo == "raza":
                 valores = [*valores, CUALQUIERA]

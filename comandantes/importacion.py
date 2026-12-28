@@ -6,7 +6,7 @@ from itertools import combinations
 
 from django.db import transaction
 
-from . import rasgos, reglas
+from . import estilos, rasgos, reglas
 from .models import Carta, Pareja, Rasgo
 
 
@@ -59,6 +59,22 @@ def importar_cartas(cartas, catalogos=None):
     antiguas = set(Carta.objects.values_list("oracle_id", flat=True)) & descartadas
     Carta.objects.filter(oracle_id__in=antiguas).update(puede_solo=False)
     return len(propios)
+
+
+@transaction.atomic
+def importar_estilos(etiquetas, correcciones):
+    marcadas = estilos.por_etiquetas(etiquetas)
+    propios, ids = {}, {}
+    for pk, oracle_id, nombre, texto in Carta.objects.values_list("pk", "oracle_id", "nombre_en", "texto_en"):
+        ids[nombre] = pk
+        propios[pk] = estilos.por_texto(texto) | marcadas.get(oracle_id, set())
+    for nombre, cambios in correcciones.items():
+        anadir, quitar = set(cambios.get("añadir", [])), set(cambios.get("quitar", []))
+        if nombre not in ids or (anadir | quitar) - set(estilos.ESTILOS):
+            raise ValueError(f"Corrección no válida: {nombre}")
+        propios[ids[nombre]] = (propios[ids[nombre]] | anadir) - quitar
+    _asignar({pk: {("estilo", e) for e in claves} for pk, claves in propios.items()}, ["estilo"])
+    return sum(bool(claves) for claves in propios.values())
 
 
 def _asignar(por_carta, grupos, nombres=None):
