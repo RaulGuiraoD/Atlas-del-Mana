@@ -1,5 +1,5 @@
 /* Enciclopedia: marcapáginas, índice y término. */
-main { width: 100%; max-width: 70rem; margin: 0 auto; padding: .75rem 1.25rem 2rem; }
+main { width: 100%; max-width: 78rem; margin: 0 auto; padding: .75rem 1.25rem 2rem; }
 .cabecera > .boton { grid-column: 1; grid-row: 1; justify-self: start; }
 .buscador { grid-column: 3; grid-row: 1; justify-self: end; display: flex; gap: .5rem; align-items: center; min-width: 0; }
 .buscador input { width: 100%; min-width: 0; }
@@ -38,12 +38,12 @@ a.ejemplo:hover img, a.ejemplo:focus-visible img { transform: translateY(-4px) r
 .libreta .capitulo::details-content { display: contents; }
 .libreta .lema { grid-column: 1; }
 .indice { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: .5rem; min-height: 0; }
-.indice ul { list-style: none; margin: 0; padding: 0; height: 24rem; overflow-y: auto; }
+.indice ul { list-style: none; margin: 0; padding: 0; height: clamp(16rem, calc(100dvh - 19rem), 48rem); overflow-y: auto; }
 .indice button { display: block; width: 100%; text-align: left; font: inherit; background: none; color: inherit; border: 0; border-bottom: 1px dotted var(--sepia); padding: .3rem .4rem; cursor: pointer; transition: padding .2s, color .2s; }
 .indice button:hover { padding-left: .9rem; color: var(--capitulo); }
 .indice button[aria-current="true"] { background: var(--capitulo); color: var(--papel); padding-left: .9rem; }
 .libreta .hojas { grid-column: 2; grid-row: 1 / span 2; align-content: start; }
-.libreta .ejemplo { width: min(17rem, 45%); }
+.libreta .ejemplo { width: min(20rem, 48%); }
 .hojas.pasa { animation: pasa .4s ease-out; }
 @keyframes pasa { from { opacity: 0; transform: translateX(1rem); } }
 /* El lomo. */
