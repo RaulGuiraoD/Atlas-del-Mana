@@ -26,6 +26,7 @@ class Command(BaseCommand):
             ("oracle_cards", importar_cartas),
             ("all_cards", importacion.importar_impresiones),
             ("oracle_tags", importar_estilos),
+            ("unique_artwork", importacion.importar_artes),
         ]
         nuevas_cartas = False
         for archivo, importar in pasos:

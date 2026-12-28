@@ -197,7 +197,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 
 /* Los botones y motivos de una misma fila, a la misma altura. */
 .cartas:not(.fichas-carta) { row-gap: 0; }
-.cartas:not(.fichas-carta) article { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 2rem; align-content: start; }
+.cartas:not(.fichas-carta) article { grid-row: span 7; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 2rem; align-content: start; }
 
 /* Carga: los cinco símbolos giran sobre el círculo y se funden en el centro. */
 .carga { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; background: var(--velo); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; z-index: 3; }
@@ -262,6 +262,22 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 
 /* Compatibilidad: un rombo por cada cosa marcada, lleno si la cumple. */
 .afinidad { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin: .75rem 0 0; font-weight: 700; font-size: .95rem; }
+/* Carta por filas: imagen, artes, nombre y girar. Si nadie de la fila tiene artes, no queda hueco. */
+.cartas:not(.fichas-carta) .carta { grid-row: span 4; display: grid; grid-template: subgrid / minmax(0, 1fr); justify-items: center; }
+.cartas:not(.fichas-carta) .carta > * { grid-column: 1; }
+.lamina-carta { grid-row: 1; width: 100%; }
+.artes { grid-row: 2; }
+.rotulo { grid-row: 3; width: 100%; }
+.girar { grid-row: 4; }
+.artes { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; width: 100%; margin: .15rem 0 .4rem; text-align: center; }
+.paso-arte { width: 2.4rem; height: 2.4rem; padding: 0; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font: 700 1rem/1 Cinzel, serif; cursor: pointer; transition: border-color .2s; }
+.paso-arte:hover { border-color: var(--granate); }
+.datos-arte { min-width: 0; padding: 0 .3rem; line-height: 1.2; }
+.cual { display: block; font-weight: 700; font-size: .95rem; }
+.de-donde { display: flex; justify-content: center; font-size: .8rem; color: var(--cuero); white-space: pre; }
+.coleccion { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.caras img, .lamina-carta img { transition: opacity .2s; }
+img.llegando { opacity: .55; }
 .afinidad span { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
 .afinidad i { width: .6rem; height: .6rem; transform: rotate(45deg); border: 1px solid var(--granate); }
 .afinidad i.si { background: var(--granate); }

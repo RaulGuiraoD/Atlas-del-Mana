@@ -14,12 +14,24 @@
   }
 
   function carta(c) {
-    const enlace = crear("a", { target: "_blank", rel: "noopener" });
-    if (c.url) enlace.href = c.url;
-    if (c.imagen) enlace.append(crear("img", { src: c.imagen, alt: "", loading: "lazy", width: 488, height: 680 }));
-    enlace.append(crear("strong", { textContent: c.nombre }));
-    const nodo = crear("div", { className: "carta" }, enlace);
+    const enlace = (className, ...hijos) => {
+      const a = crear("a", { className, target: "_blank", rel: "noopener" }, ...hijos);
+      if (c.url) a.href = c.url;
+      return a;
+    };
+    const nodo = crear("div", { className: "carta" });
+    const rotulo = enlace("rotulo", crear("strong", { textContent: c.nombre }));
+    if (c.imagen) {
+      const lamina = enlace("lamina-carta", crear("img", { src: c.imagen, alt: "", loading: "lazy", width: 488, height: 680 }));
+      lamina.setAttribute("aria-label", `${c.nombre} en Scryfall`);
+      rotulo.tabIndex = -1;
+      nodo.append(lamina);
+    }
+    nodo.append(rotulo);
     nodo.dataset.id = c.id;
+    // Los de «Porque te ha gustado» ya traen sus artes; los guardados los piden.
+    if (c.artes) nodo.dataset.artes = JSON.stringify(c.artes);
+    else nodo.dataset.pedirArtes = "";
     return nodo;
   }
 
@@ -77,7 +89,7 @@
       const fila = crear("section", {},
         crear("h2", { className: "portadilla", textContent: `Porque te ha gustado ${Favoritos.nombre(cartas)}` }),
         crear("div", { className: "cartas guardados" }, ...nuevas.map(({ carta: c, coincide }) =>
-          articulo([{ id: c.oracle_id, nombre: c.nombre, imagen: c.imagen, url: c.url_scryfall }], coincide))));
+          articulo([{ id: c.oracle_id, nombre: c.nombre, imagen: c.imagen, url: c.url_scryfall, artes: c.artes }], coincide))));
       fila.dataset.clave = Favoritos.clave(cartas);
       porque.append(fila);
     });

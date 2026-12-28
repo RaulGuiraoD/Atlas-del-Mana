@@ -7,13 +7,14 @@ class CartaSerializer(serializers.ModelSerializer):
     nombre = serializers.SerializerMethodField()
     tipo = serializers.SerializerMethodField()
     texto = serializers.SerializerMethodField()
+    artes = serializers.SerializerMethodField()
     sin_espanol = serializers.SerializerMethodField()
 
     class Meta:
         model = Carta
         fields = [
             "oracle_id", "nombre", "nombre_en", "nombre_es", "tipo", "texto",
-            "sin_espanol", "identidad", "valor_mana", "imagen", "imagen_dorso", "url_scryfall",
+            "sin_espanol", "identidad", "valor_mana", "imagen", "imagen_dorso", "url_scryfall", "artes",
         ]
 
     def _idioma(self, carta, campo):
@@ -29,6 +30,9 @@ class CartaSerializer(serializers.ModelSerializer):
 
     def get_texto(self, carta):
         return self._idioma(carta, "texto")
+
+    def get_artes(self, carta):
+        return self.context.get("artes", {}).get(carta.pk, [])
 
     def get_sin_espanol(self, carta):
         return not carta.nombre_es

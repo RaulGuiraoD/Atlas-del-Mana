@@ -7,9 +7,10 @@ from comandantes.models import Carta
 
 from .cartas import carta
 
-INDICE = {"oracle_cards": ("f1", "url-oracle"), "all_cards": ("f1", "url-todas"), "oracle_tags": ("f1", "url-etiquetas")}
+INDICE = {"oracle_cards": ("f1", "url-oracle"), "all_cards": ("f1", "url-todas"), "oracle_tags": ("f1", "url-etiquetas"), "unique_artwork": ("f1", "url-artes")}
 ARCHIVOS = {
     "url-etiquetas": [],
+    "url-artes": [],
     "url-oracle": [carta("Lider")],
     "url-todas": [{"oracle_id": "id-Lider", "lang": "es", "released_at": "2021-01-01", "printed_name": "Líder"}],
 }
@@ -25,9 +26,9 @@ class ActualizarCartas(TestCase):
         call_command("actualizar_cartas", verbosity=0)
         self.assertEqual(Carta.objects.get().nombre_es, "Líder")
         call_command("actualizar_cartas", verbosity=0)
-        self.assertEqual(cartas.call_count, 3)
+        self.assertEqual(cartas.call_count, 4)
 
     def test_forzar(self, cartas, indice, catalogo):
         call_command("actualizar_cartas", verbosity=0)
         call_command("actualizar_cartas", forzar=True, verbosity=0)
-        self.assertEqual(cartas.call_count, 6)
+        self.assertEqual(cartas.call_count, 8)

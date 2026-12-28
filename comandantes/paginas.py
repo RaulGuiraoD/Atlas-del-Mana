@@ -8,6 +8,7 @@ from django.templatetags.static import static
 from django.views.decorators.http import require_GET
 from rest_framework.throttling import AnonRateThrottle
 
+from .artes import contexto as con_artes
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
 from .colores import tabla
@@ -98,7 +99,7 @@ def _por_nombre(texto, contexto):
     cartas = por_nombre(texto, POR_PAGINA + 1)
     hay_mas = len(cartas) > POR_PAGINA
     cartas = cartas[:POR_PAGINA]
-    datos = CartaSerializer(cartas, many=True, context={"lang": contexto["lang"]}).data
+    datos = CartaSerializer(cartas, many=True, context=con_artes(contexto["lang"], cartas)).data
     contexto.update(
         nombre=texto, total=len(cartas), hay_mas=hay_mas, sorpresa=False, compartir=urlencode({"nombre": texto}),
         quiza=[] if cartas else [(n, urlencode({"nombre": n})) for n in quiza(texto)],
@@ -131,7 +132,8 @@ def parecidos(request):
         cartas, estado = None, 400
     if not cartas:
         return render(request, "comandantes/parecidos.html", status=estado)
-    idioma = {"lang": lang}
+    hallados = buscar_parecidos(cartas, lang, 12)
+    idioma = con_artes(lang, [*cartas, *(c for c, _ in hallados)])
     datos = CartaSerializer(cartas, many=True, context=idioma).data
     contexto = {
         "lang": lang,
@@ -139,7 +141,7 @@ def parecidos(request):
         "origen": {"cartas": datos, "edhrec": edhrec(cartas)},
         "resultados": [
             {"cartas": [CartaSerializer(c, context=idioma).data], "edhrec": edhrec([c]), "coincide": coincide}
-            for c, coincide in buscar_parecidos(cartas, lang, 12)
+            for c, coincide in hallados
         ],
     }
     return render(request, "comandantes/parecidos.html", contexto)
@@ -168,7 +170,7 @@ def glosario(request):
 
 def _resultados(request, datos, contexto):
     total, grupos = buscar(datos, al_azar=contexto["sorpresa"])
-    idioma = {"lang": datos["lang"]}
+    idioma = con_artes(datos["lang"], [c for grupo in grupos for c in grupo])
     contexto["total"] = total
     contexto["resultados"] = [
         {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones,
