@@ -90,6 +90,8 @@ Mezcla de dos bocetos: estructura de «Cinco colores» (pentágono de colores y 
 aspecto de «Grimorio» (libro, pergamino, granate). Al elegir colores, brillan y se conectan, y abajo sale
 el nombre (Izzet, Jeskai...). Al terminar, animación mientras cargan las cartas. Glosario accesible.
 La web entera es el grimorio (no un libro dentro de la página), con detalles de colores en las esquinas.
+Fondo: grimorio antiguo (`static/comandantes/fondo`). El glosario es un libro con un capítulo por marcapáginas y una
+carta de ejemplo por término. Lo seleccionable tiene hover discreto y animación al elegir.
 Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDCUN
 
 ## Ideas para más adelante

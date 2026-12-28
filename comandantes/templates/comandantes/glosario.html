@@ -5,31 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Glosario · Buscador de comandantes</title>
   <link rel="stylesheet" href="{% static 'comandantes/estilo.css' %}">
+  <script src="{% static 'comandantes/glosario.js' %}" defer></script>
 </head>
 <body class="suelta">
+<div class="fondo" aria-hidden="true"><i class="marcas"></i><i class="bordes"></i></div>
 <div class="esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<main>
-  <p><a href="/">Volver al buscador</a></p>
+<header class="cabecera">
+  <a class="boton suave" href="/">❮ Volver al buscador</a>
   <h1>Glosario</h1>
   <form method="get" action="/glosario" role="search" class="buscador">
     <input type="search" name="q" value="{{ buscado }}" maxlength="50" aria-label="Buscar en el glosario" placeholder="Arrolla, voltron, elfo...">
     <button type="submit" class="boton">Buscar</button>
-    {% if buscado %}<a href="/glosario">Ver todo</a>{% endif %}
+    {% if buscado %}<a class="boton suave" href="/glosario">Ver todo</a>{% endif %}
   </form>
-
-  {% for seccion in secciones %}
-  <details{% if seccion.abierta %} open{% endif %}>
-    <summary>{{ seccion.titulo }} ({{ seccion.terminos|length }})</summary>
-    {% for termino in seccion.terminos %}
-    <details class="termino"{% if buscado and seccion.terminos|length < 6 %} open{% endif %}>
-      <summary>{{ termino.nombre }}{% if termino.ingles and termino.ingles != termino.nombre %} <span>({{ termino.ingles }})</span>{% endif %}</summary>
-      <p>{{ termino.descripcion }}</p>
+</header>
+<main>
+  <div class="tomo">
+    {% for seccion in secciones %}
+    <details class="capitulo" data-titulo="{{ seccion.titulo }}"{% if seccion.abierta %} open{% endif %}>
+      <summary>{{ seccion.titulo }} ({{ seccion.terminos|length }})</summary>
+      <div class="hojas">
+        {% for termino in seccion.terminos %}
+        <article class="entrada">
+          {% if termino.ejemplo %}
+          <a class="ejemplo" href="{{ termino.ejemplo.url }}" target="_blank" rel="noopener">
+            <img src="{{ termino.ejemplo.imagen }}" alt="Carta de ejemplo: {{ termino.ejemplo.nombre }}" loading="lazy" width="488" height="680">
+          </a>
+          {% else %}
+          <span class="ejemplo sin" aria-hidden="true">✦</span>
+          {% endif %}
+          <div>
+            <h2>{{ termino.nombre }}{% if termino.ingles and termino.ingles != termino.nombre %} <span>({{ termino.ingles }})</span>{% endif %}</h2>
+            <p>{{ termino.descripcion }}</p>
+            {% if termino.ejemplo %}<small>Como {{ termino.ejemplo.nombre }}</small>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
     </details>
+    {% empty %}
+    <p class="aviso">No hay nada que coincida. Prueba con parte del nombre, en español o en inglés.</p>
     {% endfor %}
-  </details>
-  {% empty %}
-  <p class="aviso">No hay nada que coincida. Prueba con parte del nombre, en español o en inglés.</p>
-  {% endfor %}
+  </div>
 </main>
 </body>
 </html>
