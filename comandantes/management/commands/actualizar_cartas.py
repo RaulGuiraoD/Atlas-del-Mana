@@ -1,0 +1,34 @@
+from django.core.management.base import BaseCommand
+
+from comandantes import importacion, scryfall
+from comandantes.models import Importacion
+
+
+class Command(BaseCommand):
+    help = "Trae las cartas nuevas de Scryfall y recalcula las parejas."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--forzar", action="store_true", help="Importa aunque no haya cambios.")
+
+    def handle(self, *args, forzar, **opciones):
+        indice = scryfall.indice()
+        pasos = [
+            ("oracle_cards", importacion.importar_cartas),
+            ("all_cards", importacion.importar_espanol),
+        ]
+        nuevas_cartas = False
+        for archivo, importar in pasos:
+            fecha, url = indice[archivo]
+            al_dia = Importacion.objects.filter(archivo=archivo, fecha=fecha).exists()
+            # Con cartas nuevas hay que volver a buscar su texto en español.
+            if al_dia and not forzar and not nuevas_cartas:
+                continue
+            total = importar(scryfall.cartas(url))
+            Importacion.objects.update_or_create(archivo=archivo, defaults={"fecha": fecha})
+            nuevas_cartas = True
+            if opciones["verbosity"]:
+                self.stdout.write(f"{archivo}: {total} cartas")
+        if nuevas_cartas:
+            parejas = importacion.calcular_parejas()
+            if opciones["verbosity"]:
+                self.stdout.write(f"Parejas: {parejas}")

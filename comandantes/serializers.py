@@ -1,0 +1,34 @@
+from rest_framework import serializers
+
+from .models import Carta
+
+
+class CartaSerializer(serializers.ModelSerializer):
+    nombre = serializers.SerializerMethodField()
+    tipo = serializers.SerializerMethodField()
+    texto = serializers.SerializerMethodField()
+    sin_espanol = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Carta
+        fields = [
+            "oracle_id", "nombre", "nombre_en", "nombre_es", "tipo", "texto",
+            "sin_espanol", "identidad", "valor_mana", "imagen", "url_scryfall",
+        ]
+
+    def _idioma(self, carta, campo):
+        if self.context["lang"] == "es" and carta.nombre_es:
+            return getattr(carta, f"{campo}_es")
+        return getattr(carta, f"{campo}_en")
+
+    def get_nombre(self, carta):
+        return self._idioma(carta, "nombre")
+
+    def get_tipo(self, carta):
+        return self._idioma(carta, "tipo")
+
+    def get_texto(self, carta):
+        return self._idioma(carta, "texto")
+
+    def get_sin_espanol(self, carta):
+        return not carta.nombre_es
