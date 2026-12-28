@@ -24,7 +24,7 @@ details[open] { padding-bottom: .75rem; }
 .astrolabio .grados { stroke-width: 1.6; stroke-dasharray: .25 2.29; }
 .astrolabio .punteado { stroke-dasharray: .6 1.4; }
 .lazos path { stroke: var(--trazo); stroke-width: .45; }
-.lazos path.activa { stroke: var(--granate); stroke-width: 1.7; stroke-linecap: round; filter: drop-shadow(0 0 1.2px var(--granate)); stroke-dasharray: 100; animation: trazo .7s ease-out; }
+.lazos path.activa { stroke: var(--granate); stroke-width: 1.3; stroke-linecap: round; filter: drop-shadow(0 0 1.2px var(--granate)); stroke-dasharray: 100; animation: trazo .7s ease-out; }
 /* Siempre en marcha: el astrolabio gira y dos luces recorren las diez líneas sin repetir ninguna,
    tomando el color del maná al que llegan. */
 .astrolabio .grados, .astrolabio .interior { transform-origin: 50px 50px; animation: gira 120s linear infinite; }
@@ -75,10 +75,10 @@ details[open] { padding-bottom: .75rem; }
 .pentagono:has(:checked) .gema:not(.any) > span::before { animation: none; }
 .pentagono:has(:checked):not(:has([value=any]:checked)) .gema:not(.any, :has(:checked)) { opacity: .5; filter: saturate(.45); }
 .pentagono .gema:not(.any, :has(:checked)):hover { opacity: 1; filter: none; }
-.gema:not(.any) :checked + span { scale: 1.18; box-shadow: 0 0 0 3px var(--papel), 0 0 0 6px var(--tinta), 0 0 26px 11px var(--color); }
-.pentagono:has(:checked) .gema:not(.any) :checked + span::before { inset: -1.1rem; animation: elegido-late 3.2s ease-in-out infinite; }
+.gema:not(.any) :checked + span { scale: 1.08; box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta), 0 0 18px 6px var(--color); }
+.pentagono:has(:checked) .gema:not(.any) :checked + span::before { inset: -.75rem; animation: elegido-late 3.2s ease-in-out infinite; }
 .pentagono:has([value=any]:checked) .gema:not(.any) > span::before { opacity: .75; }
-@keyframes elegido-late { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
+@keyframes elegido-late { 0%, 100% { opacity: .4; } 50% { opacity: .75; } }
 .gema:not(.any):has(:checked) b { font-size: 1rem; color: var(--granate); top: calc(100% + .45rem); }
 .gema :focus-visible + span { outline: 2px solid var(--granate); outline-offset: 7px; }
 .W { --color: var(--W); left: 50%; top: 11%; } .U { --color: var(--U); left: 87.1%; top: 37.9%; }

@@ -47,16 +47,16 @@ void main() {
   float n = nube(vec3(q * 4.5, t * .012)), fino = nube(vec3(q * 17., 3.));
   // Arriba y abajo hay botones y texto: ahí el fuego se queda en el filo.
   float filo = min(min(q.x, ancho - q.x), min(p.y * 9., (1. - p.y) * 2.8)) / corto;
-  float f = filo - .012 - .085 * n * n * 1.7 - .018 * fino;
+  float f = filo - .002 - .05 * n * n * 1.7 - .012 * fino;
   float brasa = nube(vec3(q * 7. + 9., t * .22));
   float humo = nube(vec3(q * 2.2 + vec2(nube(vec3(q * 2., t * .03)) * 1.2, -t * .035), t * .025));
   echar(c, vec3(.3, .16, .13), .3 * smoothstep(.45, .85, humo) * mix(.35, 1., lado));
-  echar(c, vec3(.1, .035, .02), .8 * exp(-max(f, 0.) * 22.));
-  echar(c, vec3(.012, .008, .008), .97 * (1. - smoothstep(-.003, .003, f)));
+  echar(c, vec3(.1, .035, .02), .5 * exp(-max(f, 0.) * 26.));
+  echar(c, vec3(.012, .008, .008), .8 * (1. - smoothstep(-.012, .006, f)));
   float viva = smoothstep(.42, .72, brasa);
-  luz(c, vec3(1., .3, .06), viva * (.85 * exp(-abs(f) * 420.) + .22 * exp(-abs(f) * 55.)));
-  luz(c, vec3(1., .72, .35), viva * viva * .8 * exp(-abs(f) * 900.));
-  luz(c, vec3(.9, .2, .05), .3 * viva * smoothstep(.62, .7, fino) * (1. - smoothstep(-.03, 0., f)) * exp(f * 40.));` },
+  luz(c, vec3(1., .3, .06), viva * (.42 * exp(-abs(f) * 300.) + .13 * exp(-abs(f) * 50.)));
+  luz(c, vec3(1., .72, .35), viva * viva * .3 * exp(-abs(f) * 800.));
+  luz(c, vec3(.9, .2, .05), .15 * viva * smoothstep(.62, .7, fino) * (1. - smoothstep(-.03, 0., f)) * exp(f * 40.));` },
     // Luz que baja del agua y algo muy grande al fondo.
     abisal: { escala: .6, cuadros: 30, codigo: `
   float red = pow(clamp(ruido(vec3(q * 9. + ruido(vec3(q * 4., t * .15)) * 2.5, t * .18)), 0., 1.), 2.);
@@ -89,7 +89,7 @@ void main() {
   float haz = ruido(vec3(r * 4.5, 2., t * .03)) * ruido(vec3(r * 12., 8., t * .05));
   luz(c, vec3(.72, .68, .3), .32 * haz * smoothstep(.1, 1., p.y) * mix(.45, 1., lado));
   for (int capa = 0; capa < 3; capa++) {
-    float k = float(capa), densidad = 15. - 3.5 * k, foco = .16 - .05 * k;
+    float k = float(capa), densidad = 15. - 3.5 * k, foco = .3 - .06 * k;
     vec2 z = (q + vec2(sin(t * .25 + q.y * 3. + k), cos(t * .2 + q.x * 3.)) * .0035 * (k + 1.)) * densidad / corto + k * 17.;
     vec2 id0 = floor(z);
     for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
@@ -104,9 +104,9 @@ void main() {
       float largo = clamp(u.x + .5, 0., 1.), medio = .27 * sin(3.1416 * pow(largo, .75)), d = max(abs(u.y) - medio, abs(u.x) - .5);
       float hoja = 1. - smoothstep(-foco * .5, foco * .5, d);
       float nervio = smoothstep(.022, .0, abs(u.y)) + .5 * smoothstep(.1, .0, abs(fract((u.x - abs(u.y) * .8) * 9.) - .5)) ;
-      vec3 verde = mix(vec3(.02, .05, .025), vec3(.12, .2, .07), .5 * azar(id + 21.) + .5 * smoothstep(-.2, .25, u.y)) * (1.25 - .3 * k);
-      verde += vec3(.1, .13, .04) * nervio * .35 * (k < 1.5 ? 1. : 0.);
-      echar(c, verde, hoja * .95);
+      vec3 verde = mix(vec3(.02, .05, .025), vec3(.08, .14, .055), .5 * azar(id + 21.) + .5 * smoothstep(-.2, .25, u.y)) * (1.25 - .3 * k);
+      verde += vec3(.1, .13, .04) * nervio * .12 * (k < 1.5 ? 1. : 0.);
+      echar(c, verde, hoja * (.5 - .07 * k));
     }
   }
   for (int i = 0; i < 8; i++) {
@@ -158,10 +158,10 @@ void main() {
     luz(c, vec3(.9, .92, 1.), step(0., detras) * exp(-detras * 14.) * smoothstep(1.6 / tam.y, 0., fuera) * sin(u / 1.1 * 3.1416));
   }` },
     // Piel de dragón en los lados: escamas en relieve que respiran con el fuego por debajo.
-    draconico: { escala: .8, cuadros: 30, codigo: `
+    draconico: { escala: .5, cuadros: 30, codigo: `
   float orilla = min(q.x, ancho - q.x) / corto;
   float limite = .13 + .07 * nube(vec3(p.y * 3., step(.5, p.x) * 9., 2.)) + .1 * pow(abs(p.y - .5) * 2., 3.);
-  float piel = 1. - smoothstep(limite - .075, limite, orilla);
+  float piel = .5 * pow(1. - smoothstep(0., limite * 1.15, orilla), 1.3);
   echar(c, vec3(.05, .025, .012), .5 * (1. - smoothstep(0., limite * 1.9, orilla)));
   if (piel > 0.) {
     float n = 17. / corto, dir = p.x < .5 ? 1. : -1., aliento = .5 + .5 * sin(t * .45 - p.y * 2.);
@@ -177,15 +177,15 @@ void main() {
       vec3 nor = normalize(vec3(x * 1.7 + sign(x) * .12 * exp(-abs(x) * 9.), -(.55 - dentro) * .6, .8));
       float da = max(0., dot(nor, normalize(vec3(-.45 * dir, .7, .6)))), br = pow(max(0., dot(reflect(vec3(0, 0, -1), nor), normalize(vec3(-.35 * dir, .75, .55)))), 14.);
       vec3 cobre = mix(vec3(.2, .085, .035), vec3(.36, .18, .07), s) * (.25 + 1.05 * da);
-      cobre += vec3(.95, .6, .28) * br * .3 + vec3(.5, .28, .12) * quilla * .22;
+      cobre += vec3(.95, .6, .28) * br * .1 + vec3(.5, .28, .12) * quilla * .22;
       cobre *= .82 + .36 * ruido(vec3(z * vec2(16., 5.), s * 9.));
       cobre *= mix(.25, 1., smoothstep(0., .1, dentro)) * mix(.3, 1., sombra);
-      cobre += vec3(1., .36, .06) * (1. - sombra) * (.08 + .5 * aliento) * smoothstep(.35, .75, nube(vec3(q * 3., t * .06)));
+      cobre += vec3(1., .36, .06) * (1. - sombra) * (.06 + .3 * aliento) * smoothstep(.35, .75, nube(vec3(q * 3., t * .06)));
       echar(c, cobre * .82, piel);
       break;
     }
   }
-  luz(c, vec3(.8, .3, .07), .16 * exp(-abs(orilla - limite) * 16.) * (.5 + .5 * sin(t * .45 - p.y * 2.)));
+  luz(c, vec3(.8, .3, .07), .07 * exp(-abs(orilla - limite) * 12.) * (.5 + .5 * sin(t * .45 - p.y * 2.)));
   for (int i = 0; i < 7; i++) {
     float k = float(i), vida = fract(t * (.022 + .012 * azar(vec2(k, 2.))) + azar(vec2(k, 8.)));
     float x = (.05 + .2 * azar(vec2(k, 1.)) + .02 * sin(t * .5 + k * 3.)) * corto;
