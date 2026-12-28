@@ -180,3 +180,16 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
   .resultados > header h2 { flex-basis: 100%; }
   .resultados > header .boton { flex: 1; text-align: center; white-space: nowrap; font-size: .85rem; padding-inline: .5rem; }
 }
+
+/* Atajos sobre los filtros: por nombre y cuestionario. */
+.atajos { display: grid; gap: .35rem; justify-items: center; margin-bottom: .75rem; }
+.por-nombre { display: flex; gap: .5rem; width: min(28rem, 100%); margin: 0; }
+.por-nombre input { font: inherit; flex: 1; min-width: 0; padding: .4rem .7rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--tinta); }
+.atajos a { color: var(--granate); font-size: .95rem; }
+
+/* Compatibilidad: un rombo por cada cosa marcada, lleno si la cumple. */
+.afinidad { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; margin: .75rem 0 0; font-weight: 700; font-size: .95rem; }
+.afinidad span { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
+.afinidad i { width: .6rem; height: .6rem; transform: rotate(45deg); border: 1px solid var(--granate); }
+.afinidad i.si { background: var(--granate); }
+.pareja .afinidad { grid-column: 1 / -1; }

@@ -1,3 +1,4 @@
+<form id="por-nombre" method="get" action="/"></form>
 <form class="libro" method="get" action="/">
   <section class="pagina-izquierda">
     {% for filtro in obligatorios %}{% if filtro.clave == "colores" %}
@@ -19,6 +20,13 @@
   <section class="pagina-derecha">
     <div class="filtros">
       <div class="centro">
+      <div class="atajos">
+        <p class="por-nombre">
+          <input form="por-nombre" type="search" name="nombre" required minlength="2" maxlength="60" aria-label="Buscar por nombre" placeholder="Buscar por nombre...">
+          <button form="por-nombre" class="boton otro">Buscar</button>
+        </p>
+        <a href="/cuestionario">¿No sabes por dónde empezar? Ayúdame a elegir</a>
+      </div>
       {% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}
       {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
       <fieldset>

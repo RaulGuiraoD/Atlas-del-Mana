@@ -1,0 +1,40 @@
+.partida { align-content: start; box-sizing: border-box; width: 100%; max-width: 70rem; margin: 0 auto; padding: 1rem 1rem 2.5rem; display: grid; gap: 1.25rem; }
+.partida [hidden] { display: none; }
+.partida p, .partida h2, .partida h3 { margin: 0; text-align: center; }
+.partida input { font: inherit; min-width: 0; flex: 1; padding: .5rem .7rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--tinta); }
+.traer { display: flex; gap: .5rem; }
+.preparar, .turno, .final { display: grid; gap: 1.25rem; }
+.turno { justify-items: center; text-align: center; }
+.cuantos { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.cuantos h2 { flex-basis: 100%; }
+.cuantos button { min-width: 2.8rem; }
+.modo { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: center; }
+.modo legend { width: 100%; text-align: center; font-weight: 700; margin-bottom: .4rem; }
+.modo input { flex: none; accent-color: var(--granate); }
+.jugadores { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 22rem)); justify-content: center; align-items: start; }
+.final .jugadores { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 44%), 17rem)); }
+.jugador { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: #f3e6c9b3; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.partida .jugador .nombre { font-weight: 700; text-align: center; }
+.traidos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.traidos:empty { display: none; }
+.traidos li { position: relative; }
+.quitar { position: absolute; top: -.3rem; right: -.3rem; width: 1.6rem; height: 1.6rem; border: 1px solid var(--sepia); border-radius: 50%; background: var(--papel); font-size: 1.1rem; line-height: 1; color: var(--granate); cursor: pointer; }
+.naipe { display: block; width: 100%; height: auto; aspect-ratio: 488 / 680; border-radius: 4.75%; background: #0003; }
+.sin-imagen { box-sizing: border-box; display: grid; place-items: center; padding: .4rem; border: 2px solid var(--sepia); background: var(--papel); overflow: hidden; overflow-wrap: anywhere; font-weight: 700; text-align: center; }
+.dorso-mazo { background: repeating-linear-gradient(45deg, var(--cuero) 0 8px, var(--granate) 8px 16px); border: 6px solid var(--cuero); box-sizing: border-box; }
+.mazo { position: relative; width: min(17rem, 70vw); isolation: isolate; }
+.mazo::before, .mazo::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 4.75%; background: var(--cuero); transform: rotate(-4deg); }
+.mazo::after { background: var(--sepia); transform: rotate(3deg); }
+.barajando::before { animation: abanico .22s ease-in-out infinite alternate; }
+.barajando::after { animation: abanico .22s ease-in-out infinite alternate-reverse; }
+.barajando .naipe { animation: pasa .1s ease-out; }
+.mazo:not(.barajando) .naipe { animation: saca .45s ease-out; }
+.mandos { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; align-items: center; }
+.aviso { color: var(--granate); font-weight: 700; }
+@keyframes abanico { from { transform: translateX(-14%) rotate(-9deg); } to { transform: translateX(14%) rotate(9deg); } }
+@keyframes pasa { from { transform: translateY(-6%) rotate(-3deg); } }
+@keyframes saca { from { transform: rotateY(90deg) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .mazo .naipe { animation: none !important; } }
+.partida .cuantos .boton[aria-pressed="true"] { background: var(--granate); color: var(--papel); }
+.cabecera > .boton { justify-self: start; }
+.cual { display: grid; gap: .4rem; }

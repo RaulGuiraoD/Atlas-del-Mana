@@ -1,0 +1,45 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partida al azar · El Atlas del Maná</title>
+  <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/partida.css' %}">
+  <script src="{% static 'comandantes/partida.js' %}" defer></script>
+</head>
+<body class="suelta">
+<header class="cabecera">
+  <a class="boton suave" href="/">❮ Volver al buscador</a>
+  <div class="marca-atlas">
+    {% include "comandantes/logo.html" %}
+    <h1>El Atlas del Maná</h1>
+    <p>Partida al azar</p>
+  </div>
+</header>
+<main class="partida">
+  <noscript><p class="aviso">Esta página necesita JavaScript.</p></noscript>
+  <section class="preparar">
+    <div class="cuantos" role="group" aria-label="Número de jugadores">
+      <h2>¿Cuántos vais a jugar?</h2>
+    </div>
+    <fieldset class="modo">
+      <legend>¿De qué mazos?</legend>
+      <label><input type="radio" name="modo" value="suyos" checked> Cada uno los suyos</label>
+      <label><input type="radio" name="modo" value="todos"> Mezclados entre todos</label>
+    </fieldset>
+    <ul class="jugadores"></ul>
+    <p class="aviso" role="alert" hidden></p>
+    <div class="mandos">
+      <button type="button" class="boton sortear">Empezar el sorteo</button>
+      <button type="button" class="boton suave vaciar">Borrar la mesa</button>
+    </div>
+  </section>
+  <section class="turno" aria-live="polite" hidden></section>
+  <section class="final" hidden></section>
+  <datalist id="sugerencias"></datalist>
+</main>
+</body>
+</html>

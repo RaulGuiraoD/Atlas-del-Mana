@@ -1,8 +1,12 @@
 <section class="resultados">
   <header>
+    {% if nombre is not None %}
+    <h2>{% if total %}{{ total }} comandante{{ total|pluralize }} con «{{ nombre }}»{% else %}Ningún comandante se llama así{% endif %}</h2>
+    {% else %}
     <h2>{% if sorpresa and total %}El destino ha elegido{% elif total == 1 %}1 comandante{% elif total %}{{ total }} comandantes{% else %}No hay ningún comandante con esos filtros{% endif %}</h2>
     {% if sorpresa and total %}<a class="boton" href="?{{ otra }}">Otra sorpresa</a>{% endif %}
     <a class="boton otro" href="?{{ editar }}">Cambiar filtros</a>
+    {% endif %}
     <a class="boton suave compartir" href="?{{ compartir }}">Compartir</a>
     <a class="boton suave" href="/">Empezar de cero</a>
   </header>
@@ -32,7 +36,10 @@
       </div>
       {% endfor %}
       <a class="edhrec" href="{{ grupo.edhrec }}" target="_blank" rel="noopener">Ver en EDHREC</a>
-      <p class="motivos"><b>Sale por:</b> {{ grupo.motivos|join:" · " }}</p>
+      {% if grupo.afinidad %}
+      <p class="afinidad"><span aria-hidden="true">{% for si in grupo.afinidad.marcas %}<i{% if si %} class="si"{% endif %}></i>{% endfor %}</span> Coincide en {{ grupo.afinidad.hechos }} de {{ grupo.afinidad.total }}</p>
+      {% endif %}
+      {% if grupo.motivos %}<p class="motivos"><b>Sale por:</b> {{ grupo.motivos|join:" · " }}</p>{% endif %}
     </article>
     {% endfor %}
   </div>

@@ -57,3 +57,22 @@ def _todos(cartas):
     return {
         (g, v) for c in cartas for g, v in c.rasgos.filter(grupo="raza").values_list("grupo", "clave")
     }
+
+
+def afinidad(filtros, grupos):
+    """Cuánto de lo marcado cumple cada resultado; None si solo hay un criterio."""
+    marcados = cumplidos(filtros)
+    pedidos = sum(len(filtros.get(g) or []) for g in FILTROS_CON_RASGOS)
+    # Con «como mucho», acertar los colores también cuenta.
+    colores = filtros["colores"] if filtros["exacto"] == "0" else None
+    total = pedidos + (colores is not None)
+    if total < 2:
+        return [None] * len(grupos)
+    resultado = []
+    for cartas in grupos:
+        hechos = len(set().union(*(marcados.get(c.pk, set()) for c in cartas)))
+        if colores is not None:
+            identidad = set("".join(c.identidad for c in cartas))
+            hechos += identidad == set(colores)
+        resultado.append({"hechos": hechos, "total": total, "marcas": [i < hechos for i in range(total)]})
+    return resultado
