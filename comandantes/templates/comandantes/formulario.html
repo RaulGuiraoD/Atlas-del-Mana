@@ -3,7 +3,7 @@
   <section class="pagina-izquierda">
     {% for filtro in obligatorios %}{% if filtro.clave == "colores" %}
     <fieldset data-obligatorio="colores" class="{% if 'colores' in faltan %}falta {% endif %}colores centro">
-      <legend>{{ filtro.nombre }} <span class="obligatorio" title="Obligatorio">*</span></legend>
+      <legend>{{ filtro.nombre }} <span class="obligatorio" role="img" aria-label="Obligatorio" data-pista="Obligatorio">*</span></legend>
       {% include "comandantes/pentagono.html" %}
       <p class="nombre-colores" aria-live="polite">Elige tus colores</p>
       <label class="exacto">Buscar
@@ -22,7 +22,7 @@
       <div class="centro">
       <div class="atajos">
         <p class="por-nombre">
-          <input form="por-nombre" type="search" name="nombre" required minlength="2" maxlength="60" aria-label="Buscar por nombre" placeholder="Buscar por nombre...">
+          <input form="por-nombre" type="search" autocomplete="off" spellcheck="false" name="nombre" required minlength="2" maxlength="60" aria-label="Buscar por nombre" placeholder="Buscar por nombre...">
           <button form="por-nombre" class="boton otro">Buscar</button>
         </p>
         <a class="boton suave" href="/cuestionario">¿No sabes por dónde empezar? Ayúdame a elegir</a>
@@ -30,7 +30,7 @@
       {% if error %}<p class="{% if faltan %}solo-lector{% else %}aviso{% endif %}" role="alert">{{ error }}</p>{% endif %}
       {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
       <fieldset data-obligatorio="{{ filtro.clave }}"{% if filtro.clave in faltan %} class="falta"{% endif %}>
-        <legend>{{ filtro.nombre }} <span class="obligatorio" title="Obligatorio">*</span></legend>
+        <legend>{{ filtro.nombre }} <span class="obligatorio" role="img" aria-label="Obligatorio" data-pista="Obligatorio">*</span></legend>
         {% include "comandantes/filtro.html" %}
       </fieldset>
       {% endif %}{% endfor %}

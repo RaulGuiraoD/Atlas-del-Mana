@@ -3,7 +3,6 @@
 from math import ceil
 from urllib.parse import urlencode
 
-from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.views.decorators.http import require_GET
@@ -43,10 +42,15 @@ def _parametros(consulta):
     return datos
 
 
+def _demasiadas(request):
+    aviso = {"titulo": "Demasiadas peticiones", "texto": "Espera un minuto y vuelve a intentarlo."}
+    return render(request, "comandantes/aviso.html", aviso, status=429)
+
+
 @require_GET
 def inicio(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
 
     lang = "en" if request.GET.get("lang") == "en" else "es"
     filtros = catalogo(lang)
@@ -102,21 +106,21 @@ def _por_nombre(texto, contexto):
 @require_GET
 def partida(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     return render(request, "comandantes/partida.html")
 
 
 @require_GET
 def favoritos(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     return render(request, "comandantes/favoritos.html")
 
 
 @require_GET
 def parecidos(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     lang = "en" if request.GET.get("lang") == "en" else "es"
     try:
         cartas, estado = leer(request.GET.get("carta", "")), 404
@@ -141,7 +145,7 @@ def parecidos(request):
 @require_GET
 def cuestionario(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     respuestas = elegidas(request.GET) if request.GET else None
     if respuestas:
         return redirect("/?" + urlencode(proponer(respuestas), doseq=True))
@@ -153,7 +157,7 @@ def cuestionario(request):
 @require_GET
 def glosario(request):
     if not AnonRateThrottle().allow_request(request, None):
-        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+        return _demasiadas(request)
     buscado = request.GET.get("q", "")[:50]
     contexto = {"buscado": buscado, "secciones": secciones(buscado, request.GET.get("tipo", ""))}
     return render(request, "comandantes/glosario.html", contexto)

@@ -75,8 +75,7 @@
 [data-libro="abisal"] { --piel: #0b3a48; --cinta: #7FE3D6; } [data-libro="feerico"] { --piel: #2c5230; --cinta: #E8CE72; }
 [data-libro="estelar"] { --piel: #252a63; --cinta: #F0D58A; } [data-libro="draconico"] { --piel: #7a3c1a; --cinta: #F7C67E; }
 .lomo:nth-child(2) { height: 14.2rem; } .lomo:nth-child(4) { height: 14.5rem; } .lomo:nth-child(6) { height: 14rem; }
-.quietud { display: block; margin: 0 0 1rem; cursor: pointer; }
-.quietud input { accent-color: var(--sello); }
+.quietud { margin: 0 0 1rem; }
 .frase { min-height: 2.9em; margin: 1rem 0 .75rem; font-style: italic; text-wrap: balance; }
 
 /* Cambio de grimorio: lo dibuja pase.js. Sin WebGL, la página se pasa y descubre el estilo nuevo. */
