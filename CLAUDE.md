@@ -41,6 +41,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/busqueda.py`: consultas.
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
 - `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
+- `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).

@@ -3,6 +3,7 @@
     <h2>{% if sorpresa and total %}El destino ha elegido{% elif total == 1 %}1 comandante{% elif total %}{{ total }} comandantes{% else %}No hay ningún comandante con esos filtros{% endif %}</h2>
     {% if sorpresa and total %}<a class="boton" href="?{{ otra }}">Otra sorpresa</a>{% endif %}
     <a class="boton otro" href="?{{ editar }}">Cambiar filtros</a>
+    <a class="boton suave compartir" href="?{{ compartir }}">Compartir</a>
     <a class="boton suave" href="/">Empezar de cero</a>
   </header>
   {% if marcados %}

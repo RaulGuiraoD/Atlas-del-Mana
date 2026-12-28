@@ -1,13 +1,17 @@
 """Páginas web. Reutilizan la validación y la búsqueda de la API."""
 
+from urllib.parse import urlencode
+
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.templatetags.static import static
 from django.views.decorators.http import require_GET
 from rest_framework.throttling import AnonRateThrottle
 
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
 from .colores import tabla
+from .cuestionario import PREGUNTAS, elegidas, proponer
 from .enlaces import edhrec
 from .filtros import Filtros
 from .glosario import secciones
@@ -51,6 +55,7 @@ def inicio(request):
         "resultados": None,
         "carruseles": CARRUSELES,
         "nombres_colores": tabla(),
+        "imagen_compartir": request.build_absolute_uri(static("comandantes/logo/compartir.png")),
     }
 
     datos = _parametros(request.GET)
@@ -75,6 +80,18 @@ def inicio(request):
 
 
 @require_GET
+def cuestionario(request):
+    if not AnonRateThrottle().allow_request(request, None):
+        return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
+    respuestas = elegidas(request.GET) if request.GET else None
+    if respuestas:
+        return redirect("/?" + urlencode(proponer(respuestas), doseq=True))
+    preguntas = [(p, request.GET.getlist(p.clave)) for p in PREGUNTAS]
+    contexto = {"preguntas": preguntas, "error": bool(request.GET)}
+    return render(request, "comandantes/cuestionario.html", contexto)
+
+
+@require_GET
 def glosario(request):
     if not AnonRateThrottle().allow_request(request, None):
         return HttpResponse("Demasiadas peticiones. Espera un minuto.", status=429)
@@ -94,6 +111,7 @@ def _resultados(request, datos, contexto):
     consulta = request.GET.copy()
     consulta.pop("pagina", None)
     consulta.pop("sorpresa", None)
+    contexto["compartir"] = consulta.urlencode()
     contexto["otra"] = f"{consulta.urlencode()}&sorpresa=1"
     consulta["editar"] = "1"
     contexto["editar"] = consulta.urlencode()

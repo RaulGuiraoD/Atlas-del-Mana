@@ -1,0 +1,10 @@
+.preguntas { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem 2rem; display: grid; gap: 1.5rem; }
+.preguntas fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: .5rem; }
+.preguntas legend { font-weight: 700; font-size: 1.1rem; margin-bottom: .75rem; padding: 0; }
+.preguntas label { position: relative; cursor: pointer; }
+.preguntas input { position: absolute; opacity: 0; }
+.preguntas span { display: block; padding: .6rem .9rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); transition: background-color .2s, color .2s; }
+.preguntas input:checked + span { background: var(--granate); border-color: var(--granate); color: var(--papel); }
+.preguntas input:focus-visible + span { outline: 2px solid var(--granate); outline-offset: 2px; }
+.preguntas .boton { justify-self: center; font-family: Cinzel, Georgia, serif; }
+.aviso { color: var(--granate); font-weight: 700; margin: 0; }
