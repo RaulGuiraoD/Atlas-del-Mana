@@ -50,6 +50,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
+- `comandantes/glosario_detalles.json`: el segundo párrafo de cada término (en razas, solo las más jugadas). `glosario_datos.py`: colores, estilos y número de comandantes de cada término, calculados con nuestras cartas.
 
 ## API
 `GET /api/comandantes?colores=BG&mv=3,4&cantidad=1`
@@ -101,7 +102,7 @@ Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
 Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
-Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término con su carta a la derecha; los relacionados
+Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término a la derecha con hasta tres cartas de ejemplo que se pasan con flechas; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
 Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
 El pentágono siempre se mueve: el astrolabio gira y dos luces recorren las diez líneas con el color del maná al que llegan. Al asignar un maná hay onda y chispas, y su zona se tiñe.

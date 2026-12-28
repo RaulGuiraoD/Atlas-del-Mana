@@ -69,6 +69,11 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .volver b { font: inherit; }
 
+/* Símbolos de maná. */
+.mana { display: block; width: 2rem; height: 2rem; background: currentColor; mask: var(--icono) center / contain no-repeat; }
+.mana-W { --icono: url(../mana/w.svg); } .mana-U { --icono: url(../mana/u.svg); } .mana-B { --icono: url(../mana/b.svg); }
+.mana-R { --icono: url(../mana/r.svg); } .mana-G { --icono: url(../mana/g.svg); } .mana-C { --icono: url(../mana/c.svg); }
+
 /* Favoritos en la cabecera. */
 .lado { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .a-favoritos { position: relative; }

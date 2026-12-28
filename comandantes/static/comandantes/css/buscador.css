@@ -64,9 +64,6 @@ details[open] { padding-bottom: .75rem; }
 .gema { position: absolute; transform: translate(-50%, -50%); cursor: pointer; }
 .gema input, .opciones input { position: absolute; opacity: 0; pointer-events: none; }
 .gema span { position: relative; display: grid; place-items: center; width: 3.9rem; height: 3.9rem; border-radius: 50%; background: var(--fondo); border: 2px solid var(--borde, var(--color)); color: #111; transition: box-shadow .25s, transform .18s; }
-.mana { display: block; width: 2rem; height: 2rem; background: currentColor; mask: var(--icono) center / contain no-repeat; }
-.mana-W { --icono: url(../mana/w.svg); } .mana-U { --icono: url(../mana/u.svg); } .mana-B { --icono: url(../mana/b.svg); }
-.mana-R { --icono: url(../mana/r.svg); } .mana-G { --icono: url(../mana/g.svg); } .mana-C { --icono: url(../mana/c.svg); }
 .gema b { position: absolute; top: calc(100% + .35rem); font-size: .9rem; white-space: nowrap; text-shadow: 0 0 4px var(--pergamino), 0 0 4px var(--pergamino); }
 .gema :checked + span { box-shadow: 0 0 0 3px var(--papel), 0 0 0 5px var(--tinta), 0 0 14px 6px var(--color); animation: elegida .45s ease-out; }
 .gema :focus-visible + span { outline: 2px solid var(--granate); outline-offset: 7px; }

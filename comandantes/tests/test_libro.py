@@ -23,14 +23,14 @@ class LibroDelGlosario(TestCase):
         return next(t for t in seccion["terminos"] if t["nombre"] == nombre)
 
     def test_cada_termino_trae_la_carta_mas_sencilla_de_ejemplo(self):
-        self.assertEqual(self.termino("habilidad", "Vuela")["ejemplo"]["nombre"], "Gorrion")
-        self.assertEqual(self.termino("raza", "Bird")["ejemplo"]["imagen"], "https://cards.scryfall.io/gorrion.jpg")
+        self.assertEqual(self.termino("habilidad", "Vuela")["ejemplos"][0]["nombre"], "Gorrion")
+        self.assertEqual(self.termino("raza", "Bird")["ejemplos"][0]["imagen"], "https://cards.scryfall.io/gorrion.jpg")
 
     def test_los_tipos_de_pareja_tambien(self):
-        self.assertEqual(self.termino("pareja", "Partner")["ejemplo"]["nombre"], "Compa")
+        self.assertEqual(self.termino("pareja", "Partner")["ejemplos"][0]["nombre"], "Compa")
 
     def test_sin_cartas_no_hay_ejemplo(self):
-        self.assertIsNone(self.termino("estilo", "Combo")["ejemplo"])
+        self.assertEqual(self.termino("estilo", "Combo")["ejemplos"], [])
 
     def test_la_pagina_es_un_libro_con_sus_cartas(self):
         respuesta = self.client.get("/glosario")

@@ -39,17 +39,27 @@
       <div class="hojas">
         {% for termino in seccion.terminos %}
         <article class="entrada">
-          {% if termino.ejemplo %}
-          <a class="ejemplo" href="{{ termino.ejemplo.url }}" target="_blank" rel="noopener">
-            <img src="{{ termino.ejemplo.imagen }}" alt="Carta de ejemplo: {{ termino.ejemplo.nombre }}" loading="lazy" width="488" height="680">
-          </a>
-          {% else %}
-          <span class="ejemplo sin" aria-hidden="true">✦</span>
-          {% endif %}
-          <div>
+          <div class="ejemplos">
+            {% for ejemplo in termino.ejemplos %}
+            <a class="ejemplo" href="{{ ejemplo.url }}" target="_blank" rel="noopener"{% if not forloop.first %} hidden{% endif %}>
+              <img src="{{ ejemplo.imagen }}" alt="Carta de ejemplo: {{ ejemplo.nombre }}" loading="lazy" width="488" height="680">
+              <small>{{ ejemplo.nombre }}</small>
+            </a>
+            {% empty %}
+            <span class="ejemplo sin" aria-hidden="true">✦</span>
+            {% endfor %}
+          </div>
+          <div class="texto">
             <h2>{{ termino.nombre }}{% if termino.ingles and termino.ingles != termino.nombre %} <span>({{ termino.ingles }})</span>{% endif %}</h2>
             <p>{{ termino.descripcion }}</p>
-            {% if termino.ejemplo %}<small>Como {{ termino.ejemplo.nombre }}</small>{% endif %}
+            {% if termino.detalle %}<p class="detalle">{{ termino.detalle }}</p>{% endif %}
+            {% with datos=termino.datos %}{% if datos %}
+            <dl class="datos">
+              {% if datos.colores %}<dt>Más habitual en</dt><dd>{% for c in datos.colores %}<i class="mana mana-{{ c.letra }}" aria-hidden="true"></i> {{ c.nombre }}{% if not forloop.last %} y {% endif %}{% endfor %}</dd>{% endif %}
+              {% if datos.estilos %}<dt>Suele verse con</dt><dd>{{ datos.estilos|join:", " }}</dd>{% endif %}
+            </dl>
+            <a class="ver-comandantes" href="/?{{ datos.busqueda }}">{% if seccion.clave == "pareja" %}Ver {{ datos.total }} pareja{{ datos.total|pluralize }}{% else %}Ver {{ datos.total }} comandante{{ datos.total|pluralize }}{% endif %} <span aria-hidden="true">❯</span></a>
+            {% endif %}{% endwith %}
           </div>
         </article>
         {% endfor %}
