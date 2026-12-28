@@ -1,5 +1,6 @@
 """Lista de filtros en orden, con sus opciones."""
 
+from .estilos import ESTILOS
 from .filtros import TIPOS_PAREJA, TRAMOS_MANA
 from .models import Rasgo
 from .rasgos import CUALQUIERA, RAREZAS, TRAMOS
@@ -13,6 +14,7 @@ FILTROS = [
     ("raza", "Creature type", "Raza o clase", False),
     ("habilidad", "Abilities", "Habilidades", False),
     ("mecanica", "Mechanics", "Mecánicas", False),
+    ("estilo", "Play style", "Estilo de juego", True),
     ("tipo", "Card type", "Tipo de carta", False),
     ("rareza", "Rarity", "Rareza", False),
     ("fuerza", "Power", "Fuerza", False),
@@ -52,10 +54,23 @@ def _guardadas(grupo, lang):
     return sorted(opciones, key=lambda o: o[1], reverse=grupo == "anio")
 
 
+def _estilos(lang):
+    opciones = [
+        {"valor": clave, "nombre": e.nombre,
+         "descripcion": e.descripcion_es if lang == "es" else e.descripcion_en}
+        for clave, e in ESTILOS.items()
+    ]
+    return [*opciones, {"valor": "any", "nombre": CUALQUIER[lang == "es"]}]
+
+
 def filtros(lang):
     indice = 1 if lang == "es" else 0
     resultado = []
     for clave, en, es, obligatorio in FILTROS:
+        if clave == "estilo":
+            resultado.append({"clave": clave, "nombre": (en, es)[indice], "obligatorio": obligatorio,
+                              "opciones": _estilos(lang)})
+            continue
         if clave in FIJAS:
             opciones = [(valor, textos[indice]) for valor, textos in FIJAS[clave].items()]
         else:

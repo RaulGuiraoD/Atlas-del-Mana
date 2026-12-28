@@ -3,6 +3,7 @@
 from django.db.models import Q
 from rest_framework import serializers
 
+from .estilos import ESTILOS
 from .models import Rasgo
 from .rasgos import CUALQUIERA, DE_CARTA, DE_IMPRESIONES
 from .reglas import ORDEN_COLORES, identidad
@@ -34,6 +35,7 @@ class Filtros(serializers.Serializer):
     exacto = serializers.ChoiceField(["1", "0"], default="1")
     lang = serializers.ChoiceField(["es", "en"], default="es")
     pagina = serializers.IntegerField(min_value=1, max_value=1000, default=1)
+    estilo = serializers.CharField(max_length=300)
     pareja = serializers.CharField(max_length=100, required=False)
     game_changer = serializers.ChoiceField(["1", "0"], required=False)
 
@@ -42,6 +44,11 @@ class Filtros(serializers.Serializer):
         for grupo in GRUPOS:
             campos[grupo] = serializers.CharField(max_length=300, required=False)
         return campos
+
+    def validate_estilo(self, valor):
+        if valor == "any":
+            return None
+        return _lista(valor, ESTILOS)
 
     def validate_pareja(self, valor):
         return _lista(valor, TIPOS_PAREJA)

@@ -1,0 +1,137 @@
+"""Estilos de juego (datos propios): cómo se juega un comandante.
+
+Se asignan por el texto de la carta y por las etiquetas de Scryfall Tagger;
+correcciones_estilos.json manda sobre ambas.
+"""
+
+import json
+import re
+from pathlib import Path
+from typing import NamedTuple
+
+CORRECCIONES = Path(__file__).with_name("correcciones_estilos.json")
+
+
+class Estilo(NamedTuple):
+    nombre: str
+    descripcion_es: str
+    descripcion_en: str
+    etiquetas: str = ""
+    patron: str = ""
+
+
+ESTILOS = {
+    "voltron": Estilo("Voltron", "Equipar y mejorar a tu comandante para ganar con 21 de daño de comandante.",
+        "Suit up your commander and win with 21 commander damage.",
+        "synergy-equipment synergy-aura quick-equip", r"\bequipment\b|\bequipped\b|\bauras?\b|commander damage"),
+    "tokens": Estilo("Tokens", "Crear muchas criaturas pequeñas y potenciarlas a todas.",
+        "Make lots of small creatures and pump them all.",
+        "synergy-token synergy-token-creature", r"\bcreates?\b[^.]*creature tokens?"),
+    "aggro": Estilo("Aggro", "Atacar pronto y sin parar.", "Attack early and often.",
+        "", r"additional combat phase|creatures you control (gain|have)[^.]*(haste|menace|first strike)"),
+    "tribal": Estilo("Tribal", "Criaturas de un mismo tipo que se potencian entre sí.",
+        "Creatures of one type that boost each other.", "typal-creature"),
+    "contadores": Estilo("Contadores +1/+1", "Hacer crecer a tus criaturas con contadores.",
+        "Grow your creatures with counters.", "counter-doubler", r"\+1/\+1 counters?"),
+    "vehiculos": Estilo("Vehículos", "Ganar atacando con vehículos tripulados.",
+        "Win by attacking with crewed vehicles.", "synergy-vehicle", r"\bvehicles?\b"),
+    "aristocrats": Estilo("Aristocrats", "Sacrificar tus criaturas y cobrar cada vez que una muere.",
+        "Sacrifice your creatures and profit from each death.",
+        "sacrifice-outlet-creature your-sacrifice-matters",
+        r"sacrifice (a|another) creature|whenever (a|another|one or more)[^.]*creatures?[^.]* dies?\b"),
+    "reanimator": Estilo("Reanimator", "Llenar el cementerio y devolver las cartas más potentes.",
+        "Fill your graveyard and bring back the biggest cards.",
+        "reanimate", r"return[^.]*creature cards?[^.]*from[^.]*graveyard to the battlefield"),
+    "spellslinger": Estilo("Spellslinger", "Encadenar instantáneos y conjuros que disparan efectos.",
+        "Chain instants and sorceries that trigger effects.",
+        "synergy-instant", r"instant (or|and) sorcery|noncreature spell|magecraft"),
+    "enchantress": Estilo("Enchantress", "Acumular encantamientos y robar o ganar ventaja con ellos.",
+        "Stack up enchantments and draw or profit from them.",
+        "synergy-enchantment", r"enchantment spells?|enchantments? you control|constellation"),
+    "artefactos": Estilo("Artefactos", "Basar el mazo en artefactos y sus combinaciones.",
+        "Build around artifacts and their interactions.",
+        "synergy-artifact artifact-count-matters", r"artifact spells?|artifacts? you control"),
+    "tierras": Estilo("Lands matter", "Jugar muchas tierras y obtener algo por cada una.",
+        "Play lots of lands and get value from each.",
+        "landfall extra-land land-count-matters", r"landfall|additional lands?\b|lands? you control enters"),
+    "blink": Estilo("Blink", "Exiliar y devolver criaturas para repetir sus efectos de entrada.",
+        "Exile and return creatures to reuse their enter effects.",
+        "flicker", r"exile[^.]*(creature|permanent)[^.]*\. ?return[^.]*to the battlefield"
+        r"|exile[^.]*, then return[^.]*to the battlefield"),
+    "lifegain": Estilo("Lifegain", "Ganar vidas y convertirlas en ventaja.", "Gain life and turn it into value.",
+        "lifegain-matters", r"whenever you gain life|you gain (\d+|x|that much) life"),
+    "superfriends": Estilo("Superfriends", "Reunir planeswalkers y protegerlos.",
+        "Gather planeswalkers and protect them.",
+        "synergy-planeswalker", r"planeswalkers you control|loyalty counters?|planeswalker spells?"),
+    "big-mana": Estilo("Big mana", "Acelerar el maná para lanzar cosas enormes antes de tiempo.",
+        "Ramp hard to cast huge things early.",
+        "mana-increaser high-mana-value-matters", r"add (\{[wubrgc]\}){3}|mana value [5-7] or greater"),
+    "robo": Estilo("Card draw", "Obtener premios cada vez que robas.", "Get rewarded each time you draw.",
+        "draw-matters second-draw-matters", r"whenever you draw"),
+    "wheels": Estilo("Wheels", "Hacer que se descarten manos y se roben nuevas.",
+        "Make hands get discarded and redrawn.",
+        "wheel wheel-one-sided discard-matters", r"each player discards|discards? (their|your) hand"),
+    "mill": Estilo("Mill", "Mandar cartas de la biblioteca al cementerio.",
+        "Put cards from libraries into graveyards.", "mill-opponent synergy-mill", r"\bmills?\b"),
+    "copias": Estilo("Copias", "Duplicar criaturas, hechizos o habilidades.",
+        "Duplicate creatures, spells or abilities.",
+        "copy", r"\bcopy (it|that|target)|a copy of"),
+    "theft": Estilo("Theft", "Usar las criaturas y hechizos de tus oponentes.",
+        "Use your opponents' creatures and spells.",
+        "theft", r"gain control of[^.]*(you don't control|opponent)|cast[^.]*opponent owns"),
+    "exilio": Estilo("Exile", "Exiliar cartas y lanzarlas desde allí.", "Exile cards and cast them from there.",
+        "synergy-exile-cast", r"(cast|play)[^.]*from exile|exile the top[^.]*\.[^.]*may (play|cast)"),
+    "control": Estilo("Control", "Frenar las amenazas y ganar a largo plazo.",
+        "Stop threats and win the long game.",
+        "counterspell-reusable multi-removal", r"counter target|(destroy|exile) all"),
+    "stax": Estilo("Stax / Tax", "Poner restricciones que limitan a todos, a ti menos.",
+        "Set restrictions that hurt everyone but you.",
+        "tax", r"(players|opponents) can't|don't untap|(spells|abilities)[^.]*costs? \{\d\} more"),
+    "group-hug": Estilo("Group hug", "Dar cartas o maná a toda la mesa.", "Give cards or mana to the whole table.",
+        "group-hug selective-group-hug", r"each player (may )?draws?"),
+    "group-slug": Estilo("Group slug", "Hacer daño a todos los oponentes a la vez.",
+        "Damage every opponent at once.",
+        "group-slug", r"damage to each opponent|each opponent loses"),
+    "politica": Estilo("Politics", "Pactos, votaciones e incitar a que otros se ataquen.",
+        "Deals, votes and goading others into fighting.",
+        "", r"\bgoads?\b|\bvotes?\b|voting|the monarch|tempting offer"),
+    "pillowfort": Estilo("Pillowfort", "Hacer que atacarte no compense.", "Make attacking you not worth it.",
+        "pillowfort", r"can't attack you|attacks you or a planeswalker you control"),
+    "caos": Estilo("Chaos", "Efectos aleatorios que cambian la partida.", "Random effects that swing the game.",
+        "coin-flip", r"at random|flips? a coin|roll (a|one or more) (d\d+|dice)"),
+    # No se puede deducir del texto: se rellena en las correcciones.
+    "combo": Estilo("Combo", "Juntar piezas que ganan de golpe o generan un bucle.",
+        "Assemble pieces that win at once or loop."),
+    "alt-win": Estilo("Alt win", "Ganar con cartas que dicen que ganas la partida.",
+        "Win with cards that say you win the game.",
+        "alternate-win-condition", r"you win the game"),
+}
+
+
+def por_etiquetas(etiquetas):
+    """{oracle_id: {estilo}}. Cada etiqueta incluye a sus hijas."""
+    etiquetas = list(etiquetas)
+    por_id = {e["id"]: e for e in etiquetas}
+    por_nombre = {e["slug"]: e["id"] for e in etiquetas}
+    resultado = {}
+    for clave, estilo in ESTILOS.items():
+        pendientes = [por_nombre[s] for s in estilo.etiquetas.split() if s in por_nombre]
+        vistas = set()
+        while pendientes:
+            ident = pendientes.pop()
+            if ident in vistas or ident not in por_id:
+                continue
+            vistas.add(ident)
+            pendientes += por_id[ident].get("child_ids") or []
+            for marca in por_id[ident]["taggings"]:
+                resultado.setdefault(marca["oracle_id"], set()).add(clave)
+    return resultado
+
+
+def por_texto(texto):
+    texto = re.sub(r"\([^)]*\)", "", texto)
+    return {clave for clave, e in ESTILOS.items() if e.patron and re.search(e.patron, texto, re.IGNORECASE)}
+
+
+def correcciones():
+    return json.loads(CORRECCIONES.read_text(encoding="utf-8"))

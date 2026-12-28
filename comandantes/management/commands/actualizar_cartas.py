@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from comandantes import importacion, scryfall
+from comandantes import estilos, importacion, scryfall
 from comandantes.models import Importacion
 
 
@@ -19,9 +19,13 @@ class Command(BaseCommand):
             }
             return importacion.importar_cartas(cartas, catalogos)
 
+        def importar_estilos(etiquetas):
+            return importacion.importar_estilos(etiquetas, estilos.correcciones())
+
         pasos = [
             ("oracle_cards", importar_cartas),
             ("all_cards", importacion.importar_impresiones),
+            ("oracle_tags", importar_estilos),
         ]
         nuevas_cartas = False
         for archivo, importar in pasos:

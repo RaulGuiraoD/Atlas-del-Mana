@@ -18,7 +18,7 @@ class Buscar(TestCase):
         importacion.calcular_parejas()
 
     def buscar(self, **filtros):
-        params = {"colores": "BG", "mv": "any", "cantidad": "1", **filtros}
+        params = {"colores": "BG", "mv": "any", "cantidad": "1", "estilo": "any", **filtros}
         return self.client.get("/api/comandantes", params)
 
     def nombres(self, respuesta):

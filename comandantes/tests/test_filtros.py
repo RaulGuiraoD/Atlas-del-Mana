@@ -37,7 +37,7 @@ class Base(TestCase):
         importacion.calcular_parejas()
 
     def nombres(self, **filtros):
-        params = {"colores": "any", "mv": "any", "cantidad": "any", **filtros}
+        params = {"colores": "any", "mv": "any", "cantidad": "any", "estilo": "any", **filtros}
         respuesta = self.client.get("/api/comandantes", params)
         self.assertEqual(respuesta.status_code, 200, respuesta.content)
         return sorted("+".join(sorted(c["nombre_en"] for c in r["cartas"])) for r in respuesta.json()["resultados"])
@@ -66,9 +66,9 @@ class Filtrar(Base):
         self.assertEqual(self.nombres(game_changer="0"), ["A", "A+B", "B", "Elfo"])
 
     def test_rechaza_valores_desconocidos(self):
-        for filtro in ("raza", "habilidad", "mecanica", "tipo", "rareza", "coleccion", "pareja", "game_changer"):
+        for filtro in ("raza", "habilidad", "mecanica", "estilo", "tipo", "rareza", "coleccion", "pareja", "game_changer"):
             with self.subTest(filtro=filtro):
-                params = {"colores": "any", "mv": "any", "cantidad": "any", filtro: "nada'--"}
+                params = {"colores": "any", "mv": "any", "cantidad": "any", "estilo": "any", filtro: "nada'--"}
                 self.assertEqual(self.client.get("/api/comandantes", params).status_code, 400)
 
     def test_reimportar_no_duplica_rasgos(self):
@@ -82,10 +82,10 @@ class ListaDeFiltros(Base):
         filtros = self.client.get("/api/filtros").json()["filtros"]
         self.assertEqual(
             [f["clave"] for f in filtros],
-            ["colores", "mv", "cantidad", "pareja", "raza", "habilidad", "mecanica", "tipo",
+            ["colores", "mv", "cantidad", "pareja", "raza", "habilidad", "mecanica", "estilo", "tipo",
              "rareza", "fuerza", "resistencia", "game_changer", "universo", "coleccion", "anio"],
         )
-        self.assertEqual([f["clave"] for f in filtros if f["obligatorio"]], ["colores", "mv", "cantidad"])
+        self.assertEqual([f["clave"] for f in filtros if f["obligatorio"]], ["colores", "mv", "cantidad", "estilo"])
 
     def test_razas_con_el_nombre_impreso(self):
         def raza(lang):

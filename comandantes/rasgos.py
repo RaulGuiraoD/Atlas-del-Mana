@@ -3,6 +3,7 @@
 import re
 
 from . import reglas
+from .estilos import ESTILOS
 
 CUALQUIERA = "*"  # raza de los cambiaformas
 
@@ -124,6 +125,8 @@ def de_impresiones(impresiones):
 
 def nombres(grupo, clave):
     """(inglés, español) de los rasgos con nombre fijo."""
+    if grupo == "estilo":
+        return ESTILOS[clave].nombre, ""
     if grupo == "mecanica" and clave in MECANICAS:
         return MECANICAS[clave][:2]
     if grupo in ("habilidad", "mecanica"):
