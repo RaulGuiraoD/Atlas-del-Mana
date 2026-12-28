@@ -1,6 +1,7 @@
 // Grimorios: el aspecto de la web. Se carga sin defer para poner los colores antes de pintar.
 (() => {
   const CLAVE = "atlas-grimorio";
+  const QUIETO = "atlas-fondo-quieto";
   const LIBROS = ["atlas", "maldito", "abisal", "feerico"];
   const raiz = document.documentElement;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -20,7 +21,9 @@
     else raiz.dataset.grimorio = libro;
     for (const lomo of document.querySelectorAll(".lomo")) lomo.setAttribute("aria-pressed", lomo.dataset.libro === libro);
   }
+  const parar = (si) => { if (si) raiz.dataset.quieto = ""; else delete raiz.dataset.quieto; };
   poner(guardado());
+  try { parar(localStorage.getItem(QUIETO) === "1"); } catch { /* en movimiento */ }
   addEventListener("pageshow", (e) => e.persisted && poner(guardado()));
   addEventListener("storage", (e) => (e.key === CLAVE || e.key === null) && poner(guardado()));
 
@@ -56,27 +59,6 @@
     }
   }
 
-  // Los ojos del Maldito miran al puntero.
-  function mirar() {
-    let pendiente = false;
-    addEventListener("pointermove", (e) => {
-      if (pendiente || actual() !== "maldito" || quieto.matches) return;
-      pendiente = true;
-      requestAnimationFrame(() => {
-        pendiente = false;
-        for (const ojo of document.querySelectorAll(".ojo")) {
-          const caja = ojo.getBoundingClientRect();
-          const x = e.clientX - caja.left - caja.width / 2;
-          const y = e.clientY - caja.top - caja.height / 2;
-          const lejos = Math.hypot(x, y) || 1;
-          const fuerza = Math.min(1, lejos / 200);
-          ojo.style.setProperty("--mx", `${((x / lejos) * 17 * fuerza).toFixed(1)}px`);
-          ojo.style.setProperty("--my", `${((y / lejos) * 8 * fuerza).toFixed(1)}px`);
-        }
-      });
-    }, { passive: true });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     const abrir = document.querySelector("[data-abre-estanteria]");
     const estanteria = document.querySelector(".estanteria");
@@ -104,6 +86,11 @@
     estanteria.querySelector(".cierra-estanteria").addEventListener("click", () => estanteria.close());
     // Pulsar fuera también la cierra.
     estanteria.addEventListener("click", (e) => e.target === estanteria && estanteria.close());
-    mirar();
+    const vivo = estanteria.querySelector(".fondo-vivo");
+    vivo.checked = !("quieto" in raiz.dataset);
+    vivo.addEventListener("change", () => {
+      parar(!vivo.checked);
+      try { localStorage.setItem(QUIETO, vivo.checked ? "0" : "1"); } catch { /* dura lo que la página */ }
+    });
   });
 })();

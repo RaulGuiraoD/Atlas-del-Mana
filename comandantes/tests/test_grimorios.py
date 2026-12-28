@@ -54,10 +54,20 @@ class Grimorios(TestCase):
                 with self.subTest(nombre, fondo=fondo):
                     self.assertGreaterEqual(contraste(p["sobre"], p[fondo]), 4.5)
 
-    def test_cada_grimorio_tiene_su_escena(self):
+    def test_cada_grimorio_tiene_su_fondo(self):
+        codigo = (ESTATICOS / "fondo.js").read_text(encoding="utf-8")
+        for nombre in ["atlas", *NUEVOS]:
+            self.assertRegex(codigo, rf"\n    {nombre}: \{{ escala")
+        self.assertIn("comandantes/fondo.js", self.client.get("/").content.decode())
+
+    def test_el_fondo_se_puede_parar(self):
+        self.assertContains(self.client.get("/"), 'class="fondo-vivo"', count=1)
+
+    def test_cada_interrogante_va_unido_a_su_boton(self):
         pagina = self.client.get("/").content.decode()
-        for nombre in NUEVOS:
-            self.assertIn(f'class="escena {nombre}"', pagina)
+        for ruta, pista in (("/partida", "pista-partida"), ("/glosario", "pista-glosario")):
+            grupo = next(g for g in pagina.split('class="con-ayuda"')[1:] if f'href="{ruta}"' in g.split("</span>")[0])
+            self.assertIn(f'aria-describedby="{pista}"', grupo.split("</span>")[0])
 
     def test_sin_estilos_en_linea(self):
         """La política de seguridad los bloquearía."""

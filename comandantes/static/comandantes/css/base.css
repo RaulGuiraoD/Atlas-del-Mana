@@ -89,16 +89,18 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
 .aviso-favoritos button { font: inherit; font-weight: 700; color: var(--destaca); background: none; border: 0; padding: .2rem; text-decoration: underline; cursor: pointer; }
 .aviso-favoritos button:focus-visible { outline-color: var(--destaca); }
 
-/* «?» junto a los botones de la cabecera: explica adónde llevan. */
+/* «?» unido a su botón: explica adónde lleva. */
 .con-pista { position: relative; grid-row: 1; display: flex; gap: .5rem; align-items: center; }
 .con-pista.izquierda { grid-column: 1; justify-self: start; }
 .con-pista.derecha { grid-column: 3; justify-self: end; }
-.que-es { width: 1.6rem; height: 1.6rem; padding: 0; border-radius: 50%; border: 1px solid var(--sepia); background: var(--papel); color: var(--granate); font: 700 .9rem/1 Cinzel, serif; cursor: help; }
+.con-ayuda { display: flex; align-items: stretch; }
+.que-es { width: 1.9rem; padding: 0; border: 1px solid var(--sepia); border-width: 1px 1px 3px 0; border-radius: 0 3px 3px 0; background: none; color: var(--granate); font: 700 .95rem/1 Cinzel, serif; cursor: help; transition: background-color .2s; }
+.que-es:hover { background: var(--papel); }
 .pista-boton { position: absolute; top: calc(100% + .5rem); width: 16rem; padding: .5rem .7rem; border: 1px solid var(--sepia); border-radius: 4px; background: var(--papel); font-size: .88rem; line-height: 1.3; z-index: 5; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
 .izquierda .pista-boton { left: 0; }
 .derecha .pista-boton { right: 0; }
-.que-es:hover ~ .pista-boton, .que-es:focus-visible ~ .pista-boton, .con-pista.izquierda:has(.que-es:hover) .pista-boton { visibility: visible; opacity: 1; }
-.derecha:has(.que-es:hover) .pista-boton { visibility: visible; opacity: 1; }
+.con-pista:has(.que-es:hover, .que-es:focus-visible) .pista-boton { visibility: visible; opacity: 1; }
+@media (min-width: 900px) { .con-ayuda .boton-glosario { border-radius: 3px 0 0 3px; } }
 main { flex: 1; min-height: 0; }
 
 /* Barras de desplazamiento: finas y en sepia. */
