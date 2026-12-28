@@ -19,3 +19,7 @@ button { background: var(--acento); color: #fff; border: 0; border-radius: 6px; 
 .cartas img { width: 100%; height: auto; border-radius: 4.75%; }
 .pareja { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; border: 1px solid var(--borde); border-radius: 8px; padding: .4rem; align-content: start; }
 footer { font-size: .8rem; opacity: .7; }
+input[type=search] { flex: 1; min-width: 0; padding: .6rem; font: inherit; }
+.termino { border-width: 1px 0 0; border-radius: 0; margin: .4rem 0 0; padding: .4rem 0 0; }
+.termino summary { font-weight: 400; }
+.termino summary span { opacity: .65; }
