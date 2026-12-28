@@ -1,4 +1,4 @@
-"""Términos con su descripción. Los textos están en glosario.json."""
+"""Términos con su descripción. Los textos están en glosario.json y glosario_detalles.json."""
 
 import json
 import unicodedata
@@ -6,10 +6,13 @@ from collections import Counter
 from pathlib import Path
 
 from .estilos import ESTILOS
+from .glosario_datos import Datos
 from .models import Carta, Rasgo
 from .rasgos import CUALQUIERA
 
 DESCRIPCIONES = Path(__file__).with_name("glosario.json")
+DETALLES = Path(__file__).with_name("glosario_detalles.json")
+EJEMPLOS = 3
 SECCIONES = {
     "estilo": "Estilos de juego",
     "habilidad": "Habilidades",
@@ -31,33 +34,52 @@ def descripciones():
     return json.loads(DESCRIPCIONES.read_text(encoding="utf-8"))
 
 
+def detalles():
+    return json.loads(DETALLES.read_text(encoding="utf-8"))
+
+
 def _plano(texto):
     sin_marcas = unicodedata.normalize("NFD", texto.casefold())
     return "".join(c for c in sin_marcas if not unicodedata.combining(c))
 
 
+def _variados(cartas):
+    """De la más sencilla en adelante, prefiriendo que cambien los colores y el personaje."""
+    elegidas = cartas[:1]
+    for permitidas in range(3):
+        for carta in cartas:
+            if len(elegidas) == EJEMPLOS:
+                return elegidas
+            repeticiones = (
+                any(carta["identidad"] == e["identidad"] for e in elegidas)
+                + any(carta["nombre_en"].split()[0] == e["nombre_en"].split()[0] for e in elegidas)
+            )
+            if carta not in elegidas and repeticiones <= permitidas:
+                elegidas.append(carta)
+    return elegidas
+
+
 def _ejemplos(grupo):
-    """La carta más sencilla de cada término: la que menos valores tiene del grupo."""
+    """Las cartas más sencillas de cada término: las que menos valores tienen del grupo."""
+    campos = ("pk", "nombre_en", "nombre_es", "imagen", "url_scryfall", "identidad")
+    cartas = Carta.objects.filter(prohibida=False).exclude(imagen="").order_by("nombre_en")
     if grupo == "pareja":
-        cartas = Carta.objects.filter(prohibida=False).exclude(imagen="").order_by("nombre_en")
-        return {c: cartas.filter(tipo_pareja=c).first() for c in PAREJAS}
-    filas = list(
-        Carta.rasgos.through.objects.filter(rasgo__grupo=grupo, carta__prohibida=False)
-        .exclude(carta__imagen="")
-        .values_list("rasgo__clave", "carta_id", "carta__nombre_en")
-    )
-    cuantos = Counter(carta for _, carta, _ in filas)
-    elegidas = {}
-    for clave, carta, nombre in sorted(filas, key=lambda f: (cuantos[f[1]], f[2])):
-        elegidas.setdefault(clave, carta)
-    cartas = Carta.objects.in_bulk(elegidas.values())
-    return {clave: cartas[pk] for clave, pk in elegidas.items()}
+        return {c: _variados(list(cartas.filter(tipo_pareja=c).values(*campos))) for c in PAREJAS}
+    por_pk = {c["pk"]: c for c in cartas.values(*campos)}
+    filas = [
+        (clave, pk) for clave, pk in
+        Carta.rasgos.through.objects.filter(rasgo__grupo=grupo).values_list("rasgo__clave", "carta_id")
+        if pk in por_pk
+    ]
+    cuantos = Counter(pk for _, pk in filas)
+    por_clave = {}
+    for clave, pk in sorted(filas, key=lambda f: (cuantos[f[1]], por_pk[f[1]]["nombre_en"])):
+        por_clave.setdefault(clave, []).append(por_pk[pk])
+    return {clave: _variados(lista) for clave, lista in por_clave.items()}
 
 
 def _ejemplo(carta):
-    if not carta:
-        return None
-    return {"nombre": carta.nombre_es or carta.nombre_en, "imagen": carta.imagen, "url": carta.url_scryfall}
+    return {"nombre": carta["nombre_es"] or carta["nombre_en"], "imagen": carta["imagen"], "url": carta["url_scryfall"]}
 
 
 def _terminos(grupo, textos):
@@ -75,12 +97,13 @@ def _terminos(grupo, textos):
 
 
 def secciones(buscado="", abierta=""):
-    textos, buscado = descripciones(), _plano(buscado.strip())
+    textos, largos, buscado, datos = descripciones(), detalles(), _plano(buscado.strip()), Datos()
     resultado = []
     for clave, titulo in SECCIONES.items():
         ejemplos = _ejemplos(clave)
         terminos = [
-            {"nombre": n, "ingles": i, "descripcion": d, "ejemplo": _ejemplo(ejemplos.get(k))}
+            {"nombre": n, "ingles": i, "descripcion": d, "detalle": largos[clave].get(k, ""),
+             "ejemplos": [_ejemplo(c) for c in ejemplos.get(k, [])], "datos": datos.de(clave, k)}
             for n, i, d, k in sorted(_terminos(clave, textos), key=lambda t: _plano(t[0]))
             if buscado in _plano(f"{n} {i}")
         ]

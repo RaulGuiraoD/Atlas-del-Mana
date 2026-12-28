@@ -1,0 +1,78 @@
+from django.core.cache import cache
+from django.test import TestCase
+
+from comandantes import importacion
+from comandantes.estilos import ESTILOS
+from comandantes.glosario import descripciones, detalles
+from comandantes.models import Carta, Rasgo
+
+from .cartas import carta
+
+
+class Textos(TestCase):
+    def test_todo_tiene_detalle_y_nada_sobra(self):
+        textos, largos = descripciones(), detalles()
+        self.assertEqual(set(largos["estilo"]), set(ESTILOS))
+        for grupo in ("habilidad", "mecanica", "pareja"):
+            self.assertEqual(set(largos[grupo]), set(textos[grupo]), grupo)
+        self.assertLessEqual(set(largos["raza"]), set(textos["raza"]))
+
+    def test_los_detalles_son_breves(self):
+        for grupo, terminos in detalles().items():
+            for clave, texto in terminos.items():
+                self.assertTrue(40 <= len(texto) <= 300, (grupo, clave, len(texto)))
+
+
+class Terminos(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+        colores = (["G"], ["G"], ["U"], ["G", "U"], ["B"])
+        importacion.importar_cartas([
+            carta(f"Ave {n}", keywords=["Flying"], type_line="Legendary Creature — Bird", color_identity=c)
+            for n, c in enumerate(colores)
+        ])
+        self.voltron = Rasgo.objects.create(grupo="estilo", clave="voltron", nombre_en="Voltron", nombre_es="Voltron")
+        for c in Carta.objects.exclude(nombre_en="Ave 4"):
+            c.rasgos.add(self.voltron)
+
+    def termino(self, clave="habilidad", nombre="Vuela"):
+        secciones = self.client.get("/glosario").context["secciones"]
+        return next(t for s in secciones if s["clave"] == clave for t in s["terminos"] if t["nombre"] == nombre)
+
+    def test_hasta_tres_ejemplos_distintos_y_de_varios_colores(self):
+        ejemplos = [e["nombre"] for e in self.termino()["ejemplos"]]
+        self.assertEqual(len(ejemplos), 3)
+        self.assertEqual(len(set(ejemplos)), 3)
+        self.assertNotEqual({"Ave 0", "Ave 1"} & set(ejemplos), {"Ave 0", "Ave 1"})
+
+    def test_solo_se_ve_uno_sin_javascript(self):
+        pagina = self.client.get("/glosario", {"q": "flying"}).content.decode()
+        self.assertEqual(pagina.count('<a class="ejemplo"'), 3)
+        self.assertEqual(pagina.count('rel="noopener" hidden>'), 2)
+
+    def test_datos_del_termino(self):
+        datos = self.termino()["datos"]
+        self.assertEqual(datos["total"], 5)
+        self.assertEqual([c["letra"] for c in datos["colores"]], ["G", "U"])
+        self.assertEqual(datos["estilos"], ["Voltron"])
+
+    def test_el_enlace_lleva_a_esos_comandantes(self):
+        for clave, nombre in (("habilidad", "Vuela"), ("raza", "Bird"), ("estilo", "Voltron")):
+            datos = self.termino(clave, nombre)["datos"]
+            self.assertEqual(self.client.get("/?" + datos["busqueda"]).context["total"], datos["total"], nombre)
+
+    def test_un_cambiaformas_cuenta_en_todas_las_razas(self):
+        importacion.importar_cartas([carta("Todo", keywords=["Changeling"], oracle_text="Changeling")])
+        datos = self.termino("raza", "Bird")["datos"]
+        self.assertEqual(self.client.get("/?" + datos["busqueda"]).context["total"], datos["total"])
+
+    def test_parejas(self):
+        importacion.importar_cartas([carta(n, oracle_text="Partner (Texto.)") for n in ("Ana", "Bea")])
+        importacion.calcular_parejas()
+        datos = self.termino("pareja", "Partner")["datos"]
+        self.assertEqual(datos["total"], 1)
+        self.assertEqual(self.client.get("/?" + datos["busqueda"]).context["total"], 1)
+
+    def test_sin_comandantes_no_hay_enlace(self):
+        self.assertIsNone(self.termino("estilo", "Combo")["datos"])

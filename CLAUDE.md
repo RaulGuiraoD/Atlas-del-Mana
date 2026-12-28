@@ -45,9 +45,12 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/ficha.py`: características que acompañan a la búsqueda por nombre.
 - `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`).
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
+- `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
+- `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
+- `comandantes/glosario_detalles.json`: el segundo párrafo de cada término (en razas, solo las más jugadas). `glosario_datos.py`: colores, estilos y número de comandantes de cada término, calculados con nuestras cartas.
 
 ## API
 `GET /api/comandantes?colores=BG&mv=3,4&cantidad=1`
@@ -65,6 +68,8 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 Opcionales (varios valores separados por comas): `pareja`, `raza`, `habilidad`, `mecanica`, `tipo`,
 `rareza`, `fuerza`, `resistencia`, `game_changer` (`1`/`0`), `universo`, `coleccion`, `anio`.
 `GET /api/filtros?lang=es` devuelve los filtros en orden con sus valores.
+
+`GET /api/parecidos?carta=<oracle_id>` (o dos separados por coma, si son pareja): hasta 24 parecidos y en qué coinciden.
 
 Dentro de un filtro los valores suman; entre filtros restringen. En parejas, los colores son la unión
 y en el resto de filtros basta con que una de las dos cartas lo cumpla.
@@ -95,9 +100,9 @@ Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y en
 Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
 Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
-Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`. Fondo en `static/comandantes/fondo`.
+Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
-Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término con su carta a la derecha; los relacionados
+Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término a la derecha con hasta tres cartas de ejemplo que se pasan con flechas; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
 Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
 El pentágono siempre se mueve: el astrolabio gira y dos luces recorren las diez líneas con el color del maná al que llegan. Al asignar un maná hay onda y chispas, y su zona se tiñe.
@@ -119,11 +124,11 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 - Sección competitiva (cEDH) unida a la popularidad, porque en cEDH se juega lo más popular. Posible fuente: EDHTop16,
   que ofrece API pública; revisar sus condiciones antes de usarla.
 
-- Favoritos y «parecidos a este» / «porque te ha gustado», guardados en el dispositivo; el inicio de sesión, más adelante.
+- Inicio de sesión para llevar los favoritos (hoy, solo en el dispositivo) a otros aparatos.
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
-cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, web sencilla y glosario (textos pendientes de revisión de Raúl).
+cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, web sencilla y glosario (textos pendientes de revisión de Raúl).
 Falta: seguir revisando estilos (Combo solo se rellena a mano), pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.

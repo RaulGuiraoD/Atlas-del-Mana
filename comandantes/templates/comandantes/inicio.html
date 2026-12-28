@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/buscador.css' %}">
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
+  <link rel="stylesheet" href="{% static 'comandantes/css/favoritos.css' %}">
+  <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
 </head>
 <body>
 {% include "comandantes/fondo.html" %}
@@ -29,6 +31,7 @@
     <span class="pista-boton" role="tooltip" id="pista-partida">Apuntad los comandantes que habéis traído y el azar decide con cuál juega cada uno.</span>
   </div>
   <div class="con-pista derecha">
+    {% include "comandantes/enlace_favoritos.html" %}
     <button type="button" class="que-es" aria-label="Qué es el glosario" aria-describedby="pista-glosario">?</button>
     <a class="boton-glosario" href="/glosario">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.200 6 4 3 5v14c3-1 6.500-.8 9 1 2.500-1.800 6-2 9-1V5c-3-1-6.500-.8-9 1zm0 0v14"/></svg>

@@ -6,4 +6,5 @@ urlpatterns = [
     path("comandantes", views.comandantes),
     path("filtros", views.filtros),
     path("nombres", views.nombres),
+    path("parecidos", views.parecidos),
 ]

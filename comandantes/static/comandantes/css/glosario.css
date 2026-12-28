@@ -19,11 +19,23 @@ summary { cursor: pointer; font-weight: 700; padding: .6rem 0; color: var(--capi
 .entrada h2 span { display: block; font: italic 400 1rem Alegreya, serif; color: var(--cuero); }
 .entrada p { margin: 0 0 .5rem; font-size: 1.12rem; }
 .entrada small { font-style: italic; color: var(--cuero); }
-.entrada > div { flex: 1; min-width: 0; }
-.ejemplo { flex: none; width: 10rem; aspect-ratio: 488 / 680; border-radius: 4.75%; }
-.ejemplo img { display: block; width: 100%; height: 100%; overflow: hidden; font-size: .75rem; border-radius: inherit; background: var(--linea); box-shadow: 0 6px 16px #39291f55; transition: transform .25s; }
+.texto { flex: 1; min-width: 0; }
+.ejemplos { flex: none; width: 10rem; }
+.ejemplo { display: block; color: inherit; text-decoration: none; }
+.ejemplo small { display: block; margin-top: .5rem; text-align: center; line-height: 1.25; }
+.mandos { display: flex; align-items: center; justify-content: center; gap: .9rem; margin-top: .6rem; }
+.flecha { font: 700 1.2rem/1 Cinzel, serif; width: 2.4rem; height: 2.4rem; border-radius: 3px; border: 1px solid var(--sepia); background: none; color: var(--capitulo); cursor: pointer; transition: border-color .2s, background-color .2s; }
+.flecha:hover { border-color: var(--capitulo); background: var(--pergamino); }
+.cuenta { min-width: 3.6rem; text-align: center; font-size: .95rem; color: var(--cuero); }
+.detalle { padding-left: .9rem; border-left: 2px solid var(--capitulo); }
+.datos { display: grid; grid-template-columns: auto 1fr; gap: .3rem .9rem; margin: 1rem 0; }
+.datos dt { font-weight: 700; color: var(--capitulo); }
+.datos dd { margin: 0; }
+.datos .mana { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; }
+.ver-comandantes { display: inline-block; margin-bottom: .5rem; font-weight: 700; color: var(--capitulo); text-underline-offset: .2em; }
+.ejemplo img { display: block; width: 100%; height: auto; aspect-ratio: 488 / 680; overflow: hidden; font-size: .75rem; border-radius: 4.75%; background: var(--linea); box-shadow: 0 6px 16px #39291f55; transition: transform .25s; }
 a.ejemplo:hover img, a.ejemplo:focus-visible img { transform: translateY(-4px) rotate(-1deg); }
-.ejemplo.sin { display: grid; place-items: center; border: 1px dashed var(--sepia); color: var(--sepia); font-size: 2rem; }
+.ejemplo.sin { aspect-ratio: 488 / 680; border-radius: 4.75%; display: grid; place-items: center; border: 1px dashed var(--sepia); color: var(--sepia); font-size: 2rem; }
 .relacionados { margin-top: .75rem; font-size: 1rem !important; }
 .enlace { font: inherit; background: var(--papel); color: var(--granate); border: 1px solid var(--sepia); border-radius: 3px; padding: .1rem .6rem; margin: 0 .25rem .35rem 0; cursor: pointer; }
 .enlace:hover { border-color: var(--granate); }
@@ -43,7 +55,7 @@ a.ejemplo:hover img, a.ejemplo:focus-visible img { transform: translateY(-4px) r
 .indice button:hover { padding-left: .9rem; color: var(--capitulo); }
 .indice button[aria-current="true"] { background: var(--capitulo); color: var(--papel); padding-left: .9rem; }
 .libreta .hojas { grid-column: 2; grid-row: 1 / span 2; align-content: start; }
-.libreta .ejemplo { width: min(20rem, 48%); }
+.libreta .ejemplos { width: min(20rem, 48%); }
 .hojas.pasa { animation: pasa .4s ease-out; }
 @keyframes pasa { from { opacity: 0; transform: translateX(1rem); } }
 /* El lomo. */
@@ -52,8 +64,8 @@ a.ejemplo:hover img, a.ejemplo:focus-visible img { transform: translateY(-4px) r
 }
 @media (max-width: 1100px) {
   .libreta .entrada { flex-direction: column; align-items: center; }
-  .libreta .entrada > div { flex: none; width: 100%; }
-  .libreta .ejemplo { width: min(15rem, 70%); }
+  .libreta .texto { flex: none; width: 100%; }
+  .libreta .ejemplos { width: min(15rem, 70%); }
 }
 @media (max-width: 899px) {
   main { padding-inline: .75rem; }
@@ -64,7 +76,7 @@ a.ejemplo:hover img, a.ejemplo:focus-visible img { transform: translateY(-4px) r
   .indice ul { height: 12rem; }
   .libreta .hojas { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--sepia); }
   .entrada { flex-direction: column; align-items: center; }
-  .ejemplo { width: min(14rem, 70%); }
+  .ejemplos { width: min(14rem, 70%); }
 }
 @media (max-width: 899px) {
   .suelta .cabecera > .buscador { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }

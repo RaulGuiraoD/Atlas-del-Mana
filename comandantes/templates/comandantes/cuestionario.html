@@ -9,11 +9,15 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/cuestionario.css' %}">
+  <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
 </head>
 <body class="suelta">
 {% include "comandantes/fondo.html" %}
 <header class="cabecera">
-  <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
+  <div class="lado">
+    <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
+    {% include "comandantes/enlace_favoritos.html" %}
+  </div>
   <div class="marca-atlas">
     {% include "comandantes/logo.html" %}
     <h1><a href="/">El Atlas del Maná</a></h1>
