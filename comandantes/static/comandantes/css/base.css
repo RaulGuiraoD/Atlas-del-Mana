@@ -1,0 +1,64 @@
+/* El Atlas del Maná: identidad común. */
+@font-face { font-family: Cinzel; src: url(../fuentes/cinzel-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Cinzel; src: url(../fuentes/cinzel-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(../fuentes/alegreya-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(../fuentes/alegreya-latin-400-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(../fuentes/alegreya-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --pergamino: #E8D5AD; --papel: #F3E6C9; --tinta: #39291F; --granate: #792D35; --sepia: #98764F; --cuero: #62442F;
+  --linea: #98764f66;
+  --W: #f3e7b0; --U: #2f7fc4; --B: #5a4b66; --R: #cf4a2c; --G: #2f8f55; --C: #9a9aa3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100dvh; display: flex; flex-direction: column; color: var(--tinta);
+  font: 1.05rem/1.45 Alegreya, Georgia, serif;
+  background: url(../fondo/marcas.svg) center / cover fixed, var(--pergamino) url(../fondo/pergamino.jpg) center / cover fixed;
+}
+h1, h2, legend, summary, .boton, .boton-glosario, .nombre-colores, .marca { font-family: Cinzel, Georgia, serif; }
+h2 { font-size: 1.15rem; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--granate); outline-offset: 3px; }
+
+.cabecera { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; padding: .7rem .5rem .6rem; margin: 0 1.5rem; border-bottom: 1px solid var(--sepia); box-shadow: 0 3px 0 -2px var(--linea); }
+.marca-atlas { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: auto auto; column-gap: .75rem; align-items: center; justify-content: center; }
+.rosa { grid-row: span 2; width: 3rem; height: 3rem; fill: none; stroke: var(--cuero); stroke-width: 1; }
+.rosa .fina { stroke-width: .4; }
+.marca-atlas h1 { margin: 0; font-size: clamp(1.25rem, 2.7vw, 1.9rem); font-weight: 700; line-height: 1.15; }
+.marca-atlas h1 a { text-decoration: none; }
+.marca-atlas p { margin: 0; font-style: italic; color: var(--cuero); text-align: center; line-height: 1.2; }
+
+.boton, .boton-glosario { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid var(--granate); border-radius: 3px; padding: .55rem 1.2rem; font-weight: 700; font-size: .95rem; text-decoration: none; cursor: pointer; background: var(--granate); color: var(--papel); transition: background-color .2s, color .2s, border-color .2s, transform .2s; }
+.boton:hover { background: #652229; transform: translateY(-1px); }
+.boton.otro { background: transparent; color: var(--granate); }
+.boton.suave, .boton-glosario { background: transparent; color: var(--tinta); border-color: var(--sepia); }
+.boton.otro:hover, .boton.suave:hover, .boton-glosario:hover { background: var(--papel); }
+.boton:active, .boton-glosario:active, .flecha:active { transform: translateY(1px); }
+.boton:disabled, .flecha:disabled { opacity: .35; pointer-events: none; }
+.boton-glosario { grid-column: 3; grid-row: 1; justify-self: end; font-size: 1rem; border-width: 1px 1px 3px; }
+.boton-glosario svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+select, input[type=search] { font: inherit; background: var(--papel); color: var(--tinta); border: 1px solid var(--sepia); border-radius: 3px; padding: .35rem .6rem; transition: border-color .2s, box-shadow .2s; }
+select { cursor: pointer; }
+select:hover, input[type=search]:hover { border-color: var(--cuero); }
+select:focus, input[type=search]:focus { box-shadow: 0 0 0 2px #792d3555; }
+.aviso { border-left: 3px solid var(--granate); background: var(--papel); padding: .5rem .75rem; margin-top: 0; }
+.pie { font-size: .75rem; text-align: center; padding: .4rem 1.5rem .7rem; color: var(--cuero); }
+main { flex: 1; min-height: 0; }
+
+/* Barras de desplazamiento: finas y en sepia. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--sepia) transparent; } }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--linea); border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: var(--cuero); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--granate); }
+
+@media (max-width: 899px) {
+  .cabecera { display: flex; flex-direction: column; gap: .5rem; margin: 0 .75rem; }
+  .rosa { width: 2.4rem; height: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Glosario · Buscador de comandantes</title>
-  <link rel="stylesheet" href="{% static 'comandantes/estilo.css' %}">
+  <title>Glosario · El Atlas del Maná</title>
+  <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/glosario.css' %}">
   <script src="{% static 'comandantes/glosario.js' %}" defer></script>
 </head>
 <body class="suelta">
-<div class="fondo" aria-hidden="true"><i class="marcas"></i><i class="bordes"></i></div>
-<div class="esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="cabecera">
   <a class="boton suave" href="/">❮ Volver al buscador</a>
-  <h1>Glosario</h1>
+  <div class="marca-atlas">
+    {% include "comandantes/rosa.html" %}
+    <h1>El Atlas del Maná</h1>
+    <p>Enciclopedia · Glosario</p>
+  </div>
   <form method="get" action="/glosario" role="search" class="buscador">
     <input type="search" name="q" value="{{ buscado }}" maxlength="50" aria-label="Buscar en el glosario" placeholder="Arrolla, voltron, elfo...">
     <button type="submit" class="boton">Buscar</button>
@@ -22,8 +25,9 @@
 <main>
   <div class="tomo">
     {% for seccion in secciones %}
-    <details class="capitulo" data-titulo="{{ seccion.titulo }}"{% if seccion.abierta %} open{% endif %}>
+    <details class="capitulo" data-clave="{{ seccion.clave }}" data-titulo="{{ seccion.titulo }}"{% if seccion.abierta %} open{% endif %}>
       <summary>{{ seccion.titulo }} ({{ seccion.terminos|length }})</summary>
+      <p class="lema">{% if seccion.clave == "estilo" %}Cómo se juega{% elif seccion.clave == "habilidad" %}Rasgos de la carta{% elif seccion.clave == "mecanica" %}Sistemas de juego{% elif seccion.clave == "raza" %}Tipos de criatura{% else %}Cómo se emparejan{% endif %}</p>
       <div class="hojas">
         {% for termino in seccion.terminos %}
         <article class="entrada">

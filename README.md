@@ -1,4 +1,6 @@
-# Buscador de comandantes
+# El Atlas del Maná
+
+Compendio de Commander.
 
 Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) respondiendo a unos filtros: colores, coste, uno o dos comandantes, estilo de juego y más. En español e inglés, gratis y sin registro.
 

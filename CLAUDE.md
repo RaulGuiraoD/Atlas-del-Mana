@@ -1,4 +1,4 @@
-# Buscador de comandantes
+# El Atlas del Maná (buscador de comandantes)
 
 Web y API para encontrar comandantes de Magic: The Gathering (formato Commander) respondiendo a filtros.
 Este archivo es el contexto para cualquier IA o persona que continúe el proyecto.
@@ -86,13 +86,14 @@ Estilo (cómo se juega: voltron), mecánica (sistema: energía) y habilidad (ras
 Los estilos son datos propios, una carta puede tener varios.
 
 ## Diseño
-Mezcla de dos bocetos: estructura de «Cinco colores» (pentágono de colores y obligatorios juntos) con
-aspecto de «Grimorio» (libro, pergamino, granate). Al elegir colores, brillan y se conectan, y abajo sale
-el nombre (Izzet, Jeskai...). Al terminar, animación mientras cargan las cartas. Glosario accesible.
-La web entera es el grimorio (no un libro dentro de la página), con detalles de colores en las esquinas.
-Fondo: grimorio antiguo (`static/comandantes/fondo`). El glosario es un libro con un capítulo por marcapáginas y una
-carta de ejemplo por término. Lo seleccionable tiene hover discreto y animación al elegir.
-Web adaptada al móvil. Bocetos: https://claude.ai/artifact/WFmHBu5dHdwL6gLrPpDCUN
+Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y enciclopedia; cálido y luminoso.
+Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
+Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
+cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
+Estilos en `static/comandantes/css`: `base` (común), `buscador`, `glosario`. Fondo en `static/comandantes/fondo`.
+Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
+Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término con su carta a la derecha; los relacionados
+son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. Adaptado a tablet y móvil.
 
 ## Ideas para más adelante
 - Caja de sugerencias: cualquiera puede proponer un comandante y su estilo, u otra mejora. Con máximo de

@@ -47,5 +47,5 @@ class Cabecera(TestCase):
         self.assertContains(self.client.get("/"), 'class="boton-glosario"')
 
     def test_los_dibujos_del_fondo_existen(self):
-        for archivo in ("pergamino.jpg", "marcas.svg", "bordes.svg"):
+        for archivo in ("pergamino.jpg", "marcas.svg"):
             self.assertIsNotNone(finders.find(f"comandantes/fondo/{archivo}"), archivo)

@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buscador de comandantes</title>
-  <link rel="stylesheet" href="{% static 'comandantes/estilo.css' %}">
+  <title>El Atlas del Maná · Compendio de Commander</title>
+  <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/buscador.css' %}">
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
 </head>
 <body>
-<div class="fondo" aria-hidden="true"><i class="marcas"></i><i class="bordes"></i></div>
-<div class="esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="cabecera">
-  <h1><a href="/">Buscador de comandantes</a></h1>
+  <div class="marca-atlas">
+    {% include "comandantes/rosa.html" %}
+    <h1><a href="/">El Atlas del Maná</a></h1>
+    <p>Compendio de Commander</p>
+  </div>
   <a class="boton-glosario" href="/glosario" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.2 6 4 3 5v14c3-1 6.500-.8 9 1 2.500-1.800 6-2 9-1V5c-3-1-6.500-.8-9 1zm0 0v14"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.200 6 4 3 5v14c3-1 6.500-.8 9 1 2.500-1.800 6-2 9-1V5c-3-1-6.500-.8-9 1zm0 0v14"/></svg>
     Glosario
   </a>
 </header>
@@ -30,7 +33,7 @@
 </footer>
 <div class="carga" aria-hidden="true">
   <i class="orbe W"></i><i class="orbe U"></i><i class="orbe B"></i><i class="orbe R"></i><i class="orbe G"></i>
-  <p>Consultando el grimorio…</p>
+  <p>Consultando el atlas…</p>
 </div>
 </body>
 </html>
