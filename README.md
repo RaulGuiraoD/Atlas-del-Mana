@@ -4,7 +4,7 @@ Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) r
 
 ## Estado
 
-En desarrollo. Ya funcionan la importación de cartas, las parejas y la búsqueda con todos los filtros salvo el estilo de juego.
+En desarrollo. Ya funcionan la importación de cartas, las parejas, la búsqueda con todos los filtros y una web sencilla. Faltan el glosario, el diseño final y el despliegue.
 
 ## Tecnología
 
@@ -21,7 +21,18 @@ export DEBUG=1
 .venv/bin/python manage.py runserver
 ```
 
-Ejemplo: `http://localhost:8000/api/comandantes?colores=BG&mv=any&cantidad=1`
+En Windows (PowerShell):
+
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+$env:DEBUG="1"
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py actualizar_cartas
+.venv\Scripts\python manage.py runserver
+```
+
+La web queda en `http://localhost:8000`. Ejemplo de la API: `/api/comandantes?colores=BG&mv=any&cantidad=1&estilo=any`
 
 Más contexto para continuar el proyecto en [CLAUDE.md](CLAUDE.md).
 

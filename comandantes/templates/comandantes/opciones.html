@@ -1,0 +1,8 @@
+<div class="opciones">
+  {% for opcion in filtro.opciones %}
+  <label>
+    <input type="{{ tipo }}" name="{{ filtro.clave }}" value="{{ opcion.valor }}"{% if opcion.valor in filtro.marcados %} checked{% endif %}>
+    <span>{{ opcion.nombre }}{% if opcion.descripcion %}<small>{{ opcion.descripcion }}</small>{% endif %}</span>
+  </label>
+  {% endfor %}
+</div>
