@@ -1,7 +1,10 @@
 from django.contrib import admin
 from django.urls import include, path
 
+from comandantes import paginas
+
 urlpatterns = [
+    path("", paginas.inicio),
     path("admin/", admin.site.urls),
     path("api/", include("comandantes.urls")),
 ]

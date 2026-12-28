@@ -1,0 +1,1 @@
+{% if filtro.clave == "cantidad" or filtro.clave == "game_changer" %}{% with tipo="radio" %}{% include "comandantes/opciones.html" %}{% endwith %}{% else %}{% with tipo="checkbox" %}{% include "comandantes/opciones.html" %}{% endwith %}{% endif %}
