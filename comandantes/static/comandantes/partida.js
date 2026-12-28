@@ -7,7 +7,8 @@ const final = document.querySelector(".final");
 const lista = document.querySelector(".jugadores");
 const cuantos = document.querySelector(".cuantos");
 const aviso = preparar.querySelector(".aviso");
-const sugerencias = document.getElementById("sugerencias");
+// Dorso de las cartas de Magic, servido por Scryfall.
+const DORSO = "https://backs.scryfall.io/large/0/a/0aeebaf5-8c7d-4636-9e82-8c27447861f7.jpg";
 const conocidas = new Map();
 let mesa = leer();
 
@@ -49,34 +50,92 @@ async function consultar(texto) {
   }
 }
 
-let espera;
-function sugerir(texto) {
-  clearTimeout(espera);
-  if (texto.length < 3) return;
-  espera = setTimeout(async () => {
-    const cartas = await consultar(texto);
-    sugerencias.replaceChildren(...cartas.map((c) => crear("option", { value: c.nombre })));
-  }, 300);
-}
-
-// Si el texto vale para varias cartas, las devuelve para que se elija.
-async function anadir(jugador, texto) {
-  let carta = conocidas.get(limpio(texto));
-  if (!carta) {
-    const cartas = await consultar(texto);
-    carta = conocidas.get(limpio(texto));
-    if (!carta && cartas.length > 1) return cartas;
-    carta ??= cartas[0];
-  }
-  apuntar(jugador, texto, carta);
-}
-
 function apuntar(jugador, texto, carta) {
   // Lo que no esté en el catálogo (una pareja, por ejemplo) entra tal cual.
   const nuevo = carta ? { nombre: carta.nombre, imagen: carta.imagen, url: carta.url_scryfall } : { nombre: texto };
   if (jugador.comandantes.length >= 20 || jugador.comandantes.some((c) => c.nombre === nuevo.nombre)) return;
   jugador.comandantes.push(nuevo);
   guardar();
+}
+
+// Campo con desplegable propio: cada opción, con su carta en pequeño.
+function traer(jugador, i) {
+  const campo = crear("input", { maxLength: 100, required: true, autocomplete: "off", placeholder: "Comandante que ha traído" });
+  const desplegable = crear("ul", { className: "opciones-carta", id: `opciones-${i}`, hidden: true });
+  desplegable.setAttribute("role", "listbox");
+  campo.setAttribute("role", "combobox");
+  campo.setAttribute("aria-controls", desplegable.id);
+  campo.setAttribute("aria-expanded", "false");
+  campo.setAttribute("aria-label", `Comandante de ${quien(i)}`);
+  let cartas = [];
+  let marcada = -1;
+  let espera;
+
+  function mostrar(lista) {
+    cartas = lista;
+    marcada = -1;
+    desplegable.hidden = !lista.length;
+    campo.setAttribute("aria-expanded", String(lista.length > 0));
+    desplegable.replaceChildren(...lista.map((c) => {
+      const mini = naipe(c);
+      mini.alt = "";
+      const opcion = crear("li", {}, mini, crear("span", { textContent: c.nombre }));
+      opcion.setAttribute("role", "option");
+      // Antes de que el campo pierda el foco.
+      opcion.addEventListener("pointerdown", (e) => e.preventDefault());
+      opcion.addEventListener("click", () => elegir(c));
+      return opcion;
+    }));
+  }
+
+  function elegir(carta) {
+    const texto = campo.value.trim();
+    clearTimeout(espera);
+    campo.value = "";
+    mostrar([]);
+    apuntar(jugador, texto, carta);
+    lista.children[i]?.querySelector(".traer input")?.focus();
+  }
+
+  campo.addEventListener("input", () => {
+    clearTimeout(espera);
+    const texto = campo.value.trim();
+    if (texto.length < 3) return mostrar([]);
+    espera = setTimeout(async () => {
+      const halladas = await consultar(texto);
+      if (campo.value.trim() === texto) mostrar(halladas); // si no, ya es otra búsqueda
+    }, 300);
+  });
+
+  campo.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") return mostrar([]);
+    const paso = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!paso || !cartas.length) return;
+    e.preventDefault();
+    marcada = (marcada + paso + cartas.length) % cartas.length;
+    [...desplegable.children].forEach((o, n) => o.setAttribute("aria-selected", String(n === marcada)));
+    desplegable.children[marcada].scrollIntoView({ block: "nearest" });
+  });
+  campo.addEventListener("blur", () => mostrar([]));
+
+  const formulario = crear("form", { className: "traer" }, campo,
+    crear("button", { className: "boton otro", textContent: "Añadir" }));
+  formulario.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (marcada >= 0) return elegir(cartas[marcada]);
+    const texto = campo.value.trim();
+    if (!texto) return;
+    clearTimeout(espera);
+    let carta = conocidas.get(limpio(texto));
+    if (!carta) {
+      const halladas = await consultar(texto);
+      carta = conocidas.get(limpio(texto));
+      if (!carta && halladas.length > 1) { campo.focus(); return mostrar(halladas); }
+      carta ??= halladas[0];
+    }
+    elegir(carta);
+  });
+  return crear("div", { className: "buscar-carta" }, formulario, desplegable);
 }
 
 // La carta como imagen; si no la tenemos, su nombre.
@@ -95,24 +154,7 @@ function ficha(jugador, i) {
     quitar.addEventListener("click", () => { jugador.comandantes.splice(n, 1); guardar(); });
     return crear("li", {}, naipe(c), quitar);
   }));
-  const campo = crear("input", { maxLength: 100, required: true, placeholder: "Comandante que ha traído" });
-  campo.setAttribute("list", "sugerencias");
-  campo.setAttribute("aria-label", `Comandante de ${quien(i)}`);
-  campo.addEventListener("input", () => sugerir(campo.value));
-  const formulario = crear("form", { className: "traer" }, campo,
-    crear("button", { className: "boton otro", textContent: "Añadir" }));
-  formulario.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const texto = campo.value.trim();
-    if (!texto) return;
-    campo.value = "";
-    formulario.parentElement.querySelector(".cual")?.remove();
-    const varias = await anadir(jugador, texto);
-    if (!varias) return lista.children[i]?.querySelector(".traer input")?.focus();
-    const opciones = varias.map((c) => boton(c.nombre, "suave", () => apuntar(jugador, texto, c)));
-    formulario.after(crear("div", { className: "cual" }, crear("p", { textContent: "¿Cuál es?" }), ...opciones));
-  });
-  return crear("li", { className: "jugador" }, nombre, suyos, formulario);
+  return crear("li", { className: "jugador" }, nombre, suyos, traer(jugador, i));
 }
 
 const quien = (i) => mesa.jugadores[i].nombre || `Jugador ${i + 1}`;
@@ -136,27 +178,25 @@ function boton(texto, clase, accion) {
   return nodo;
 }
 
-// Las cartas pasan cada vez más despacio hasta que se queda la elegida.
-async function barajar(hueco, posibles) {
+const dorso = () => crear("img", { className: "naipe dorso-carta", src: DORSO, alt: "", width: 488, height: 680 });
+
+// El mazo boca abajo se abre y se cierra antes de enseñar la carta.
+async function barajar(hueco) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   hueco.classList.add("barajando");
-  for (let paso = 0; paso < 18; paso++) {
-    hueco.replaceChildren(naipe(carta(posibles[paso % posibles.length])));
-    await new Promise((listo) => setTimeout(listo, 60 + paso * paso * 0.7));
-  }
-  hueco.classList.remove("barajando");
+  await new Promise((listo) => setTimeout(listo, 1800));
 }
 
 async function sacar(i) {
   const jugador = mesa.jugadores[i];
-  const posibles = mazos(i);
   jugador.elegido = azar(otros(i));
   // Se guarda antes de la animación: recargar no sirve de reroll.
   try { localStorage.setItem(CLAVE, JSON.stringify(mesa)); } catch {}
   const hueco = turno.querySelector(".mazo");
   for (const b of turno.querySelectorAll("button")) b.disabled = true;
   turno.querySelector(".elegido")?.remove();
-  await barajar(hueco, posibles);
+  hueco.replaceChildren(dorso(), dorso(), dorso());
+  await barajar(hueco);
   pintar();
 }
 
@@ -181,7 +221,7 @@ function pintarTurno(i) {
     otra.disabled = jugador.reroll || !otros(i).length;
     botones.append(boton("Jugar con este", "jugar", () => { mesa.turno++; guardar(); }), otra);
   } else {
-    hueco.append(crear("span", { className: "naipe dorso-mazo" }));
+    hueco.append(dorso(), dorso(), dorso());
     botones.append(boton("Barajar", "barajar", () => sacar(i)));
   }
   botones.append(boton("Atrás", "suave editar", editar));

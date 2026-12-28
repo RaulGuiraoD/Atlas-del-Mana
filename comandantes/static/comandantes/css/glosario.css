@@ -66,3 +66,6 @@ a.ejemplo:hover img, a.ejemplo:focus-visible img { transform: translateY(-4px) r
   .entrada { flex-direction: column; align-items: center; }
   .ejemplo { width: min(14rem, 70%); }
 }
+@media (max-width: 899px) {
+  .suelta .cabecera > .buscador { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
+}

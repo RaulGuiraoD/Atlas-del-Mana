@@ -26,7 +26,8 @@ a { color: inherit; }
 
 .cabecera { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; padding: .7rem .5rem .6rem; margin: 0 1.5rem; border-bottom: 1px solid var(--sepia); box-shadow: 0 3px 0 -2px var(--linea); }
 .marca-atlas { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: auto auto; column-gap: .75rem; align-items: center; justify-content: center; }
-.logo { grid-row: span 2; width: auto; height: 4.2rem; }
+.logo-enlace { grid-row: span 2; }
+.logo { display: block; width: auto; height: 4.2rem; }
 .marca-atlas h1 { margin: 0; font-size: clamp(1.25rem, 2.7vw, 1.9rem); font-weight: 700; line-height: 1.15; }
 .marca-atlas h1 a { text-decoration: none; }
 .marca-atlas p { margin: 0; font-style: italic; color: var(--cuero); text-align: center; line-height: 1.2; }
@@ -47,7 +48,25 @@ select { cursor: pointer; }
 select:hover, input[type=search]:hover { border-color: var(--cuero); }
 select:focus, input[type=search]:focus { box-shadow: 0 0 0 2px #792d3555; }
 .aviso { border-left: 3px solid var(--granate); background: var(--papel); padding: .5rem .75rem; margin-top: 0; }
-.pie { font-size: .75rem; text-align: center; padding: .4rem 1.5rem .7rem; color: var(--cuero); }
+.pie { font-size: .72rem; line-height: 1.35; text-align: center; margin-top: 1.25rem; padding: .5rem 1.5rem .4rem; border-top: 1px solid var(--linea); color: var(--cuero); text-wrap: balance; }
+.pie p { margin: 0 auto .15rem; max-width: 75rem; }
+@media (min-width: 900px) {
+  body.fija .pie { margin-top: 0; padding-block: .3rem; font-size: .68rem; }
+  body.fija .pie p { display: inline; }
+}
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.volver b { font: inherit; }
+
+/* «?» junto a los botones de la cabecera: explica adónde llevan. */
+.con-pista { position: relative; grid-row: 1; display: flex; gap: .5rem; align-items: center; }
+.con-pista.izquierda { grid-column: 1; justify-self: start; }
+.con-pista.derecha { grid-column: 3; justify-self: end; }
+.que-es { width: 1.6rem; height: 1.6rem; padding: 0; border-radius: 50%; border: 1px solid var(--sepia); background: var(--papel); color: var(--granate); font: 700 .9rem/1 Cinzel, serif; cursor: help; }
+.pista-boton { position: absolute; top: calc(100% + .5rem); width: 16rem; padding: .5rem .7rem; border: 1px solid var(--sepia); border-radius: 4px; background: var(--papel); font-size: .88rem; line-height: 1.3; z-index: 5; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+.izquierda .pista-boton { left: 0; }
+.derecha .pista-boton { right: 0; }
+.que-es:hover ~ .pista-boton, .que-es:focus-visible ~ .pista-boton, .con-pista.izquierda:has(.que-es:hover) .pista-boton { visibility: visible; opacity: 1; }
+.derecha:has(.que-es:hover) .pista-boton { visibility: visible; opacity: 1; }
 main { flex: 1; min-height: 0; }
 
 /* Barras de desplazamiento: finas y en sepia. */
@@ -58,10 +77,18 @@ main { flex: 1; min-height: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--granate); }
 
 @media (max-width: 899px) {
+  body { background: var(--pergamino); }
+  body::before { content: ""; position: fixed; inset: 0 0 -10vh; z-index: -1; background: url(../fondo/marcas.svg) center / cover, var(--pergamino) url(../fondo/pergamino.jpg) center / cover; }
+  .que-es, .pista-boton { display: none; }
+  .suelta .cabecera { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem; }
+  .suelta .cabecera > .volver { grid-column: 1; grid-row: 1; justify-self: start; width: 2.6rem; height: 2.6rem; padding: 0; }
+  .suelta .volver b { display: none; }
+  .suelta .marca-atlas { grid-column: 2; grid-row: 1; }
   .cabecera { display: flex; flex-direction: column; gap: .5rem; margin: 0 .75rem; }
   body:not(.suelta) .cabecera { flex-direction: row; flex-wrap: wrap; justify-content: center; }
   body:not(.suelta) .marca-atlas { flex-basis: 100%; }
   body:not(.suelta) .cabecera .boton-glosario { font-size: .85rem; padding-inline: .8rem; }
+  body:not(.suelta) .logo-enlace { grid-row: span 2; }
   .logo { height: 3.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {

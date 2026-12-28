@@ -12,10 +12,10 @@
 </head>
 <body class="suelta">
 <header class="cabecera">
-  <a class="boton suave" href="/">❮ Volver al buscador</a>
+  <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
   <div class="marca-atlas">
     {% include "comandantes/logo.html" %}
-    <h1>El Atlas del Maná</h1>
+    <h1><a href="/">El Atlas del Maná</a></h1>
     <p>Enciclopedia · Glosario</p>
   </div>
   <form method="get" action="/glosario" role="search" class="buscador">
@@ -54,5 +54,6 @@
     {% endfor %}
   </div>
 </main>
+{% include "comandantes/pie.html" %}
 </body>
 </html>

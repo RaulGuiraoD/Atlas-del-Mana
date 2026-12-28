@@ -174,28 +174,27 @@ function carruseles() {
   }
 }
 
-function faltan() {
-  const obligatorios = [["colores", "Colores"], ["mv", "Valor de maná"],
-    ["cantidad", "Uno o dos comandantes"], ["estilo", "Estilo de juego"]];
-  return obligatorios.filter(([n]) => !marcadas(n).length).map(([, texto]) => texto);
-}
+const sinMarcar = () => [...document.querySelectorAll("[data-obligatorio]")]
+  .filter((grupo) => !marcadas(grupo.dataset.obligatorio).length);
 
-function avisar(texto) {
-  let aviso = document.querySelector(".aviso");
+// Lo que falta se queda en rojo hasta que se marque algo.
+function senalar(grupos) {
+  for (const grupo of grupos) grupo.classList.add("falta");
+  let aviso = document.querySelector(".filtros [role=alert]");
   if (!aviso) {
-    aviso = Object.assign(document.createElement("p"), { className: "aviso" });
+    aviso = Object.assign(document.createElement("p"), { className: "solo-lector" });
     aviso.setAttribute("role", "alert");
     document.querySelector(".filtros").prepend(aviso);
   }
-  aviso.textContent = texto;
-  aviso.scrollIntoView({ block: "nearest" });
+  aviso.textContent = `Te falta marcar: ${grupos.map((g) => g.querySelector("legend").firstChild.textContent.trim()).join(", ")}.`;
+  grupos[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 // Buscar: los colores se juntan mientras llegan las cartas.
 async function buscar(evento) {
   evento.preventDefault();
-  const pendientes = evento.submitter?.name === "sorpresa" ? [] : faltan();
-  if (pendientes.length) return avisar(`Te falta marcar: ${pendientes.join(", ")}.`);
+  const pendientes = evento.submitter?.name === "sorpresa" ? [] : sinMarcar();
+  if (pendientes.length) return senalar(pendientes);
   const url = "/?" + new URLSearchParams(new FormData(evento.target, evento.submitter));
   const carga = document.querySelector(".carga");
   carga.classList.add("activa");
@@ -222,6 +221,8 @@ function preparar() {
   formulario.addEventListener("change", (e) => {
     excluir(e.target);
     pintarColores();
+    const grupo = e.target.closest("[data-obligatorio]");
+    if (grupo && marcadas(grupo.dataset.obligatorio).length) grupo.classList.remove("falta");
   });
   formulario.addEventListener("submit", buscar);
   pintarColores();
