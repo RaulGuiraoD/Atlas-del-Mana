@@ -138,3 +138,21 @@ class Envio(models.Model):
     huella = models.CharField(max_length=64, db_index=True)
     dia = models.DateField(db_index=True)
     sugerencia = models.ForeignKey(Sugerencia, models.CASCADE, related_name="+")
+
+
+class Voto(models.Model):
+    """En qué estilo juega alguien a un comandante. La huella solo dura el día."""
+
+    carta = models.ForeignKey(Carta, models.CASCADE, related_name="votos")
+    # Vacío si lo escribió a mano y todavía no se reconoce.
+    estilo = models.CharField(max_length=60, blank=True)
+    texto = models.CharField(max_length=60, blank=True)
+    huella = models.CharField(max_length=64, blank=True, db_index=True)
+    dia = models.DateField(db_index=True)
+
+    class Meta:
+        ordering = ["-dia", "-pk"]
+        constraints = [models.UniqueConstraint(fields=["carta", "huella"], condition=~models.Q(huella=""), name="voto_unico")]
+
+    def __str__(self):
+        return f"{self.carta} · {self.estilo or self.texto}"

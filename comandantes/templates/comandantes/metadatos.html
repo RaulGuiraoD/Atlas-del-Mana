@@ -1,0 +1,9 @@
+{% load static %}{% with web=request.scheme|add:"://"|add:request.get_host %}
+  <meta name="description" content="{{ descripcion }}">
+  {% if oculta %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ web }}{{ request.path }}">{% endif %}
+  <meta property="og:site_name" content="El Atlas del Maná">
+  <meta property="og:title" content="{{ titulo }}">
+  <meta property="og:description" content="{{ descripcion }}">
+  <meta property="og:image" content="{{ web }}{% static 'comandantes/logo/compartir.png' %}">
+  <meta name="twitter:card" content="summary_large_image">
+{% endwith %}

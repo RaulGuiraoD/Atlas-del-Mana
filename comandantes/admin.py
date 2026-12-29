@@ -4,7 +4,7 @@ from django.urls import path
 from django.utils import timezone
 
 from .documento import documento
-from .models import Carta, Sugerencia
+from .models import Carta, Sugerencia, Voto
 
 
 @admin.register(Carta)
@@ -12,6 +12,19 @@ class CartaAdmin(admin.ModelAdmin):
     list_display = ["nombre_en", "nombre_es", "identidad", "valor_mana", "pendiente_revision"]
     list_filter = ["pendiente_revision", "prohibida"]
     search_fields = ["nombre_en", "nombre_es"]
+
+
+@admin.register(Voto)
+class VotoAdmin(admin.ModelAdmin):
+    list_display = ["carta", "estilo", "texto", "dia"]
+    list_filter = ["estilo", "dia"]
+    list_select_related = ["carta"]
+    search_fields = ["texto", "carta__nombre_en", "carta__nombre_es"]
+    readonly_fields = ["carta", "texto", "dia"]
+    exclude = ["huella"]
+
+    def has_add_permission(self, request):
+        return False
 
 
 @admin.register(Sugerencia)

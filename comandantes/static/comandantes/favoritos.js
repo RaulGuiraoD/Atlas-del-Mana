@@ -102,7 +102,7 @@ const Favoritos = (() => {
     id: c.dataset.id,
     nombre: c.querySelector("strong").textContent,
     imagen: c.querySelector("img")?.src ?? "",
-    url: c.querySelector("a")?.href ?? "",
+    url: c.dataset.url ?? "",
   }));
 
   function pintar() {

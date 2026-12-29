@@ -85,7 +85,7 @@ def _de_carta(datos):
     return {"carta": carta, "motivo": motivo, "estilo": estilo}
 
 
-def _huella(request, dia):
+def huella_de(request, dia):
     """Distinta cada día y cifrada con la clave de la web: no permite saber la IP."""
     # Vercel escribe la IP real; la primera es la del visitante.
     ip = (AnonRateThrottle().get_ident(request) or "").split(",")[0].strip()
@@ -104,7 +104,7 @@ def recibir(request):
     campos = _comprobar(datos)
     limpiar_antiguas()
     dia = timezone.localdate()
-    huella = _huella(request, dia)
+    huella = huella_de(request, dia)
     suyas = Envio.objects.filter(huella=huella, dia=dia)
     if suyas.filter(**{f"sugerencia__{k}": v for k, v in campos.items()}).exists():
         return  # la misma dos veces no cuenta doble

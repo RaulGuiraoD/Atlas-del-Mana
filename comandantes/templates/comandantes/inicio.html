@@ -4,10 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El Atlas del Maná · Compendio de Commander</title>
-  <meta property="og:title" content="El Atlas del Maná · Compendio de Commander">
-  <meta property="og:description" content="{% if resultados is None %}Encuentra tu próximo comandante de Magic respondiendo a unas preguntas.{% else %}{{ total }} comandante{{ total|pluralize }}{% for m in marcados %}{% if forloop.first %}: {% else %}, {% endif %}{{ m.texto }}{% endfor %}{% endif %}">
-  <meta property="og:image" content="{{ imagen_compartir }}">
-  <meta name="twitter:card" content="summary_large_image">
+  {% include "comandantes/metadatos.html" with titulo="El Atlas del Maná · Compendio de Commander" %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">

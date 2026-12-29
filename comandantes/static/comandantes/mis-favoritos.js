@@ -15,20 +15,21 @@
 
   function carta(c) {
     const enlace = (className, ...hijos) => {
-      const a = crear("a", { className, target: "_blank", rel: "noopener" }, ...hijos);
-      if (c.url) a.href = c.url;
+      const a = crear("a", { className }, ...hijos);
+      a.href = `/comandante?carta=${encodeURIComponent(c.id)}`;
       return a;
     };
     const nodo = crear("div", { className: "carta" });
     const rotulo = enlace("rotulo", crear("strong", { textContent: c.nombre }));
     if (c.imagen) {
       const lamina = enlace("lamina-carta", crear("img", { src: c.imagen, alt: "", loading: "lazy", width: 488, height: 680 }));
-      lamina.setAttribute("aria-label", `${c.nombre} en Scryfall`);
+      lamina.setAttribute("aria-label", c.nombre);
       rotulo.tabIndex = -1;
       nodo.append(lamina);
     }
     nodo.append(rotulo);
     nodo.dataset.id = c.id;
+    nodo.dataset.url = c.url ?? "";
     // Los de «Porque te ha gustado» ya traen sus artes; los guardados los piden.
     if (c.artes) nodo.dataset.artes = JSON.stringify(c.artes);
     else nodo.dataset.pedirArtes = "";
