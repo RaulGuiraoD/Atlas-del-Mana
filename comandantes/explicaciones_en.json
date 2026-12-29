@@ -1013,5 +1013,232 @@
     "mill": "When he attacks, each library loses a card, and that turn you can play a land and cast a spell from among those milled. The more fall, the better your choice.",
     "theft": "Opponents' cards count too, though you have to pay for them in their colors.",
     "reanimator": "His power is that of the biggest creature in any graveyard, so dumping a huge one turns him into a threat."
+  },
+  "Karn, Silver Golem": {
+    "artefactos": "For one mana he turns any artifact into a creature until end of turn. The most expensive ones attack with their whole mana value as power.",
+    "combo": "Whatever untaps creatures also untaps your mana artifacts, if you turn them into creatures first. If they give more than it costs, there's no limit."
+  },
+  "Hope Estheim": {
+    "lifegain": "He counts all the life you gain on your turn, and it all pays off at the end. He's one of the few who win the game with it.",
+    "mill": "Each opponent mills as many cards as the life you gained. A forty-life turn leaves the table almost out of cards."
+  },
+  "Tifa, Martial Artist": {
+    "aggro": "If a creature with power 7 or greater hits a player, everything untaps and there's another combat. The deck runs big creatures and ways for them to connect."
+  },
+  "Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel": {
+    "aristocrats": "Every other creature that dies takes 1 life from an opponent, and on the fourth in a turn he transforms. From then on the effect stays forever, even if he dies.",
+    "lifegain": "You gain 1 life for each death, yours or theirs. That's what keeps you alive while you sacrifice your own board."
+  },
+  "Bello, Bard of the Brambles": {
+    "enchantress": "On your turn, your enchantments with mana value 4 or more are indestructible 4/4 creatures with haste. They do their job and attack too.",
+    "artefactos": "Artifacts with mana value 4 or more attack too, except Equipment. You were running many of them anyway.",
+    "aggro": "They all attack the turn they arrive and give a card if they connect. On other turns they go back to what they were, safe from most removal.",
+    "big-mana": "Almost everything costs four or more, so the first turns are for ramping."
+  },
+  "Zinnia, Valley's Voice": {
+    "tokens": "For two more mana, every creature brings a 1/1 copy of itself. Each one also gives a point of power to Zinnia, who flies.",
+    "copias": "The copy keeps everything except its size, so you want creatures with a good enters effect.",
+    "combo": "Two identical creatures that untap or blink each other repeat forever, and here the second one is included."
+  },
+  "Caesar, Legion's Emperor": {
+    "tokens": "You sacrifice a creature when you attack and get two Soldiers already attacking. You always come out ahead.",
+    "aristocrats": "He asks for a sacrifice on every attack, so any card that rewards deaths works every turn.",
+    "aggro": "Attacking with anything, even a token, triggers him. With ten tokens he deals ten damage before anyone connects."
+  },
+  "Dr. Madison Li": {
+    "artefactos": "Every artifact you cast gives one energy, and three of them draw a card. Those that cost zero or one feed her almost for free.",
+    "reanimator": "With five energy she returns any artifact from your graveyard to the battlefield, however expensive."
+  },
+  "Disa the Restless": {
+    "tribal": "Lhurgoyfs that go to the graveyard from your hand or library go straight to the battlefield. They're enormous once graveyards fill up.",
+    "mill": "Milling your own deck makes your Lhurgoyfs grow and sometimes puts one onto the battlefield for free.",
+    "aggro": "If you hit a player, you make a Tarmogoyf. One creature getting through each combat is enough."
+  },
+  "Satya, Aetherflux Genius": {
+    "copias": "On every attack Satya copies another creature of yours, which enters already attacking. Those that do something when they enter are best.",
+    "tokens": "The copies are tokens, and you can keep them by paying energy. Two energy per attack covers cheap ones; the rest need more.",
+    "aggro": "With haste and menace, Satya starts copying the very turn they arrive.",
+    "combo": "Copying a creature that gives another combat, like Combat Celebrant, lets you attack and copy again, without end."
+  },
+  "Valgavoth, Harrower of Souls": {
+    "group-slug": "He draws a card if an opponent loses life on their own turn. Anything that deals 1 damage to each player on their upkeep is three cards per round.",
+    "robo": "It counts once on each opponent's turn. What's hard isn't the amount of damage, but making it happen every turn.",
+    "contadores": "He grows as often as he draws, and he flies: within two rounds he hits for ten."
+  },
+  "Wilson, Refined Grizzly": {
+    "voltron": "He costs two mana, can't be countered, has trample and is expensive to target. All he lacks is size, and Equipment and the Background take care of that."
+  },
+  "Kodama of the East Tree": {
+    "combo": "Every permanent that enters lets you put another from your hand with equal or lesser cost. If something returns permanents to your hand, the cycle starts over.",
+    "tierras": "Lands have mana value zero, so every permanent that enters, even a token, lets you put down one more."
+  },
+  "Niv-Mizzet Reborn": {
+    "robo": "He looks at ten cards and gives you one for each color pair. The deck is full of cards that are exactly two colors, to take four or five."
+  },
+  "Aminatou, the Fateshifter": {
+    "blink": "Every turn she blinks a permanent of yours. She costs three mana, so she starts repeating enters effects very early.",
+    "combo": "She and Felidar Guardian blink each other endlessly: she comes back with full loyalty every time."
+  },
+  "Aminatou, Veil Piercer": {
+    "enchantress": "The first card you draw each turn, if it's an enchantment, costs four less. You run the most expensive ones and set up the top card."
+  },
+  "Estrid, the Masked": {
+    "enchantress": "She makes a Mask, already an Aura, and protects your best permanent with it. Her last ability returns every enchantment from the graveyard.",
+    "big-mana": "She untaps whatever you have enchanted. With several Auras on your lands, you get their mana twice each turn."
+  },
+  "Yennett, Cryptic Sovereign": {
+    "big-mana": "On every attack she casts your top card for free if its mana value is odd. The deck is full of seven- and nine-mana spells and ways to put them on top."
+  },
+  "Varina, Lich Queen": {
+    "tribal": "Every attacking Zombie improves your hand by a card and gains you 1 life. With five, you see five new cards a turn.",
+    "robo": "You draw and discard the same amount, so it doesn't fill your hand: it improves it, and leaves your graveyard full.",
+    "tokens": "What you discard turns into Zombies: two cards from the graveyard and two mana for each.",
+    "aggro": "You only need to attack, not to connect. Even if your Zombies are blocked, you've already drawn."
+  },
+  "Sefris of the Hidden Ways": {
+    "reanimator": "She ventures when a creature card hits your graveyard, and completing the dungeon returns one to the battlefield. She can advance on every turn, not just yours.",
+    "mill": "It counts wherever the creature comes from: milling it is the easiest way to advance.",
+    "combo": "The missing piece is usually in the graveyard already, and the dungeon returns it without spending a spell."
+  },
+  "Millicent, Restless Revenant": {
+    "tribal": "She costs one less for each Spirit you control, and almost all of them fly. With three or four already out, she's very cheap.",
+    "tokens": "Every nontoken Spirit leaves another when it connects and also when it dies. Blocking them solves nothing."
+  },
+  "Strefan, Maurer Progenitor": {
+    "tribal": "If several players lose life on your turn, you gather Blood, and two of them put a Vampire from your hand onto the battlefield, attacking. Expensive ones pay off most."
+  },
+  "Anhelo, the Painter": {
+    "spellslinger": "He copies your first spell each turn if you sacrifice a creature with power 2 or greater. It works on other players' turns too.",
+    "copias": "The copy costs no mana, so you run big spells: drawing five cards becomes drawing ten.",
+    "aristocrats": "He needs a creature for each copy. Those that leave something behind when they die are the perfect payment."
+  },
+  "Jan Jansen, Chaos Crafter": {
+    "artefactos": "He trades one artifact for two: a Treasure becomes two Constructs, and a Construct becomes two Treasures. Every time you untap him you gain one.",
+    "aristocrats": "He sacrifices every turn, and the Constructs count as creatures dying.",
+    "tokens": "He has haste, so a one-mana artifact is already two tokens the turn he arrives."
+  },
+  "Mishra, Eminent One": {
+    "artefactos": "Every combat he copies a noncreature artifact as a 4/4 with haste. If it does something when it enters or is sacrificed, you get it for free every turn.",
+    "copias": "The copy is sacrificed at the end, so use it up first: activate it, sacrifice it yourself or attack with it.",
+    "combo": "The copy has haste and all the original's abilities, so a piece that taps gets used twice in the turn."
+  },
+  "Urza, Chief Artificer": {
+    "artefactos": "Artifact creatures make him cheaper from the command zone and gain menace with him. He costs six, but you almost never pay it.",
+    "tokens": "Every turn he leaves a Construct as big as your number of artifacts, and each Construct makes the others grow.",
+    "aggro": "With menace across your board, opponents need two creatures to stop each of yours."
+  },
+  "Sidar Jabari of Zhalfir": {
+    "tribal": "If you attack with a Knight, you draw and discard, and that works even while he's in the command zone. You can start on turn two.",
+    "reanimator": "You discard an expensive Knight, and when he connects in the air he returns it to the battlefield.",
+    "aggro": "Everything asks you to attack every turn: him, the Knights and the discard that fills your graveyard."
+  },
+  "Gavi, Nest Warden": {
+    "robo": "The first card you cycle each turn is free, on other players' turns too. The deck runs plenty of them and trades them without spending mana.",
+    "tokens": "When you draw your second card each turn, she makes a 2/2. On your turn cycling once is enough; on the others you need two."
+  },
+  "Otrimi, the Ever-Playful": {
+    "voltron": "It can mutate for four mana onto a creature already on the battlefield, and attacks right away as a 6/6 trampler. When it connects, it recovers another creature with mutate."
+  },
+  "Jirina Kudro": {
+    "tribal": "Other Humans get +2/+0, and there are good ones from one mana up. It's a wide board that hits hard and early.",
+    "tokens": "She brings a Human for each time you've cast your commander. Losing her isn't so bad: she returns with more."
+  },
+  "Ranar the Ever-Watchful": {
+    "blink": "Every time you blink something of yours, a flying Spirit arrives too.",
+    "exilio": "Foretelling exiles a card from your hand, and the first each turn is free: one Spirit a turn for nothing.",
+    "tokens": "Exiling an opponent's permanent counts too, so your removal leaves a 1/1 flyer behind."
+  },
+  "Chulane, Teller of Tales": {
+    "robo": "Every creature spell draws a card and lets you put down a land. With cheap creatures, the turn doesn't end until you want it to.",
+    "combo": "A cheap creature that returns itself to your hand, like Shrieking Drake, draws a card and puts down a land every time you cast it."
+  },
+  "Syr Gwyn, Hero of Ashvale": {
+    "tribal": "Knights equip for free, so any of them can carry the most expensive weapon in the deck.",
+    "voltron": "She's a Knight too: load everything onto her for free and attack with menace and vigilance.",
+    "aggro": "You draw a card for each equipped creature that attacks. Better to spread your Equipment than to pile it on one."
+  },
+  "Korlash, Heir to Blackblade": {
+    "voltron": "He's as big as your number of Swamps and regenerates for two mana. In a mono-black deck he grows with every land, without spending cards.",
+    "tierras": "Swamps matter, not lands in general, so the deck runs few others and fetches as many as it can."
+  },
+  "Jeska, Thrice Reborn": {
+    "voltron": "She triples a creature's combat damage. If your other commander hits for 7, that's 21 in one blow."
+  },
+  "Ardenn, Intrepid Archaeologist": {
+    "voltron": "He moves all your Equipment and Auras every combat, for free. Those with a high equip cost suddenly cost nothing."
+  },
+  "Bruse Tarl, Boorish Herder": {
+    "voltron": "He gives double strike and lifelink to whoever you choose on every attack. If your other commander hits for 11, with him it's 22.",
+    "aggro": "It also works when he enters, so he can decide a combat the turn he arrives."
+  },
+  "Ikra Shidiqi, the Usurper": {
+    "lifegain": "You gain life equal to the toughness of the creature that connects. She gives seven per attack on her own.",
+    "aggro": "Each creature counts separately, so attacking with several high-toughness ones keeps you safe while you win."
+  },
+  "Admiral Beckett Brass": {
+    "tribal": "She boosts your other Pirates, and three of them hitting the same player take the best thing they have.",
+    "theft": "You keep the permanent for good, not just that turn. It can be an artifact or a planeswalker, anything but lands."
+  },
+  "Jarad, Golgari Lich Lord": {
+    "aristocrats": "He sacrifices a creature and each opponent loses life equal to its power. You want few and enormous ones, not many small ones.",
+    "group-slug": "Everyone loses the life at once, and it can't be blocked.",
+    "combo": "A creature like Lord of Extinction can have more than enough power to finish the whole table with a single sacrifice.",
+    "mill": "He grows with every creature in your graveyard, and milling half your deck early makes him a 10/10."
+  },
+  "Lazav, Dimir Mastermind": {
+    "mill": "Milling your opponents isn't about emptying their decks, but about finding the best creature they have.",
+    "copias": "He becomes the creature that falls into an opponent's graveyard, and they can't target him. He changes as often as you like."
+  },
+  "Mirko, Obsessive Theorist": {
+    "reanimator": "Every turn he returns a creature with less power than his. Surveilling puts it in the graveyard and makes him grow at the same time.",
+    "contadores": "One counter every time you surveil, whatever the amount. Surveilling 1 many times beats a lot at once."
+  },
+  "Rakdos, Lord of Riots": {
+    "big-mana": "Each life your opponents lose that turn takes one mana off your creatures. If he connects, that's six: big colorless ones are almost free.",
+    "group-slug": "To cast him, an opponent must have lost life that turn. Anything that hurts everyone enables it and adds up the discount."
+  },
+  "Mogis, God of Slaughter": {
+    "group-slug": "On their upkeep, each opponent takes 2 damage or sacrifices a creature. He's indestructible and does it every turn.",
+    "stax": "He usually comes with more cards that charge a price every turn. Eventually nobody can keep creatures or life."
+  },
+  "Kardur, Doomscourge": {
+    "politica": "When he enters, he forces your opponents to attack each other for a round. Blinking or recasting him repeats the fight.",
+    "aristocrats": "He pays off for each attacking creature that dies, whoever controls it. Plenty die in the fight he starts.",
+    "group-slug": "Each of those deaths takes 1 life from each opponent and gains you 1."
+  },
+  "Marisi, Breaker of the Coil": {
+    "politica": "If you hit a player, all their creatures are goaded: they must attack, and someone other than you. That also leaves them without defenders.",
+    "aggro": "Opponents can't cast spells during combat, so you attack without surprises."
+  },
+  "Firesong and Sunspeaker": {
+    "spellslinger": "Your red damage spells gain life, and white ones that gain life deal 3 damage. The deck is mostly spells that clear the board.",
+    "lifegain": "A red spell that damages every creature gains life for each point: often twenty or thirty."
+  },
+  "Shu Yun, the Silent Tempest": {
+    "voltron": "For two mana he gives double strike when you cast a spell. With prowess and a couple of cheap tricks, he kills in one turn.",
+    "spellslinger": "Any noncreature spell works, so those that draw or protect also make him hit harder."
+  },
+  "Saskia the Unyielding": {
+    "aggro": "The chosen player takes again all the combat damage you deal to anyone. Hit them directly and it's double; with infect, half is enough."
+  },
+  "Riku of Two Reflections": {
+    "copias": "He doubles whatever you cast for two more mana, spell or creature. The longer the game goes, the more it shows.",
+    "spellslinger": "He copies as many as you can pay for, not just one a turn. Those that give mana or lands pay for the next copy.",
+    "combo": "A creature that untaps lands when it enters pays for its own copy and leaves mana to spare."
+  },
+  "Edric, Spymaster of Trest": {
+    "aggro": "The deck is one-mana creatures nobody blocks. He turns them into three or four cards a turn from very early on.",
+    "robo": "One card for each creature that hits an opponent. With that board, extra turns chain into each other.",
+    "group-hug": "Others draw too when they connect, but only against your opponents, not you. It's a good reason to leave you alone."
+  },
+  "Momir Vig, Simic Visionary": {
+    "combo": "Every green creature finds another, and a blue one puts it into your hand. With creatures of both colors you chain until you have the combination."
+  },
+  "Prime Speaker Vannifar": {
+    "combo": "She trades a creature for one that costs one more, straight onto the battlefield. Those that untap her when they enter let you climb the whole ladder in one turn."
+  },
+  "Prime Speaker Zegana": {
+    "robo": "You draw as many cards as your biggest creature's power, plus one. First you play something huge, then her.",
+    "blink": "It all happens when she enters: blinking her is another six or eight cards."
   }
 }

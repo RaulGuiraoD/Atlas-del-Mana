@@ -157,7 +157,7 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
 cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH, web sencilla y glosario (textos pendientes de revisión de Raúl).
-Falta: repasar por tandas el estilo principal y las variantes de cada comandante (hechos unos 230 en `explicaciones.json`), seguir revisando estilos, pulir el diseño.
+Falta: repasar por tandas el estilo principal y las variantes de cada comandante (hechos unos 285 en `explicaciones.json`), seguir revisando estilos, pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
