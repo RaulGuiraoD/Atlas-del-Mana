@@ -68,7 +68,7 @@ class Importar(Base):
         self.assertEqual(Precio.objects.count(), 4)
 
     def test_la_orden(self):
-        hoy = timezone.now().isoformat()
+        hoy = timezone.localtime().isoformat()
         with mock.patch("comandantes.scryfall.indice", return_value={"default_cards": (hoy, "url")}), \
                 mock.patch("comandantes.scryfall.cartas", return_value=iter([impresion("Ana", "2.00")])):
             call_command("actualizar_precios", verbosity=0)
