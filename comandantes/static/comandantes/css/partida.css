@@ -8,17 +8,24 @@
 .cuantos { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 .cuantos h2 { flex-basis: 100%; }
 .cuantos button { min-width: 2.8rem; }
+.modo label { min-height: 2.5rem; }
+@media (max-width: 599px) {
+  .cuantos { display: grid; grid-template-columns: repeat(4, 3.6rem); }
+  .cuantos h2 { grid-column: 1 / -1; }
+  .modo { gap: 0 1.5rem; }
+}
 .modo { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: center; }
 .modo legend { width: 100%; text-align: center; font-weight: 700; margin-bottom: .4rem; }
-.jugadores { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 22rem)); justify-content: center; align-items: start; }
+.jugadores { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 22rem)); justify-content: center; }
 .final .jugadores { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 44%), 17rem)); }
-.jugador { display: grid; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: var(--ficha); text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.jugador { display: grid; align-content: start; gap: .75rem; padding: 1rem; border: 1px solid var(--sepia); border-radius: 6px; background: var(--ficha); text-align: center; min-width: 0; overflow-wrap: anywhere; }
 .partida .jugador .nombre { font-weight: 700; text-align: center; }
 .partida .nombre::placeholder { font-style: normal; }
 .traidos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
 .traidos:empty { display: none; }
 .traidos li { position: relative; }
-.quitar { position: absolute; top: -.3rem; right: -.3rem; width: 1.6rem; height: 1.6rem; border: 1px solid var(--sepia); border-radius: 50%; background: var(--papel); font-size: 1.1rem; line-height: 1; color: var(--granate); cursor: pointer; }
+.quitar::after { content: ""; position: absolute; inset: -.45rem; } /* más sitio para el dedo */
+.quitar { position: absolute; top: -.4rem; right: -.4rem; width: 1.9rem; height: 1.9rem; border: 1px solid var(--sepia); border-radius: 50%; background: var(--papel); font-size: 1.1rem; line-height: 1; color: var(--granate); cursor: pointer; }
 .mazo { display: grid; width: min(17rem, 70vw); }
 .mazo > * { grid-area: 1 / 1; min-width: 0; }
 .mazo .dorso-carta { box-shadow: 0 2px 8px #0005; }

@@ -1,0 +1,5 @@
+<form method="get" action="/glosario" role="search" class="buscador">
+  <input type="search" autocomplete="off" spellcheck="false" name="q" value="{{ buscado }}" maxlength="50" aria-label="Buscar en el glosario" placeholder="Arrolla, voltron, elfo...">
+  <button type="submit" class="boton">Buscar</button>
+  {% if buscado %}<a class="boton suave" href="/glosario">Ver todo</a>{% endif %}
+</form>

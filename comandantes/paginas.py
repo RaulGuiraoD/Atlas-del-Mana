@@ -156,18 +156,20 @@ def parecidos(request):
 
 @require_GET
 def cedh(request):
-    """Lo más jugado en torneos, del primero al último."""
+    """Lo más jugado en torneos, del primero al último: en solitario o en pareja."""
     if not AnonRateThrottle().allow_request(request, None):
         return _demasiadas(request)
     if not hay_popularidad():
         return render(request, "comandantes/cedh.html")
-    filas = Popularidad.objects.select_related("primera", "segunda")
+    ver = "parejas" if request.GET.get("ver") == "parejas" else "solos"
+    filas = Popularidad.objects.select_related("primera", "segunda").filter(segunda__isnull=ver == "solos")
     pagina = Paginator(filas, POR_PAGINA).get_page(request.GET.get("pagina"))
     grupos = [([c for c in (f.primera, f.segunda) if c], f) for f in pagina]
     idioma = con_artes("es", [c for cartas, _ in grupos for c in cartas])
     fecha = Importacion.objects.filter(archivo="torneos").values_list("fecha", flat=True).first()
     contexto = {
         "lang": "es",
+        "ver": ver,
         "pagina": pagina,
         "fecha": date.fromisoformat(fecha) if fecha else None,
         "resultados": [

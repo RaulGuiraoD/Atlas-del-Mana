@@ -22,32 +22,25 @@
 </head>
 <body class="suelta">
 {% include "comandantes/fondo.html" %}
-<header class="cabecera">
-  <div class="lado">
-    <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
-    {% include "comandantes/enlace_favoritos.html" %}
-    {% include "comandantes/estanteria.html" %}
-  </div>
-  <div class="marca-atlas">
-    {% include "comandantes/logo.html" %}
-    <h1><a href="/">El Atlas del Maná</a></h1>
-    <p>Torneos cEDH</p>
-  </div>
-</header>
+{% include "comandantes/cabecera.html" with lema="Torneos cEDH" %}
 <main id="vista" class="resultados">
   <section class="cedh">
     <h2 class="portadilla">Lo más jugado en torneos</h2>
-    {% if resultados %}
+    {% if ver %}
     <p class="nota">Mazos de torneos cEDH, el Commander competitivo, de al menos 16 jugadores en los últimos seis meses. Datos de <a href="https://topdeck.gg" target="_blank" rel="noopener">TopDeck.gg</a>{% if fecha %}, actualizados el {{ fecha|date:"j \d\e F \d\e Y" }}{% endif %}.</p>
+    <nav class="pestanas" aria-label="Qué lista">
+      <a href="/cedh"{% if ver == "solos" %} aria-current="page"{% endif %}>En solitario</a>
+      <a href="/cedh?ver=parejas"{% if ver == "parejas" %} aria-current="page"{% endif %}>Parejas</a>
+    </nav>
     <div class="cartas">
       {% for grupo in resultados %}
       {% include "comandantes/grupo.html" %}
       {% endfor %}
     </div>
     <nav class="paginas">
-      {% if pagina.has_previous %}<a class="boton" href="?pagina={{ pagina.previous_page_number }}">Anteriores</a>{% endif %}
+      {% if pagina.has_previous %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.previous_page_number }}">Anteriores</a>{% endif %}
       {% if pagina.paginator.num_pages > 1 %}<span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>{% endif %}
-      {% if pagina.has_next %}<a class="boton" href="?pagina={{ pagina.next_page_number }}">Siguientes</a>{% endif %}
+      {% if pagina.has_next %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.next_page_number }}">Siguientes</a>{% endif %}
     </nav>
     {% else %}
     <div class="vacio">

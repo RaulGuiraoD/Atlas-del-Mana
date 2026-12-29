@@ -133,7 +133,18 @@ details[open] { padding-bottom: .75rem; }
 @keyframes pasa-lamina { from { opacity: 0; transform: translateX(3rem); } }
 @keyframes vuelve-lamina { from { opacity: 0; transform: translateX(-3rem); } }
 .estilos { overflow: hidden; padding: 2px; }
-.hojear { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: .75rem; }
+.hojear { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+/* Las flechas, junto al buscador de estilos: debajo quedaban fuera de la vista. */
+@media (min-width: 600px) {
+  .estilos { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.25rem; }
+  .estilos > * { grid-column: 1 / -1; }
+  .estilos > .buscar-estilo { grid-column: 1; }
+  .estilos > .hojear { grid-column: 2; margin-bottom: .6rem; }
+}
+@media (max-width: 599px) {
+  .estilos { display: flex; flex-direction: column; }
+  .hojear { order: 1; margin-top: .75rem; }
+}
 
 /* Carrusel */
 .carrusel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .4rem; align-items: center; }
@@ -161,6 +172,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
   .fija .filtros { overflow-y: auto; }
   .acciones { position: static; background: none; }
 }
+@media (min-width: 900px) and (max-width: 1100px) { .acciones .boton { font-size: .85rem; padding-inline: .8rem; } }
 
 /* Resultados */
 .resultados { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem; }
@@ -176,8 +188,11 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .cartas.una .pareja { grid-column: auto; }
 .cartas.una:has(.pareja) { grid-template-columns: minmax(0, 34rem); }
 .caras { display: grid; transform-style: preserve-3d; transition: transform .6s; margin-bottom: .35rem; }
+/* La cara que no toca se oculta a mitad del giro, sin fiarlo a backface-visibility. */
 .caras img { grid-area: 1 / 1; backface-visibility: hidden; margin: 0; }
-.caras .dorso { transform: rotateY(180deg); }
+.caras .dorso { transform: rotateY(180deg); visibility: hidden; }
+.girada .caras img { visibility: hidden; }
+.girada .caras .dorso { visibility: visible; }
 .carta { perspective: 60rem; }
 .girada .caras { transform: rotateY(180deg); }
 .girar { font: inherit; font-size: .9rem; margin-top: .3rem; background: var(--papel); color: var(--granate); border: 1px solid var(--sepia); border-radius: 3px; padding: .2rem .8rem; cursor: pointer; transition: border-color .2s; }
@@ -190,6 +205,10 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .pareja { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; align-content: start; }
 .pareja .motivos, .pareja .enlaces { grid-column: 1 / -1; }
 .enlaces { display: flex; flex-wrap: wrap; gap: .4rem; align-content: start; margin-top: .75rem; }
+/* En el móvil, el corazón comparte fila con «Parecidos». */
+@media (max-width: 699px) {
+  .cartas:not(.una, .fichas-carta) article:not(.pareja) .enlaces:has(.ver-parecidos) .edhrec { order: 1; flex-basis: 100%; }
+}
 /* Pareja junto a cartas sueltas: sus botones, en dos líneas como los de ellas. */
 @media (min-width: 700px) {
   .cartas:has(> article:not(.pareja)) .pareja .enlaces a + a { flex-basis: 100%; }
@@ -200,7 +219,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .paginas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
 
 /* Los botones y motivos de una misma fila, a la misma altura. */
-.cartas:not(.fichas-carta) { row-gap: 0; }
+.cartas:not(.fichas-carta) { row-gap: 0; grid-auto-flow: dense; } /* una pareja que no cabe no deja hueco */
 .cartas:not(.fichas-carta) article { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 2rem; align-content: start; }
 
 /* Carga: los cinco símbolos giran sobre el círculo y se funden en el centro. */
@@ -230,6 +249,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 @media (max-width: 899px) {
   .acciones { gap: .5rem; padding: .5rem; }
   .acciones .boton { font-size: .82rem; padding: .45rem .7rem; }
+  .pentagono { margin-bottom: 3.6rem; }
 }
 
 @media (min-width: 900px) {
@@ -242,15 +262,20 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 @media (max-width: 599px) {
   .resultados > header h2 { flex-basis: 100%; }
   .paginas span { order: 1; flex-basis: 100%; text-align: center; }
-  .resto:not([hidden]) ~ .suave { display: none; }
-  .resultados > header .boton { flex: 1; text-align: center; white-space: nowrap; font-size: .85rem; padding-inline: .5rem; }
+  .acciones .suave { display: none; }
+  .filtros .de-cero { display: flex; width: fit-content; margin: 1.5rem auto 0; font-size: .85rem; }
+  .resultados > header .boton { flex: 1; text-align: center; white-space: nowrap; font-size: .76rem; padding-inline: .3rem; }
+  .resultados > header { gap: .4rem; padding-bottom: .75rem; }
+  .resultados > header h2 { margin-block: .25rem; }
 }
 
 /* Atajos sobre los filtros: por nombre y cuestionario. */
 .atajos { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; justify-items: center; margin-bottom: .75rem; }
 .por-nombre { display: flex; gap: .5rem; width: min(28rem, 100%); margin: 0; }
 .por-nombre input { flex: 1; min-width: 0; }
+.mas-atajos { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 0; }
 .atajos .boton { font-size: .82rem; padding: .35rem .8rem; }
+.de-cero { display: none; }
 .obligatorio { color: var(--granate); }
 /* Lo que falta: en rojo el título y cada opción, no todo el bloque. */
 .falta legend, .falta .obligatorio, .falta .gema b { color: var(--error); }
@@ -288,7 +313,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
   .paso-arte { opacity: 0; }
   .carta:hover .paso-arte, .artes:focus-within .paso-arte { opacity: 1; }
 }
-.caras img, .lamina-carta img { transition: opacity .2s; }
+.caras img, .lamina-carta img { transition: opacity .2s, visibility 0s .2s; }
 img.llegando { opacity: .55; }
 .afinidad span { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
 .afinidad i { width: .6rem; height: .6rem; transform: rotate(45deg); border: 1px solid var(--granate); }
@@ -308,7 +333,7 @@ img.llegando { opacity: .55; }
 .ficha dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0; border-top: 1px solid var(--linea); padding-top: .75rem; }
 .ficha dt { font-weight: 700; }
 .ficha dd { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
-.algo-mal { display: block; width: fit-content; margin: .75rem 0 0 auto; font-size: .92rem; color: var(--cuero); text-underline-offset: .2em; }
+.algo-mal { display: block; width: fit-content; margin: .25rem -.6rem -.5rem auto; padding: .6rem; font-size: .92rem; color: var(--cuero); text-underline-offset: .2em; }
 .algo-mal:hover { color: var(--granate); }
 .ficha .mana { width: 1.1rem; height: 1.1rem; }
 @media (max-width: 599px) {
@@ -320,5 +345,5 @@ img.llegando { opacity: .55; }
 .texto-carta .mana { display: inline-block; width: .95em; height: .95em; vertical-align: -.1em; }
 .simbolo { display: inline-block; min-width: 1.15em; padding: 0 .15em; border: 1px solid currentColor; border-radius: 1em; font-size: .85em; line-height: 1.15; text-align: center; }
 
-/* Lo más jugado en torneos: una pareja que no cabe no deja hueco al final de la fila. */
-.cedh .cartas { grid-auto-flow: dense; }
+/* Lo más jugado en torneos: las pestañas, centradas. */
+.cedh .pestanas { max-width: 38rem; margin-inline: auto; }
