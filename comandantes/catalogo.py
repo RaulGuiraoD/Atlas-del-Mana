@@ -3,6 +3,7 @@
 from .estilos import ESTILOS
 from .filtros import TIPOS_PAREJA, TRAMOS_MANA
 from .models import Rasgo
+from .popularidad import hay as hay_popularidad
 from .rasgos import CUALQUIERA, RAREZAS, TRAMOS
 
 # (clave, inglés, español, obligatorio)
@@ -20,6 +21,7 @@ FILTROS = [
     ("fuerza", "Power", "Fuerza", False),
     ("resistencia", "Toughness", "Resistencia", False),
     ("game_changer", "Game Changer", "Game Changer", False),
+    ("popularidad", "Tournament popularity (cEDH)", "Popularidad en torneos (cEDH)", False),
     ("universo", "Universe", "Magic o Universes Beyond", False),
     ("coleccion", "Set", "Colección", False),
     ("anio", "Year", "Año", False),
@@ -40,6 +42,10 @@ FIJAS = {
         ("Doctor's companion", "Acompañante del Doctor"),
     ])),
     "game_changer": {"1": ("Yes", "Sí"), "0": ("No", "No")},
+    "popularidad": {
+        "muy": ("Top 25", "Los 25 más jugados"), "bastante": ("26 to 100", "Del 26 al 100"),
+        "poco": ("Rarely played", "Se ven poco"), "nada": ("Not seen", "No aparecen"),
+    },
 }
 
 
@@ -67,6 +73,8 @@ def filtros(lang):
     indice = 1 if lang == "es" else 0
     resultado = []
     for clave, en, es, obligatorio in FILTROS:
+        if clave == "popularidad" and not hay_popularidad():
+            continue
         if clave == "estilo":
             resultado.append({"clave": clave, "nombre": (en, es)[indice], "obligatorio": obligatorio,
                               "opciones": _estilos(lang)})

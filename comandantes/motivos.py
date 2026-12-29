@@ -4,6 +4,7 @@ from .colores import nombre_colores
 from .filtros import TRAMOS_MANA
 from .models import Rasgo
 from .orden import FILTROS_CON_RASGOS, cumplidos
+from .popularidad import puestos
 from .rasgos import CUALQUIERA
 
 PAREJAS = {"partner": "Partner", "partner_con": "Partner", "partner_grupo": "Partner",
@@ -20,10 +21,11 @@ def motivos(filtros, grupos):
         for r in Rasgo.objects.filter(grupo__in=FILTROS_CON_RASGOS)
     }
     orden = [(g, v) for g in FILTROS_CON_RASGOS for v in filtros.get(g) or []]
-    return [_de_grupo(filtros, cartas, marcados, nombres, orden) for cartas in grupos]
+    puesto = puestos() if filtros.get("popularidad") else {}
+    return [_de_grupo(filtros, cartas, marcados, nombres, orden, puesto) for cartas in grupos]
 
 
-def _de_grupo(filtros, cartas, marcados, nombres, orden):
+def _de_grupo(filtros, cartas, marcados, nombres, orden, puesto):
     es = filtros["lang"] == "es"
     colores = "".join(c.identidad for c in cartas)
     lista = [nombre_colores(colores, filtros["lang"])]
@@ -41,6 +43,8 @@ def _de_grupo(filtros, cartas, marcados, nombres, orden):
         lista.append("Es de todas las razas" if es else "Every creature type")
     if filtros.get("game_changer") == "1":
         lista.append("Game Changer")
+    if lugar := puesto.get(frozenset(c.pk for c in cartas)):
+        lista.append(f"Puesto {lugar} en torneos" if es else f"Rank {lugar} in tournaments")
     return lista
 
 

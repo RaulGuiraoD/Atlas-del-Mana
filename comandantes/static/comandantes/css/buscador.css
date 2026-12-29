@@ -189,7 +189,11 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .cartas small { display: block; opacity: .7; }
 .pareja { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; align-content: start; }
 .pareja .motivos, .pareja .enlaces { grid-column: 1 / -1; }
-.enlaces { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.enlaces { display: flex; flex-wrap: wrap; gap: .4rem; align-content: start; margin-top: .75rem; }
+/* Pareja junto a cartas sueltas: sus botones, en dos líneas como los de ellas. */
+@media (min-width: 700px) {
+  .cartas:has(> article:not(.pareja)) .pareja .enlaces a + a { flex-basis: 100%; }
+}
 .enlaces a { flex: 1 1 auto; text-align: center; padding: .4rem .6rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font-weight: 700; transition: background-color .2s, color .2s; }
 .enlaces a:hover { background: var(--sello); color: var(--sobre); }
 .motivos { margin: .6rem 0 0; padding: .4rem .6rem; border-radius: 6px; background: var(--papel); border-left: 2px solid var(--sepia); font-size: .95rem; }
@@ -313,3 +317,6 @@ img.llegando { opacity: .55; }
 }
 .texto-carta .mana { display: inline-block; width: .95em; height: .95em; vertical-align: -.1em; }
 .simbolo { display: inline-block; min-width: 1.15em; padding: 0 .15em; border: 1px solid currentColor; border-radius: 1em; font-size: .85em; line-height: 1.15; text-align: center; }
+
+/* Lo más jugado en torneos: una pareja que no cabe no deja hueco al final de la fila. */
+.cedh .cartas { grid-auto-flow: dense; }

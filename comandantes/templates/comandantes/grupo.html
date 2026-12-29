@@ -42,5 +42,6 @@
   <p class="afinidad"><span aria-hidden="true">{% for si in grupo.afinidad.marcas %}<i{% if si %} class="si"{% endif %}></i>{% endfor %}</span> Coincide en {{ grupo.afinidad.hechos }} de {{ grupo.afinidad.total }}</p>
   {% endif %}
   {% if grupo.motivos %}<p class="motivos"><b>Sale por:</b> {{ grupo.motivos|join:" · " }}</p>{% endif %}
+  {% if grupo.torneos %}<p class="motivos"><b>Nº {{ grupo.torneos.puesto }}</b> · {{ grupo.torneos.mazos }} mazo{{ grupo.torneos.mazos|pluralize }}</p>{% endif %}
   {% if grupo.coincide %}<p class="motivos"><b>Coincide en:</b> {{ grupo.coincide|join:" · " }}</p>{% endif %}
 </article>

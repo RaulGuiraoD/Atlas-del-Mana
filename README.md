@@ -12,11 +12,12 @@ Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) r
 - Glosario de estilos, habilidades, mecánicas y razas.
 - Partida al azar: el azar decide con qué comandante juega cada uno.
 - Favoritos guardados en el dispositivo, sin registro, y comandantes parecidos a cada uno.
+- Lo más jugado en torneos competitivos (cEDH).
 - API de solo lectura: `/api/comandantes`, `/api/filtros`, `/api/nombres` y `/api/parecidos`.
 
 ## Tecnología
 
-Python, Django, Django REST framework y PostgreSQL. Datos e imágenes de [Scryfall](https://scryfall.com).
+Python, Django, Django REST framework y PostgreSQL. Datos e imágenes de [Scryfall](https://scryfall.com). Datos de torneos de [TopDeck.gg](https://topdeck.gg).
 
 ## Ponerlo en marcha
 

@@ -10,6 +10,7 @@ urlpatterns = [
     path("partida", paginas.partida),
     path("parecidos", paginas.parecidos),
     path("favoritos", paginas.favoritos),
+    path("cedh", paginas.cedh),
     path("admin/", admin.site.urls),
     path("api/", include("comandantes.urls")),
 ]
