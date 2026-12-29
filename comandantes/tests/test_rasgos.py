@@ -66,6 +66,12 @@ class Catalogos(SimpleTestCase):
         self.assertEqual(self.claves("habilidad", palabras), {"annihilator"})
         self.assertEqual(self.claves("mecanica", palabras), {"explore", "raid"})
 
+    def test_sin_mecanicas_que_solo_existen_en_digital(self):
+        """Scryfall apunta «Seek» a las cartas con «Seek out», que es otra mecánica."""
+        catalogos = {"mecanica": {"Seek", "Seek out"}}
+        datos = rasgos.de_carta(carta("X", keywords=["Seek", "Seek out"]), catalogos)
+        self.assertEqual({c for g, c in datos if g == "mecanica"}, {"seek out"})
+
     def test_sin_repetir_ni_mezclar_las_parejas(self):
         self.assertEqual(self.claves("habilidad", ["Partner", "Mutate"]), set())
         self.assertEqual(self.claves("mecanica", ["Mutate"]), {"mutar"})

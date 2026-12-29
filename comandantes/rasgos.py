@@ -67,6 +67,12 @@ UNIVERSOS = {"magic": ("Magic", "Magic"), "ub": ("Universes Beyond", "Universes 
 # Van en el filtro de tipo de pareja.
 DE_PAREJA = {"partner", "partner with", "choose a background", "doctor's companion", "friends forever"}
 
+# Solo existen en la versión digital: Scryfall apunta «Seek» a las cartas con «Seek out».
+DIGITALES = {"seek"}
+
+# Razas cuyo nombre no se deduce bien de las líneas de tipo impresas.
+RAZAS = {"jackal": "chacal"}
+
 DE_CARTA = ("raza", "habilidad", "mecanica", "tipo", "fuerza", "resistencia")
 DE_IMPRESIONES = ("rareza", "coleccion", "anio", "universo")
 
@@ -104,7 +110,7 @@ def de_carta(carta, catalogos=None):
     cubiertas = {p for _, _, propias, _ in MECANICAS.values() for p in propias}
     for grupo in ("habilidad", "mecanica"):
         for palabra in palabras & catalogos.get(grupo, set()) - cubiertas:
-            if palabra.lower() not in DE_PAREJA:
+            if palabra.lower() not in DE_PAREJA | DIGITALES:
                 rasgos.add((grupo, palabra.lower()))
     for grupo, campo in (("fuerza", "power"), ("resistencia", "toughness")):
         if valor := cara.get(campo) or carta.get(campo):

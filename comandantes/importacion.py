@@ -169,7 +169,7 @@ def _nombrar_razas(lineas):
             if len(nuevas) == 1 and len(libres) == 1:
                 votos.setdefault(nuevas[0], Counter())[libres[0]] += veces
         nombres |= {clave: c.most_common(1)[0][0] for clave, c in votos.items()}
-    for clave, nombre in nombres.items():
+    for clave, nombre in (nombres | rasgos.RAZAS).items():
         Rasgo.objects.filter(grupo="raza", clave=clave).update(nombre_es=nombre.capitalize())
 
 
