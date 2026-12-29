@@ -41,7 +41,7 @@
         <h4><a href="{{ e.glosario }}">{{ e.nombre }}</a>{% if e.principal %} <small>Lo más habitual</small>{% endif %}</h4>
         <div>
           <p>{{ e.porque }}</p>
-          {% if e.grupo > 1 %}<p class="iguales">{% if e.iguales > 1 %}Lo comparten {{ e.iguales }} de los {{ e.grupo }} {{ color }}.{% else %}Ningún otro de los {{ e.grupo }} {{ color }} lo comparte.{% endif %}</p>{% endif %}
+          {% if e.grupo >= 20 %}<p class="iguales">{% if e.iguales > 1 %}Lo comparten {{ e.iguales }} de los {{ e.grupo }} {{ color }}.{% else %}Ningún otro de los {{ e.grupo }} {{ color }} lo comparte.{% endif %}</p>{% endif %}
         </div>
       </div>
       {% endfor %}
