@@ -109,14 +109,15 @@ def importar_estilos(etiquetas, correcciones, de_combo=None):
         de_combo = set(Carta.objects.filter(rasgos__grupo="estilo", rasgos__clave="combo").values_list("oracle_id", flat=True))
     marcadas = estilos.por_etiquetas(etiquetas)
     propios, ids = {}, {}
-    campos_ = ("pk", "oracle_id", "nombre_en", "texto_en", "palabras_clave")
-    for pk, oracle_id, nombre, texto, palabras in Carta.objects.values_list(*campos_):
+    campos_ = ("pk", "oracle_id", "nombre_en", "texto_en", "fuerza", "palabras_clave")
+    for pk, oracle_id, nombre, texto, fuerza, palabras in Carta.objects.values_list(*campos_):
         ids[nombre] = pk
-        leidos, etiquetados = estilos.por_texto(texto), marcadas.get(oracle_id, set())
+        leidos, etiquetados = estilos.por_texto(texto, nombre), marcadas.get(oracle_id, set())
         # Tagger cuenta el «ward» como impuesto, pero eso no es jugar stax.
         if "Ward" in palabras:
             etiquetados = etiquetados - {"stax"}
         propios[pk] = leidos | etiquetados | ({"combo"} if oracle_id in de_combo else set())
+        propios[pk] = propios[pk] or estilos.por_defecto(texto, fuerza)
     for nombre, cambios in correcciones.items():
         anadir, quitar = set(cambios.get("añadir", [])), set(cambios.get("quitar", []))
         if nombre not in ids or (anadir | quitar) - set(estilos.ESTILOS):

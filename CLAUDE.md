@@ -35,6 +35,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/importacion.py`: guardar cartas, textos en español y parejas.
 - `comandantes/rasgos.py`: razas, habilidades, mecánicas y demás valores filtrables.
 - `comandantes/estilos.py`: los 31 estilos, sus descripciones y cómo se asignan.
+- `comandantes/voltron.py`: Voltron por cómo golpea el comandante; los grandes con evasión solo lo reciben si no tienen otro estilo. Unos 500 comandantes se quedan sin estilo a propósito: su texto no marca un mazo.
 - `comandantes/spellbook.py`, `combos.py`: el estilo Combo. Cuenta los combos de Commander Spellbook que caben en los colores del comandante y dan un infinito o ganan; entra con 4 de dos cartas, 20 de tres o la mezcla. Se cita en el pie. Si la descarga falla, se conservan los que había.
 - `comandantes/correcciones_estilos.json`: ajustes a mano (`{"Nombre en inglés": {"añadir": [], "quitar": []}}`); tras editarlo, `actualizar_cartas --forzar`.
 - `comandantes/filtros.py`: validación de parámetros.
