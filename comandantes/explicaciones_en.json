@@ -288,5 +288,250 @@
   "Grandmother Goby": {
     "spellslinger": "She counters your own noncreature spells and trades them for as many Merfolk as the mana you spent. The more expensive, the better.",
     "tokens": "Every big spell becomes a board full of Merfolk, so the mana matters more than what the card does."
+  },
+  "Sisay, Weatherlight Captain": {
+    "combo": "She finds a legendary card and puts it straight onto the battlefield, at instant speed. Each one makes her stronger and lets her find a pricier one, until the whole combination is there."
+  },
+  "Vivi Ornitier": {
+    "spellslinger": "Every noncreature spell gives him a counter and deals 1 damage to each opponent. The deck fills up with cheap spells to cast several a turn.",
+    "big-mana": "Once during each of your turns he gives as much mana as his power, without tapping. With three or four counters he already pays for the rest of the turn.",
+    "contadores": "The counters stay from turn to turn, and each one is also one more mana.",
+    "group-slug": "The damage hits every opponent at once and doesn't depend on attacking.",
+    "combo": "With an Aura like Curiosity on him, his damage draws you a card per opponent: cast, draw and keep casting until you win that turn."
+  },
+  "Ral, Monsoon Mage // Ral, Leyline Prodigy": {
+    "spellslinger": "He makes your instants and sorceries cheaper from turn two, and once transformed he can keep doing it.",
+    "combo": "The plan is one explosive turn: chain many spells, transform him with loyalty to spare and use his −8 to cast what you hit for free.",
+    "caos": "A coin flip decides whether he transforms. Each spell is another flip, and losing costs only 1 damage."
+  },
+  "Crystal, Inhuman Princess": {
+    "spellslinger": "Every noncreature spell deals damage, and she taps for any of her four colors to cast the next one.",
+    "group-slug": "The damage equals the number of colors of the spell and hits each opponent. A four-color one deals 4 to the whole table; colorless ones do nothing."
+  },
+  "Nick Fury, Agent of S.H.I.E.L.D.": {
+    "tribal": "He looks at seven cards and puts a Hero onto the battlefield without paying its cost, so you want many of them, and expensive ones.",
+    "vehiculos": "He can also pull a Vehicle out of those seven cards, however expensive it is.",
+    "voltron": "He costs a single mana, can put an Equipment onto the battlefield and keeps two counters: a good place to start equipping."
+  },
+  "Tayam, Luminous Enigma": {
+    "reanimator": "For three mana and three counters it returns any permanent with mana value 3 or less. The deck fills up with cheap permanents worth repeating.",
+    "combo": "Every creature that enters brings a counter to pay for the next round. If what you return gives enough mana and counters, the loop never ends.",
+    "mill": "It mills your top three cards before you choose, so it finds its own targets."
+  },
+  "Etali, Primal Conqueror // Etali, Primal Sickness": {
+    "theft": "When it enters, it exiles cards from each player's library until it hits a nonland one, and you may cast them all for free. You want to repeat that.",
+    "big-mana": "It costs seven, and the deck is devoted to getting there fast: every turn you gain means free spells ahead of time.",
+    "voltron": "It's a 7/7 trampler: three hits eliminate a player. Transformed, it also gives poison equal to the damage, and one hit is usually enough."
+  },
+  "Ob Nixilis, Captive Kingpin": {
+    "group-slug": "He wants opponents to lose life one point at a time. Anything that deals exactly 1 damage to each of them gives him a counter and a card.",
+    "exilio": "The cards you gain arrive in exile, and you can play them until your next end step, lands included.",
+    "contadores": "He grows with every drip of damage, and he has flying and trample, so the counters turn into hits.",
+    "combo": "Next to All Will Be One, his counter deals 1 damage to an opponent, and that damage gives him another counter. It doesn't stop until you win."
+  },
+  "Tivit, Seller of Secrets": {
+    "combo": "With four players he leaves five artifact tokens per vote, exactly what Time Sieve asks for to give you another turn, in which Tivit hits again.",
+    "politica": "The whole table votes, but every vote gives something to you, and you vote twice.",
+    "artefactos": "Clues and Treasures are artifacts: they draw cards, pay for spells and feed anything that counts or sacrifices artifacts."
+  },
+  "Kefka, Court Mage // Kefka, Ruler of Ruin": {
+    "wheels": "Everyone discards a card when he enters and on every attack. Opponents run out of cards while you refill your hand.",
+    "robo": "You draw a card for each different type discarded. Transformed, you draw as many as the life an opponent loses during your turn.",
+    "combo": "Transformed, every life loss during your turn is a fresh hand. With something that deals damage when you draw, each feeds the other."
+  },
+  "Hashaton, Scarab's Fist": {
+    "reanimator": "Discard a huge creature, pay three and you have a 4/4 copy on the battlefield. It doesn't matter what the original cost.",
+    "wheels": "Anything that makes you discard is an advantage here, and emptying your hand at once lets you pay for several creatures at a time.",
+    "copias": "What enters is a token copy of the card, and the original stays in the graveyard for later.",
+    "combo": "He can discard and copy at instant speed, so the creature that ends the game can show up even on someone else's turn."
+  },
+  "Lumra, Bellow of the Woods": {
+    "tierras": "It returns every land in your graveyard to the battlefield, and its size is the number of lands you control. Sacrificing them first costs nothing: they come back.",
+    "mill": "It mills four of your cards when it enters, and any lands among them go straight to the battlefield. The fuller the graveyard is beforehand, the better."
+  },
+  "Arcum Dagsson": {
+    "artefactos": "He swaps any artifact creature for the artifact you want from your library, without paying its cost. The deck runs cheap artifact creatures to sacrifice.",
+    "combo": "Each activation puts an exact piece onto the battlefield. Two or three of them and the combination is assembled without drawing any of it."
+  },
+  "Scion of the Ur-Dragon": {
+    "tribal": "It's any Dragon in your deck when you need it: for two mana it finds one and becomes it until end of turn.",
+    "copias": "You can activate it several times in one turn, so it attacks as one Dragon and deals damage as another.",
+    "reanimator": "Each activation leaves a Dragon in your graveyard. Bringing them back costs far less than casting them."
+  },
+  "Brigid, Clachan's Heart // Brigid, Doun's Mind": {
+    "tokens": "She arrives with a Kithkin and makes another each time she turns back to her front face. The more creatures you have, the more mana her other face gives.",
+    "big-mana": "Transformed, she gives one mana for each other creature you control: with six tokens, six mana from a single tap.",
+    "combo": "If the board makes her give more mana than it costs to untap her, the mana never runs out."
+  },
+  "Marneus Calgar": {
+    "tokens": "You draw a card whenever tokens enter, whatever they are: Treasures and Clues count too. And for six mana he makes two 2/2s.",
+    "robo": "Things that make tokens a few at a time, at different moments, draw more than things that make them all at once.",
+    "combo": "If the tokens that enter pay for the next batch, you draw your whole deck along the way."
+  },
+  "Rowan, Scion of War": {
+    "combo": "You pay a lot of life at once, tap her and the next big spell is almost free. One is usually enough to end the game.",
+    "spellslinger": "She discounts every black or red spell that turn, not just the first one. Those with X in their cost gain the most.",
+    "big-mana": "Life works as mana: losing ten is a discount of ten on every spell that turn. It only reduces the generic part of the cost."
+  },
+  "Rocco, Cabaretti Caterer": {
+    "combo": "Casting him already finds a creature and puts it onto the battlefield. The missing piece is always at hand, and it only depends on the mana you put into X."
+  },
+  "Zirda, the Dawnwaker": {
+    "combo": "It makes activated abilities cost two less. An artifact like Basalt Monolith then gives more mana than it costs to untap, and the mana never runs out."
+  },
+  "Glarb, Calamity's Augur": {
+    "big-mana": "He casts anything with mana value 4 or more from the top of your library, and plays lands too. The deck prefers expensive spells and ramps to pay for them.",
+    "combo": "Seeing and sorting the top card makes it easier to find the pieces, and with Bolas's Citadel you can chain cards by paying life."
+  },
+  "Inalla, Archmage Ritualist": {
+    "tribal": "For one more mana, every Wizard that enters brings a copy with haste, even while she's still in the command zone.",
+    "copias": "The copy lasts one turn, so you want Wizards with a good enters effect: you get it twice.",
+    "combo": "Two Wizards that repeat each other give endless entries, and tapping five Wizards takes 7 life at once."
+  },
+  "Shang-Chi, Master of Kung Fu": {
+    "combo": "He removes the wait from your creatures' abilities: one that makes mana or untaps works the turn it arrives. He adds two more mana to activate them."
+  },
+  "Dack Fayden, Helping Hand": {
+    "blink": "It's all in his enters ability: it pulls a creature out of your library for each opponent. Blinking him repeats it, and other effects bring back what you gave away.",
+    "combo": "If the only creatures in the deck are the pieces, you know in advance which ones will show up. Preston, the Vanisher is the usual one.",
+    "politica": "Each opponent gets a creature that must attack, and someone other than you if able. You set them fighting each other."
+  },
+  "Terra, Magical Adept // Esper Terra": {
+    "enchantress": "She looks for an enchantment among five cards when she enters, and once transformed she copies the ones you have. Sagas gain the most.",
+    "copias": "For three chapters she copies a nonlegendary enchantment. If it's a Saga, it can arrive already at its last chapter.",
+    "mill": "She fills your graveyard five cards at a time, and many enchantments can be recovered from there.",
+    "combo": "The last chapter gives ten mana and returns her to the battlefield. Copying the right thing lets you repeat the cycle without waiting."
+  },
+  "Kenrith, the Returned King": {
+    "combo": "With infinite mana he wins on his own: you draw your deck, bring creatures back and give them all haste. So the deck only has to find that mana.",
+    "group-hug": "He can give cards and life to whoever you want, and that buys plenty of favors.",
+    "reanimator": "For five mana he returns a creature from any graveyard, though it comes back under its owner's control."
+  },
+  "Raph & Mikey, Troublemakers": {
+    "big-mana": "They cost seven and have haste: ramping into them means attacking that same turn. The other creatures are huge, so every attack brings one out.",
+    "aggro": "Every attack puts another creature onto the battlefield attacking. Extra combats repeat it and are the fastest way to win.",
+    "combo": "With few creatures in the deck you know which one will show up. If it gives another combat, the attack repeats until the game is over."
+  },
+  "The Cabbage Merchant": {
+    "artefactos": "Opponents fill your board with Food whenever they cast a noncreature spell, and each Food is an artifact to count, tap or sacrifice.",
+    "big-mana": "Two Foods give one mana of any color without being used up. At a table that casts many spells, that grows very fast.",
+    "combo": "With something that adds extra tokens, Foods pay for the next ones. Peregrin Took also turns them into cards."
+  },
+  "Derevi, Empyrial Tactician": {
+    "stax": "Derevi taps opponents' things and untaps yours with every hit. Cards that stop permanents from untapping slow down everyone but you.",
+    "aggro": "Each creature that hits a player taps or untaps something, so you want many small ones with flying.",
+    "combo": "It enters from the command zone for four mana, without being cast and with no extra tax. If something sends it back there and you untap enough mana, it repeats."
+  },
+  "The Gitrog Monster": {
+    "tierras": "You draw a card when lands go to your graveyard, and it asks you to sacrifice one each turn anyway. Lands that sacrifice themselves are the best in the deck.",
+    "robo": "Sacrificing, discarding or milling lands: it all counts. If several go at once, though, it's a single card.",
+    "combo": "A land with dredge that you can discard for free repeats endlessly: discard, dredge and draw again until you go through your whole deck."
+  },
+  "Dihada, Binder of Wills": {
+    "reanimator": "Her −3 gives you any legendary cards from your top four and sends the rest to the graveyard, with a Treasure for each. They come back cheaper from there."
+  },
+  "Atraxa, Grand Unifier": {
+    "robo": "When she enters, she looks at ten cards and you keep one of each type. Four or five is normal, so the deck spreads its types well.",
+    "blink": "She costs seven, but blinking her costs one or two, and every entry is another full hand."
+  },
+  "Aang, at the Crossroads // Aang, Destined Savior": {
+    "combo": "The deck runs many creatures that copy. Aang finds one, which enters as another Aang and finds the next, and the chain ends with the pieces on the battlefield.",
+    "blink": "Blinking him repeats his enters ability: five more cards and another free creature with mana value 4 or less.",
+    "tierras": "Transformed, he turns lands into creatures and puts counters on them every turn. With vigilance, they attack and can still tap for mana."
+  },
+  "The Wandering Minstrel": {
+    "tierras": "Your lands enter untapped, so you can fill the deck with Towns and lands that make two mana without falling behind.",
+    "tokens": "With five Towns he makes a 2/2 Elemental each of your turns, and his last ability gives your other creatures a bonus equal to your Towns.",
+    "combo": "A land that makes two mana and enters untapped can pay to go back to your hand and be played again. With extra land drops, a loop is close."
+  },
+  "King T'Challa // Black Panther, Hope Enduring": {
+    "robo": "You draw when any player draws their second card in a turn, you included. At a table that draws a lot, that's several cards per round.",
+    "voltron": "Transformed, he has double strike, takes no damage and draws with every hit. He only needs not to be blocked.",
+    "group-hug": "If you give cards to others, each player who draws their second one gives you another. Sharing pays off."
+  },
+  "Gwenom, Remorseless": {
+    "combo": "When she attacks, you cast from the top of your library paying life instead of mana. Lifelink gives some of it back, and that turn usually decides the game."
+  },
+  "Super-Skrull": {
+    "combo": "It's a perfect outlet for infinite mana: draw four cards each time you pay, or make an opponent draw until their library is empty.",
+    "big-mana": "It has four abilities and none of them needs tapping. Any spare mana becomes cards, damage, size or Walls.",
+    "tokens": "For three mana it makes a 0/4 Wall, as often as you like. They hold off attacks, and some cards give mana for each creature with defender."
+  },
+  "Stella Lee, Wild Card": {
+    "spellslinger": "The second spell each turn gives you another card to play, and from the third on she can copy one. The deck is full of one- and two-mana spells.",
+    "copias": "She copies an instant or sorcery just by tapping, for no mana. Better to save her for the most important spell of the turn.",
+    "exilio": "The card you gain stays in exile until the end of your next turn, plenty of time to play it.",
+    "combo": "If she copies a spell that untaps creatures, the copy untaps her and she can copy it again, without limit."
+  },
+  "Rakdos, the Muscle": {
+    "aristocrats": "Each creature you sacrifice exiles as many cards as its mana value. Here you want to sacrifice expensive creatures, not tokens: tokens usually have mana value zero.",
+    "theft": "You can play what you exile from an opponent's library, and pay for it with mana of any type.",
+    "combo": "You can also choose your own library. With creatures that keep coming back, each sacrifice brings cards to continue."
+  },
+  "Jhoira, Ageless Innovator": {
+    "artefactos": "She puts artifacts from your hand onto the battlefield for free, bigger each time: mana value 2 at first, then 4, then 6. The deck wants to untap her and have something to put in."
+  },
+  "Zhulodok, Void Gorger": {
+    "big-mana": "Every colorless spell with mana value 7 or more cast from your hand brings two more for free. The deck gathers mana to reach seven as soon as possible.",
+    "tribal": "Eldrazi are the biggest colorless spells around, and he turns each into three for the price of one."
+  },
+  "Kraum, Ludevic's Opus": {
+    "robo": "It draws when an opponent casts their second spell in a turn, which is common once the game gets going. It also has flying and haste."
+  },
+  "Rograkh, Son of Rohgahh": {
+    "voltron": "He's free, so he can carry an Equipment from turn one. He has trample, menace and first strike: all he lacks is power."
+  },
+  "Thrasios, Triton Hero": {
+    "combo": "He turns infinite mana into your whole deck: every four mana is one more card, in hand or on the battlefield. So you only have to find that mana.",
+    "big-mana": "No mana goes to waste: at the end of an opponent's turn, whatever you haven't spent becomes cards and lands."
+  },
+  "Silas Renn, Seeker Adept": {
+    "artefactos": "He's an artifact, and with every hit he casts another from the graveyard. Those that sacrifice themselves for an effect get used over and over.",
+    "reanimator": "Your graveyard is a second hand of artifacts, though you still pay their cost. With deathtouch, few want to block him."
+  },
+  "Dargo, the Shipwrecker": {
+    "aristocrats": "Each artifact or creature you sacrifice in a turn makes him cost two less, so a deck that already sacrifices casts him almost for free.",
+    "combo": "He can be sacrificed and recast in the same turn. If sacrificing him gives enough mana, it repeats."
+  },
+  "Yoshimaru, Ever Faithful": {
+    "contadores": "He gets a counter for each legendary permanent that enters, lands included. His partner already gives him the first one.",
+    "voltron": "He costs one mana and grows almost every turn. Being so cheap, recasting him doesn't hurt either."
+  },
+  "Ishai, Ojutai Dragonspeaker": {
+    "contadores": "She grows with every spell any opponent casts, without you doing anything. At a table of four, that's several counters per round.",
+    "voltron": "She has flying and gets huge on her own. Your job is to keep her alive, and blue and white are good at that."
+  },
+  "Malcolm, Keen-Eyed Navigator": {
+    "tribal": "A Treasure for each opponent your Pirates deal damage to. You want cheap ones that are hard to block, and he already has flying.",
+    "combo": "With Glint-Horn Buccaneer attacking, discarding damages each opponent, that damage makes Treasures and the Treasures pay for the next discard."
+  },
+  "Vial Smasher the Fierce": {
+    "group-slug": "The first spell each turn deals damage equal to its mana value, though you don't choose to whom. With expensive cards, that's six or seven at a time.",
+    "spellslinger": "It counts the first spell of each turn, other players' turns included. With instants, it deals damage several times per round.",
+    "caos": "The opponent is chosen at random, so nobody can be entirely angry with you."
+  },
+  "Tana, the Bloodsower": {
+    "tokens": "She makes as many Saprolings as the damage she deals to a player. Raising her power also fills the board.",
+    "voltron": "She has trample, so any Equipment or Aura that gives her power counts twice: as damage and as tokens.",
+    "combo": "If the tokens she makes can pay for another combat, she hits again and makes more."
+  },
+  "Leonardo, the Balance": {
+    "tokens": "A single token entering is enough to grow all your creatures, once each turn. It's best to make one every turn, other players' included.",
+    "contadores": "The counters go on every creature you control, so anything that doubles or adds counters shows across the whole board.",
+    "aggro": "With the board already grown, five mana gives them all menace, trample and lifelink: that attack is usually the last one."
+  },
+  "Michelangelo, the Heart": {
+    "contadores": "One counter every turn you've attacked, for no mana or cards, on the creature you choose.",
+    "aggro": "He costs two mana and only gives you something if you've attacked that turn. The deck wants to attack from the start."
+  },
+  "Kediss, Emberclaw Familiar": {
+    "group-slug": "The combat damage your commander deals to one opponent also hits the others. A hit of ten is ten to each of them.",
+    "voltron": "Everything you put on your other commander works against the whole table. That extra damage doesn't count toward the 21, but it does take life."
+  },
+  "Krark, the Thumbless": {
+    "spellslinger": "Every instant or sorcery either goes back to your hand or gets copied. One-mana ones are best: if you lose the flip, you cast them again.",
+    "copias": "Winning the flip copies the spell for free. With more than one Krark on the battlefield, each flips its own coin.",
+    "caos": "One coin per spell: you never quite know how your turn will end.",
+    "combo": "With spells that make mana, losing the flip returns them to your hand and winning it gives more mana. A long enough chain wins in one turn."
   }
 }
