@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ayúdame a elegir · El Atlas del Maná</title>
+  <title>{% t "Ayúdame a elegir" %} · El Atlas del Maná</title>
   {% include "comandantes/metadatos.html" with titulo="Ayúdame a elegir comandante" descripcion="¿No sabes qué comandante jugar? Responde a unas preguntas cortas sobre cómo te gusta jugar y te proponemos los que encajan contigo." %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -22,17 +23,17 @@
 {% include "comandantes/fondo.html" %}
 {% include "comandantes/cabecera.html" with lema="Ayúdame a elegir" %}
 <main>
-  <form class="preguntas" method="get" action="/cuestionario">
-    {% if error %}<p class="aviso" role="alert">Responde a las cinco preguntas.</p>{% endif %}
+  <form class="preguntas" method="get" action="{{ raiz }}/cuestionario">
+    {% if error %}<p class="aviso" role="alert">{% t "Responde a las cinco preguntas." %}</p>{% endif %}
     {% for pregunta, marcadas in preguntas %}
     <fieldset>
-      <legend>{{ pregunta.texto }}</legend>
+      <legend>{{ pregunta.titulo }}</legend>
       {% for opcion in pregunta.opciones %}
-      <label><input type="{% if pregunta.varias %}checkbox{% else %}radio{% endif %}" name="{{ pregunta.clave }}" value="{{ opcion.valor }}"{% if opcion.valor in marcadas %} checked{% endif %}{% if not pregunta.varias %} required{% endif %}><span>{{ opcion.texto }}</span></label>
+      <label><input type="{% if pregunta.varias %}checkbox{% else %}radio{% endif %}" name="{{ pregunta.clave }}" value="{{ opcion.valor }}"{% if opcion.valor in marcadas %} checked{% endif %}{% if not pregunta.varias %} required{% endif %}><span>{{ opcion.titulo }}</span></label>
       {% endfor %}
     </fieldset>
     {% endfor %}
-    <button class="boton">Ver mis comandantes</button>
+    <button class="boton">{% t "Ver mis comandantes" %}</button>
   </form>
 </main>
 {% include "comandantes/pie.html" %}

@@ -5,6 +5,9 @@ import re
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
+from .estilos import ESTILOS
+from .idioma import t
+
 RAREZAS = {"common": "Común", "uncommon": "Infrecuente", "rare": "Rara", "mythic": "Mítica",
            "special": "Especial", "bonus": "Especial"}
 
@@ -14,9 +17,9 @@ def ficha(carta):
         "mana": carta.valor_mana,
         "colores": list(carta.identidad) or ["C"],
         "combate": f"{carta.fuerza}/{carta.resistencia}" if carta.fuerza else "",
-        "rareza": RAREZAS.get(carta.rareza, carta.rareza),
+        "rareza": t(RAREZAS.get(carta.rareza, carta.rareza)),
         "game_changer": carta.game_changer,
-        "estilos": sorted(r.nombre_es or r.nombre_en for r in carta.rasgos.all() if r.grupo == "estilo"),
+        "estilos": sorted(ESTILOS[r.clave].titulo for r in carta.rasgos.all() if r.grupo == "estilo" and r.clave in ESTILOS),
     }
 
 
@@ -25,7 +28,7 @@ def _simbolo(encontrado):
     if valor in "WUBRGC" and len(valor) == 1:
         return f'<i class="mana mana-{valor}" role="img" aria-label="{{{valor}}}"></i>'
     if valor == "T":
-        return '<b class="simbolo" title="Girar">⟳</b>'
+        return f'<b class="simbolo" role="img" aria-label="{t("Girar esta carta")}">⟳</b>'
     return f'<b class="simbolo">{valor}</b>'
 
 

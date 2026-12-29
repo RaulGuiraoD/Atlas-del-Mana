@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ titulo }} · El Atlas del Maná</title>
+  <title>{{ titulo|traducido }} · El Atlas del Maná</title>
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -22,9 +23,9 @@
 {% include "comandantes/cabecera.html" with lema="Compendio de Commander" %}
 <main>
   <div class="vacio">
-    <h2>{{ titulo }}</h2>
-    <p>{{ texto }}</p>
-    <a class="boton" href="/">Ir al buscador</a>
+    <h2>{{ titulo|traducido }}</h2>
+    <p>{{ texto|traducido }}</p>
+    <a class="boton" href="{{ raiz }}/">{% t "Ir al buscador" %}</a>
   </div>
 </main>
 {% include "comandantes/pie.html" %}

@@ -10,10 +10,12 @@ from functools import cache
 from pathlib import Path
 
 from .estilos import ESTILOS
+from .idioma import actual, lista, t
 from .models import Rasgo
 from .voltron import _alias
 
 A_MANO = Path(__file__).with_name("explicaciones.json")
+A_MANO_EN = Path(__file__).with_name("explicaciones_en.json")
 MAXIMO = 2
 SACRIFICIO = r"sacrifice (?:a|an|another|two|three|five|x|one or more|any number of)\b[^:.\n]*"
 NO_SON_CRIATURAS = {"*", "attraction", "aura", "blood", "clue", "equipment", "food", "saga", "treasure", "vehicle"}
@@ -346,6 +348,11 @@ def a_mano():
     return json.loads(A_MANO.read_text(encoding="utf-8"))
 
 
+@cache
+def a_mano_en():
+    return json.loads(A_MANO_EN.read_text(encoding="utf-8"))
+
+
 def _texto(carta):
     sin = re.sub(r"\([^)]*\)", "", carta.texto_en)
     return re.sub(rf"\b(?:{_alias(carta.nombre_en)}|this creature)(?!\w)", "~", sin)
@@ -366,7 +373,7 @@ def _causas(texto, clave):
             continue
         patron, frase = causa
         if re.search(patron, texto, re.IGNORECASE):
-            frases.append(frase)
+            frases.append(t(frase))
         if len(frases) == cuantas:
             break
     return frases
@@ -379,17 +386,17 @@ def _tipos(texto):
     for clave, en, es in Rasgo.objects.filter(grupo="raza").exclude(clave__in=NO_SON_CRIATURAS).values_list("clave", "nombre_en", "nombre_es"):
         raiz = re.escape(re.sub(r"(f|fe|y)$", "", en))
         if m := re.search(rf"(?<!non-)\b(?:{re.escape(en)}(?:s|es)?|{raiz}(?:ves|ies))\b", texto):
-            sitios[es or en] = m.start()
+            sitios[en if actual() == "en" else es or en] = m.start()
     nombres = sorted(sitios, key=sitios.get)
     if not 0 < len(nombres) <= 5:
         return []
-    lista = " y ".join(filter(None, (", ".join(nombres[:-1]), nombres[-1])))
-    return [f"{'Tipos' if len(nombres) > 1 else 'Tipo'} que nombra: {lista}."]
+    return [t("Tipos que nombra: {tipos}." if len(nombres) > 1 else "Tipo que nombra: {tipos}.", tipos=lista(nombres))]
 
 
 def explicar(carta, clave):
     """Una o dos frases, de la más propia de la carta a la más general."""
-    if propia := a_mano().get(carta.nombre_en, {}).get(clave):
+    escritas = a_mano_en() if actual() == "en" else a_mano()
+    if propia := escritas.get(carta.nombre_en, {}).get(clave):
         return propia
     texto = _texto(carta)
     frases = _causas(texto, clave)

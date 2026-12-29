@@ -16,7 +16,7 @@
   function carta(c) {
     const enlace = (className, ...hijos) => {
       const a = crear("a", { className }, ...hijos);
-      a.href = `/comandante?carta=${encodeURIComponent(c.id)}`;
+      a.href = `${Idioma.raiz}/comandante?carta=${encodeURIComponent(c.id)}`;
       return a;
     };
     const nodo = crear("div", { className: "carta" });
@@ -39,12 +39,12 @@
   // Mismo aspecto que un resultado, para que el corazón funcione igual.
   function articulo(cartas, coincide = []) {
     const corazon = crear("button", { type: "button", className: "corazon" });
-    const parecidos = crear("a", { className: "ver-parecidos", textContent: "Parecidos" });
-    parecidos.href = "/parecidos?carta=" + cartas.map((c) => c.id).join(",");
+    const parecidos = crear("a", { className: "ver-parecidos", textContent: Idioma.t("Parecidos") });
+    parecidos.href = `${Idioma.raiz}/parecidos?carta=` + cartas.map((c) => c.id).join(",");
     const nodo = crear("article", { className: cartas.length === 2 ? "pareja" : "" }, ...cartas.map(carta),
       crear("div", { className: "enlaces" }, corazon, parecidos));
     if (coincide.length) {
-      nodo.append(crear("p", { className: "motivos" }, crear("b", { textContent: "Coincide en: " }), coincide.join(" · ")));
+      nodo.append(crear("p", { className: "motivos" }, crear("b", { textContent: Idioma.t("Coincide en: ") }), coincide.join(" · ")));
     }
     nodo.dataset.clave = Favoritos.clave(cartas);
     return nodo;
@@ -67,7 +67,7 @@
 
   async function pedir(cartas) {
     try {
-      const respuesta = await fetch("/api/parecidos?carta=" + cartas.map((c) => c.id).join(","));
+      const respuesta = await fetch(`/api/parecidos?lang=${Idioma.actual}&carta=` + cartas.map((c) => c.id).join(","));
       return respuesta.ok ? (await respuesta.json()).parecidos : [];
     } catch {
       return [];
@@ -88,9 +88,9 @@
       if (!nuevas.length) return;
       nuevas.forEach((p) => vistas.add(p.carta.oracle_id));
       const fila = crear("section", {},
-        crear("h2", { className: "portadilla", textContent: `Porque te ha gustado ${Favoritos.nombre(cartas)}` }),
+        crear("h2", { className: "portadilla", textContent: Idioma.t("Porque te ha gustado {carta}", { carta: Favoritos.nombre(cartas) }) }),
         crear("div", { className: "cartas guardados" }, ...nuevas.map(({ carta: c, coincide }) =>
-          articulo([{ id: c.oracle_id, nombre: c.nombre, imagen: c.imagen, url: c.url_scryfall, artes: c.artes }], coincide))));
+          articulo([{ id: c.oracle_id, nombre: c.nombre_en, imagen: c.imagen, url: c.url_scryfall, artes: c.artes }], coincide))));
       fila.dataset.clave = Favoritos.clave(cartas);
       porque.append(fila);
     });
@@ -105,7 +105,7 @@
     recomendar();
   }
 
-  if (!Favoritos.disponible) vacio.querySelector("p").textContent = "Este navegador no deja guardar favoritos.";
+  if (!Favoritos.disponible) vacio.querySelector("p").textContent = Idioma.t("Este navegador no deja guardar favoritos.");
   document.addEventListener("favoritos", actualizar);
   document.addEventListener("DOMContentLoaded", actualizar);
 })();

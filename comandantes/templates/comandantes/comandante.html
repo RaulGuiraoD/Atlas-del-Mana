@@ -1,5 +1,5 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -30,18 +31,18 @@
   <div class="cartas una">{% include "comandantes/grupo.html" with en_su_pagina=True %}</div>
   <div class="cuenta-carta">
     <h2 class="nombre-carta">{{ nombre }}</h2>
-    {% if nombre_en != nombre %}<p class="en-ingles" lang="en">{{ nombre_en }}</p>{% endif %}
+    {% if nombre_es and nombre_es != nombre and not ingles %}<p class="en-espanol">En español: {{ nombre_es }}</p>{% endif %}
     <p class="resumen">{{ resumen }}</p>
 
     {% if estilos %}
     <section>
-      <h3>Por qué se juega así</h3>
+      <h3>{% t "Por qué se juega así" %}</h3>
       {% for e in estilos %}
       <div class="porque-estilo">
-        <h4><a href="{{ e.glosario }}">{{ e.nombre }}</a>{% if e.principal %} <small>Lo más habitual</small>{% endif %}</h4>
+        <h4><a href="{{ e.glosario }}">{{ e.nombre }}</a>{% if e.principal %} <small>{% t "Lo más habitual" %}</small>{% endif %}</h4>
         <div>
           <p>{{ e.porque }}</p>
-          {% if e.grupo >= 20 %}<p class="iguales">{% if e.iguales > 1 %}Lo comparten {{ e.iguales }} de los {{ e.grupo }} {{ color }}.{% else %}Ningún otro de los {{ e.grupo }} {{ color }} lo comparte.{% endif %}</p>{% endif %}
+          {% if e.grupo >= 20 %}<p class="iguales">{% if e.iguales > 1 %}{% t "Lo comparten {n} de los {total} {color}." n=e.iguales total=e.grupo color=color %}{% else %}{% t "Ningún otro de los {total} {color} lo comparte." total=e.grupo color=color %}{% endif %}</p>{% endif %}
         </div>
       </div>
       {% endfor %}
@@ -50,58 +51,58 @@
 
     {% if votos %}
     <section id="votos" data-carta="{{ grupo.cartas.0.oracle_id }}" data-mio="{{ votos.mio|default:'' }}">
-      <h3>Cómo lo juega la gente</h3>
+      <h3>{% t "Cómo lo juega la gente" %}</h3>
       {% if votos.filas %}
       <dl class="recuento">
         {% for f in votos.filas %}<dt>{{ f.nombre }}</dt><dd><meter min="0" max="100" value="{{ f.por_ciento }}" aria-label="{{ f.nombre }}"></meter><b>{{ f.por_ciento }} %</b></dd>{% endfor %}
       </dl>
-      <p class="iguales">{{ votos.total }} votos de quienes visitan el Atlas.</p>
+      <p class="iguales">{% t "{n} votos de quienes visitan el Atlas." n=votos.total %}</p>
       {% elif votos.total %}
-      <p>{{ votos.total }} voto{{ votos.total|pluralize }} por ahora. Con {{ votos.minimo }} enseñaremos los porcentajes.</p>
+      <p>{% cuantos votos.total "{n} voto por ahora." "{n} votos por ahora." %} {% t "Con {n} enseñaremos los porcentajes." n=votos.minimo %}</p>
       {% elif not estilos %}
-      <p>Su texto no marca un mazo claro, así que aquí mandas tú.</p>
+      <p>{% t "Su texto no marca un mazo claro, así que aquí mandas tú." %}</p>
       {% else %}
-      <p>Nadie lo ha votado todavía.</p>
+      <p>{% t "Nadie lo ha votado todavía." %}</p>
       {% endif %}
       {% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}
-      <p class="mi-voto" role="status"{% if not votos.mio %} hidden{% endif %}>Tu voto: <b>{{ votos.mio|default:"" }}</b>. ¡Gracias!</p>
-      <form method="post" action="{{ grupo.cartas.0.pagina }}#votos" class="votar">
+      <p class="mi-voto" role="status"{% if not votos.mio %} hidden{% endif %}>{% t "Tu voto:" %} <b>{{ votos.mio|default:"" }}</b>. {% t "¡Gracias!" %}</p>
+      <form method="post" action="{{ raiz }}{{ grupo.cartas.0.pagina }}#votos" class="votar">
         {% csrf_token %}
         <p class="trampa" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></p>
-        <h4>{% if votos.mio %}¿Cambias de idea?{% else %}¿Y tú, cómo lo juegas?{% endif %}</h4>
+        <h4>{% if votos.mio %}{% t "¿Cambias de idea?" %}{% else %}{% t "¿Y tú, cómo lo juegas?" %}{% endif %}</h4>
         {% if estilos %}<div class="opciones-voto">
           {% for e in estilos %}<button class="boton suave" name="estilo" value="{{ e.clave }}">{{ e.nombre }}</button>{% endfor %}
         </div>{% endif %}
         <details{% if error or not estilos %} open{% endif %}>
-          <summary>{% if estilos %}De otra forma{% else %}Elige un estilo{% endif %}</summary>
+          <summary>{% if estilos %}{% t "De otra forma" %}{% else %}{% t "Elige un estilo" %}{% endif %}</summary>
           <div class="a-mano">
-            <input class="linea nombre" name="texto" maxlength="60" value="{{ escrito }}" autocomplete="off" aria-label="Escribe cómo lo juegas" placeholder="Escríbelo: veneno, sacrificios, dragones...">
-            <button class="boton otro">Votar</button>
+            <input class="linea nombre" name="texto" maxlength="60" value="{{ escrito }}" autocomplete="off" aria-label="{% t "Escribe cómo lo juegas" %}" placeholder="{% t "Escríbelo: veneno, sacrificios, dragones..." %}">
+            <button class="boton otro">{% t "Votar" %}</button>
           </div>
           <div class="opciones-voto todos">
             {% for clave, nombre in otros %}<button class="boton suave" name="estilo" value="{{ clave }}">{{ nombre }}</button>{% endfor %}
           </div>
         </details>
       </form>
-      <p class="iguales">Sin registro. Para no contar dos veces guardamos una huella cifrada de tu conexión, que se borra cada noche.</p>
+      <p class="iguales">{% t "Sin registro. Para no contar dos veces guardamos una huella cifrada de tu conexión, que se borra cada noche." %}</p>
     </section>
     {% endif %}
 
     {% if popularidad %}
     <section>
-      <h3>¿Se juega mucho?</h3>
+      <h3>{% t "¿Se juega mucho?" %}</h3>
       <ul>{% for frase in popularidad %}<li>{{ frase }}</li>{% endfor %}</ul>
-      <p class="iguales">Solo juego competitivo, con datos de <a href="https://topdeck.gg" target="_blank" rel="noopener">TopDeck.gg</a>. En una mesa normal puede ser muy distinto.</p>
+      <p class="iguales">{% t "Solo juego competitivo, con datos de" %} <a href="https://topdeck.gg" target="_blank" rel="noopener">TopDeck.gg</a>. {% t "En una mesa normal puede ser muy distinto." %}</p>
     </section>
     {% endif %}
 
     {% if curiosidades %}
     <section>
-      <h3>Lo que no se ve a primera vista</h3>
+      <h3>{% t "Lo que no se ve a primera vista" %}</h3>
       <ul>{% for frase in curiosidades %}<li>{{ frase }}</li>{% endfor %}</ul>
     </section>
     {% endif %}
-    <p class="iguales algo-falla"><a href="/sugerencias?carta={{ grupo.cartas.0.oracle_id }}">¿Ves algo mal en esta página?</a></p>
+    <p class="iguales algo-falla"><a href="{{ raiz }}/sugerencias?carta={{ grupo.cartas.0.oracle_id }}">{% t "¿Ves algo mal en esta página?" %}</a></p>
   </div>
 </main>
 {% include "comandantes/pie.html" %}

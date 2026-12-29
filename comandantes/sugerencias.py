@@ -8,6 +8,7 @@ from django.utils.crypto import salted_hmac
 from rest_framework.throttling import AnonRateThrottle
 
 from .estilos import ESTILOS
+from .idioma import t
 from .models import Carta, Envio, Sugerencia
 from .nombres import por_nombre, sin_acentos
 from .temas import basura, clasificar, limpiar
@@ -47,15 +48,15 @@ def _comprobar(datos):
     sobre = "carta" if datos.get("sobre") == "carta" else "general"
     texto = limpiar(datos.get("texto", ""))
     if len(texto) > MAXIMO[sobre]:
-        raise Rechazada(f"El texto no puede pasar de {MAXIMO[sobre]} caracteres.")
+        raise Rechazada(t("El texto no puede pasar de {n} caracteres.", n=MAXIMO[sobre]))
     campos = {"texto": texto}
     if sobre == "carta":
         campos |= _de_carta(datos)
     corto = len(texto) < MINIMO
     if corto and (sobre == "general" or campos["motivo"] in ("dato", "otra")):
-        raise Rechazada(f"Cuéntanos un poco más: al menos {MINIMO} letras.")
+        raise Rechazada(t("Cuéntanos un poco más: al menos {n} letras.", n=MINIMO))
     if texto and (motivo := basura(texto)):
-        raise Rechazada(motivo)
+        raise Rechazada(t(motivo))
     if campos.get("estilo"):
         campos["tema"] = "estilos"
     elif campos.get("motivo") == "dato":
@@ -71,17 +72,16 @@ def _de_carta(datos):
     nombre = datos.get("comandante", "")[:100]
     carta = comandante(datos.get("carta", ""), nombre)
     if not carta:
-        raise Rechazada("No encuentro ese comandante. Elígelo en la lista." if nombre.strip() else "Elige un comandante.")
+        raise Rechazada(t("No encuentro ese comandante. Elígelo en la lista." if nombre.strip() else "Elige un comandante."))
     motivo, estilo = datos.get("motivo"), datos.get("estilo")
     if motivo not in Sugerencia.MOTIVOS:
-        raise Rechazada("Elige qué pasa con esa carta.")
+        raise Rechazada(t("Elige qué pasa con esa carta."))
     if motivo not in ("juego", "sobra"):
         return {"carta": carta, "motivo": motivo, "estilo": ""}
     if estilo not in ESTILOS:
-        raise Rechazada("Elige un estilo.")
+        raise Rechazada(t("Elige un estilo."))
     if (estilo in estilos_de(carta)) == (motivo == "juego"):
-        nombre = ESTILOS[estilo].nombre
-        raise Rechazada(f"Ya aparece en {nombre}." if motivo == "juego" else f"Ese comandante no aparece en {nombre}.")
+        raise Rechazada(t("Ya aparece en {estilo}." if motivo == "juego" else "Ese comandante no aparece en {estilo}.", estilo=ESTILOS[estilo].titulo))
     return {"carta": carta, "motivo": motivo, "estilo": estilo}
 
 
@@ -109,9 +109,9 @@ def recibir(request):
     if suyas.filter(**{f"sugerencia__{k}": v for k, v in campos.items()}).exists():
         return  # la misma dos veces no cuenta doble
     if suyas.count() >= POR_PERSONA:
-        raise Demasiadas(f"Ya has enviado {POR_PERSONA} sugerencias hoy. ¡Gracias! Vuelve mañana.")
+        raise Demasiadas(t("Ya has enviado {n} sugerencias hoy. ¡Gracias! Vuelve mañana.", n=POR_PERSONA))
     if Envio.objects.filter(dia=dia).count() >= MAXIMO_DIA:
-        raise Demasiadas("Hoy ya no caben más sugerencias. Prueba mañana.")
+        raise Demasiadas(t("Hoy ya no caben más sugerencias. Prueba mañana."))
     Envio.objects.create(huella=huella, dia=dia, sugerencia=Sugerencia.objects.create(**campos))
 
 

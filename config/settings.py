@@ -37,6 +37,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -57,6 +58,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "comandantes.idioma.contexto",
             ]
         },
     }
@@ -80,7 +82,9 @@ def base_de_datos(url):
 
 DATABASES = {"default": base_de_datos(os.environ.get("DATABASE_URL"))}
 
-LANGUAGE_CODE = "es-es"
+# El idioma va en la dirección: /en en inglés, sin nada en español.
+LANGUAGE_CODE = "es"
+LANGUAGES = [("es", "Español"), ("en", "English")]
 TIME_ZONE = "Europe/Madrid"
 USE_TZ = True
 # Solo recursos propios y las imágenes de las cartas.

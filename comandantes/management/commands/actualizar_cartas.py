@@ -2,8 +2,8 @@ import zlib
 
 from django.core.management.base import BaseCommand
 
-from comandantes import combos, estilos, importacion, scryfall, spellbook
-from comandantes.models import Importacion
+from comandantes import cartas_es, combos, estilos, importacion, scryfall, spellbook
+from comandantes.models import Carta, Importacion
 
 
 class Command(BaseCommand):
@@ -53,3 +53,5 @@ class Command(BaseCommand):
             parejas = importacion.calcular_parejas()
             if opciones["verbosity"]:
                 self.stdout.write(f"Parejas: {parejas}")
+                sin = [c.nombre_en for c in Carta.objects.filter(prohibida=False) if cartas_es.falta(c)]
+                self.stdout.write(f"Sin texto en español: {len(sin)} {', '.join(sin)}")

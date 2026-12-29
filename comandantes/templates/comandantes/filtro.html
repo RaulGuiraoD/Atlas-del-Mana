@@ -1,23 +1,23 @@
-{% if filtro.clave == "estilo" %}
+{% load atlas %}{% if filtro.clave == "estilo" %}
 <div class="estilos">
-  <label class="buscar-estilo" hidden>Buscar estilo
-    <input type="search" autocomplete="off" spellcheck="false" class="filtrar" placeholder="voltron, tokens, atacar…" maxlength="40">
+  <label class="buscar-estilo" hidden>{% t "Buscar estilo" %}
+    <input type="search" autocomplete="off" spellcheck="false" class="filtrar" placeholder="{% t "voltron, tokens, atacar…" %}" maxlength="40">
   </label>
   <div class="hojear" hidden>
-    <button type="button" class="flecha" data-paso="-1" aria-label="Estilos anteriores">‹</button>
+    <button type="button" class="flecha" data-paso="-1" aria-label="{% t "Estilos anteriores" %}">‹</button>
     <span class="cuenta"></span>
-    <button type="button" class="flecha" data-paso="1" aria-label="Más estilos">›</button>
+    <button type="button" class="flecha" data-paso="1" aria-label="{% t "Más estilos" %}">›</button>
   </div>
   <p class="elegidos" aria-live="polite" hidden></p>
   {% include "comandantes/opciones.html" with clase="laminas" tipo="checkbox" %}
-  <p class="sin-estilos" hidden>Ningún estilo coincide.</p>
+  <p class="sin-estilos" hidden>{% t "Ningún estilo coincide." %}</p>
 </div>
 {% elif filtro.clave in carruseles %}
 <div class="carrusel">
-  {% if filtro.opciones|length > 30 %}<input type="search" autocomplete="off" spellcheck="false" class="filtrar" placeholder="Escribe para encontrar…" aria-label="Buscar en {{ filtro.nombre }}" maxlength="40" hidden>{% endif %}
-  <button type="button" class="flecha" data-paso="-1" aria-label="Anteriores">‹</button>
+  {% if filtro.opciones|length > 30 %}<input type="search" autocomplete="off" spellcheck="false" class="filtrar" placeholder="{% t "Escribe para encontrar…" %}" aria-label="{% t "Buscar en {que}" que=filtro.nombre %}" maxlength="40" hidden>{% endif %}
+  <button type="button" class="flecha" data-paso="-1" aria-label="{% t "Anteriores" %}">‹</button>
   {% include "comandantes/opciones.html" with clase="pista" tipo="checkbox" %}
-  <button type="button" class="flecha" data-paso="1" aria-label="Siguientes">›</button>
+  <button type="button" class="flecha" data-paso="1" aria-label="{% t "Siguientes" %}">›</button>
 </div>
 {% elif filtro.clave == "cantidad" or filtro.clave == "game_changer" %}
 {% include "comandantes/opciones.html" with clase="fichas" tipo="radio" %}

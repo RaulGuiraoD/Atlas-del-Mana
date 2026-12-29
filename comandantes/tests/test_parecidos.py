@@ -83,7 +83,7 @@ class Reglas(Base):
         self.crear("Gemela", *rasgos)
         cache.clear()
         _, coincide = parecidos([origen], "es", 12)[0]
-        self.assertEqual(coincide, ["Contadores", "Voltron", "Energia"])
+        self.assertEqual(coincide, ["Contadores +1/+1", "Voltron", "Energia"])
 
 
 class PaginaYApi(Base):

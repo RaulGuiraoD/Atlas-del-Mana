@@ -1,4 +1,4 @@
-"""Términos con su descripción. Los textos están en glosario.json y glosario_detalles.json."""
+"""Términos con su descripción. Los textos están en glosario.json y glosario_detalles.json; en inglés, en los que acaban en _en."""
 
 import json
 import unicodedata
@@ -7,11 +7,12 @@ from pathlib import Path
 
 from .estilos import ESTILOS
 from .glosario_datos import Datos
+from .idioma import actual, t
 from .models import Carta, Rasgo
 from .rasgos import CUALQUIERA
 
-DESCRIPCIONES = Path(__file__).with_name("glosario.json")
-DETALLES = Path(__file__).with_name("glosario_detalles.json")
+DESCRIPCIONES = {"es": Path(__file__).with_name("glosario.json"), "en": Path(__file__).with_name("glosario_en.json")}
+DETALLES = {"es": Path(__file__).with_name("glosario_detalles.json"), "en": Path(__file__).with_name("glosario_detalles_en.json")}
 EJEMPLOS = 3
 SECCIONES = {
     "estilo": "Estilos de juego",
@@ -31,11 +32,11 @@ SIN_DESCRIPCION = "Todavía sin descripción."
 
 
 def descripciones():
-    return json.loads(DESCRIPCIONES.read_text(encoding="utf-8"))
+    return json.loads(DESCRIPCIONES[actual()].read_text(encoding="utf-8"))
 
 
 def detalles():
-    return json.loads(DETALLES.read_text(encoding="utf-8"))
+    return json.loads(DETALLES[actual()].read_text(encoding="utf-8"))
 
 
 def _plano(texto):
@@ -61,7 +62,7 @@ def _variados(cartas):
 
 def _ejemplos(grupo):
     """Las cartas más sencillas de cada término: las que menos valores tienen del grupo."""
-    campos = ("pk", "nombre_en", "nombre_es", "imagen", "url_scryfall", "identidad")
+    campos = ("pk", "nombre_en", "imagen", "url_scryfall", "identidad")
     cartas = Carta.objects.filter(prohibida=False).exclude(imagen="").order_by("nombre_en")
     if grupo == "pareja":
         return {c: _variados(list(cartas.filter(tipo_pareja=c).values(*campos))) for c in PAREJAS}
@@ -79,19 +80,20 @@ def _ejemplos(grupo):
 
 
 def _ejemplo(carta):
-    return {"nombre": carta["nombre_es"] or carta["nombre_en"], "imagen": carta["imagen"], "url": carta["url_scryfall"]}
+    return {"nombre": carta["nombre_en"], "imagen": carta["imagen"], "url": carta["url_scryfall"]}
 
 
 def _terminos(grupo, textos):
     """(nombre, nombre en inglés, descripción, clave)"""
     if grupo == "estilo":
-        return [(e.nombre, "", e.descripcion_es, clave) for clave, e in ESTILOS.items()]
+        return [(e.titulo, "", e.descripcion, clave) for clave, e in ESTILOS.items()]
     if grupo == "pareja":
-        return [(n, "", textos["pareja"][c], c) for c, n in PAREJAS.items()]
+        return [(t(n), "", textos["pareja"][c], c) for c, n in PAREJAS.items()]
     usados = Rasgo.objects.filter(grupo=grupo, cartas__isnull=False).exclude(clave=CUALQUIERA).distinct()
+    ingles = actual() == "en"
     return [
-        (r.nombre_es or r.nombre_en, r.nombre_en if r.nombre_es else "",
-         textos[grupo].get(r.clave, SIN_DESCRIPCION), r.clave)
+        (r.nombre_en if ingles else r.nombre_es or r.nombre_en, r.nombre_en if r.nombre_es and not ingles else "",
+         textos[grupo].get(r.clave) or t(SIN_DESCRIPCION), r.clave)
         for r in usados
     ]
 
@@ -104,10 +106,10 @@ def secciones(buscado="", abierta=""):
         terminos = [
             {"nombre": n, "ingles": i, "descripcion": d, "detalle": largos[clave].get(k, ""),
              "ejemplos": [_ejemplo(c) for c in ejemplos.get(k, [])], "datos": datos.de(clave, k)}
-            for n, i, d, k in sorted(_terminos(clave, textos), key=lambda t: _plano(t[0]))
+            for n, i, d, k in sorted(_terminos(clave, textos), key=lambda termino: _plano(termino[0]))
             if buscado in _plano(f"{n} {i}")
         ]
         if terminos:
-            resultado.append({"clave": clave, "titulo": titulo, "terminos": terminos,
+            resultado.append({"clave": clave, "titulo": t(titulo), "terminos": terminos,
                               "abierta": bool(buscado) or clave == abierta})
     return resultado

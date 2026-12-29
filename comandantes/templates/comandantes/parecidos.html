@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if nombre %}Parecidos a {{ nombre }}{% else %}Parecidos{% endif %} · El Atlas del Maná</title>
+  <title>{% if nombre %}{% t "Parecidos a {nombre}" nombre=nombre %}{% else %}{% t "Parecidos" %}{% endif %} · El Atlas del Maná</title>
   {% include "comandantes/metadatos.html" with titulo="Comandantes parecidos" descripcion="Comandantes de Magic que se juegan de forma parecida y en qué coinciden." oculta=True %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -27,7 +28,7 @@
 <main id="vista" class="resultados">
   {% if nombre %}
   <section class="origen">
-    <h2 class="portadilla">Parecidos a {{ nombre }}</h2>
+    <h2 class="portadilla">{% t "Parecidos a {nombre}" nombre=nombre %}</h2>
     <div class="cartas una">{% with grupo=origen %}{% include "comandantes/grupo.html" with sin_parecidos=True %}{% endwith %}</div>
   </section>
   {% if resultados %}
@@ -37,12 +38,12 @@
     {% endfor %}
   </div>
   {% else %}
-  <p class="vacio">Todavía no tenemos datos para encontrar parecidos.</p>
+  <p class="vacio">{% t "Todavía no tenemos datos para encontrar parecidos." %}</p>
   {% endif %}
   {% else %}
   <div class="vacio">
-    <p>No encontramos ese comandante.</p>
-    <a class="boton" href="/">Ir al buscador</a>
+    <p>{% t "No encontramos ese comandante." %}</p>
+    <a class="boton" href="{{ raiz }}/">{% t "Ir al buscador" %}</a>
   </div>
   {% endif %}
 </main>

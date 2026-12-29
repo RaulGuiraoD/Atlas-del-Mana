@@ -1,12 +1,13 @@
-<header class="cabecera">
-  <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
+{% load atlas %}<header class="cabecera">
+  <a class="boton suave volver" href="{{ raiz }}/" aria-label="{% t "Volver al buscador" %}"><span aria-hidden="true">❮</span> <b>{% t "Volver al buscador" %}</b></a>
   <div class="marca-atlas">
     {% include "comandantes/logo.html" %}
-    <h1><a href="/">El Atlas del Maná</a></h1>
-    <p>{{ lema }}</p>
+    <h1><a href="{{ raiz }}/">El Atlas del Maná</a></h1>
+    <p>{{ lema|traducido }}</p>
   </div>
   {% if buscador %}{% include buscador %}{% endif %}
   <div class="accesos">
+    {% include "comandantes/cambia_idioma.html" %}
     {% include "comandantes/enlace_favoritos.html" %}
     {% include "comandantes/estanteria.html" %}
   </div>

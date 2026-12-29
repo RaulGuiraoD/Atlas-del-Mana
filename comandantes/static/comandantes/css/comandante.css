@@ -5,7 +5,7 @@
 .comandante .carta:has(.artes):not(:has(.girar)) { margin-bottom: 1.9rem; } /* sitio para «1/3» */
 .cuenta-carta p { margin: 0; }
 .nombre-carta { margin: 0; font-size: 1.9rem; line-height: 1.15; text-wrap: balance; }
-.en-ingles { margin-top: .15rem; font-style: italic; color: var(--cuero); }
+.en-espanol { margin-top: .15rem; font-style: italic; color: var(--cuero); }
 .cuenta-carta .resumen { margin-top: .8rem; font-size: 1.2rem; line-height: 1.45; }
 .cuenta-carta section { margin-top: 1.9rem; }
 .cuenta-carta h3 { margin: 0 0 .9rem; padding-bottom: .35rem; border-bottom: 1px solid var(--linea); font: 700 1.2rem Cinzel, Georgia, serif; }
@@ -50,7 +50,7 @@
   .comandante { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 1rem; }
   .comandante .cartas.una { width: 100%; max-width: 16rem; margin: 0 auto; }
   .nombre-carta { font-size: 1.5rem; }
-  .nombre-carta, .en-ingles, .resumen { text-align: center; text-wrap: balance; }
+  .nombre-carta, .en-espanol, .resumen { text-align: center; text-wrap: balance; }
   .porque-estilo { grid-template-columns: minmax(0, 1fr); }
   .porque-estilo h4 small { display: inline; margin-left: .4rem; }
   .recuento { grid-template-columns: 7.5rem minmax(0, 1fr); gap: .5rem .75rem; }

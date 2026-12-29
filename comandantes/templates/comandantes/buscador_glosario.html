@@ -1,5 +1,5 @@
-<form method="get" action="/glosario" role="search" class="buscador">
-  <input type="search" autocomplete="off" spellcheck="false" name="q" value="{{ buscado }}" maxlength="50" aria-label="Buscar en el glosario" placeholder="Arrolla, voltron, elfo...">
-  <button type="submit" class="boton">Buscar</button>
-  {% if buscado %}<a class="boton suave" href="/glosario">Ver todo</a>{% endif %}
+{% load atlas %}<form method="get" action="{{ raiz }}/glosario" role="search" class="buscador">
+  <input type="search" autocomplete="off" spellcheck="false" name="q" value="{{ buscado }}" maxlength="50" aria-label="{% t "Buscar en el glosario" %}" placeholder="{% t "Arrolla, voltron, elfo..." %}">
+  <button type="submit" class="boton">{% t "Buscar" %}</button>
+  {% if buscado %}<a class="boton suave" href="{{ raiz }}/glosario">{% t "Ver todo" %}</a>{% endif %}
 </form>

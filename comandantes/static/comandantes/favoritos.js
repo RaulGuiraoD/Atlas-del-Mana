@@ -34,7 +34,7 @@ const Favoritos = (() => {
     try {
       localStorage.setItem(CLAVE, JSON.stringify({ version: 1, lista: favoritos }));
     } catch {
-      avisar("Este navegador no deja guardar favoritos.");
+      avisar(Idioma.t("Este navegador no deja guardar favoritos."));
     }
     pintar();
   }
@@ -51,14 +51,14 @@ const Favoritos = (() => {
 
   // Una pareja es la misma en cualquier orden.
   const clave = (cartas) => cartas.map((c) => c.id).sort().join(",");
-  const nombre = (cartas) => cartas.map((c) => c.nombre).join(" y ");
+  const nombre = (cartas) => cartas.map((c) => c.nombre).join(` ${Idioma.t("y")} `);
   const esta = (cartas) => lista().some((f) => clave(f.cartas) === clave(cartas));
 
   function poner(cartas) {
     const actuales = lista();
     if (esta(cartas)) return true;
     if (actuales.length >= MAXIMO) {
-      avisar(`Has llegado al máximo de ${MAXIMO} favoritos. Quita alguno para guardar otro.`);
+      avisar(Idioma.t("Has llegado al máximo de {n} favoritos. Quita alguno para guardar otro.", { n: MAXIMO }));
       return false;
     }
     escribir([{ cartas, fecha: Date.now() }, ...actuales]);
@@ -68,7 +68,7 @@ const Favoritos = (() => {
   function quitar(cartas) {
     const antes = lista();
     escribir(antes.filter((f) => clave(f.cartas) !== clave(cartas)));
-    avisar(`${nombre(cartas)}: fuera de favoritos.`, () => {
+    avisar(Idioma.t("{carta}: fuera de favoritos.", { carta: nombre(cartas) }), () => {
       // Vuelve a su sitio, sin perder lo que se haya guardado entretanto.
       const quitado = antes.find((f) => clave(f.cartas) === clave(cartas));
       if (quitado && !esta(cartas)) escribir([...lista(), quitado].sort((a, b) => b.fecha - a.fecha));
@@ -88,7 +88,7 @@ const Favoritos = (() => {
     }
     aviso.replaceChildren(Object.assign(document.createElement("span"), { textContent: texto }));
     if (deshacer) {
-      const boton = Object.assign(document.createElement("button"), { type: "button", textContent: "Deshacer" });
+      const boton = Object.assign(document.createElement("button"), { type: "button", textContent: Idioma.t("Deshacer") });
       boton.addEventListener("click", () => { deshacer(); aviso.classList.remove("visible"); });
       aviso.append(boton);
     }
@@ -118,8 +118,8 @@ const Favoritos = (() => {
         const marcado = claves.has(clave(cartas));
         corazon.hidden = false;
         corazon.setAttribute("aria-pressed", marcado);
-        corazon.setAttribute("aria-label", `${nombre(cartas)} en favoritos`);
-        corazon.dataset.pista = marcado ? "Quitar de favoritos" : "Guardar en favoritos";
+        corazon.setAttribute("aria-label", Idioma.t("{carta} en favoritos", { carta: nombre(cartas) }));
+        corazon.dataset.pista = marcado ? Idioma.t("Quitar de favoritos") : Idioma.t("Guardar en favoritos");
       }
     }
     document.dispatchEvent(new Event("favoritos"));

@@ -2,13 +2,14 @@
 
 from .estilos import ESTILOS
 from .filtros import TIPOS_PAREJA, TRAMOS_MANA
+from .idioma import traducir
 from .models import Rasgo
 from .popularidad import hay as hay_popularidad
 from .rasgos import CUALQUIERA, RAREZAS, TRAMOS
 
 # (clave, inglés, español, obligatorio)
 FILTROS = [
-    ("colores", "Colours", "Colores", True),
+    ("colores", "Colors", "Colores", True),
     ("mv", "Mana value", "Valor de maná", True),
     ("cantidad", "Number of commanders", "Uno o dos comandantes", True),
     ("pareja", "Pairing", "Tipo de pareja", False),
@@ -62,7 +63,7 @@ def _guardadas(grupo, lang):
 
 def _estilos(lang):
     opciones = [
-        {"valor": clave, "nombre": e.nombre,
+        {"valor": clave, "nombre": traducir(e.nombre, lang),
          "descripcion": e.descripcion_es if lang == "es" else e.descripcion_en}
         for clave, e in ESTILOS.items()
     ]

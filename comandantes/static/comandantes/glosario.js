@@ -29,11 +29,11 @@ if (capitulos.length) {
     new RegExp(`(^|[^a-z0-9])${limpio(nombre).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`).test(texto);
   for (const termino of terminos) {
     // «El defensor» es un jugador, no la habilidad Defensor.
-    const hallados = new Map(nombrados.filter((o) => o.nombre !== termino.nombre && o.nombre !== "Defensor" &&
+    const hallados = new Map(nombrados.filter((o) => o.nombre !== termino.nombre && !["Defensor", "Defender"].includes(o.nombre) &&
       (aparece(termino.descripcion, o.nombre) || aparece(termino.descripcion, o.ingles))).map((o) => [o.nombre, o]));
     const otros = [...hallados.values()].slice(0, 6);
     if (!otros.length) continue;
-    const lista = crear("p", "relacionados", "En esta descripción: ");
+    const lista = crear("p", "relacionados", Idioma.t("En esta descripción: "));
     for (const otro of otros) {
       const boton = crear("button", "enlace", otro.nombre);
       boton.addEventListener("click", () => ver(otro));
@@ -53,7 +53,7 @@ if (capitulos.length) {
     if (cartas.length < 2) return;
     let actual = 0;
     let ocupada = false;
-    const cuenta = crear("span", "cuenta", `1 de ${cartas.length}`);
+    const cuenta = crear("span", "cuenta", Idioma.t("{n} de {total}", { n: 1, total: cartas.length }));
     cuenta.setAttribute("role", "status");
     const cargar = (carta) => { carta.querySelector("img").loading = "eager"; };
 
@@ -68,13 +68,13 @@ if (capitulos.length) {
       await girar(sale, 0, paso * -90, "ease-in");
       entra.hidden = false;
       sale.hidden = true;
-      cuenta.textContent = `${actual + 1} de ${cartas.length}`;
+      cuenta.textContent = Idioma.t("{n} de {total}", { n: actual + 1, total: cartas.length });
       await girar(entra, paso * 90, 0, "ease-out");
       ocupada = false;
     }
 
     const mandos = crear("div", "mandos");
-    for (const [paso, signo, nombre] of [[-1, "❮", "Ejemplo anterior"], [1, "❯", "Ejemplo siguiente"]]) {
+    for (const [paso, signo, nombre] of [[-1, "❮", Idioma.t("Ejemplo anterior")], [1, "❯", Idioma.t("Ejemplo siguiente")]]) {
       const boton = crear("button", "flecha", signo);
       boton.setAttribute("aria-label", nombre);
       boton.addEventListener("click", () => mover(paso));
@@ -86,7 +86,7 @@ if (capitulos.length) {
   terminos.forEach((t) => pasarCartas(t.entrada));
 
   const marcas = crear("nav", "marcapaginas");
-  marcas.setAttribute("aria-label", "Capítulos");
+  marcas.setAttribute("aria-label", Idioma.t("Capítulos"));
   for (const capitulo of capitulos) {
     const boton = crear("button", "marca", capitulo.dataset.titulo);
     boton.dataset.clave = capitulo.dataset.clave;
@@ -97,8 +97,8 @@ if (capitulos.length) {
     const filtrar = crear("input", "filtrar");
     filtrar.type = "search";
     filtrar.maxLength = 40;
-    filtrar.placeholder = "Buscar en el índice…";
-    filtrar.setAttribute("aria-label", `Buscar en ${capitulo.dataset.titulo}`);
+    filtrar.placeholder = Idioma.t("Buscar en el índice…");
+    filtrar.setAttribute("aria-label", Idioma.t("Buscar en {que}", { que: capitulo.dataset.titulo }));
     const lista = crear("ul");
     for (const termino of terminos.filter((t) => t.capitulo === capitulo)) {
       const fila = crear("li");

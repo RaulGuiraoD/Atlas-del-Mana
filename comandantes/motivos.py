@@ -1,7 +1,9 @@
 """Explica por qué sale cada resultado."""
 
 from .colores import nombre_colores
+from .estilos import ESTILOS
 from .filtros import TRAMOS_MANA
+from .idioma import traducir
 from .models import Rasgo
 from .orden import FILTROS_CON_RASGOS, cumplidos
 from .popularidad import puestos
@@ -19,7 +21,7 @@ def motivos(filtros, grupos):
     nombres = {
         (r.grupo, r.clave): getattr(r, campo) or r.nombre_en
         for r in Rasgo.objects.filter(grupo__in=FILTROS_CON_RASGOS)
-    }
+    } | {("estilo", clave): traducir(e.nombre, lang) for clave, e in ESTILOS.items()}
     orden = [(g, v) for g in FILTROS_CON_RASGOS for v in filtros.get(g) or []]
     puesto = puestos() if filtros.get("popularidad") else {}
     return [_de_grupo(filtros, cartas, marcados, nombres, orden, puesto) for cartas in grupos]
@@ -36,7 +38,7 @@ def _de_grupo(filtros, cartas, marcados, nombres, orden, puesto):
                 break
     if len(cartas) == 2:
         tipo = next(c.tipo_pareja for c in cartas if c.tipo_pareja)
-        lista.append(f"{'Pareja por' if es else 'Paired by'} {PAREJAS[tipo]}")
+        lista.append(f"{'Pareja por' if es else 'Paired by'} {traducir(PAREJAS[tipo], filtros['lang'])}")
     juntos = set().union(*(marcados.get(c.pk, set()) for c in cartas))
     lista += [nombres[rasgo] for rasgo in orden if rasgo in juntos and rasgo in nombres]
     if filtros.get("raza") and ("raza", CUALQUIERA) in _todos(cartas):

@@ -3,7 +3,7 @@ const formulario = document.querySelector(".sugerir form");
 if (formulario) {
   const { texto, comandante, carta } = formulario.elements;
   const cuenta = formulario.querySelector(".cuenta");
-  const contar = () => { cuenta.textContent = `${texto.value.length} de ${texto.maxLength}`; };
+  const contar = () => { cuenta.textContent = Idioma.t("{n} de {total}", { n: texto.value.length, total: texto.maxLength }); };
   texto.addEventListener("input", contar);
   contar();
 

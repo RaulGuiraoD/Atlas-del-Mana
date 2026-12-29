@@ -9,6 +9,7 @@ from django.db import DatabaseError
 from django.utils import timezone
 
 from .estilos import ESTILOS
+from .idioma import t, traducir
 from .models import Rasgo, Voto
 from .nombres import sin_acentos
 from .sugerencias import Demasiadas, Rechazada, huella_de
@@ -68,14 +69,14 @@ def _terminos():
             for forma in (raza, raza + "s", raza + "es", raza[:-1] + "ces" if raza.endswith("z") else raza):
                 terminos[forma] = "tribal"
     for clave, dichos in SINONIMOS.items():
-        terminos |= dict.fromkeys([_frase(ESTILOS[clave].nombre), clave.replace("-", " "), *dichos.split(",")], clave)
+        terminos |= dict.fromkeys([_frase(ESTILOS[clave].nombre), _frase(traducir(ESTILOS[clave].nombre, "en")), clave.replace("-", " "), *dichos.split(",")], clave)
     return terminos
 
 
 def encajar(texto):
     """El estilo que nombra, o "". Si nombra varios, el primero; con el mismo principio, el más largo."""
     frase, terminos = _frase(texto), cache.get_or_set("votos-terminos", _terminos, 60 * 60)
-    hallados = [(m.start(), -len(t), clave) for t, clave in terminos.items() if (m := re.search(rf"\b{t}\b", frase))]
+    hallados = [(m.start(), -len(termino), clave) for termino, clave in terminos.items() if (m := re.search(rf"\b{termino}\b", frase))]
     if hallados:
         return min(hallados)[2]
     # Una letra bailada: «aristocrts».
@@ -90,11 +91,11 @@ def _leer(datos):
         return {"estilo": estilo, "texto": ""}
     texto = limpiar(datos.get("texto", ""))
     if len(texto) < 3:
-        raise Rechazada("Elige un estilo o escribe cómo lo juegas.")
+        raise Rechazada(t("Elige un estilo o escribe cómo lo juegas."))
     if len(texto) > MAXIMO_TEXTO:
-        raise Rechazada(f"Dilo en menos de {MAXIMO_TEXTO} letras.")
+        raise Rechazada(t("Dilo en menos de {n} letras.", n=MAXIMO_TEXTO))
     if motivo := basura(texto):
-        raise Rechazada(motivo)
+        raise Rechazada(t(motivo))
     return {"estilo": encajar(texto), "texto": texto}
 
 
@@ -109,9 +110,9 @@ def votar(request, carta):
     suyos = Voto.objects.filter(huella=huella)
     if not suyos.filter(carta=carta).exists():
         if suyos.count() >= POR_PERSONA:
-            raise Demasiadas("Ya has votado mucho hoy. ¡Gracias! Vuelve mañana.")
+            raise Demasiadas(t("Ya has votado mucho hoy. ¡Gracias! Vuelve mañana."))
         if Voto.objects.filter(dia=dia).count() >= MAXIMO_DIA:
-            raise Demasiadas("Hoy ya no caben más votos. Prueba mañana.")
+            raise Demasiadas(t("Hoy ya no caben más votos. Prueba mañana."))
     Voto.objects.update_or_create(carta=carta, huella=huella, defaults=campos | {"dia": dia})
 
 
@@ -139,9 +140,9 @@ def recuento(request, carta):
     except DatabaseError:  # la web se publica antes de crear la tabla
         return None
     total = sum(votos.values())
-    filas = [{"clave": c, "nombre": ESTILOS[c].nombre, "por_ciento": round(n * 100 / total)}
+    filas = [{"clave": c, "nombre": ESTILOS[c].titulo, "por_ciento": round(n * 100 / total)}
              for c, n in sorted(votos.items(), key=lambda par: (-par[1], par[0])) if c in ESTILOS]
     return {
         "total": total, "minimo": MINIMO_VOTOS, "filas": filas[:6] if total >= MINIMO_VOTOS else [],
-        "mio": mio and (ESTILOS[mio.estilo].nombre if mio.estilo in ESTILOS else mio.texto),
+        "mio": mio and (ESTILOS[mio.estilo].titulo if mio.estilo in ESTILOS else mio.texto),
     }

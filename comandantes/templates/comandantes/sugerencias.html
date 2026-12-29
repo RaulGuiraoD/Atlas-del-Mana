@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sugerencias · El Atlas del Maná</title>
+  <title>{% t "Sugerencias" %} · El Atlas del Maná</title>
   {% include "comandantes/metadatos.html" with titulo="Sugerencias" descripcion="Cuéntanos qué mejorarías del Atlas o avísanos si un comandante tiene un estilo que no le toca. Sin registro." %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -26,47 +27,47 @@
 <main class="sugerir">
   {% if gracias %}
   <div class="gracias" role="status">
-    <h2>¡Gracias!</h2>
-    <p>Tu sugerencia ya está guardada. Las leemos todas.</p>
-    <p class="mandos"><a class="boton" href="/">Ir al buscador</a> <a class="boton suave" href="/sugerencias">Enviar otra</a></p>
+    <h2>{% t "¡Gracias!" %}</h2>
+    <p>{% t "Tu sugerencia ya está guardada. Las leemos todas." %}</p>
+    <p class="mandos"><a class="boton" href="{{ raiz }}/">{% t "Ir al buscador" %}</a> <a class="boton suave" href="{{ raiz }}/sugerencias">{% t "Enviar otra" %}</a></p>
   </div>
   {% else %}
-  <nav class="pestanas" aria-label="Tipo de sugerencia">
-    <a href="/sugerencias"{% if sobre == "general" %} aria-current="page"{% endif %}>General</a>
-    <a href="/sugerencias?sobre=carta"{% if sobre == "carta" %} aria-current="page"{% endif %}>Sobre un comandante</a>
+  <nav class="pestanas" aria-label="{% t "Tipo de sugerencia" %}">
+    <a href="{{ raiz }}/sugerencias"{% if sobre == "general" %} aria-current="page"{% endif %}>{% t "General" %}</a>
+    <a href="{{ raiz }}/sugerencias?sobre=carta"{% if sobre == "carta" %} aria-current="page"{% endif %}>{% t "Sobre un comandante" %}</a>
   </nav>
   {% if error %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}
-  <form method="post" action="/sugerencias" data-tiene="{{ tiene }}">
+  <form method="post" action="{{ raiz }}/sugerencias" data-tiene="{{ tiene }}">
     {% csrf_token %}
     <input type="hidden" name="sobre" value="{{ sobre }}">
     <p class="trampa" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></p>
     {% if sobre == "carta" %}
     <div class="buscar-carta">
-      <label class="titulo" for="comandante">¿Qué comandante?</label>
-      <input class="linea" id="comandante" name="comandante" value="{{ comandante }}" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Escribe su nombre" data-falta="Elige un comandante." required>
+      <label class="titulo" for="comandante">{% t "¿Qué comandante?" %}</label>
+      <input class="linea" id="comandante" name="comandante" value="{{ comandante }}" maxlength="100" autocomplete="off" spellcheck="false" placeholder="{% t "Escribe su nombre" %}" data-falta="{% t "Elige un comandante." %}" required>
       <input type="hidden" name="carta" value="{{ carta.oracle_id }}">
     </div>
     <fieldset>
-      <legend>¿Qué pasa?</legend>
+      <legend>{% t "¿Qué pasa?" %}</legend>
       <div class="opciones-sugerir motivos-sugerir">
         {% for clave, nombre in motivos.items %}<label><input type="radio" name="motivo" value="{{ clave }}"{% if clave == motivo %} checked{% endif %} required><span>{{ nombre }}</span></label>{% endfor %}
       </div>
     </fieldset>
     <fieldset class="que-estilo">
-      <legend>¿Qué estilo?</legend>
+      <legend>{% t "¿Qué estilo?" %}</legend>
       <div class="opciones-sugerir">
-        {% for clave, e in estilos %}<label><input type="radio" name="estilo" value="{{ clave }}"{% if clave == estilo %} checked{% endif %}><span>{{ e.nombre }}</span></label>{% endfor %}
+        {% for clave, nombre in estilos %}<label><input type="radio" name="estilo" value="{{ clave }}"{% if clave == estilo %} checked{% endif %}><span>{{ nombre }}</span></label>{% endfor %}
       </div>
-      <p class="sin-estilos" hidden>Este comandante todavía no tiene estilos.</p>
+      <p class="sin-estilos" hidden>{% t "Este comandante todavía no tiene estilos." %}</p>
     </fieldset>
     {% endif %}
     <div class="escribir">
-      <label class="titulo" for="texto">{% if sobre == "carta" %}Cuéntanos más <small>(opcional)</small>{% else %}¿Qué cambiarías o añadirías?{% endif %}</label>
-      <textarea id="texto" name="texto" rows="{% if sobre == "carta" %}3{% else %}6{% endif %}" maxlength="{{ maximo }}" minlength="{{ minimo }}" data-falta="Escribe tu sugerencia."{% if sobre == "general" %} placeholder="Algo de la web o de sus cartas: una idea, un fallo, algo que no se entiende..." required{% endif %}>{{ texto }}</textarea>
+      <label class="titulo" for="texto">{% if sobre == "carta" %}{% t "Cuéntanos más" %} <small>{% t "(opcional)" %}</small>{% else %}{% t "¿Qué cambiarías o añadirías?" %}{% endif %}</label>
+      <textarea id="texto" name="texto" rows="{% if sobre == "carta" %}3{% else %}6{% endif %}" maxlength="{{ maximo }}" minlength="{{ minimo }}" data-falta="{% t "Escribe tu sugerencia." %}"{% if sobre == "general" %} placeholder="{% t "Algo de la web o de sus cartas: una idea, un fallo, algo que no se entiende..." %}" required{% endif %}>{{ texto }}</textarea>
       <p class="cuenta" aria-hidden="true"></p>
     </div>
-    <button class="boton">Enviar</button>
-    <p class="nota">No pedimos nombre ni correo, así que no podemos contestar. Hasta tres al día. Para contarlas guardamos una huella cifrada de tu conexión, que se borra cada noche.</p>
+    <button class="boton">{% t "Enviar" %}</button>
+    <p class="nota">{% t "No pedimos nombre ni correo, así que no podemos contestar. Hasta tres al día. Para contarlas guardamos una huella cifrada de tu conexión, que se borra cada noche." %}</p>
   </form>
   {% endif %}
 </main>

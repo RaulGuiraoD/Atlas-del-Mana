@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lo más jugado en torneos (cEDH) · El Atlas del Maná</title>
+  <title>{% t "Lo más jugado en torneos (cEDH)" %} · El Atlas del Maná</title>
   {% include "comandantes/metadatos.html" with titulo="Lo más jugado en torneos (cEDH)" descripcion="Los comandantes y parejas más jugados en torneos de Commander competitivo (cEDH), en orden y con cifras de los últimos 180 días." %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -26,12 +27,12 @@
 {% include "comandantes/cabecera.html" with lema="Torneos cEDH" %}
 <main id="vista" class="resultados">
   <section class="cedh">
-    <h2 class="portadilla">Lo más jugado en torneos</h2>
+    <h2 class="portadilla">{% t "Lo más jugado en torneos" %}</h2>
     {% if ver %}
-    <p class="nota">Mazos de torneos cEDH, el Commander competitivo, de al menos 16 jugadores en los últimos seis meses. Datos de <a href="https://topdeck.gg" target="_blank" rel="noopener">TopDeck.gg</a>{% if fecha %}, actualizados el {{ fecha|date:"j \d\e F \d\e Y" }}{% endif %}.</p>
-    <nav class="pestanas" aria-label="Qué lista">
-      <a href="/cedh"{% if ver == "solos" %} aria-current="page"{% endif %}>En solitario</a>
-      <a href="/cedh?ver=parejas"{% if ver == "parejas" %} aria-current="page"{% endif %}>Parejas</a>
+    <p class="nota">{% t "Mazos de torneos cEDH, el Commander competitivo, de al menos 16 jugadores en los últimos seis meses. Datos de" %} <a href="https://topdeck.gg" target="_blank" rel="noopener">TopDeck.gg</a>{% if fecha %}{% if ingles %}, updated {{ fecha|date:"F j, Y" }}{% else %}, actualizados el {{ fecha|date:"j \d\e F \d\e Y" }}{% endif %}{% endif %}.</p>
+    <nav class="pestanas" aria-label="{% t "Qué lista" %}">
+      <a href="{{ raiz }}/cedh"{% if ver == "solos" %} aria-current="page"{% endif %}>{% t "En solitario" %}</a>
+      <a href="{{ raiz }}/cedh?ver=parejas"{% if ver == "parejas" %} aria-current="page"{% endif %}>{% t "Parejas" %}</a>
     </nav>
     <div class="cartas">
       {% for grupo in resultados %}
@@ -39,14 +40,14 @@
       {% endfor %}
     </div>
     <nav class="paginas">
-      {% if pagina.has_previous %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.previous_page_number }}">Anteriores</a>{% endif %}
-      {% if pagina.paginator.num_pages > 1 %}<span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>{% endif %}
-      {% if pagina.has_next %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.next_page_number }}">Siguientes</a>{% endif %}
+      {% if pagina.has_previous %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.previous_page_number }}">{% t "Anteriores" %}</a>{% endif %}
+      {% if pagina.paginator.num_pages > 1 %}<span>{% t "Página {n} de {total}" n=pagina.number total=pagina.paginator.num_pages %}</span>{% endif %}
+      {% if pagina.has_next %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.next_page_number }}">{% t "Siguientes" %}</a>{% endif %}
     </nav>
     {% else %}
     <div class="vacio">
-      <p>Todavía no hay datos de torneos.</p>
-      <a class="boton" href="/">Ir al buscador</a>
+      <p>{% t "Todavía no hay datos de torneos." %}</p>
+      <a class="boton" href="{{ raiz }}/">{% t "Ir al buscador" %}</a>
     </div>
     {% endif %}
   </section>

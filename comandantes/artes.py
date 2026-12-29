@@ -20,6 +20,6 @@ def de(cartas):
     return {pk: artes for pk, artes in por_carta.items() if len(artes) > 1}
 
 
-def contexto(lang, cartas):
+def contexto(lang, cartas, web=False):
     """Lo que necesita CartaSerializer para incluirlos sin consultar carta a carta."""
-    return {"lang": lang, "artes": de(cartas)}
+    return {"lang": lang, "web": web, "artes": de(cartas)}

@@ -57,7 +57,7 @@ class LimiteNombres(AnonRateThrottle):
 def nombres(request):
     cartas = por_nombre(request.query_params.get("q", ""), 8)
     prefetch_related_objects(cartas, "rasgos")
-    datos = CartaSerializer(cartas, many=True, context={"lang": "es"}).data
+    datos = CartaSerializer(cartas, many=True, context={"lang": "en"}).data
     estilos = {c.oracle_id: [r.clave for r in c.rasgos.all() if r.grupo == "estilo"] for c in cartas}
     campos = ("oracle_id", "nombre", "nombre_en", "imagen", "url_scryfall")
     return Response([{k: c[k] for k in campos} | {"estilos": estilos[c["oracle_id"]]} for c in datos])
