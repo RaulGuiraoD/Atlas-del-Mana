@@ -6,7 +6,6 @@ from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
-from django.templatetags.static import static
 from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
 
@@ -31,6 +30,8 @@ from .serializers import CartaSerializer
 from .sugerencias import MAXIMO, MINIMO, Rechazada, comandante, estilos_de, recibir
 
 
+DESCRIPCION = ("Encuentra tu próximo comandante de Magic por colores, estilo de juego, mecánicas y más."
+               " Más de tres mil, en español y gratis.")
 # Listas largas que se muestran en carrusel.
 CARRUSELES = ("raza", "habilidad", "mecanica", "coleccion", "anio")
 
@@ -72,12 +73,13 @@ def inicio(request):
         "carruseles": CARRUSELES,
         "hay_torneos": any(f["clave"] == "popularidad" for f in filtros),
         "nombres_colores": tabla(),
-        "imagen_compartir": request.build_absolute_uri(static("comandantes/logo/compartir.png")),
+        "descripcion": DESCRIPCION,
+        "oculta": bool(request.GET),
     }
 
     if "nombre" in request.GET:
         _por_nombre(request.GET["nombre"][:60], contexto)
-        return render(request, "comandantes/inicio.html", contexto)
+        return _inicio(request, contexto)
 
     datos = _parametros(request.GET)
     editando = datos.pop("editar", None)
@@ -99,6 +101,15 @@ def inicio(request):
             contexto["sorpresa"] = bool(sorpresa)
             contexto["marcados"] = marcados(request.GET, filtros)
             _resultados(request, formulario.validated_data, contexto)
+    return _inicio(request, contexto)
+
+
+def _inicio(request, contexto):
+    """Al compartir una búsqueda, la descripción cuenta lo que se ha buscado."""
+    if contexto["resultados"] is not None:
+        buscado = ", ".join(m["texto"] for m in contexto.get("marcados", []))
+        total = contexto["total"]
+        contexto["descripcion"] = f"{total} comandante{'' if total == 1 else 's'}" + (f": {buscado}" if buscado else "")
     return render(request, "comandantes/inicio.html", contexto)
 
 

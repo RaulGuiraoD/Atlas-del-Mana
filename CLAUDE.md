@@ -57,6 +57,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/grimorio.js`, `css/grimorios.css`, `estanteria.html`: los grimorios (Atlas, Maldito, Abisal, Feérico, Estelar, Dracónico), su selector, sus colores y el cambio de uno a otro. Se guarda en el navegador (`atlas-grimorio`).
 - `static/comandantes/pase.js`: la transición propia de cada grimorio (tinta, fuego, agua, tallos, noche, zarpazo): tapa, cambia y destapa en 1,3 s. Usa el ruido de `fondo.js`. Sin WebGL se pasa la página; con movimiento reducido, cambia al momento.
 - `static/comandantes/avisos.js`, `css/avisos.css`: lo que el navegador pintaría a su manera: `Avisos.confirmar()`, avisos de campos, ayudas (`data-pista`, nunca `title`), desplegables y casillas.
+- `comandantes/buscadores.py`, `templates/comandantes/metadatos.html`: robots, mapa del sitio y descripción de cada página. Las búsquedas y lo personal no se indexan (`oculta`).
 - `templates/comandantes/aviso.html`: página para 400, 404, 429 y 500.
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
 - `comandantes/topdeck.py`, `popularidad.py`, orden `actualizar_torneos`: lo más jugado en torneos cEDH. Alimenta la página `/cedh` (pestañas «En solitario» y «Parejas», cada una en orden y con el puesto general) y el filtro `popularidad`; sin datos, ni el filtro ni el enlace salen.
