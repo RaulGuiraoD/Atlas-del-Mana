@@ -20,8 +20,12 @@ function leer() {
   return { modo: "suyos", jugadores: [], turno: null };
 }
 
-function guardar() {
+function recordar() {
   try { localStorage.setItem(CLAVE, JSON.stringify(mesa)); } catch {}
+}
+
+function guardar() {
+  recordar();
   pintar();
 }
 
@@ -71,14 +75,20 @@ function traer(jugador, i) {
 function ficha(jugador, i) {
   const nombre = crear("input", { className: "linea nombre", value: jugador.nombre, maxLength: 30, autocomplete: "off", spellcheck: false, placeholder: `Jugador ${i + 1}` });
   nombre.setAttribute("aria-label", `Nombre del jugador ${i + 1}`);
-  nombre.addEventListener("change", () => { jugador.nombre = nombre.value.trim(); guardar(); });
+  const buscador = traer(jugador, i);
+  // Sin repintar: se perdería el campo que se acaba de tocar.
+  nombre.addEventListener("change", () => {
+    jugador.nombre = nombre.value.trim();
+    buscador.querySelector("input").setAttribute("aria-label", `Comandante de ${quien(i)}`);
+    recordar();
+  });
   const suyos = crear("ul", { className: "traidos" }, ...jugador.comandantes.map((c, n) => {
     const quitar = crear("button", { type: "button", className: "quitar", textContent: "×" });
     quitar.setAttribute("aria-label", `Quitar ${c.nombre}`);
     quitar.addEventListener("click", () => { jugador.comandantes.splice(n, 1); guardar(); });
     return crear("li", {}, naipe(c), quitar);
   }));
-  return crear("li", { className: "jugador" }, nombre, suyos, traer(jugador, i));
+  return crear("li", { className: "jugador" }, nombre, suyos, buscador);
 }
 
 const quien = (i) => mesa.jugadores[i].nombre || `Jugador ${i + 1}`;
@@ -115,7 +125,7 @@ async function sacar(i) {
   const jugador = mesa.jugadores[i];
   jugador.elegido = azar(otros(i));
   // Se guarda antes de la animación: recargar no sirve de reroll.
-  try { localStorage.setItem(CLAVE, JSON.stringify(mesa)); } catch {}
+  recordar();
   const hueco = turno.querySelector(".mazo");
   for (const b of turno.querySelectorAll("button")) b.disabled = true;
   turno.querySelector(".elegido")?.remove();

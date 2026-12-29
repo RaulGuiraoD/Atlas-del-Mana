@@ -45,6 +45,53 @@ class Asignar(TestCase):
         for texto in ("You can't get poison counters.", "Creatures your opponents control lose infect."):
             self.assertNotIn("alt-win", estilos.por_texto(texto), texto)
 
+    def test_reglas_por_estilo(self):
+        for clave, texto in (
+            ("aggro", "Creatures you control get +1/+0."),
+            ("aggro", "Whenever a creature you control deals combat damage to a player, draw a card."),
+            ("contadores", "Whenever Ana attacks, proliferate twice."),
+            ("reanimator", "{T}: Return target creature card from your graveyard to your hand."),
+            ("spellslinger", "Whenever you cast your second spell each turn, draw a card."),
+            ("tierras", "When you discard a land card, draw a card."),
+            ("big-mana", "If you would lose unspent mana, that mana becomes colorless instead."),
+            ("robo", "{T}: Draw three cards."),
+            ("control", "Flying\n{T}: Destroy target creature. It can't be regenerated."),
+            ("control", "Creatures your opponents control get -2/-2."),
+            ("stax", "Creatures your opponents control enter tapped."),
+        ):
+            self.assertIn(clave, estilos.por_texto(texto), texto)
+
+    def test_reglas_que_no_deben_saltar(self):
+        for clave, texto in (
+            ("control", "{2}{U}: Untap target creature."),
+            ("control", "{2}{R}, Discard this card: Destroy target artifact."),
+            ("control", "{T}: Return target creature card from your graveyard to your hand."),
+            ("control", "{3}, {T}: Return target creature you control to its owner's hand."),
+            ("control", "{1}, Sacrifice another creature: Ana deals 2 damage to target player."),
+            ("big-mana", "Noncreature spells you cast cost {1} less to cast."),
+            ("reanimator", "Exile a creature card from your graveyard: Draw a card."),
+            ("robo", "When Ana enters, draw a card."),
+            ("robo", "Discard your hand. They draw seven cards."),
+            ("spellslinger", "Whenever an opponent casts their second spell each turn, scry 1."),
+            ("spellslinger", "Whenever you cast a spell that targets Ana, draw a card."),
+        ):
+            self.assertNotIn(clave, estilos.por_texto(texto), texto)
+
+    def test_voltron_si_golpea_el_comandante(self):
+        golpe = "Whenever Ana deals combat damage to a player, draw a card."
+        self.assertIn("voltron", estilos.por_texto("Flying\n" + golpe, "Ana, la Brava"))
+        self.assertNotIn("voltron", estilos.por_texto(golpe, "Ana, la Brava"))
+        self.assertNotIn("voltron", estilos.por_texto("Flying\n" + golpe, "Bea"))
+
+    def test_voltron_para_los_grandes_sin_otro_estilo(self):
+        self.importar([carta("Coloso", oracle_text="Flying", power="6"), carta("Pequeño", oracle_text="Flying", power="2"),
+                       carta("Mazo", oracle_text="Flying\nWhenever you draw a card, scry 1.", power="6")])
+        for texto in ("Other creatures you control have flying.", "Indestructible\nAs long as your devotion to red is less than five, this isn't a creature."):
+            self.assertEqual(estilos.por_defecto(texto, "6"), set(), texto)
+        self.assertEqual(self.estilos("Coloso"), {"voltron"})
+        self.assertEqual(self.estilos("Pequeño"), set())
+        self.assertEqual(self.estilos("Mazo"), {"robo"})
+
     def test_por_etiqueta_de_la_comunidad_y_sus_hijas(self):
         self.importar(
             [carta("Amigo"), carta("Jefe")],

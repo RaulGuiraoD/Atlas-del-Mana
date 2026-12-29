@@ -30,17 +30,34 @@ def estilos_por_carta(filtros):
     return total
 
 
+def alternar(filas, encaje):
+    """Entre las que encajan igual, cada carta sale una vez antes de repetirse con otra pareja."""
+    vistas, vueltas = {}, []
+    for lugar, fila in enumerate(filas):
+        ids = fila[0]
+        vueltas.append((encaje(fila), max(vistas.get(i, 0) for i in ids), lugar, ids))
+        for i in ids:
+            vistas[i] = vistas.get(i, 0) + 1
+    return [ids for *_, ids in sorted(vueltas)]
+
+
 def ordenar(filtros, sueltas, parejas):
     """Devuelve las claves de los resultados ya ordenadas: (id,) o (id, id)."""
     marcados, estilos = cumplidos(filtros), estilos_por_carta(filtros)
     popularidad = filtros.get("popularidad")
     puesto = puestos() if popularidad else {}
 
-    def peso(fila):
-        ids, identidad, nombres = fila
+    def encaje(fila):
+        ids, identidad, _ = fila
         juntos = set().union(*(marcados.get(i, set()) for i in ids))
         exacto = filtros["colores"] is None or identidad == filtros["colores"]
-        return -len(juntos), not exacto, puesto.get(frozenset(ids), len(puesto) + 1), min(estilos.get(i, 0) for i in ids), nombres
+        return -len(juntos), not exacto, puesto.get(frozenset(ids), len(puesto) + 1)
+
+    def peso(fila):
+        ids, _, nombres = fila
+        # En una pareja no cuenta la carta que no tiene el estilo.
+        centrada = max((estilos[i] for i in ids if any(g == "estilo" for g, _ in marcados.get(i, ()))), default=0)
+        return *encaje(fila), centrada, nombres
 
     filas = [((pk,), identidad, (nombre,)) for pk, identidad, nombre
              in sueltas.values_list("pk", "identidad", "nombre_en")]
@@ -49,4 +66,4 @@ def ordenar(filtros, sueltas, parejas):
     if popularidad:
         # Cuenta la pareja entera, no cada carta por su lado.
         filas = [f for f in filas if en_tramo(puesto.get(frozenset(f[0])), popularidad)]
-    return [ids for ids, *_ in sorted(filas, key=peso)]
+    return alternar(sorted(filas, key=peso), encaje)

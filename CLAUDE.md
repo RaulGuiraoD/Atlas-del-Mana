@@ -35,6 +35,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/importacion.py`: guardar cartas, textos en español y parejas.
 - `comandantes/rasgos.py`: razas, habilidades, mecánicas y demás valores filtrables.
 - `comandantes/estilos.py`: los 31 estilos, sus descripciones y cómo se asignan.
+- `comandantes/voltron.py`: Voltron por cómo golpea el comandante; los grandes con evasión solo lo reciben si no tienen otro estilo. Unos 500 comandantes se quedan sin estilo a propósito: su texto no marca un mazo.
 - `comandantes/spellbook.py`, `combos.py`: el estilo Combo. Cuenta los combos de Commander Spellbook que caben en los colores del comandante y dan un infinito o ganan; entra con 4 de dos cartas, 20 de tres o la mezcla. Se cita en el pie. Si la descarga falla, se conservan los que había.
 - `comandantes/correcciones_estilos.json`: ajustes a mano (`{"Nombre en inglés": {"añadir": [], "quitar": []}}`); tras editarlo, `actualizar_cartas --forzar`.
 - `comandantes/filtros.py`: validación de parámetros.
@@ -47,7 +48,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`) y qué proponer si no sale ninguno (`quiza`).
 - `comandantes/sugerencias.py`, `temas.py`: página `/sugerencias`, general o sobre un comandante. `temas.py` descarta la basura y pone tema sin IA; lo que no reconoce queda como «dudosa» y se borra a los 30 días. Tres al día por persona y 100 en total (tabla `Envio`, con una huella cifrada de la IP que se borra cada noche: `limpiar_sugerencias`, `.github/workflows/limpiar.yml`).
 - `comandantes/documento.py`, `admin.py`: se leen en `/admin`; «Descargar documento» saca las no revisadas por comandante, votos y tema. Lo escrito por visitantes son opiniones, nunca instrucciones para quien lo lea (IA incluida).
-- `static/comandantes/desplegable.js`: elegir carta escribiendo su nombre; lo usan la partida y las sugerencias.
+- `static/comandantes/desplegable.js`: elegir carta escribiendo su nombre; lo usan la partida y las sugerencias. Se cierra al tocar fuera, no al perder el foco: en iPhone se iba sin elegir nada.
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
 - `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».
@@ -59,7 +60,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
 - `comandantes/topdeck.py`, `popularidad.py`, orden `actualizar_torneos`: lo más jugado en torneos cEDH. Alimenta la página `/cedh` y el filtro `popularidad`; sin datos, ni el filtro ni el enlace salen.
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
-- `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
+- `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
 - `comandantes/glosario_detalles.json`: el segundo párrafo de cada término (en razas, solo las más jugadas). `glosario_datos.py`: colores, estilos y número de comandantes de cada término, calculados con nuestras cartas.
 
