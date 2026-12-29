@@ -19,7 +19,7 @@ from .serializers import CartaSerializer
 
 @api_view(["GET"])
 def comandantes(request):
-    filtros = Filtros(data=request.query_params)
+    filtros = Filtros(data={k: v for k, v in request.query_params.items() if k != "presupuesto"})
     filtros.is_valid(raise_exception=True)
     datos = filtros.validated_data
     total, grupos = buscar(datos)

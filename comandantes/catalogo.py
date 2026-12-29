@@ -5,6 +5,7 @@ from .filtros import TIPOS_PAREJA, TRAMOS_MANA
 from .idioma import traducir
 from .models import Rasgo
 from .popularidad import hay as hay_popularidad
+from .precios import fecha as hay_precios
 from .rasgos import CUALQUIERA, RAREZAS, TRAMOS
 
 # (clave, inglés, español, obligatorio)
@@ -23,6 +24,7 @@ FILTROS = [
     ("resistencia", "Toughness", "Resistencia", False),
     ("game_changer", "Game Changer", "Game Changer", False),
     ("popularidad", "Tournament popularity (cEDH)", "Popularidad en torneos (cEDH)", False),
+    ("presupuesto", "Commander price", "Precio del comandante", False),
     ("universo", "Universe", "Magic o Universes Beyond", False),
     ("coleccion", "Set", "Colección", False),
     ("anio", "Year", "Año", False),
@@ -47,6 +49,10 @@ FIJAS = {
         "muy": ("Top 25", "Los 25 más jugados"), "bastante": ("26 to 100", "Del 26 al 100"),
         "poco": ("Rarely played", "Se ven poco"), "nada": ("Not seen", "No aparecen"),
     },
+    "presupuesto": {
+        "1": ("Under €1", "Menos de 1 €"), "5": ("€1 to €5", "De 1 a 5 €"), "20": ("€5 to €20", "De 5 a 20 €"),
+        "50": ("€20 to €50", "De 20 a 50 €"), "mas": ("€50 or more", "50 € o más"),
+    },
 }
 
 
@@ -70,11 +76,14 @@ def _estilos(lang):
     return [*opciones, {"valor": "any", "nombre": CUALQUIER[lang == "es"]}]
 
 
-def filtros(lang):
+def filtros(lang, web=False):
+    """El presupuesto solo va en la web (ver precios.py)."""
     indice = 1 if lang == "es" else 0
     resultado = []
     for clave, en, es, obligatorio in FILTROS:
         if clave == "popularidad" and not hay_popularidad():
+            continue
+        if clave == "presupuesto" and not (web and hay_precios()):
             continue
         if clave == "estilo":
             resultado.append({"clave": clave, "nombre": (en, es)[indice], "obligatorio": obligatorio,

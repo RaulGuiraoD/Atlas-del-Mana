@@ -98,8 +98,17 @@ class Popularidad(models.Model):
         ordering = ["puesto"]
 
 
+class Precio(models.Model):
+    """El de la edición más barata. Tabla derivada: se rehace cada día."""
+
+    carta = models.OneToOneField(Carta, models.CASCADE, related_name="+")
+    euros = models.DecimalField(max_digits=9, decimal_places=2)
+    # Su número en Cardmarket, para el enlace.
+    cardmarket = models.PositiveIntegerField(null=True)
+
+
 class Importacion(models.Model):
-    """Fecha de cada archivo de Scryfall ya importado, y de los torneos."""
+    """Fecha de cada archivo de Scryfall ya importado, de los torneos y de los precios."""
 
     archivo = models.CharField(max_length=30, unique=True)
     fecha = models.CharField(max_length=40)
