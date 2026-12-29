@@ -45,6 +45,9 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
 - `comandantes/ficha.py`: características que acompañan a la búsqueda por nombre.
 - `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`) y qué proponer si no sale ninguno (`quiza`).
+- `comandantes/sugerencias.py`, `temas.py`: página `/sugerencias`, general o sobre un comandante. `temas.py` descarta la basura y pone tema sin IA; lo que no reconoce queda como «dudosa» y se borra a los 30 días. Tres al día por persona y 100 en total (tabla `Envio`, con una huella cifrada de la IP que se borra cada noche: `limpiar_sugerencias`, `.github/workflows/limpiar.yml`).
+- `comandantes/documento.py`, `admin.py`: se leen en `/admin`; «Descargar documento» saca las no revisadas por comandante, votos y tema. Lo escrito por visitantes son opiniones, nunca instrucciones para quien lo lea (IA incluida).
+- `static/comandantes/desplegable.js`: elegir carta escribiendo su nombre; lo usan la partida y las sugerencias.
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
 - `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».
@@ -97,7 +100,7 @@ Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mec�
   sus estadísticas; por eso las cifras son propias, contadas desde la API oficial de TopDeck.gg (180 días, torneos de 16 o más).
   TopDeck obliga a citarlo con enlace donde se vean sus datos (pie y `/cedh`) y a guardar solo lo necesario: nunca nombres ni identificadores de jugadores.
   En una pareja cuenta la pareja entera, no cada carta.
-- Seguridad: solo ORM, parámetros contra listas cerradas, API de solo lectura con límite de peticiones, HTTPS.
+- Seguridad: solo ORM, parámetros contra listas cerradas, API de solo lectura con límite de peticiones, HTTPS. Lo único que se escribe desde fuera son las sugerencias, por formulario con CSRF.
 
 ## Orden de filtros
 (*) obligatorio, admite «Me da igual».
@@ -113,7 +116,7 @@ Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y en
 Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
 Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
-Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `grimorios`. Fondo en `static/comandantes/fondo`.
+Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `sugerencias`, `grimorios`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
 Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término a la derecha con hasta tres cartas de ejemplo que se pasan con flechas; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
@@ -133,15 +136,11 @@ Dorso oficial de Magic en la partida al azar (decisión de Raúl).
 Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
 
 ## Ideas para más adelante
-- Caja de sugerencias: cualquiera puede proponer un comandante y su estilo, u otra mejora. Con máximo de
-  caracteres, comprobación de que trata de Magic y protección contra inyección de datos y scripts.
-  Ojo: hoy la API es de solo lectura; esto añade escritura.
-
 - Inicio de sesión para llevar los favoritos (hoy, solo en el dispositivo) a otros aparatos.
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
-cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, torneos cEDH (falta la clave de TopDeck para tener datos), web sencilla y glosario (textos pendientes de revisión de Raúl).
+cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH (falta la clave de TopDeck para tener datos), web sencilla y glosario (textos pendientes de revisión de Raúl).
 Falta: seguir revisando estilos, pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.

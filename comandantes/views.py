@@ -1,3 +1,4 @@
+from django.db.models import prefetch_related_objects
 from rest_framework.decorators import api_view, throttle_classes
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
@@ -55,8 +56,11 @@ class LimiteNombres(AnonRateThrottle):
 @throttle_classes([LimiteNombres])
 def nombres(request):
     cartas = por_nombre(request.query_params.get("q", ""), 8)
+    prefetch_related_objects(cartas, "rasgos")
     datos = CartaSerializer(cartas, many=True, context={"lang": "es"}).data
-    return Response([{k: c[k] for k in ("nombre", "nombre_en", "imagen", "url_scryfall")} for c in datos])
+    estilos = {c.oracle_id: [r.clave for r in c.rasgos.all() if r.grupo == "estilo"] for c in cartas}
+    campos = ("oracle_id", "nombre", "nombre_en", "imagen", "url_scryfall")
+    return Response([{k: c[k] for k in campos} | {"estilos": estilos[c["oracle_id"]]} for c in datos])
 
 
 @api_view(["GET"])
