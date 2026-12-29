@@ -97,7 +97,8 @@ class Web(Base):
         for ruta in ("/?nombre=ana", "/comandante/ana"):
             pagina = self.client.get(ruta)
             self.assertContains(pagina, "≈ 0,50 €")
-            self.assertContains(pagina, "idProduct=9")
+            self.assertContains(pagina, "/Magic/Products/Search?searchString=Ana\"")
+            self.assertNotContains(pagina, str(timezone.localdate().year) + "</small>")
             self.assertContains(self.client.get("/en" + ruta), "≈ €0.50")
         self.assertContains(self.client.get("/comandante/berto"), "≈ 1.234,50 €")
         self.assertNotContains(self.client.get("/comandante/cosme"), "≈")
