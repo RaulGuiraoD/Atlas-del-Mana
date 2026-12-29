@@ -58,6 +58,9 @@ class Asignar(TestCase):
             ("control", "Flying\n{T}: Destroy target creature. It can't be regenerated."),
             ("control", "Creatures your opponents control get -2/-2."),
             ("stax", "Creatures your opponents control enter tapped."),
+            ("blink", "Exile another target creature you control, then return it to the battlefield."),
+            ("aristocrats", "Whenever a creature an opponent controls dies, scry 1.\nWhenever another creature you control dies, draw a card."),
+            ("superfriends", "Planeswalkers you control have hexproof."),
         ):
             self.assertIn(clave, estilos.por_texto(texto), texto)
 
@@ -74,6 +77,10 @@ class Asignar(TestCase):
             ("robo", "Discard your hand. They draw seven cards."),
             ("spellslinger", "Whenever an opponent casts their second spell each turn, scry 1."),
             ("spellslinger", "Whenever you cast a spell that targets Ana, draw a card."),
+            ("blink", "{3}{R}: Exile Ana, then return her to the battlefield transformed under her owner's control."),
+            ("aristocrats", "Whenever a creature an opponent controls dies, draw a card."),
+            ("voltron", "Target non-Equipment artifact or non-Aura enchantment you control becomes a creature."),
+            ("superfriends", "Creatures can't attack you or planeswalkers you control."),
         ):
             self.assertNotIn(clave, estilos.por_texto(texto), texto)
 
@@ -100,6 +107,17 @@ class Asignar(TestCase):
         )
         self.assertEqual(self.estilos("Amigo"), {"group-hug"})
         self.assertEqual(self.estilos("Jefe"), {"tribal"})
+
+    def test_la_etiqueta_no_basta_si_el_texto_no_acompana(self):
+        for clave, slug, no, si in (
+            ("stax", "tax", "Whenever an opponent casts a spell, draw a card.", "Creatures can't attack unless you're paid {1}."),
+            ("mill", "synergy-mill", "Exile the top card of your library. You may play it.", "Whenever a card is put into your graveyard, scry 1."),
+            ("blink", "flicker", "Exile Ana, then return her to the battlefield transformed.", "Exile Ana. Return her to the battlefield tapped."),
+        ):
+            with self.subTest(clave):
+                self.importar([carta("No", oracle_text=no), carta("Si", oracle_text=si)], [etiqueta(slug, ["No", "Si"])])
+                self.assertNotIn(clave, self.estilos("No"))
+                self.assertIn(clave, self.estilos("Si"))
 
     def test_las_etiquetas_llegan_en_flujo(self):
         importacion.importar_cartas([carta("Amigo")])
@@ -150,3 +168,14 @@ class Correcciones(TestCase):
     def test_nombre_mal_escrito(self):
         with self.assertRaises(ValueError):
             importacion.importar_estilos([], {"No existe": {"añadir": ["combo"]}})
+
+    def test_un_comandante_puede_tener_varios_estilos(self):
+        nombre = "Atraxa, Praetors' Voice"
+        importacion.importar_cartas([carta(nombre, oracle_text="Flying\nAt the beginning of your end step, proliferate.")])
+        importacion.importar_estilos([], {nombre: estilos.correcciones()[nombre]})
+        claves = set(Carta.objects.get().rasgos.filter(grupo="estilo").values_list("clave", flat=True))
+        self.assertEqual(claves, {"contadores", "superfriends", "alt-win"})
+
+    def test_no_se_contradicen(self):
+        for nombre, cambios in estilos.correcciones().items():
+            self.assertFalse(set(cambios.get("añadir", [])) & set(cambios.get("quitar", [])), nombre)

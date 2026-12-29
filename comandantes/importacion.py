@@ -113,6 +113,7 @@ def importar_estilos(etiquetas, correcciones, de_combo=None):
     for pk, oracle_id, nombre, texto, fuerza, palabras in Carta.objects.values_list(*campos_):
         ids[nombre] = pk
         leidos, etiquetados = estilos.por_texto(texto, nombre), marcadas.get(oracle_id, set())
+        etiquetados = {e for e in etiquetados if estilos.etiqueta_vale(e, texto)}
         # Tagger cuenta el «ward» como impuesto, pero eso no es jugar stax.
         if "Ward" in palabras:
             etiquetados = etiquetados - {"stax"}
