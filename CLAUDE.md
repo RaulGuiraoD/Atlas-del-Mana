@@ -27,7 +27,7 @@ export DEBUG=1
 En Windows (PowerShell): `.venv\Scripts\python` en lugar de `.venv/bin/python` y `$env:DEBUG="1"`.
 Despliegue: `vercel.json` (región fra1) y `.python-version`; las migraciones y cartas las pone GitHub Actions.
 
-Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local).
+Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local), `TOPDECK_API_KEY` (solo para `actualizar_torneos`; secreto de GitHub, nunca en la web).
 
 ## Mapa
 - `comandantes/reglas.py`: quién puede ser comandante y con quién se empareja.
@@ -53,6 +53,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/avisos.js`, `css/avisos.css`: lo que el navegador pintaría a su manera: `Avisos.confirmar()`, avisos de campos, ayudas (`data-pista`, nunca `title`), desplegables y casillas.
 - `templates/comandantes/aviso.html`: página para 400, 404, 429 y 500.
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
+- `comandantes/topdeck.py`, `popularidad.py`, orden `actualizar_torneos`: lo más jugado en torneos cEDH. Alimenta la página `/cedh` y el filtro `popularidad`; sin datos, ni el filtro ni el enlace salen.
 - `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
@@ -72,7 +73,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 | pagina | 1 a 1000 | por defecto 1 |
 
 Opcionales (varios valores separados por comas): `pareja`, `raza`, `habilidad`, `mecanica`, `tipo`,
-`rareza`, `fuerza`, `resistencia`, `game_changer` (`1`/`0`), `universo`, `coleccion`, `anio`.
+`rareza`, `fuerza`, `resistencia`, `game_changer` (`1`/`0`), `popularidad` (`muy`, `bastante`, `poco`, `nada`), `universo`, `coleccion`, `anio`.
 `GET /api/filtros?lang=es` devuelve los filtros en orden con sus valores.
 
 `GET /api/parecidos?carta=<oracle_id>` (o dos separados por coma, si son pareja): hasta 24 parecidos y en qué coinciden.
@@ -91,14 +92,17 @@ Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mec�
 - Scryfall prohíbe cobrar por sus datos: la web es gratuita y sin registro.
 - Símbolos de maná (decisión de Raúl): se usan los de `static/comandantes/mana` sabiendo que la política de fans de Wizards
   restringe sus logotipos. Si Wizards lo pide, se cambian ahí. Sin logotipos ni símbolos de gremio.
-- Popularidad aplazada: las condiciones de EDHREC prohíben consultas automáticas.
+- Popularidad: solo la de torneos cEDH. Las condiciones de EDHREC prohíben consultas automáticas y las de EDHTop16, redistribuir
+  sus estadísticas; por eso las cifras son propias, contadas desde la API oficial de TopDeck.gg (180 días, torneos de 16 o más).
+  TopDeck obliga a citarlo con enlace donde se vean sus datos (pie y `/cedh`) y a guardar solo lo necesario: nunca nombres ni identificadores de jugadores.
+  En una pareja cuenta la pareja entera, no cada carta.
 - Seguridad: solo ORM, parámetros contra listas cerradas, API de solo lectura con límite de peticiones, HTTPS.
 
 ## Orden de filtros
 (*) obligatorio, admite «Me da igual».
 1 Colores*, 2 Valor de maná*, 3 Uno o dos comandantes*, 4 Tipo de pareja, 5 Raza o clase,
 6 Habilidades, 7 Mecánicas, 8 Estilo de juego* (varios), 9 Tipo de carta, 10 Rareza,
-11 Fuerza y resistencia, 12 Game Changer, 13 Magic o Universes Beyond, 14 Colección o año.
+11 Fuerza y resistencia, 12 Game Changer, 13 Popularidad en torneos, 14 Magic o Universes Beyond, 15 Colección o año.
 
 Estilo (cómo se juega: voltron), mecánica (sistema: energía) y habilidad (rasgo: volar) son filtros distintos.
 Los estilos son datos propios, una carta puede tener varios.
@@ -132,17 +136,14 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
   caracteres, comprobación de que trata de Magic y protección contra inyección de datos y scripts.
   Ojo: hoy la API es de solo lectura; esto añade escritura.
 
-- Sección competitiva (cEDH) unida a la popularidad, porque en cEDH se juega lo más popular. Posible fuente: EDHTop16,
-  que ofrece API pública; revisar sus condiciones antes de usarla.
-
 - Inicio de sesión para llevar los favoritos (hoy, solo en el dispositivo) a otros aparatos.
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
-cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, web sencilla y glosario (textos pendientes de revisión de Raúl).
+cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, torneos cEDH (falta la clave de TopDeck para tener datos), web sencilla y glosario (textos pendientes de revisión de Raúl).
 Falta: seguir revisando estilos (Combo solo se rellena a mano), pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
-(necesita el secreto `DATABASE_URL`).
+(necesita los secretos `DATABASE_URL` y `TOPDECK_API_KEY`).
 Aún no comprobado: que las parejas cubran cualquier variante futura de Partner.

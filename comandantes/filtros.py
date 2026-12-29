@@ -5,6 +5,7 @@ from rest_framework import serializers
 
 from .estilos import ESTILOS
 from .models import Rasgo
+from .popularidad import VALORES as POPULARIDAD
 from .rasgos import CUALQUIERA, DE_CARTA, DE_IMPRESIONES
 from .reglas import ORDEN_COLORES, identidad
 
@@ -38,6 +39,7 @@ class Filtros(serializers.Serializer):
     estilo = serializers.CharField(max_length=300)
     pareja = serializers.CharField(max_length=100, required=False)
     game_changer = serializers.ChoiceField(["1", "0"], required=False)
+    popularidad = serializers.CharField(max_length=60, required=False)
 
     def get_fields(self):
         campos = super().get_fields()
@@ -52,6 +54,9 @@ class Filtros(serializers.Serializer):
 
     def validate_pareja(self, valor):
         return _lista(valor, TIPOS_PAREJA)
+
+    def validate_popularidad(self, valor):
+        return _lista(valor, POPULARIDAD)
 
     def validate(self, datos):
         for grupo in GRUPOS:

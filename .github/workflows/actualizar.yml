@@ -22,6 +22,7 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       SECRET_KEY: solo-para-actualizar
+      TOPDECK_API_KEY: ${{ secrets.TOPDECK_API_KEY }}
       FORZAR: ${{ (github.event_name == 'push' || inputs.forzar) && '--forzar' || '' }}
     steps:
       - uses: actions/checkout@v4
@@ -37,3 +38,4 @@ jobs:
           pip install -r requirements.txt
           python manage.py migrate
           python manage.py actualizar_cartas $FORZAR
+          python manage.py actualizar_torneos

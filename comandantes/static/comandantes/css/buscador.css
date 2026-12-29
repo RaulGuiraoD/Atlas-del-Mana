@@ -317,3 +317,6 @@ img.llegando { opacity: .55; }
 }
 .texto-carta .mana { display: inline-block; width: .95em; height: .95em; vertical-align: -.1em; }
 .simbolo { display: inline-block; min-width: 1.15em; padding: 0 .15em; border: 1px solid currentColor; border-radius: 1em; font-size: .85em; line-height: 1.15; text-align: center; }
+
+/* Lo más jugado en torneos: una pareja que no cabe no deja hueco al final de la fila. */
+.cedh .cartas { grid-auto-flow: dense; }

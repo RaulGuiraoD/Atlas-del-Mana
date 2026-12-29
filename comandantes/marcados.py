@@ -13,7 +13,7 @@ def marcados(consulta, filtros):
             if valor not in nombres:
                 continue
             texto = nombres[valor]
-            if clave in ("mv", "cantidad", "fuerza", "resistencia", "game_changer"):
+            if clave in ("mv", "cantidad", "fuerza", "resistencia", "game_changer", "popularidad"):
                 texto = f"{filtro['nombre']}: {texto}"
             nueva = consulta.copy()
             resto = [v for v in valores if v != valor]

@@ -1,8 +1,10 @@
 """Páginas web. Reutilizan la validación y la búsqueda de la API."""
 
+from datetime import date
 from math import ceil
 from urllib.parse import urlencode
 
+from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.views.decorators.http import require_GET
@@ -18,10 +20,12 @@ from .ficha import con_simbolos, ficha
 from .filtros import Filtros
 from .glosario import secciones
 from .marcados import marcados
+from .models import Importacion, Popularidad
 from .motivos import afinidad, motivos
 from .nombres import por_nombre, quiza
 from .parecidos import NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
+from .popularidad import hay as hay_popularidad
 from .serializers import CartaSerializer
 
 
@@ -64,6 +68,7 @@ def inicio(request):
         "opcionales": [f for f in filtros if not f["obligatorio"]],
         "resultados": None,
         "carruseles": CARRUSELES,
+        "hay_torneos": any(f["clave"] == "popularidad" for f in filtros),
         "nombres_colores": tabla(),
         "imagen_compartir": request.build_absolute_uri(static("comandantes/logo/compartir.png")),
     }
@@ -145,6 +150,30 @@ def parecidos(request):
         ],
     }
     return render(request, "comandantes/parecidos.html", contexto)
+
+
+@require_GET
+def cedh(request):
+    """Lo más jugado en torneos, del primero al último."""
+    if not AnonRateThrottle().allow_request(request, None):
+        return _demasiadas(request)
+    if not hay_popularidad():
+        return render(request, "comandantes/cedh.html")
+    filas = Popularidad.objects.select_related("primera", "segunda")
+    pagina = Paginator(filas, POR_PAGINA).get_page(request.GET.get("pagina"))
+    grupos = [([c for c in (f.primera, f.segunda) if c], f) for f in pagina]
+    idioma = con_artes("es", [c for cartas, _ in grupos for c in cartas])
+    fecha = Importacion.objects.filter(archivo="torneos").values_list("fecha", flat=True).first()
+    contexto = {
+        "lang": "es",
+        "pagina": pagina,
+        "fecha": date.fromisoformat(fecha) if fecha else None,
+        "resultados": [
+            {"cartas": CartaSerializer(cartas, many=True, context=idioma).data, "edhrec": edhrec(cartas), "torneos": fila}
+            for cartas, fila in grupos
+        ],
+    }
+    return render(request, "comandantes/cedh.html", contexto)
 
 
 @require_GET

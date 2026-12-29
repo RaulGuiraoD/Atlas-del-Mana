@@ -86,8 +86,20 @@ class Pareja(models.Model):
         ordering = ["primera__nombre_en", "segunda__nombre_en"]
 
 
+class Popularidad(models.Model):
+    """Lo más jugado en torneos cEDH. Tabla derivada: solo totales, sin datos de jugadores."""
+
+    puesto = models.PositiveIntegerField(unique=True)
+    primera = models.ForeignKey(Carta, models.CASCADE, related_name="+")
+    segunda = models.ForeignKey(Carta, models.CASCADE, related_name="+", null=True)
+    mazos = models.PositiveIntegerField()
+
+    class Meta:
+        ordering = ["puesto"]
+
+
 class Importacion(models.Model):
-    """Fecha de cada archivo de Scryfall ya importado."""
+    """Fecha de cada archivo de Scryfall ya importado, y de los torneos."""
 
     archivo = models.CharField(max_length=30, unique=True)
     fecha = models.CharField(max_length=40)
