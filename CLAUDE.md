@@ -35,6 +35,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/importacion.py`: guardar cartas, textos en español y parejas.
 - `comandantes/rasgos.py`: razas, habilidades, mecánicas y demás valores filtrables.
 - `comandantes/estilos.py`: los 31 estilos, sus descripciones y cómo se asignan.
+- `comandantes/spellbook.py`, `combos.py`: el estilo Combo. Cuenta los combos de Commander Spellbook que caben en los colores del comandante y dan un infinito o ganan; entra con 4 de dos cartas, 20 de tres o la mezcla. Se cita en el pie. Si la descarga falla, se conservan los que había.
 - `comandantes/correcciones_estilos.json`: ajustes a mano (`{"Nombre en inglés": {"añadir": [], "quitar": []}}`); tras editarlo, `actualizar_cartas --forzar`.
 - `comandantes/filtros.py`: validación de parámetros.
 - `comandantes/catalogo.py`: lista de filtros y opciones para `/api/filtros`.
@@ -141,7 +142,7 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
 cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, torneos cEDH (falta la clave de TopDeck para tener datos), web sencilla y glosario (textos pendientes de revisión de Raúl).
-Falta: seguir revisando estilos (Combo solo se rellena a mano), pulir el diseño.
+Falta: seguir revisando estilos, pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18

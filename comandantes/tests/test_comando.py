@@ -18,6 +18,7 @@ ARCHIVOS = {
 
 # Se sustituye la red, y las correcciones porque nombran cartas que aquí no existen.
 @mock.patch("comandantes.estilos.correcciones", lambda: {})
+@mock.patch("comandantes.spellbook.combos", lambda: iter(()))
 @mock.patch("comandantes.scryfall.catalogo", return_value=set())
 @mock.patch("comandantes.scryfall.indice", return_value=INDICE)
 @mock.patch("comandantes.scryfall.cartas", side_effect=lambda url: iter(ARCHIVOS[url]))

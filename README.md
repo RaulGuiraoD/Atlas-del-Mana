@@ -17,7 +17,7 @@ Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) r
 
 ## Tecnología
 
-Python, Django, Django REST framework y PostgreSQL. Datos e imágenes de [Scryfall](https://scryfall.com). Datos de torneos de [TopDeck.gg](https://topdeck.gg).
+Python, Django, Django REST framework y PostgreSQL. Datos e imágenes de [Scryfall](https://scryfall.com). Datos de torneos de [TopDeck.gg](https://topdeck.gg) y de combos de [Commander Spellbook](https://commanderspellbook.com).
 
 ## Ponerlo en marcha
 

@@ -29,7 +29,7 @@ class Comunes(Base):
         for url in PAGINAS:
             pagina = self.pagina(url)
             self.assertIn('class="pie"', pagina, url)
-            self.assertIn("Sin relación con Scryfall, EDHREC ni TopDeck.gg", pagina, url)
+            self.assertIn("Sin relación con ellos ni con EDHREC", pagina, url)
 
     def test_se_permite_el_dorso_de_las_cartas(self):
         politica = self.client.get("/partida").headers["Content-Security-Policy"]
