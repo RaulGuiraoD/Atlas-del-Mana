@@ -5,10 +5,10 @@ Solo se enseña en la web, nunca en la API: Scryfall no deja reenviar sus datos.
 
 from datetime import date, timedelta
 from decimal import Decimal
+from urllib.parse import urlencode
 
 from django.db import DatabaseError, transaction
 from django.utils import timezone
-from django.utils.formats import date_format
 
 from . import reglas
 from .models import Carta, Importacion, Precio
@@ -81,12 +81,9 @@ def escrito(euros, lang):
 
 def ficha(carta, lang):
     """Lo que se enseña junto a una carta, o None."""
-    dia = fecha()
-    try:
-        precio = Precio.objects.filter(carta=carta).first() if dia else None
-    except DatabaseError:
+    euros = de([carta.pk]).get(carta.pk) if fecha() else None
+    if euros is None:
         return None
-    if not precio:
-        return None
-    producto = f"https://www.cardmarket.com/{lang}/Magic/Products?idProduct={precio.cardmarket}" if precio.cardmarket else ""
-    return {"texto": escrito(precio.euros, lang), "dia": date_format(dia, "j M Y").lower() if lang == "es" else date_format(dia, "j M Y"), "enlace": producto}
+    # Por nombre: Cardmarket corta los enlaces directos al producto («Please login and retry»).
+    busqueda = urlencode({"searchString": carta.nombre_en.split(" // ")[0]})
+    return {"texto": escrito(euros, lang), "enlace": f"https://www.cardmarket.com/{lang}/Magic/Products/Search?{busqueda}"}
