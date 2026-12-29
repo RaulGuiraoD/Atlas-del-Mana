@@ -103,7 +103,10 @@ def importar_cartas(cartas, catalogos=None):
 
 
 @transaction.atomic
-def importar_estilos(etiquetas, correcciones):
+def importar_estilos(etiquetas, correcciones, de_combo=None):
+    """`de_combo`: los oracle_id de combo; None si no se han podido leer, y se dejan los que había."""
+    if de_combo is None:
+        de_combo = set(Carta.objects.filter(rasgos__grupo="estilo", rasgos__clave="combo").values_list("oracle_id", flat=True))
     marcadas = estilos.por_etiquetas(etiquetas)
     propios, ids = {}, {}
     campos_ = ("pk", "oracle_id", "nombre_en", "texto_en", "palabras_clave")
@@ -113,7 +116,7 @@ def importar_estilos(etiquetas, correcciones):
         # Tagger cuenta el «ward» como impuesto, pero eso no es jugar stax.
         if "Ward" in palabras:
             etiquetados = etiquetados - {"stax"}
-        propios[pk] = leidos | etiquetados
+        propios[pk] = leidos | etiquetados | ({"combo"} if oracle_id in de_combo else set())
     for nombre, cambios in correcciones.items():
         anadir, quitar = set(cambios.get("añadir", [])), set(cambios.get("quitar", []))
         if nombre not in ids or (anadir | quitar) - set(estilos.ESTILOS):

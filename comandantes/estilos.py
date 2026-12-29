@@ -1,6 +1,6 @@
 """Estilos de juego (datos propios): cómo se juega un comandante.
 
-Se asignan por el texto de la carta y por las etiquetas de Scryfall Tagger;
+Se asignan por el texto de la carta y por las etiquetas de Scryfall Tagger (Combo, por combos.py);
 correcciones_estilos.json manda sobre ambas.
 """
 
@@ -99,7 +99,7 @@ ESTILOS = {
         "pillowfort", r"can't attack you|attacks you or a planeswalker you control"),
     "caos": Estilo("Chaos", "Efectos aleatorios que cambian la partida.", "Random effects that swing the game.",
         "coin-flip", r"at random|flips? a coin|roll (a|one or more) (d\d+|dice)"),
-    # No se puede deducir del texto: se rellena en las correcciones.
+    # No se deduce del texto: sale de combos.py.
     "combo": Estilo("Combo", "Juntar piezas que ganan de golpe o generan un bucle.",
         "Assemble pieces that win at once or loop."),
     "alt-win": Estilo("Alt win", "Ganar con cartas que dicen que ganas la partida.",

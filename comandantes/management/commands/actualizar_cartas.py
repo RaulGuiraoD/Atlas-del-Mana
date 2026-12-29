@@ -1,6 +1,8 @@
+import zlib
+
 from django.core.management.base import BaseCommand
 
-from comandantes import estilos, importacion, scryfall
+from comandantes import combos, estilos, importacion, scryfall, spellbook
 from comandantes.models import Importacion
 
 
@@ -9,6 +11,13 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--forzar", action="store_true", help="Importa aunque no haya cambios.")
+
+    def de_combo(self):
+        """Si Commander Spellbook falla, se sigue con los combos que ya había."""
+        try:
+            return combos.comandantes(spellbook.combos()) or None
+        except (OSError, EOFError, ValueError, KeyError, TypeError, zlib.error) as error:
+            self.stderr.write(f"Combos sin actualizar: {error}")
 
     def handle(self, *args, forzar, **opciones):
         indice = scryfall.indice()
@@ -20,7 +29,7 @@ class Command(BaseCommand):
             return importacion.importar_cartas(cartas, catalogos)
 
         def importar_estilos(etiquetas):
-            return importacion.importar_estilos(etiquetas, estilos.correcciones())
+            return importacion.importar_estilos(etiquetas, estilos.correcciones(), self.de_combo())
 
         pasos = [
             ("oracle_cards", importar_cartas),

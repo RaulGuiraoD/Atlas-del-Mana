@@ -11,7 +11,7 @@ on:
   # Si cambia la base de datos o los estilos, se rellena sin esperar.
   push:
     branches: [main]
-    paths: ["comandantes/migrations/**", "comandantes/estilos.py", "comandantes/importacion.py", "comandantes/correcciones_estilos.json"]
+    paths: ["comandantes/migrations/**", "comandantes/estilos.py", "comandantes/combos.py", "comandantes/importacion.py", "comandantes/correcciones_estilos.json"]
 concurrency:
   group: actualizar-cartas
 permissions:
