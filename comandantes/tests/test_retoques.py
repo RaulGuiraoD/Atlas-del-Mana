@@ -25,6 +25,13 @@ class Comunes(Base):
             self.assertIn('<h1><a href="/">El Atlas del Maná</a></h1>', pagina, url)
             self.assertIn('class="logo-enlace" href="/"', pagina, url)
 
+    def test_misma_cabecera_en_las_paginas_interiores(self):
+        for ruta in ("/partida", "/cedh", "/glosario", "/cuestionario", "/favoritos", "/sugerencias", "/nada"):
+            with self.subTest(ruta):
+                cabecera = self.client.get(ruta).content.decode().split("</header>")[0]
+                for parte in ('class="boton suave volver"', 'class="accesos"', 'href="/favoritos"', "data-abre-estanteria"):
+                    self.assertIn(parte, cabecera)
+
     def test_pie_legal_en_todas(self):
         for url in PAGINAS:
             pagina = self.pagina(url)

@@ -73,8 +73,8 @@ class Grimorios(TestCase):
     def test_cada_interrogante_va_unido_a_su_boton(self):
         pagina = self.client.get("/").content.decode()
         for ruta, pista in (("/partida", "pista-partida"), ("/glosario", "pista-glosario")):
-            grupo = next(g for g in pagina.split('class="con-ayuda"')[1:] if f'href="{ruta}"' in g.split("</span>")[0])
-            self.assertIn(f'aria-describedby="{pista}"', grupo.split("</span>")[0])
+            grupo = next(g for g in pagina.split('class="con-ayuda"')[1:] if f'href="{ruta}"' in g.split("</button>")[0])
+            self.assertIn(f'aria-describedby="{pista}"', grupo.split("</button>")[0])
 
     def test_sin_estilos_en_linea(self):
         """La política de seguridad los bloquearía."""

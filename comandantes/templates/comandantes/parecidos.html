@@ -22,18 +22,7 @@
 </head>
 <body class="suelta">
 {% include "comandantes/fondo.html" %}
-<header class="cabecera">
-  <div class="lado">
-    <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
-    {% include "comandantes/enlace_favoritos.html" %}
-    {% include "comandantes/estanteria.html" %}
-  </div>
-  <div class="marca-atlas">
-    {% include "comandantes/logo.html" %}
-    <h1><a href="/">El Atlas del Maná</a></h1>
-    <p>Parecidos a este</p>
-  </div>
-</header>
+{% include "comandantes/cabecera.html" with lema="Parecidos a este" %}
 <main id="vista" class="resultados">
   {% if nombre %}
   <section class="origen">

@@ -3,10 +3,6 @@
 .sugerir fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .sugerir .titulo, .sugerir legend { display: block; margin-bottom: .6rem; padding: 0; font: 700 1.1rem Cinzel, Georgia, serif; }
 .titulo small { font: italic 1rem Alegreya, Georgia, serif; color: var(--cuero); }
-.pestanas { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem; border-bottom: 1px solid var(--sepia); }
-.pestanas a { padding: .6rem .5rem; border-bottom: 3px solid transparent; text-align: center; text-decoration: none; font-weight: 700; color: var(--cuero); transition: color .2s, border-color .2s; }
-.pestanas a:hover { color: var(--granate); }
-.pestanas a[aria-current] { color: var(--granate); border-color: var(--granate); }
 .sugerir .buscar-carta { gap: 0; }
 .sugerir .linea { width: 100%; }
 .opciones-sugerir { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.9rem, 1fr)); gap: .5rem; }

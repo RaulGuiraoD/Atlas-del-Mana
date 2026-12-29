@@ -25,8 +25,10 @@
           <input form="por-nombre" type="search" autocomplete="off" spellcheck="false" name="nombre" required minlength="2" maxlength="60" aria-label="Buscar por nombre" placeholder="Buscar por nombre...">
           <button form="por-nombre" class="boton otro">Buscar</button>
         </p>
-        <a class="boton suave" href="/cuestionario">¿No sabes por dónde empezar? Ayúdame a elegir</a>
-        {% if hay_torneos %}<a class="boton suave" href="/cedh">Lo más jugado en torneos (cEDH)</a>{% endif %}
+        <p class="mas-atajos">
+          <a class="boton suave" href="/cuestionario">Ayúdame a elegir</a>
+          {% if hay_torneos %}<a class="boton suave" href="/cedh">Torneos cEDH</a>{% endif %}
+        </p>
       </div>
       {% if error %}<p class="{% if faltan %}solo-lector{% else %}aviso{% endif %}" role="alert">{{ error }}</p>{% endif %}
       {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
@@ -53,6 +55,7 @@
           <option value="en"{% if lang == "en" %} selected{% endif %}>English</option>
         </select>
       </label>
+      <a class="boton suave de-cero" href="/">Empezar de cero</a>
       </div>
     </div>
     <div class="acciones">

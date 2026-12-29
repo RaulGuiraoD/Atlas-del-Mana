@@ -3,14 +3,14 @@
   <label class="buscar-estilo" hidden>Buscar estilo
     <input type="search" autocomplete="off" spellcheck="false" class="filtrar" placeholder="voltron, tokens, atacar…" maxlength="40">
   </label>
-  <p class="elegidos" aria-live="polite" hidden></p>
-  {% include "comandantes/opciones.html" with clase="laminas" tipo="checkbox" %}
-  <p class="sin-estilos" hidden>Ningún estilo coincide.</p>
   <div class="hojear" hidden>
     <button type="button" class="flecha" data-paso="-1" aria-label="Estilos anteriores">‹</button>
     <span class="cuenta"></span>
     <button type="button" class="flecha" data-paso="1" aria-label="Más estilos">›</button>
   </div>
+  <p class="elegidos" aria-live="polite" hidden></p>
+  {% include "comandantes/opciones.html" with clase="laminas" tipo="checkbox" %}
+  <p class="sin-estilos" hidden>Ningún estilo coincide.</p>
 </div>
 {% elif filtro.clave in carruseles %}
 <div class="carrusel">

@@ -1,0 +1,13 @@
+<header class="cabecera">
+  <a class="boton suave volver" href="/" aria-label="Volver al buscador"><span aria-hidden="true">❮</span> <b>Volver al buscador</b></a>
+  <div class="marca-atlas">
+    {% include "comandantes/logo.html" %}
+    <h1><a href="/">El Atlas del Maná</a></h1>
+    <p>{{ lema }}</p>
+  </div>
+  {% if buscador %}{% include buscador %}{% endif %}
+  <div class="accesos">
+    {% include "comandantes/enlace_favoritos.html" %}
+    {% include "comandantes/estanteria.html" %}
+  </div>
+</header>

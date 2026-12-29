@@ -97,6 +97,19 @@ class Pagina(Base):
         self.assertContains(respuesta, "1 mazo<")
         self.assertContains(respuesta, 'href="https://topdeck.gg"')
 
+    def test_solos_y_parejas_por_separado_y_en_orden(self):
+        self.importar()
+        puestos = lambda **ver: [r["torneos"].puesto for r in self.client.get("/cedh", ver).context["resultados"]]
+        self.assertEqual(puestos(), [1, 3, 4])
+        self.assertEqual(puestos(ver="parejas"), [2])
+        self.assertEqual(puestos(ver="x"), [1, 3, 4])
+
+    def test_la_pestana_se_conserva_al_pasar_de_pagina(self):
+        self.importar()
+        with mock.patch("comandantes.paginas.POR_PAGINA", 1):
+            self.assertContains(self.client.get("/cedh"), 'href="?ver=solos&amp;pagina=2"')
+        self.assertContains(self.client.get("/cedh?ver=parejas"), 'href="/cedh?ver=parejas" aria-current="page"')
+
     def test_sin_datos(self):
         self.assertContains(self.client.get("/cedh"), "Todavía no hay datos")
         self.assertNotContains(self.client.get("/"), 'href="/cedh"')
