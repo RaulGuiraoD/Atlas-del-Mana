@@ -30,6 +30,7 @@
       {% if datos.estilos %}<dt>Estilo de juego</dt><dd>{{ datos.estilos|join:", " }}</dd>{% endif %}
       {% if datos.game_changer %}<dt>Game Changer</dt><dd>Sí</dd>{% endif %}
     </dl>
+    <a class="algo-mal" href="/sugerencias?carta={{ carta.oracle_id }}">¿Algo mal?</a>
   </div>
   {% endwith %}
   {% endif %}

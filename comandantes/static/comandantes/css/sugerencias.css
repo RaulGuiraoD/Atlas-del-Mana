@@ -1,0 +1,32 @@
+.sugerir { box-sizing: border-box; width: 100%; max-width: 38rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; }
+.sugerir form, .gracias { display: grid; gap: 1.5rem; }
+.sugerir fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sugerir .titulo, .sugerir legend { display: block; margin-bottom: .6rem; padding: 0; font: 700 1.1rem Cinzel, Georgia, serif; }
+.titulo small { font: italic 1rem Alegreya, Georgia, serif; color: var(--cuero); }
+.pestanas { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem; border-bottom: 1px solid var(--sepia); }
+.pestanas a { padding: .6rem .5rem; border-bottom: 3px solid transparent; text-align: center; text-decoration: none; font-weight: 700; color: var(--cuero); transition: color .2s, border-color .2s; }
+.pestanas a:hover { color: var(--granate); }
+.pestanas a[aria-current] { color: var(--granate); border-color: var(--granate); }
+.sugerir .buscar-carta { gap: 0; }
+.sugerir .linea { width: 100%; }
+.opciones-sugerir { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.9rem, 1fr)); gap: .5rem; }
+.motivos-sugerir { grid-template-columns: 1fr 1fr; }
+.opciones-sugerir label { position: relative; cursor: pointer; }
+.opciones-sugerir input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.opciones-sugerir span { display: grid; place-items: center; height: 100%; padding: .45rem .4rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); text-align: center; transition: background-color .2s, color .2s; }
+.opciones-sugerir label:hover span { border-color: var(--granate); }
+.opciones-sugerir input:checked + span { background: var(--sello); border-color: var(--sello); color: var(--sobre); }
+.opciones-sugerir input:focus-visible + span { outline: 2px solid var(--granate); outline-offset: 2px; }
+.sin-estilos { margin: 0; font-style: italic; }
+.sugerir textarea { display: block; width: 100%; padding: .7rem .8rem; border: 1px solid var(--sepia); border-radius: 4px; background: var(--ficha); color: var(--tinta); font: inherit; resize: vertical; transition: border-color .2s, box-shadow .2s; }
+.sugerir textarea:focus { outline: 2px solid transparent; border-color: var(--granate); box-shadow: 0 0 0 1px var(--granate); }
+.sugerir textarea::placeholder { color: var(--cuero); font-style: italic; opacity: .85; }
+.cuenta { min-height: 1.3em; margin: .25rem 0 0; font-size: .9rem; line-height: 1.3; text-align: right; color: var(--cuero); }
+.sugerir form > .boton { justify-self: center; min-width: 10rem; }
+.nota { margin: 0; font-size: .92rem; text-align: center; text-wrap: balance; color: var(--cuero); }
+.aviso { color: var(--granate); font-weight: 700; }
+.trampa { position: absolute; left: -200vw; margin: 0; }
+.gracias { gap: .75rem; padding-top: 3rem; text-align: center; }
+.gracias h2, .gracias p { margin: 0; }
+.gracias h2 { font-size: 1.6rem; color: var(--granate); }
+.gracias .mandos { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: .75rem; }

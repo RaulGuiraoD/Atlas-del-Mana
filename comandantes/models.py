@@ -103,3 +103,38 @@ class Importacion(models.Model):
 
     archivo = models.CharField(max_length=30, unique=True)
     fecha = models.CharField(max_length=40)
+
+
+class Sugerencia(models.Model):
+    """Lo que propone un visitante. Sin nombre, correo ni IP."""
+
+    TEMAS = {
+        "error": "Errores", "estilos": "Estilos", "buscador": "Buscador",
+        "diseno": "Diseño", "idea": "Ideas nuevas", "dudosa": "Dudosas",
+    }
+    MOTIVOS = {
+        "juego": "Lo juego en este estilo", "sobra": "Este estilo no le toca",
+        "dato": "Hay un dato mal", "otra": "Otra cosa",
+    }
+
+    tema = models.CharField(max_length=10, choices=TEMAS)
+    carta = models.ForeignKey(Carta, models.CASCADE, null=True, blank=True, related_name="sugerencias")
+    motivo = models.CharField(max_length=10, choices=MOTIVOS, blank=True)
+    estilo = models.CharField(max_length=60, blank=True)
+    texto = models.CharField(max_length=500, blank=True)
+    fecha = models.DateTimeField(auto_now_add=True)
+    revisada = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-fecha"]
+
+    def __str__(self):
+        return f"{self.get_tema_display()} · {self.carta or self.texto[:40]}"
+
+
+class Envio(models.Model):
+    """Quién ha enviado hoy, para los límites. Se borra cada día."""
+
+    huella = models.CharField(max_length=64, db_index=True)
+    dia = models.DateField(db_index=True)
+    sugerencia = models.ForeignKey(Sugerencia, models.CASCADE, related_name="+")

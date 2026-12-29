@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
 
 from .artes import contexto as con_artes
@@ -16,17 +16,19 @@ from .catalogo import filtros as catalogo
 from .colores import tabla
 from .cuestionario import PREGUNTAS, elegidas, proponer
 from .enlaces import edhrec
+from .estilos import ESTILOS
 from .ficha import con_simbolos, ficha
 from .filtros import Filtros
 from .glosario import secciones
 from .marcados import marcados
-from .models import Importacion, Popularidad
+from .models import Importacion, Popularidad, Sugerencia
 from .motivos import afinidad, motivos
 from .nombres import por_nombre, quiza
 from .parecidos import NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
 from .popularidad import hay as hay_popularidad
 from .serializers import CartaSerializer
+from .sugerencias import MAXIMO, MINIMO, Rechazada, comandante, estilos_de, recibir
 
 
 # Listas largas que se muestran en carrusel.
@@ -186,6 +188,37 @@ def cuestionario(request):
     preguntas = [(p, request.GET.getlist(p.clave)) for p in PREGUNTAS]
     contexto = {"preguntas": preguntas, "error": bool(request.GET)}
     return render(request, "comandantes/cuestionario.html", contexto)
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def sugerencias(request):
+    if not AnonRateThrottle().allow_request(request, None):
+        return _demasiadas(request)
+    error, estado = None, 200
+    if request.method == "POST":
+        try:
+            recibir(request)
+            return redirect("/sugerencias?gracias=1")
+        except Rechazada as rechazo:
+            error, estado = str(rechazo), rechazo.estado
+    datos = request.POST or request.GET
+    carta = comandante(datos.get("carta", ""))
+    sobre = "carta" if carta or datos.get("sobre") == "carta" else "general"
+    contexto = {
+        "sobre": sobre, "error": error, "gracias": "gracias" in request.GET and not error,
+        "texto": datos.get("texto", "")[:MAXIMO[sobre]], "maximo": MAXIMO[sobre], "minimo": MINIMO,
+        "carta": carta, "comandante": (carta.nombre_es or carta.nombre_en) if carta else datos.get("comandante", "")[:100],
+        "tiene": ",".join(sorted(estilos_de(carta))),
+        "motivo": datos.get("motivo"), "motivos": Sugerencia.MOTIVOS,
+        "estilo": datos.get("estilo"), "estilos": sorted(ESTILOS.items(), key=lambda par: par[1].nombre),
+    }
+    return render(request, "comandantes/sugerencias.html", contexto, status=estado)
+
+
+def caducada(request, reason=""):
+    """Un formulario sin el permiso de la página (CSRF)."""
+    aviso = {"titulo": "La página ha caducado", "texto": "Vuelve atrás, recárgala y envíalo otra vez. Hacen falta las cookies."}
+    return render(request, "comandantes/aviso.html", aviso, status=403)
 
 
 @require_GET

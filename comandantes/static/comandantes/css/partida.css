@@ -19,8 +19,6 @@
 .traidos:empty { display: none; }
 .traidos li { position: relative; }
 .quitar { position: absolute; top: -.3rem; right: -.3rem; width: 1.6rem; height: 1.6rem; border: 1px solid var(--sepia); border-radius: 50%; background: var(--papel); font-size: 1.1rem; line-height: 1; color: var(--granate); cursor: pointer; }
-.naipe { display: block; width: 100%; height: auto; aspect-ratio: 488 / 680; border-radius: 4.75%; background: #0003; }
-.sin-imagen { box-sizing: border-box; display: grid; place-items: center; padding: .4rem; border: 2px solid var(--sepia); background: var(--papel); overflow: hidden; overflow-wrap: anywhere; font-weight: 700; text-align: center; }
 .mazo { display: grid; width: min(17rem, 70vw); }
 .mazo > * { grid-area: 1 / 1; min-width: 0; }
 .mazo .dorso-carta { box-shadow: 0 2px 8px #0005; }
@@ -38,10 +36,3 @@
 @keyframes izquierda { from { transform: rotate(-4deg); } to { transform: translateX(-30%) rotate(-12deg); } }
 @keyframes derecha { from { transform: rotate(3deg); } to { transform: translateX(30%) rotate(12deg); } }
 @keyframes salta { to { transform: translateY(-5%); } }
-
-/* Desplegable con las cartas en pequeño. */
-.buscar-carta { display: grid; gap: .35rem; min-width: 0; }
-.opciones-carta { list-style: none; margin: 0; padding: .25rem; max-height: 17rem; overflow-y: auto; border: 1px solid var(--sepia); border-radius: 4px; background: var(--papel); text-align: left; }
-.opciones-carta li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: .6rem; align-items: center; padding: .25rem; border-radius: 3px; cursor: pointer; }
-.opciones-carta li:hover, .opciones-carta li[aria-selected="true"] { background: var(--pergamino); }
-.opciones-carta .sin-imagen { font-size: 0; }

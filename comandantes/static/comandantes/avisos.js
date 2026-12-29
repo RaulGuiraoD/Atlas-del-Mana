@@ -66,6 +66,8 @@ const Avisos = (() => {
 
   function falta(campo) {
     const v = campo.validity;
+    if (v.valueMissing && campo.dataset.falta) return campo.dataset.falta;
+    if (v.valueMissing && campo.type === "radio") return "Elige una opción.";
     if (v.valueMissing) return campo.type === "search" ? "Escribe un nombre para buscar." : "Escribe el nombre de un comandante.";
     if (v.tooShort) return `Escribe al menos ${campo.minLength} letras.`;
     return "Revisa este campo.";

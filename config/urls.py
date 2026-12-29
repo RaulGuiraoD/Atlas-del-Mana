@@ -11,6 +11,7 @@ urlpatterns = [
     path("parecidos", paginas.parecidos),
     path("favoritos", paginas.favoritos),
     path("cedh", paginas.cedh),
+    path("sugerencias", paginas.sugerencias),
     path("admin/", admin.site.urls),
     path("api/", include("comandantes.urls")),
 ]

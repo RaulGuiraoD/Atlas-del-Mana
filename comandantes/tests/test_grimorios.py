@@ -5,7 +5,7 @@ from django.core.cache import cache
 from django.test import TestCase
 
 ESTATICOS = Path(__file__).parent.parent / "static" / "comandantes"
-PAGINAS = ["/", "/glosario", "/partida", "/cuestionario", "/favoritos", "/parecidos"]
+PAGINAS = ["/", "/glosario", "/partida", "/cuestionario", "/favoritos", "/parecidos", "/sugerencias"]
 NUEVOS = ["maldito", "abisal", "feerico", "estelar", "draconico"]
 
 

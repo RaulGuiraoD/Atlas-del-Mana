@@ -45,6 +45,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = "config.urls"
+CSRF_FAILURE_VIEW = "comandantes.paginas.caducada"
 WSGI_APPLICATION = "config.wsgi.application"
 
 TEMPLATES = [
