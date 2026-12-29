@@ -1240,5 +1240,1686 @@
   "Prime Speaker Zegana": {
     "robo": "You draw as many cards as your biggest creature's power, plus one. First you play something huge, then her.",
     "blink": "It all happens when she enters: blinking her is another six or eight cards."
+  },
+  "Admiral Brass, Unsinkable": {
+    "tribal": "It brings back a Pirate from the graveyard every combat, so the Pirates you mill or discard are resources, not losses."
+  },
+  "Aeve, Progenitor Ooze": {
+    "spellslinger": "It has storm: every cheap spell you cast earlier in the turn is one more copy when it arrives."
+  },
+  "Altaïr Ibn-La'Ahad": {
+    "tribal": "When it attacks it stores an Assassin from your graveyard, and from then on it attacks alongside copies of every one it has stored."
+  },
+  "Anti-Venom, Horrifying Healer": {
+    "voltron": "Damage doesn't kill it, it makes it grow: it can attack and block without fear, and every fight brings it closer to 21."
+  },
+  "Arjun, the Shifting Flame": {
+    "wheels": "Every spell you cast swaps your whole hand for a new one of the same size, just what cards that reward drawing want."
+  },
+  "Aryel, Knight of Windgrace": {
+    "tribal": "It makes Knights on its own, then taps them to destroy creatures: the more you have, the bigger the victim can be."
+  },
+  "Ashad, the Lone Cyberman": {
+    "artefactos": "Your first nonlegendary artifact each turn can come with a copy if you sacrifice a creature, so aim to cast one every turn."
+  },
+  "Athreos, Shroud-Veiled": {
+    "theft": "It puts a coin on a creature each of your turns: if that creature dies or is exiled, it comes back under your control, even if it was a rival's."
+  },
+  "Aunt May": {
+    "tribal": "Every creature gains you a life when it enters, but Spiders also arrive with a +1/+1 counter."
+  },
+  "Baba Lysaga, Night Witch": {
+    "aristocrats": "It sacrifices up to three permanents at once and, if they add up to three card types, you draw three. Artifact and enchantment creatures count twice."
+  },
+  "Barret, Avalanche Leader": {
+    "tribal": "Every Equipment that enters brings a Rebel, and each combat it attaches one to a Rebel for free."
+  },
+  "Bifur, Melodic Rider": {
+    "tribal": "Once you've had three artifacts, legendaries or Sagas in play, your Dwarves' triggered abilities happen twice."
+  },
+  "Bladewing the Risen": {
+    "tribal": "When it enters it returns a Dragon from the graveyard, and any spare mana makes them all bigger."
+  },
+  "Blech, Loafing Pest": {
+    "tribal": "It counts five types at once: Pests, Bats, Insects, Snakes and Spiders. They all grow whenever you gain life."
+  },
+  "Braids, Arisen Nightmare": {
+    "aristocrats": "It sacrifices a permanent at each of your end steps: whoever doesn't give up one of the same type loses 2 life and hands you a card."
+  },
+  "Captain Storm, Cosmium Raider": {
+    "tribal": "It hands its counters to your Pirates, so every Treasure they make grows one of them."
+  },
+  "Citizen V, Helmut Zemo": {
+    "tribal": "Only Villains grow, and they all do so at once every time you gain life."
+  },
+  "Clavileño, First of the Blessed": {
+    "tribal": "Each turn one attacking Vampire is set to leave a card and a 4/3 flying Demon if it dies: attacking never goes wrong."
+  },
+  "Dalakos, Crafter of Wonders": {
+    "artefactos": "It gives two mana for artifacts every turn, and gets more out of Equipment: whoever carries it has flying and haste."
+  },
+  "Danitha Capashen, Paragon": {
+    "enchantress": "It makes all your Auras cheaper, not just the ones it wears, so casting several a turn is easier."
+  },
+  "Darien, King of Kjeldor": {
+    "pillowfort": "Attacking you is a bad deal: every point of damage you take becomes a Soldier."
+  },
+  "Doctor Spectrum": {
+    "tribal": "When it enters it can put a +1/+1 counter on each other Hero: best cast once your board is set up."
+  },
+  "Eddie Brock // Venom, Lethal Protector": {
+    "aristocrats": "As Venom it sacrifices a creature each attack: you draw based on its mana value and put something of that cost into play for free."
+  },
+  "Ellivere of the Wild Court": {
+    "enchantress": "The Roles it hands out are Auras, and each enchanted creature that hits a player draws you a card."
+  },
+  "Eriette of the Charmed Apple": {
+    "enchantress": "It counts all your Auras, wherever they are: each one drains every opponent for 1 at each of your end steps."
+  },
+  "Evelyn, the Covetous": {
+    "theft": "Every Vampire that enters sets aside a card from each library, and once per turn you can play one of them."
+  },
+  "Ezio Auditore da Firenze": {
+    "tribal": "Your Assassins cost two black mana once one of them, or your commander, has dealt combat damage, whatever their price."
+  },
+  "Finneas, Ace Archer": {
+    "tokens": "When it attacks it puts a +1/+1 counter on each token you have, and with total power 10 you also draw.",
+    "tribal": "Rabbits get the counter even if they aren't tokens, so the two mix well."
+  },
+  "Fire Lord Ozai": {
+    "aristocrats": "It trades a creature for mana when it attacks: the more power the sacrificed one has, the more you can do in that combat."
+  },
+  "Fíli and Kíli, Joyous": {
+    "tribal": "Their two mana only pays for Dwarves, Equipment and Sagas, and with haste they provide it the turn they arrive."
+  },
+  "Galadriel, Elven-Queen": {
+    "tribal": "It needs another Elf to enter on your turn for the vote to happen, so you want plenty of cheap ones."
+  },
+  "General Chang, Cold Warrior": {
+    "tribal": "Each creature you sacrifice puts a +1/+1 counter on every Klingon you control."
+  },
+  "Gimbal, Gremlin Prodigy": {
+    "artefactos": "Each turn's Gremlin grows with the different names among your artifact tokens: Treasures, Clues, Food... one of each is best."
+  },
+  "Gix, Yawgmoth Praetor": {
+    "aggro": "Each creature that hits an opponent lets you trade a life for a card. Many small evasive ones draw more than a single big one."
+  },
+  "Gluntch, the Bestower": {
+    "group-hug": "At each of your end steps it hands counters, a card and two Treasures to three players, and you decide who gets what."
+  },
+  "Gowron, Eager for Battle": {
+    "tribal": "Sacrificing any creature gives it trample; if it's a Klingon, you also draw a card."
+  },
+  "Green Goblin, Nemesis": {
+    "tribal": "Discarding grows your Goblins, and it is one itself: there's always someone to take the counter."
+  },
+  "Greven, Predator Captain": {
+    "aristocrats": "When it attacks it sacrifices a creature: you draw based on its power, and the life you lose makes it hit harder that turn."
+  },
+  "Grist, the Hunger Tide": {
+    "tribal": "Its +1 keeps milling as long as you hit Insects, and each one leaves another token and another loyalty counter."
+  },
+  "Grub, Storied Matriarch // Grub, Notorious Auntie": {
+    "tribal": "It returns a Goblin from the graveyard to your hand each time it flips back to its front face, which can be every other turn."
+  },
+  "Gyruda, Doom of Depths": {
+    "reanimator": "When it enters each player mills four and you put an even-cost creature from among them into play: make sure your deck has good ones.",
+    "theft": "It can also take a creature from a rival's library, and copying it or making it enter again repeats the theft."
+  },
+  "Gyrus, Waker of Corpses": {
+    "big-mana": "It enters with as many counters as the mana you spend, and the extra cost from the command zone counts too."
+  },
+  "Hazel of the Rootbloom": {
+    "tribal": "It copies a token at each of your end steps, and if it's a Squirrel it makes two copies instead of one."
+  },
+  "Horde of Notions": {
+    "tribal": "For five mana it plays any Elemental from your graveyard for free, and the most expensive ones get the most out of it."
+  },
+  "Human Torch, Johnny Storm": {
+    "group-slug": "With another Hero in play, every card you draw is a point of damage to an opponent."
+  },
+  "Ian Malcolm, Chaotician": {
+    "group-hug": "Everyone gets something: whoever draws their second card in a turn exiles another, and the other players can cast it."
+  },
+  "Ich-Tekik, Salvage Splicer": {
+    "tribal": "It brings a 3/3 Golem and puts a counter on all of them every time an artifact goes to the graveyard."
+  },
+  "Immortus, Master of Eternity": {
+    "wheels": "Its power-up makes everyone shuffle hand and graveyard and draw seven, and those seven cards are worth seven blue mana."
+  },
+  "Jetfire, Ingenious Scientist // Jetfire, Air Guardian": {
+    "big-mana": "It turns the +1/+1 counters on your artifacts into colorless mana for more artifacts."
+  },
+  "Joel, Resolute Survivor": {
+    "tokens": "It wants creature tokens to die: once per turn, one gives it a counter and gives you a card."
+  },
+  "Kalitas, Traitor of Ghet": {
+    "tribal": "Rivals' creatures that die become Zombies of yours, and sacrificing Vampires or Zombies makes it grow."
+  },
+  "Kazuul, Tyrant of the Cliffs": {
+    "pillowfort": "Every creature that attacks you costs its controller three mana or gives you a 3/3 Ogre."
+  },
+  "Kibo, Uktabi Prince": {
+    "tribal": "Apes and Monkeys grow when an opponent loses an artifact, and it hands out the Bananas they'll end up using."
+  },
+  "Korvold, Gleeful Glutton": {
+    "aristocrats": "It costs one less for each card type among permanents you've sacrificed that turn: Treasures, Food and lands bring it down fast."
+  },
+  "Krenko, Baron of Tin Street": {
+    "tribal": "All your Goblins get a counter for every artifact it sacrifices, and for one red mana another one shows up."
+  },
+  "Kuja, Genome Sorcerer // Trance Kuja, Fate Defied": {
+    "tribal": "It leaves a Wizard every turn and, with four of them, doubles the damage they all deal."
+  },
+  "Kylox, Visionary Inventor": {
+    "aristocrats": "When it attacks you sacrifice as many creatures as you like: their total power is how many cards you dig through for free instants and sorceries."
+  },
+  "Lady Spider, Maybelle Reilly": {
+    "tribal": "Every card you discard is a +1/+1 counter for one of your Spiders, and it already counts as one."
+  },
+  "Lagorin, Soul of Alacria": {
+    "vehiculos": "It hands counters to Mounts and Vehicles whenever it attacks saddled, and Vehicles keep them when they stop being creatures."
+  },
+  "Laughing Jasper Flint": {
+    "tribal": "It exiles a card for each outlaw you have: Assassins, Mercenaries, Pirates, Rogues and Warlocks all count the same."
+  },
+  "Leonardo da Vinci": {
+    "artefactos": "Discard an expensive artifact and you keep a flying copy, without ever paying its cost."
+  },
+  "Leori, Sparktouched Hunter": {
+    "superfriends": "When it hits a player, the abilities of one planeswalker type count double that turn."
+  },
+  "Liberator, Urza's Battlethopter": {
+    "artefactos": "It lets you cast artifacts and colorless spells on other players' turns, and grows when you spend more mana on a spell than its power."
+  },
+  "Lim-Dûl the Necromancer": {
+    "reanimator": "For two mana it keeps each rival creature that dies, so every board wipe fills your side.",
+    "theft": "Any rival creature that dies can end up under your control: your removal counts twice."
+  },
+  "Lo and Li, Royal Advisors": {
+    "tribal": "Every time an opponent discards or mills, all your Advisors get a counter."
+  },
+  "Lobelia, Defender of Bag End": {
+    "theft": "It takes the top card of each opponent's library and, by sacrificing an artifact, you play one without paying for it."
+  },
+  "Lord of Tresserhorn": {
+    "aristocrats": "When it enters it makes you sacrifice two creatures: bring tokens or cards that give something when they die."
+  },
+  "Lucy MacLean, Positively Armed": {
+    "group-hug": "Once per turn it gives another player a copy of a token that enters, and you draw a card if an opponent takes it."
+  },
+  "Lyra, Archangel of Dawn": {
+    "tribal": "Gaining life puts a counter on each Angel, and plenty of Angels already have lifelink."
+  },
+  "Madame Web, Clairvoyant": {
+    "tribal": "It lets you cast Spiders off the top of your library, so the creatures in the deck don't clog the engine."
+  },
+  "Mary Read and Anne Bonny": {
+    "vehiculos": "Discarding a Vehicle, a Pirate or an Island leaves a Treasure, so none of those cards is ever dead in hand."
+  },
+  "Mass of Mysteries": {
+    "tribal": "Each combat it copies another of your Elementals toward the other opponents: ones that do something on entering or attacking do it again."
+  },
+  "Minsc & Boo, Timeless Heroes": {
+    "aristocrats": "Its -2 throws a creature for damage equal to its power; if it's Boo, you draw that many cards too."
+  },
+  "Minwu, White Mage": {
+    "tribal": "Clerics tend to gain life, and with it in play they all grow every time they do."
+  },
+  "Mishra, Excavation Prodigy": {
+    "artefactos": "It wants artifacts in hand to discard: it swaps one for a card and two red mana."
+  },
+  "Miss Highwater": {
+    "group-hug": "It offers seven cards to whoever it hits, and hardly anyone says no. If that player loses, you get copies of what they had."
+  },
+  "Missy": {
+    "reanimator": "Everything that dies and isn't an artifact comes back with you as a 2/2 Cyberman: a board wipe moves the whole table to your side.",
+    "theft": "It also takes rivals' creatures when they die, so they can't get them back from their graveyard."
+  },
+  "Mog, Moogle Warrior": {
+    "tribal": "Discarding a noncreature card puts a counter on all your Moogles, and discarding a creature makes another one."
+  },
+  "Naomi, Pillar of Order": {
+    "artefactos": "It asks for an artifact and an enchantment together; with both, it makes a 2/2 Samurai on entering and on each attack.",
+    "enchantress": "One enchantment alongside an artifact is enough, and permanents that are both do the job alone."
+  },
+  "Nashi, Moon's Legacy": {
+    "tribal": "When it attacks it casts a copy of a Rat or any legendary card from your graveyard, so losing them doesn't matter."
+  },
+  "Neheb, Dreadhorde Champion": {
+    "wheels": "When it hits you swap the hand you don't want for a new one, and each card discarded is a red mana to play it."
+  },
+  "Nemata, Grove Guardian": {
+    "tribal": "It makes Saprolings with spare mana, and sacrificing one grows all the others that turn."
+  },
+  "Nemata, Primeval Warden": {
+    "tribal": "Each rival creature that dies is exiled and leaves you a Saproling, which you later trade for power or cards."
+  },
+  "Nezahal, Primal Tide": {
+    "control": "It can't be countered, draws when others cast noncreature spells, and hides in exile when threatened."
+  },
+  "Ob Nixilis of the Black Oath": {
+    "aristocrats": "Its emblem turns every creature into life and cards for the rest of the game, and nobody can take that away."
+  },
+  "Old Man Willow": {
+    "aristocrats": "Each attack trades a creature or token for -2/-2 on a rival creature: Food and Treasures work too."
+  },
+  "Olivia Voldaren": {
+    "tribal": "Every creature it pings becomes a Vampire, and it can take Vampires from their owners."
+  },
+  "Osgood, Operation Double": {
+    "artefactos": "You get two Osgoods for the price of one, and each makes mana for artifacts."
+  },
+  "Otharri, Suns' Glory": {
+    "tribal": "It makes more Rebels with each attack, and tapping one brings it back from the graveyard as often as needed."
+  },
+  "Oviya, Automech Artisan": {
+    "vehiculos": "For one green mana it puts any Vehicle from your hand into play, with two +1/+1 counters on top."
+  },
+  "Preston, the Vanisher": {
+    "blink": "It copies creatures that enter without being cast, which is just what blinking does: the card comes back and brings a twin."
+  },
+  "Quina, Qu Gourmet": {
+    "tribal": "Whenever you create tokens a free Frog comes along, be they Food, Treasures or creatures."
+  },
+  "Quintorius, Loremaster": {
+    "tribal": "It makes a Spirit every turn, and sacrificing one casts for free a spell you exiled to make them."
+  },
+  "Rakdos the Defiler": {
+    "tribal": "Each attack costs you half of what isn't a Demon: the more Demons you play, the less you lose."
+  },
+  "Rat King, Verminister": {
+    "tribal": "It makes Rats when your permanents leave, and three of them bring back a creature along with every other card of that name."
+  },
+  "Reno and Rude": {
+    "aristocrats": "Each hit lets you sacrifice a creature or artifact to play the exiled card: a Treasure is payment enough."
+  },
+  "Rocco, Street Chef": {
+    "group-hug": "Everyone gets an extra card on each of your turns, and when anyone plays theirs you get a counter and a Food."
+  },
+  "Roxanne, Starfall Savant": {
+    "artefactos": "Its Meteorites give mana and deal damage on arrival, and all your artifact tokens produce one extra mana."
+  },
+  "Runo Stromkirk // Krothuss, Lord of the Deep": {
+    "tribal": "Once transformed it copies a creature attacking with it, and Krakens, Leviathans, Octopuses and Serpents get two copies."
+  },
+  "Saheeli, Jewel of Avishkar": {
+    "artefactos": "The Thopters it makes are artifacts, so every noncreature spell feeds cards that count artifacts."
+  },
+  "Saheeli, Radiant Creator": {
+    "artefactos": "Every artifact or Artificer you cast gives energy, and with three it copies a permanent as a 5/5 with haste."
+  },
+  "Sekki, Seasons' Guide": {
+    "tribal": "The damage it takes turns into Spirits, and eight of them bring it back from the graveyard."
+  },
+  "Seluma, Light of Aysen": {
+    "tribal": "It allows Angels of any color in the deck, and each hit returns one from the graveyard."
+  },
+  "Shadow, Mysterious Assassin": {
+    "aristocrats": "When it hits you sacrifice a permanent for two cards, and each opponent loses life equal to its cost: pick something expensive."
+  },
+  "Shattergang Brothers": {
+    "control": "Each sacrifice of yours forces everyone else to lose a card of that type: you give up one and three go away."
+  },
+  "Silvar, Devourer of the Free": {
+    "tribal": "It sacrifices Humans to grow and become indestructible, and Trynn, its partner, keeps making them."
+  },
+  "Six": {
+    "tierras": "On your turn, every spare land in hand recasts a permanent from your graveyard."
+  },
+  "Sliver Gravemother": {
+    "tribal": "Slivers in your graveyard come back attacking everyone at once, and without the legend rule you can keep copies of legendary ones."
+  },
+  "Taborax, Hope's Demise": {
+    "tribal": "It grows with any nontoken creature of yours that dies, but only Clerics draw you a card as well."
+  },
+  "Taeko, the Patient Avalanche": {
+    "blink": "It grows when your creatures leave without dying: bouncing or blinking them counts."
+  },
+  "The Cyber-Controller": {
+    "reanimator": "When it enters it mills each opponent and puts every creature hit onto your side, so you want a big X.",
+    "theft": "Other players' creatures end up as your Cybermen, 3/3s while it stays in play."
+  },
+  "The Destined Black Mage": {
+    "tribal": "With a Cleric, a Rogue, a Warrior and a Wizard together, each noncreature spell deals 3 damage instead of 1."
+  },
+  "The Destined White Mage": {
+    "tribal": "With a Cleric, a Rogue, a Warrior and a Wizard together, gaining life gives three counters instead of one."
+  },
+  "The First Doctor": {
+    "exilio": "Cascade casts free cards from exile, and with every spell that has it you hand out a counter."
+  },
+  "The Gitrog, Ravenous Ride": {
+    "aristocrats": "When it hits it sacrifices whoever saddled it: you draw based on that creature's power and drop lands all at once."
+  },
+  "The Indomitable": {
+    "tribal": "Three tapped Pirates or Vehicles are enough to recast it from the graveyard, and the Pirates can crew it."
+  },
+  "The Reaper, King No More": {
+    "reanimator": "Its -1/-1 counters mark the victim: if it dies, it comes back on your side.",
+    "theft": "It keeps one rival creature per turn, as long as it dies with a -1/-1 counter. Bring more ways to place them."
+  },
+  "The Twelfth Doctor": {
+    "exilio": "The first spell you cast each turn from outside your hand gets copied: exile, graveyard or library all work."
+  },
+  "The Unluckiest Planeswalker": {
+    "enchantress": "It allows Auras of every color, and its -3 draws two cards for each one you control."
+  },
+  "Thomil, the Destroyer": {
+    "aristocrats": "It sacrifices a creature each turn for three black mana, and makes the Zombies to spend itself."
+  },
+  "Three Dog, Galaxy News DJ": {
+    "enchantress": "It wants Auras worth repeating: you sacrifice one and every other attacking creature gets a copy."
+  },
+  "Toxrill, the Corrosive": {
+    "group-slug": "It punishes every opponent at once: their creatures shrink at each end step until they die.",
+    "tribal": "Each creature it kills leaves a Slug, and Slugs can be traded for cards."
+  },
+  "Treebeard, Gracious Host": {
+    "tribal": "The counters go to a Halfling or a Treefolk, and it counts itself: with trample, it puts them to good use."
+  },
+  "Trystan, Callous Cultivator // Trystan, Penitent Culler": {
+    "tribal": "It wants Elves in the graveyard: they gain you life on one side and drain everyone on the other."
+  },
+  "Uglúk of the White Hand": {
+    "tribal": "It grows with each creature of yours that dies, and twice as much if it was a Goblin or an Orc."
+  },
+  "Ultron the Annihilator": {
+    "artefactos": "Every artifact that reaches your graveyard costs each opponent a life, whether sacrificed or milled."
+  },
+  "Venom, Eddie Brock": {
+    "tribal": "Any creature that dies makes it grow, but only Villains draw you a card too."
+  },
+  "Vorinclex // The Grand Evolution": {
+    "big-mana": "It costs five, then eight more to transform, and in return it fetches two Forests when it arrives."
+  },
+  "W'Kabi, Shield of the Nation": {
+    "artefactos": "It needs an artifact of mana value 4 or more in play to make a 4/4 Rhino on each attack."
+  },
+  "Willie Lumpkin, Postman": {
+    "group-hug": "It hits unblocked and offers a card: whoever takes it can't attack you on their turn."
+  },
+  "Winter Soldier, Reborn Avenger": {
+    "tribal": "It brings back a creature with each attack, and a Hero enters with an extra +1/+1 counter."
+  },
+  "Yedora, Grave Gardener": {
+    "tierras": "Your creatures come back as Forests when they die: each loss is one more land, and triggers anything that counts lands entering."
+  },
+  "Yenna, Redtooth Regent": {
+    "enchantress": "It copies an enchantment every turn, and if it's an Aura it untaps to copy another."
+  },
+  "Zacama, Primal Calamity": {
+    "big-mana": "It untaps all your lands when it arrives, so the mana is ready again for its three abilities."
+  },
+  "Zaffai, Thunder Conductor": {
+    "big-mana": "It rewards expensive spells: at mana value 5 it makes a 4/4 Elemental, and at 10 it deals 10 damage."
+  },
+  "Zareth San, the Trickster": {
+    "tribal": "It swaps places with an unblocked Rogue and comes in already attacking for four mana."
+  },
+  "Zurzoth, Chaos Rider": {
+    "group-hug": "When your Devils attack, you and the attacked players draw, then discard at random: everyone sees cards, but you pick who."
+  },
+  "Absorbing Man and Titania": {
+    "aggro": "All your creatures deal double damage, tokens and giants alike: every attack counts as two."
+  },
+  "Anafenza, Kin-Tree Spirit": {
+    "contadores": "Every nontoken creature that enters puts a +1/+1 counter on your weakest one, at no mana cost."
+  },
+  "Auntie Ool, Cursewretch": {
+    "contadores": "It runs on -1/-1 counters: on your creatures you draw, and on others' their controller loses a life."
+  },
+  "Avalanche of Sector 7": {
+    "group-slug": "It punishes artifact users: a point of damage for each ability they activate, and everyone in Commander runs mana rocks."
+  },
+  "Avatar Kyoshi, Earthbender": {
+    "tierras": "Every turn it turns a land into a creature with eight +1/+1 counters, untaps it and has it ready to attack."
+  },
+  "Barbara Wright": {
+    "enchantress": "Your Sagas can start on whichever chapter you like, so those with a great finale give it right away."
+  },
+  "Bessie, the Doctor's Roadster": {
+    "vehiculos": "It has haste, is easy to crew and makes another legendary creature unblockable."
+  },
+  "Bilbo, Fellow Conspirator": {
+    "tokens": "Every Food you create also brings a Treasure, so cards that make several are worth twice as much."
+  },
+  "Blor the Impervious": {
+    "voltron": "It tramples, is indestructible and can't be targeted by rivals: add power and you won't need to protect it."
+  },
+  "Commander Eesha": {
+    "voltron": "No creature can block it, so every Equipment it carries is guaranteed damage."
+  },
+  "Deathleaper, Terror Weapon": {
+    "aggro": "Whatever entered that turn has double strike, so cast hasty creatures right before attacking."
+  },
+  "Delney, Streetwise Lookout": {
+    "aggro": "Your creatures with power 2 or less slip past the big ones, and their triggered abilities happen twice."
+  },
+  "Donna Noble": {
+    "group-slug": "It sends an opponent all the damage dealt to it or its pair: every fight or damage sweep becomes an attack."
+  },
+  "Dosan the Falling Leaf": {
+    "stax": "Nobody can respond on your turn: no counterspells, no tricks, so your big plays always go through."
+  },
+  "Drivnod, Carnage Dominus": {
+    "aristocrats": "Anything that triggers when a creature dies happens twice: life, cards, Treasures or tokens."
+  },
+  "Dyfed, the Guiding Hand": {
+    "artefactos": "It makes two Powerstones every turn, and its ultimate fetches any artifact."
+  },
+  "Ephara, God of the Polis": {
+    "blink": "You draw if another creature entered under your control last turn, rivals' turns included: blinking one every turn gets the most out of it."
+  },
+  "Flaming Fist": {
+    "voltron": "It gives your commander double strike on each attack, so every point of power counts twice."
+  },
+  "Florian, Voldaren Scion": {
+    "group-slug": "The more life your opponents lose on your turn, the more cards you look at to play one of them."
+  },
+  "Fumiko the Lowblood": {
+    "politica": "It forces every opponent's creature to attack: you set up defenses and they hit each other."
+  },
+  "Gahiji, Honored One": {
+    "politica": "It gives +2/+0 to anything attacking your opponents, whoever controls it, so hitting someone else beats hitting you."
+  },
+  "General Marhault Elsdragon": {
+    "aggro": "Blocking your creatures goes badly: they get +3/+3 for each blocker. Either the attack goes through or whatever steps in front dies."
+  },
+  "Ghost, Spectral Saboteur": {
+    "voltron": "It can't be blocked and enters on someone else's turn: next turn it already hits with whatever you give it."
+  },
+  "Ghost-Spider, Gwen Stacy": {
+    "aggro": "It deals damage equal to the number of attackers, right when you attack, before anyone blocks."
+  },
+  "Glissa Sunslayer": {
+    "voltron": "With first strike and deathtouch hardly anyone wants to block it, and each hit draws a card or removes an enchantment."
+  },
+  "Go-Shintai of Ancient Wars": {
+    "enchantress": "It deals damage equal to the Shrines you control; they are all enchantments, and it already counts as one."
+  },
+  "Go-Shintai of Hidden Cruelty": {
+    "enchantress": "Shrines are enchantments: each one you add lets it destroy a tougher creature at every end step of yours."
+  },
+  "God-Eternal Rhonas": {
+    "aggro": "On entering it doubles the power of all your other creatures: cast it on a full board, right before attacking."
+  },
+  "Goldberry, River-Daughter": {
+    "contadores": "It picks up counters from one permanent and moves them to another, and you draw a card when it lets them go."
+  },
+  "Gylwain, Casting Director": {
+    "enchantress": "Every nontoken creature brings a Role, which is an Aura: it triggers anything that counts enchantments without spending cards."
+  },
+  "Hanna, Ship's Navigator": {
+    "artefactos": "It returns an artifact from the graveyard every turn, so the ones that sacrifice themselves never run out.",
+    "enchantress": "It returns enchantments too: removing one only works until it taps."
+  },
+  "Hit-Monkey": {
+    "voltron": "It can't be countered or targeted by rivals, and it has haste: it starts hitting the turn it arrives."
+  },
+  "Horobi, Death's Wail": {
+    "control": "It destroys any creature that gets targeted, so even the cheapest targeting ability becomes removal."
+  },
+  "Inferno of the Star Mounts": {
+    "voltron": "It flies, has haste and can't be countered: each red mana is one more point, and at 20 power it deals another 20 damage.",
+    "big-mana": "All spare red mana goes into its power: fourteen takes it to 20 and deals another 20 damage on the spot."
+  },
+  "Inga and Esika": {
+    "big-mana": "Each creature makes mana to cast another, and paying with three of that mana also draws you a card."
+  },
+  "Iron Man, Modern Marvel": {
+    "artefactos": "It pumps your artifact creatures, and with one in play each of its attacks is a card."
+  },
+  "Itazura, Lingering Wick": {
+    "caos": "On each of your turns rivals secretly bid a number: the highest takes that much damage and may cast one of your three cards for free."
+  },
+  "Kadena, Slinking Sorcerer": {
+    "robo": "One face-down creature each turn is nearly free and draws you a card: that's the reason to fill the deck with them."
+  },
+  "Kaervek the Merciless": {
+    "group-slug": "Each rival's spell deals damage equal to its cost, and you choose where it goes."
+  },
+  "Kagemaro, First to Suffer": {
+    "control": "Keep a full hand and you'll have a board wipe ready for a single black mana."
+  },
+  "Karametra, God of Harvests": {
+    "tierras": "Every creature you cast fetches a Forest or Plains: mana never runs short and landfall cards keep triggering.",
+    "big-mana": "Every creature you cast puts another land into play, so within a few turns there's mana for the biggest ones."
+  },
+  "Karn, Argent Defender": {
+    "stax": "It shuts off abilities that trigger when artifacts and creatures enter, yours included: pick cards that don't rely on them."
+  },
+  "Ketramose, the New Dawn": {
+    "robo": "You draw when something is exiled from the battlefield or a graveyard on your turn: even graveyard hate gives you cards."
+  },
+  "Kira Nerys, Firebrand": {
+    "aggro": "If something is already attacking, whatever enters comes in attacking: creatures that arrive mid-combat hit right away."
+  },
+  "Kona, Rescue Beastie": {
+    "big-mana": "If it's tapped in your second main phase, it puts a permanent from your hand into play for free: play the most expensive ones."
+  },
+  "Kudo, King Among Bears": {
+    "tribal": "It turns every other creature into a 2/2 Bear, rivals' included: cards that pump a creature type decide the game."
+  },
+  "Leader, Super-Genius": {
+    "contadores": "If you discard a nonland card, the chosen creature gets a +1/+1 counter every turn."
+  },
+  "Loran, Disciple of History": {
+    "artefactos": "Each legendary creature that enters returns an artifact to your hand, and those that are both help each other."
+  },
+  "Losheel, Clockwork Scholar": {
+    "artefactos": "Your artifact creatures attack without dying in combat, and the first to enter each turn draws you a card."
+  },
+  "Mahadi, Emporium Master": {
+    "aristocrats": "Every creature that dies on your turn is a Treasure at the end of it, including other players'."
+  },
+  "Mangara of Corondor": {
+    "control": "It exiles any permanent, and if you bounce or blink it while the ability resolves you get to do it again."
+  },
+  "Marvo, Deep Operative": {
+    "big-mana": "If you win the clash you draw and cast something of up to 8 mana for free: fill the deck with expensive cards."
+  },
+  "Masumaro, First to Live": {
+    "robo": "It's twice the size of your hand: with seven cards it's already a 14/14."
+  },
+  "Matoya, Archon Elder": {
+    "robo": "Every time you scry or surveil you draw a card, and there are lands that already do it."
+  },
+  "Myojin of Life's Web": {
+    "big-mana": "It costs nine mana, but removing its counter drops every creature in your hand at once."
+  },
+  "Neriv, Heart of the Storm": {
+    "aggro": "Whatever entered this turn deals double damage: hasty creatures and tokens that come in attacking."
+  },
+  "Neyith of the Dire Hunt": {
+    "aggro": "It wants to be blocked or to fight: you draw each time it happens, and it can double the power of whoever forces it."
+  },
+  "Nikara, Lair Scavenger": {
+    "aristocrats": "You draw when a creature with counters leaves, so sacrificing the ones that carry them is a card each time."
+  },
+  "Nylea, God of the Hunt": {
+    "aggro": "It gives all your creatures trample and is indestructible: chump blocking no longer works."
+  },
+  "O'aka, Traveling Merchant": {
+    "contadores": "It trades a counter for a card every turn, and any kind of counter on your nonland permanents will do."
+  },
+  "Old Stickfingers": {
+    "reanimator": "It fills the graveyard with creatures in one go; then a single card that returns them is enough."
+  },
+  "Omnath, Locus of Mana": {
+    "big-mana": "Your unspent green mana doesn't go away: save the leftovers and spend it all at once.",
+    "voltron": "It grows by one for each green mana saved, so after a few turns of saving it hits for everything."
+  },
+  "Omo, Queen of Vesuva": {
+    "tierras": "It makes a land have every land type: Urza's, Gate, Desert and whatever you need, all at once."
+  },
+  "Perrie, the Pulverizer": {
+    "contadores": "It counts the different kinds of counters among your permanents: the more variety, the bigger the attacker gets."
+  },
+  "Radioactive Man": {
+    "voltron": "Each hit takes half of a player's life: after two and a little extra power there's hardly anyone left."
+  },
+  "Raised by Giants": {
+    "voltron": "Your commander becomes a 10/10, however small it was: three hits, or two if you add one more point."
+  },
+  "Raphael, Tough Turtle": {
+    "tokens": "Every creature that enters is a point of damage, so making several tokens at once works like a burn spell.",
+    "group-slug": "Each creature of yours that enters deals 1 damage to an opponent of your choice, no attack needed."
+  },
+  "Raphael, the Muscle": {
+    "contadores": "One counter is enough for a creature to deal double damage: better one on each than many on one."
+  },
+  "Rasputin Dreamweaver": {
+    "blink": "Blinking it brings back all seven counters: that's seven more mana each time."
+  },
+  "Reki, the History of Kamigawa": {
+    "robo": "Every legendary spell draws you a card, and there are plenty of cheap legends to fill the deck."
+  },
+  "Rem Karolus, Stalwart Slayer": {
+    "spellslinger": "Your damage spells deal one extra to rivals and never touch you or your other permanents: play the ones that hit everything."
+  },
+  "Rescue Girl, First Responder": {
+    "blink": "It returns one of your permanents to hand each turn: reuse whatever does something on entering, or save what was about to die."
+  },
+  "Satsuki, the Living Lore": {
+    "enchantress": "It advances every Saga you control by a chapter each turn, and gets one back when it dies."
+  },
+  "Shanna, Sisay's Legacy": {
+    "tokens": "It's as big as the number of creatures you have, so making tokens grows it and guards its back."
+  },
+  "Sharae of Numbing Depths": {
+    "control": "Tapping a rival's creature draws you a card, once per turn: slowing others down fills your hand."
+  },
+  "Sidar Kondo of Jamuraa": {
+    "aggro": "Your creatures with power 2 or less can only be blocked by flyers or reach: go small and wide."
+  },
+  "Snow Villiers": {
+    "tokens": "Its power is the number of creatures you control, so a handful of tokens makes it huge."
+  },
+  "Sokka, Lateral Strategist": {
+    "aggro": "Attacking with it and another creature is a card every turn, and with vigilance it's still there to defend."
+  },
+  "Sophina, Spearsage Deserter": {
+    "aggro": "It investigates once for each nontoken attacker: the more you send into combat, the more cards you get."
+  },
+  "Soramaro, First to Dream": {
+    "robo": "It flies and is as big as your hand, so drawing cards also makes it grow."
+  },
+  "Speedball, New Warrior": {
+    "spellslinger": "You can choose new targets for any spell that targets it, even a rival's, and it grows as well."
+  },
+  "Sun Quan, Lord of Wu": {
+    "aggro": "It gives all your creatures horsemanship, which hardly anyone can block: every attack goes through."
+  },
+  "Sygg, River Cutthroat": {
+    "robo": "If an opponent loses 3 life in a turn you draw a card, and that works on anyone's turn."
+  },
+  "Tetsuko Umezawa, Fugitive": {
+    "aggro": "Anything with power or toughness 1 can't be blocked: even a big creature, if its toughness is 1."
+  },
+  "The Last Ride": {
+    "voltron": "It's a 13/13 for one mana that shrinks with your life total: paying life, even to its own ability, makes it huge."
+  },
+  "The Regalia": {
+    "vehiculos": "It has haste, any creature can crew it and it puts a land into play every time it attacks."
+  },
+  "The Unagi of Kyoshi Island": {
+    "wheels": "You draw two when an opponent draws their second card in a turn: if everyone gets a new hand, three opponents make it six."
+  },
+  "The War Doctor": {
+    "exilio": "It gets a counter whenever cards are exiled from anywhere, and deals that much damage when it attacks."
+  },
+  "Thrun, the Last Troll": {
+    "voltron": "It can't be countered or targeted by rivals, and it regenerates: they have very few ways to get rid of it."
+  },
+  "Trelane, Squire of Gothos": {
+    "voltron": "It can't be blocked and has vigilance: it attacks every turn and is still there to defend."
+  },
+  "Tromokratis": {
+    "voltron": "With 8 power three hits are enough, and to block it all of a player's creatures must do so together."
+  },
+  "Xande, Dark Mage": {
+    "spellslinger": "It grows with every noncreature, nonland card in your graveyard: each spent spell keeps adding up."
+  },
+  "Yargle and Multani": {
+    "voltron": "With 18 power, one hit and a three-point boost is all it takes. Give it trample or make it unblockable."
+  },
+  "Aang, Air Nomad": {
+    "voltron": "It flies and has vigilance: it can attack every turn and still defend you, and at 5 power five hits are enough."
+  },
+  "Abomination, World Ravager": {
+    "voltron": "With 10 power and trample three hits take anyone out, and one more point of power makes it two."
+  },
+  "Aboshan, Cephalid Emperor": {
+    "tribal": "Every Octopus you have can tap a rival's permanent, even the turn it arrives."
+  },
+  "Absolute Virtue": {
+    "pillowfort": "Your opponents can't damage or target you: to beat you they have to get rid of it first."
+  },
+  "Acolyte of Bahamut": {
+    "tribal": "It makes the first Dragon each turn cost two less, so play Dragons you can cast one per turn."
+  },
+  "Adrestia": {
+    "vehiculos": "It's a Vehicle, so it dodges creature sweepers at sorcery speed, and it draws on attack if an Assassin crewed it."
+  },
+  "Adéwalé, Breaker of Chains": {
+    "tribal": "On arrival it looks for an Assassin, a Pirate or a Vehicle among six cards: with plenty of all three it rarely misses."
+  },
+  "Aegar, the Freezing Flame": {
+    "tribal": "You draw when a rival's creature takes more damage than it needs, from a Giant, a Wizard or a spell."
+  },
+  "Agent Phil Coulson": {
+    "tribal": "Every turn it puts a counter on each other Hero, without attacking or spending mana."
+  },
+  "Akal Pakal, First Among Equals": {
+    "artefactos": "If an artifact entered under your control, you pick the better of two cards at end of turn. It works on other players' turns too."
+  },
+  "Akroma, Angel of Wrath": {
+    "voltron": "It flies, tramples, has haste and is hard for black and red to remove: four hits, the first one right away."
+  },
+  "Akroma, Vision of Ixidor": {
+    "voltron": "It flies, tramples and has first strike with 6 power: four hits are enough, and its partner can carry the abilities it rewards."
+  },
+  "Amazing Spider-Girl": {
+    "voltron": "It flies, has vigilance and can come down for three mana by returning a tapped creature: five hits will do it."
+  },
+  "Anowon, the Ruin Sage": {
+    "tribal": "On each of your turns everyone sacrifices a non-Vampire creature: if you only play Vampires, you lose nothing."
+  },
+  "Anthousa, Setessan Hero": {
+    "tierras": "It turns up to three lands into 2/2 attackers each time you target it, so you want plenty and a way to recover the ones that die."
+  },
+  "Arcades Sabboth": {
+    "voltron": "It flies and hits for 7: three hits. Keeping it costs three mana every turn, so it pays to be quick."
+  },
+  "Armus, Skin of Evil": {
+    "voltron": "With 6 power and menace four hits are enough, and meanwhile an opponent discards two cards on each of your turns."
+  },
+  "Arzakon": {
+    "wheels": "Its ultimate gives everyone seven new cards, and cards that punish drawing or discarding turn it into a finisher."
+  },
+  "Ashnod, Flesh Mechanist": {
+    "aristocrats": "It trades a creature for a Powerstone on each attack, and those that die are used again as artifact Zombies."
+  },
+  "Atogatog": {
+    "tribal": "It eats other Atogs to add their power, and Atogs already grow on their own by sacrificing things."
+  },
+  "Avacyn, Angel of Hope": {
+    "voltron": "It flies, hits for 8 and is indestructible: three hits, and little short of exile can stop it."
+  },
+  "Avacyn, Guardian Angel": {
+    "voltron": "It flies and defends at once, and at 5 power a single Equipment already brings it down to three or four hits."
+  },
+  "Ayesha Tanaka, Armorer": {
+    "artefactos": "When it attacks it puts artifacts into play for free, and the more power it has, the more expensive they can be."
+  },
+  "Azami, Lady of Scrolls": {
+    "tribal": "Every Wizard is a card per turn, even one that just arrived: with four of them you draw four."
+  },
+  "Azog, Moria's Ruin": {
+    "tribal": "It kills a creature on entering, and if it's yours you get a Goblin army of its size and a card."
+  },
+  "B'Elanna Torres, Scrapper": {
+    "artefactos": "The more artifacts you play, the more often its ability draws a card; when it misses, it grows."
+  },
+  "Baron Sengir": {
+    "tribal": "It regenerates another Vampire each turn, so your best attacker survives combat and many sweepers."
+  },
+  "Bartz and Boko": {
+    "tribal": "It costs less for each Bird you have, and on arrival each other Bird shoots a rival's creature for its power."
+  },
+  "Baxter Stockman": {
+    "artefactos": "It turns an artifact creature into a serious attacker every turn, and brings one along."
+  },
+  "Bebop & Rocksteady": {
+    "voltron": "For three mana it's a 7/5: three hits are enough if you have cards to discard or tokens to sacrifice."
+  },
+  "Ben-Ben, Akki Hermit": {
+    "tierras": "It shoots attackers for as many points as you have untapped Mountains, so fill the deck with them."
+  },
+  "Bennie Bracks, Zoologist": {
+    "tokens": "One token a turn already draws you a card, and it counts on anyone's turn: better one each time than many at once."
+  },
+  "Bilbo, Luckwearer // Burglar's Plot": {
+    "theft": "Its adventure swaps two permanents of the same type: you give your worst and take the best on the table."
+  },
+  "Bilbo, Thief in the Night": {
+    "exilio": "Everything you cast from outside your hand costs one less: exile, graveyard or library."
+  },
+  "Black Tom Cassidy": {
+    "tribal": "It makes mana every turn, plus a life with another Mutant: that gets you to the expensive Mutants sooner."
+  },
+  "Black Widow, Intel Expert": {
+    "voltron": "Each hit draws you two cards. The player it hits gets them too, so pick whoever is least dangerous."
+  },
+  "Bolg of the North": {
+    "aristocrats": "On entering it trades one of your creatures for someone else's, and any excess damage becomes an army.",
+    "tribal": "The army it leaves is made of Goblins, so it grows with the same cards as the rest of the deck."
+  },
+  "Boromir, Gondor's Hope": {
+    "artefactos": "On entering and attacking it finds an artifact or a Human among six cards, nearly always hitting.",
+    "tribal": "Humans are the other half of what it finds, and there's one for every job in the deck."
+  },
+  "Breena, the Demagogue": {
+    "politica": "Whoever attacks one of your opponents with more life draws a card, which usually beats attacking you."
+  },
+  "Bruna, the Fading Light": {
+    "tribal": "Casting it returns an Angel or a Human from the graveyard, and Gisela, its other half, is an Angel."
+  },
+  "Burakos, Party Leader": {
+    "tribal": "With a Cleric, a Rogue, a Warrior and a Wizard, each attack drains 4 life and makes four Treasures. It fills one of the slots itself."
+  },
+  "Captain America, Wings of Freedom": {
+    "tribal": "Each attack adds its toughness to all other Heroes: Equipment that raises it grows them all."
+  },
+  "Captain Marvel, Apex Avenger": {
+    "tribal": "It copies counters you put on non-Kree creatures, so in this deck Kree are the exception, not the rule."
+  },
+  "Captain Marvel, Shooting Star": {
+    "voltron": "It flies with 6 power and exiles a creature on each attack: it clears its own way."
+  },
+  "Chromium": {
+    "voltron": "It flies and hits for 7: three hits. It asks for three mana every turn to stay, so don't wait around."
+  },
+  "Chromium, the Mutable": {
+    "voltron": "It can't be countered, flies for 7 and, when threatened, you discard a card and rivals can't target it."
+  },
+  "Clara Oswald": {
+    "tribal": "Your Doctors' triggered abilities happen twice, and it can be paired with any of them."
+  },
+  "Commander Greven il-Vec": {
+    "voltron": "With 7 power three hits are enough, and only black or artifact creatures can block it."
+  },
+  "Count Nefaria": {
+    "aristocrats": "It costs three less if you've sacrificed something that turn, and even a Treasure will do."
+  },
+  "Crovax the Cursed": {
+    "aristocrats": "It needs a creature every turn or it shrinks: feed it tokens and it never stops growing."
+  },
+  "Cultist of the Absolute": {
+    "aristocrats": "The price of its +3/+3 and flying is a creature on each of your turns, so you need tokens to spend."
+  },
+  "Darigaaz Reincarnated": {
+    "voltron": "It flies, tramples and has haste with 7 power: three hits. And if it dies, it comes back on its own three turns later."
+  },
+  "Daxos the Returned": {
+    "enchantress": "Every enchantment you cast makes all its Spirits bigger, and that experience stays even if it's removed."
+  },
+  "Demonlord Belzenlok": {
+    "voltron": "It flies and tramples with 6 power: four hits are enough, and on arrival it puts at least one card in your hand."
+  },
+  "Donatello, Turtle Techie": {
+    "artefactos": "With an artifact in play it draws a card on entering, which is true from almost the first turn."
+  },
+  "Dr. Eggman": {
+    "tribal": "It drops Constructs and Robots for free at each of your end steps when rivals would rather not discard.",
+    "vehiculos": "It also puts Vehicles into play without paying, so play the most expensive ones."
+  },
+  "Elda, Conjurer of Spectacle": {
+    "group-hug": "You copy your first nonlegendary creature each turn as long as an opponent gets one too: pick whoever benefits least."
+  },
+  "Ellyn Harbreeze, Busybody": {
+    "tokens": "You look at as many cards as tokens you created that turn and keep the best: make plenty, then tap it."
+  },
+  "Emrakul, the World Anew": {
+    "big-mana": "It costs twelve mana, but casting it already gives you all of a player's creatures."
+  },
+  "Etrata, Deadly Fugitive": {
+    "theft": "Each Assassin that connects takes a rival's card face down, and for four mana you turn it up or cast it free."
+  },
+  "Evin, Waterdeep Opportunist": {
+    "aristocrats": "Once per turn, sacrificing creatures gives you a Treasure, and every Treasure makes it hit harder."
+  },
+  "Ezekiel Sims, Spider-Totem": {
+    "tribal": "It gives a Spider +2/+2 every combat and, being one itself, always has a target."
+  },
+  "Faramir, Prince of Ithilien": {
+    "pillowfort": "Each turn a rival must choose: leave you alone and you draw a card, or attack you and you get three Soldiers."
+  },
+  "Felix Five-Boots": {
+    "voltron": "It has menace and 5 power, and whatever triggers on connecting triggers twice: give it Equipment that rewards damage."
+  },
+  "Felothar, Dawn of the Abzan": {
+    "aristocrats": "On entering and attacking it trades any nonland permanent for a counter on each creature you control."
+  },
+  "Fixer, Techno Terror": {
+    "artefactos": "It's a card per turn if an artifact has entered, and Clues, Treasures or Food count just as well."
+  },
+  "Folk Hero": {
+    "tribal": "Once per turn you draw when casting something that shares a type with your commander: pick one with a common type."
+  },
+  "Gabriel Lorca, Mirror Menace": {
+    "voltron": "It has menace and 5 power, and your deck adds the Equipment that saves it a few hits."
+  },
+  "Gaius van Baelsar": {
+    "control": "On entering it picks what everyone loses: a token, a creature or an enchantment. Make it enter again and it repeats."
+  },
+  "Galactus, Devourer of Worlds": {
+    "voltron": "With 12 power, flying and trample two hits are enough, and on arrival it already exiles a permanent."
+  },
+  "Galadriel of Lothlórien": {
+    "tierras": "When you scry you can leave a land on top and put it straight into play."
+  },
+  "Gallowbraid": {
+    "voltron": "A 5/5 trampler for five mana: you pay for it in life, so the sooner it connects, the better."
+  },
+  "Gandalf the White": {
+    "artefactos": "Artifacts trigger twice whatever happens when they enter or leave, and you can cast them on other players' turns."
+  },
+  "Gargos, Vicious Watcher": {
+    "tribal": "Hydras cost four less, and all of that goes into their X: they arrive much bigger."
+  },
+  "Ghalta the Unstoppable": {
+    "voltron": "With 8 power and trample three hits are enough, and with a big creature in play it costs very little."
+  },
+  "Ghalta, Primal Hunger": {
+    "voltron": "With 12 power and trample it takes out a player in two hits."
+  },
+  "Ghalta, Stampede Tyrant": {
+    "voltron": "Two hits are enough with 12 power and trample, and on arrival it brings every creature from your hand."
+  },
+  "Gilgamesh, Master-at-Arms": {
+    "tribal": "A Samurai can pick up the Equipment it finds at no cost, and it is one itself."
+  },
+  "Gisa, Glorious Resurrector": {
+    "theft": "Rival creatures that die come back on your side on your next turn: every removal spell hands you the creature as well."
+  },
+  "Gorbag of Minas Morgul": {
+    "aristocrats": "It trades the Goblin or Orc that connected for a card or a Treasure, right after it's done its job."
+  },
+  "Gothmog, Morgul Lieutenant": {
+    "tribal": "It brings an Orc army, which is a token: every card that grows it makes a bigger attacker with deathtouch."
+  },
+  "Graaz, Unstoppable Juggernaut": {
+    "tribal": "It turns all your other creatures into 5/3 Juggernauts, so even the tiniest tokens hit for 5."
+  },
+  "Greasefang, Okiba Boss": {
+    "vehiculos": "It brings back the most expensive Vehicle with haste, then returns it to your hand to discard again."
+  },
+  "Grishnákh, Brash Instigator": {
+    "tribal": "It leaves an Orc army, and the bigger it already is, the better the creature you can borrow."
+  },
+  "Grond, the Gatebreaker": {
+    "vehiculos": "On your turn it's a creature without crewing if you control an Army: a 5/5 trampler that needs nobody aboard."
+  },
+  "Gwafa Hazid, Profiteer": {
+    "group-hug": "It pays a card so that a creature stops fighting, and the deal lasts as long as the counter does.",
+    "pillowfort": "Each bribed creature can no longer attack you or block: start with the most dangerous one."
+  },
+  "Gwaihir the Windlord": {
+    "robo": "It costs two less if you've drawn two cards that turn, so card draw brings it down sooner."
+  },
+  "Gyome, Master Chef": {
+    "artefactos": "It makes a Food for each nontoken creature you landed that turn, artifacts that make any creature indestructible for one mana."
+  },
+  "Haakon, Stromgald Scourge": {
+    "tribal": "It casts Knights from the graveyard as often as you like, so discarding them is just setting up."
+  },
+  "Hakoda, Selfless Commander": {
+    "tribal": "It casts Allies off the top of your library: with a deck full of them there's nearly always one more card to play."
+  },
+  "Haldan, Avid Arcanist": {
+    "theft": "It plays what Pako exiles from every library, and pays for those cards with mana of any color."
+  },
+  "Hancock, Ghoulish Mayor": {
+    "tribal": "Your Zombies and Mutants grow for each counter on it, and since it returns from its first death with one, killing it makes them bigger."
+  },
+  "Hapatra, the Desert Fang": {
+    "control": "On entering it shrinks a creature of each opponent based on the priciest card in your graveyard: with a big one it kills almost anything."
+  },
+  "Hargilde, Kindly Runechanter": {
+    "artefactos": "It makes two mana for artifacts every turn, and you can spend it on their abilities too."
+  },
+  "Haunted One": {
+    "tribal": "When your commander taps, everything sharing a type with it hits harder and comes back if it dies that turn."
+  },
+  "Hazoret, Godseeker": {
+    "voltron": "For two mana it's an indestructible 5/3 with haste; you need a few turns of dealing damage before it can attack."
+  },
+  "He Who Hungers": {
+    "tribal": "Each Spirit is a discard of your choice, and many Spirits bring another back when they die."
+  },
+  "Hei Bai, Forest Guardian": {
+    "enchantress": "On arrival it puts a Shrine into play, then counts your legendary enchantments to make Spirits."
+  },
+  "Hei Bai, Spirit of Balance": {
+    "aristocrats": "It sacrifices a creature or artifact on entering and attacking for two counters, which another creature inherits if it leaves."
+  },
+  "Henrika Domnathi // Henrika, Infernal Seer": {
+    "control": "On its first turn everyone sacrifices a creature, you included: have a token to give up. Later it turns into a flying attacker."
+  },
+  "Hivis of the Scale": {
+    "tribal": "It steals Dragons, so bring cards that change other creatures' types and turn them into one."
+  },
+  "Hugh, First of Many": {
+    "artefactos": "Every artifact you cast can be copied for three mana, as many times as you pay."
+  },
+  "Hulk, Bruce Banner": {
+    "voltron": "With 7 power and trample three hits are enough, and all it asks for is a clear path."
+  },
+  "Hyperion, Supreme Hero": {
+    "tribal": "You and your Heroes take only 1 from each source of damage, so they can fight anything."
+  },
+  "Hythonia the Cruel": {
+    "tribal": "Its monstrosity destroys everything that isn't a Gorgon: with several on your side, only the others suffer the wipe."
+  },
+  "Ihsan's Shade": {
+    "voltron": "Protection from white dodges much of the best removal, and at 5 power one Equipment shortens the clock a lot."
+  },
+  "Ilharg, the Raze-Boar": {
+    "big-mana": "Each attack puts a creature from your hand into play for free, then returns it to your hand: play the most expensive ones."
+  },
+  "Illuna, Apex of Wishes": {
+    "voltron": "It flies and tramples with 6 power: four hits, and each mutation also gets you another permanent."
+  },
+  "Imotekh the Stormlord": {
+    "artefactos": "It makes two Warriors when artifacts leave your graveyard, so it wants artifacts that come back again and again."
+  },
+  "Indominus Rex, Alpha": {
+    "voltron": "Discard creatures with flying, double strike or hexproof and it keeps those abilities: a 6/6 that's very hard to stop."
+  },
+  "Iron Lad, Diverging Destiny": {
+    "artefactos": "If the top card is an artifact you draw it, and since you can always look, you know when to use it."
+  },
+  "Iron Man, Futurist Paragon": {
+    "voltron": "It flies with 5 power, and each combat gives it another flying 5/5 to attack with: five hits, fewer with Equipment."
+  },
+  "Iron Monger, Sadistic Tycoon": {
+    "tribal": "Each time one of your creatures connives, all your Villains grow, not just that one."
+  },
+  "Isao, Enlightened Bushi": {
+    "tribal": "It regenerates any Samurai for two mana, so your attackers survive nearly every combat."
+  },
+  "Itzquinth, Firstborn of Gishath": {
+    "tribal": "For two extra mana one of your Dinosaurs hits a creature without taking anything back: the bigger, the better."
+  },
+  "Iwamori of the Open Fist": {
+    "voltron": "A 5/5 trampler for four mana is a very fast start, but mind the legends your rivals may drop for free."
+  },
+  "Ixhel, Scion of Atraxa": {
+    "theft": "Every opponent with three poison counters gives you a card each turn, which you pay for with mana of any color."
+  },
+  "Jeleva, Nephalia's Scourge": {
+    "theft": "It casts for free the best instants and sorceries from four libraries: the more mana you spend on it, the more cards it exiles."
+  },
+  "Jem Lightfoote, Sky Explorer": {
+    "exilio": "You draw a card if you haven't cast anything from your hand that turn, and what you play from exile doesn't count."
+  },
+  "Jhoira of the Ghitu": {
+    "big-mana": "For two mana any spell comes free four turns later: play the most expensive ones and let time pay for them."
+  },
+  "Jhoira, Weatherlight Corsair": {
+    "theft": "Each attack takes an artifact, a legendary or a Saga from a rival's library, and it only costs you life."
+  },
+  "Jolene, the Plunder Queen": {
+    "group-hug": "It pays a Treasure to whoever attacks your opponents, and when that's you, you get two."
+  },
+  "Jor Kadeen, the Prevailer": {
+    "artefactos": "With three artifacts all your creatures hit for 3 more, and mana rocks and Treasures are enough."
+  },
+  "Kaheera, the Orphanguard": {
+    "tribal": "It grows Cats, Elementals, Nightmares, Dinosaurs and Beasts, so you can mix the best of each."
+  },
+  "Karolina Dean, Runaway": {
+    "exilio": "It gives five mana every turn that only pays for spells from outside your hand: exile, graveyard or command zone."
+  },
+  "Kaseto, Orochi Archmage": {
+    "tribal": "For two mana a Snake can't be blocked and gets bigger: pay it as often as you like, once per attacker."
+  },
+  "Kasla, the Broken Halo": {
+    "robo": "Every other spell with convoke you cast is another card, and your own creatures help pay for it.",
+    "voltron": "It flies with haste, vigilance and 5 power: it hits the turn it arrives and is still there to defend."
+  },
+  "Katara, the Fearless": {
+    "tribal": "Whatever your Allies do on entering or attacking happens twice."
+  },
+  "Katilda, Dawnhart Martyr // Katilda's Rising Dawn": {
+    "enchantress": "It's as big as the Spirits and enchantments you have, and when it dies it returns as an Aura that counts the same."
+  },
+  "Kefnet the Mindful": {
+    "voltron": "An indestructible 5/5 flyer for three mana; in return, the deck has to keep your hand full."
+  },
+  "Kentaro, the Smiling Cat": {
+    "tribal": "It lets you pay for all your Samurai with any kind of mana, so colorless mana rocks fit right in."
+  },
+  "Kethek, Crucible Goliath": {
+    "aristocrats": "It sacrifices a creature every turn and brings a cheaper one from your library: start with an expensive one and work down."
+  },
+  "Khan, Vengeful Heart": {
+    "aristocrats": "It trades a creature or artifact for two cards each time it enters, and it can be cast again from exile."
+  },
+  "Khorvath Brightflame": {
+    "tribal": "It's the Dragon half: it gives Knights flying and haste, while Sylvia gives Dragons double strike."
+  },
+  "Khârn the Betrayer": {
+    "politica": "It changes hands whenever it's dealt damage, and losing it draws you two cards: everyone ends up with it, and it must attack."
+  },
+  "Killmonger, Scourge of Wakanda": {
+    "aristocrats": "It sacrifices another creature on entering to destroy whatever bothers you most; the one that dies also helps it grow."
+  },
+  "Kitsune, Dragon's Daughter": {
+    "theft": "It swaps two creatures between players on entering and with each hit: give away a token and take the best one."
+  },
+  "Kodama of the North Tree": {
+    "voltron": "Nobody can target it, not even you: add power with cards that affect all your creatures, and trample does the rest."
+  },
+  "Kogla, the Titan Ape": {
+    "tribal": "Returning a Human to your hand makes it indestructible, and that Human gets to repeat whatever it does on entering."
+  },
+  "Koloth, Tribble Hunter": {
+    "tribal": "It fills the table with Tribbles that must attack, and someone other than you if they can."
+  },
+  "Kopala, Warden of Waves": {
+    "tribal": "Targeting any of your Merfolk costs two more, so picking them off one by one gets expensive."
+  },
+  "Korlessa, Scale Singer": {
+    "tribal": "It casts Dragons off the top of your library, and at two mana it's ready before they start arriving."
+  },
+  "Kothophed, Soul Hoarder": {
+    "robo": "Every permanent others lose to the graveyard is a card and a life lost: a board wipe fills your hand, but watch your life.",
+    "voltron": "It flies with 6 power: four hits are enough, and whatever rivals lose fills your hand with ways to protect it."
+  },
+  "Krang & Shredder": {
+    "theft": "It exiles a card from each rival on every attack, and if one of your permanents leaves that turn you cast one for free."
+  },
+  "Kumena, Tyrant of Orazca": {
+    "tribal": "Your Merfolk work without attacking: one makes it unblockable, three draw a card and five grow them all."
+  },
+  "Kuon, Ogre Ascendant // Kuon's Essence": {
+    "aristocrats": "After three creatures die in a turn it flips, and from then on each player sacrifices one on their turn."
+  },
+  "Kurkesh, Onakke Ancient": {
+    "artefactos": "For one red mana it copies any artifact's activated ability, as long as it isn't a mana ability."
+  },
+  "Kytheon, Hero of Akros // Gideon, Battle-Forged": {
+    "aggro": "It costs one mana, and attacking with two other creatures turns it into a planeswalker that also hits."
+  },
+  "La Forge, Perceptive Engineer": {
+    "artefactos": "An extra mana every turn, just for artifacts: with it, four-mana ones come down on turn three."
+  },
+  "Lady Octopus, Inspired Inventor": {
+    "artefactos": "With a few counters it casts the priciest artifacts in your hand for free, one each turn."
+  },
+  "Lavinia of the Tenth": {
+    "blink": "On entering it stops most rival permanents from attacking, blocking or using abilities; blink it every turn and nobody moves."
+  },
+  "Legate Lanius, Caesar's Ace": {
+    "control": "On entering, each opponent with creatures sacrifices at least one, and it grows for each one lost."
+  },
+  "Linvala, Shield of Sea Gate": {
+    "tribal": "With a Cleric, a Rogue, a Warrior and a Wizard, it shuts down a rival's best permanent every turn."
+  },
+  "Lizard, Connors's Curse": {
+    "voltron": "A 5/5 trampler for four mana, and on arrival it strips the abilities from whichever creature is most in the way."
+  },
+  "Lonis, Cryptozoologist": {
+    "theft": "Every nontoken creature brings a Clue, and by pooling them you take the best permanent from a rival's library."
+  },
+  "Lovisa Coldeyes": {
+    "tribal": "Barbarians, Warriors and Berserkers get +2/+2 and haste: cheap ones become threats the turn they arrive."
+  },
+  "Maha, Its Feathers Night": {
+    "voltron": "It flies and tramples with 6 power, and rivals' creatures have base toughness 1: blocking it does nothing."
+  },
+  "Mai and Zuko": {
+    "artefactos": "It casts artifacts on other players' turns, and its three red mana when attacking helps pay for them mid-combat.",
+    "tribal": "It gives flash to Allies too, so you can drop them after seeing what each rival does."
+  },
+  "Mai, Scornful Striker": {
+    "group-slug": "Every noncreature spell costs its caster 2 life, you included: play plenty of creatures."
+  },
+  "Mairsil, the Pretender": {
+    "combo": "It gathers the abilities of several cards on one creature, and some pairs loop forever: you just need to get them into exile."
+  },
+  "Malcator, Purity Overseer": {
+    "artefactos": "Three artifacts entering in a turn make another 3/3 Golem, and Treasures, Clues or Food count."
+  },
+  "Malik, Grim Manipulator": {
+    "control": "On entering it can make a rival lose two creatures, and every creature an opponent sacrifices gives you a Treasure."
+  },
+  "Mangara, the Diplomat": {
+    "pillowfort": "Anyone who attacks you with two or more creatures hands you a card, and with lifelink it defends well too."
+  },
+  "Mauhúr, Uruk-hai Captain": {
+    "tribal": "Goblins, Orcs and Armies get one extra counter every time, so each small boost goes twice as far."
+  },
+  "Mikey & Don, Party Planners": {
+    "tribal": "Mutants, Ninjas and Turtles come off the top of your library with an extra counter."
+  },
+  "Mirri, Weatherlight Duelist": {
+    "pillowfort": "While it's tapped only one creature can attack you each combat, and all it takes to tap it is attacking."
+  },
+  "Molten Man, Inferno Incarnate": {
+    "tierras": "It grows with every Mountain and fetches one on entering, so nearly all your lands should be Mountains."
+  },
+  "Mona Lisa, Ever Adaptable": {
+    "contadores": "Every creature spell anyone casts gives you a token you can trade for a +1/+1 counter.",
+    "artefactos": "Those tokens are artifacts, and at a table of four they pile up fast."
+  },
+  "Morinfen": {
+    "voltron": "A 5/4 flyer for five mana: keeping it costs more life each turn, so you need to finish fast."
+  },
+  "Naban, Dean of Iteration": {
+    "tribal": "Whatever your Wizards do on entering happens twice, and it costs only two mana."
+  },
+  "Nalia de'Arnise": {
+    "tribal": "It casts Clerics, Rogues, Warriors and Wizards off the top of your library, and with one of each your whole team grows."
+  },
+  "Namor, Scourge of the Seas": {
+    "tribal": "Your Merfolk with a +1/+1 counter fly, and each combat it helps place another."
+  },
+  "Nephilim Epochal": {
+    "tribal": "There are very few Nephilim, so cards that give all your creatures a type help a lot: with them, everything grows."
+  },
+  "Nine-Fingers Keene": {
+    "tierras": "It finds Gates with each hit, and with nine in play the rest of those nine cards go to your hand."
+  },
+  "Nogi, Draco-Zealot": {
+    "tribal": "Dragons cost one less, and with three in play it attacks as one itself."
+  },
+  "Odric, Blood-Cursed": {
+    "artefactos": "It makes a Blood for each different ability among your creatures: artifacts that trade bad cards for new ones."
+  },
+  "Okaun, Eye of Chaos": {
+    "voltron": "Every flip won doubles its power: three in a row take it from 3 to 24. Give it trample and any turn can be the last."
+  },
+  "Old One Eye": {
+    "voltron": "It tramples with 6 power and, if it dies, comes back to your hand for two cards."
+  },
+  "Olivia, Crimson Bride": {
+    "tribal": "The creatures it returns only stay while you control a legendary Vampire: bring a few more in case it falls."
+  },
+  "Olivia, Opulent Outlaw": {
+    "tribal": "Assassins, Mercenaries, Pirates, Rogues and Warlocks give a Treasure when they connect, and two Treasures grow the whole team."
+  },
+  "Owen Grady, Raptor Trainer": {
+    "tribal": "Every turn it gives a Dinosaur trample, haste, menace or reach, and the Dinosaur keeps it."
+  },
+  "Paladin Danse, Steel Maverick": {
+    "tribal": "Save it for the board wipe: exiling it makes your Humans and artifact creatures indestructible."
+  },
+  "Palladia-Mors": {
+    "voltron": "It flies, tramples and hits for 7: three hits. It asks for three mana every turn, so protect it and be quick."
+  },
+  "Palladia-Mors, the Ruiner": {
+    "voltron": "Rivals can't target it until it deals damage, so the first hit nearly always lands; after that, three to go."
+  },
+  "Patron of the Akki": {
+    "tribal": "Sacrificing a Goblin brings it out much earlier, even on someone else's turn, and attacking gives everyone +2/+0."
+  },
+  "Patron of the Kitsune": {
+    "lifegain": "You gain a life for each creature that attacks, whoever controls it and whoever it attacks."
+  },
+  "Patron of the Moon": {
+    "tribal": "Sacrificing a Moonfolk brings it out sooner, and Moonfolk return lands to hand that it puts right back."
+  },
+  "Patron of the Nezumi": {
+    "group-slug": "Every permanent a rival loses costs them a life: a board wipe hits the whole table, and sacrificing a Rat brings it out sooner."
+  },
+  "Patron of the Orochi": {
+    "big-mana": "It untaps all Forests and green creatures once each turn: nearly all your mana comes twice."
+  },
+  "Piru, the Volatile": {
+    "voltron": "It flies with 7 power and lifelink: three hits. It asks for three mana every turn, and sweeps the board if it dies."
+  },
+  "Pramikon, Sky Rampart": {
+    "pillowfort": "Each player can only attack in one direction, so only one of your opponents can attack you."
+  },
+  "Proft, Sinister Mastermind": {
+    "voltron": "A 5/5 with menace for three mana, as long as you first fill your graveyard with seven cards."
+  },
+  "Progenitus": {
+    "voltron": "Protection from everything: it can't be blocked, targeted or damaged. With 10 power it's three hits, or two with one more point."
+  },
+  "Psemilla, Meletian Poet": {
+    "enchantress": "Your first enchantment each turn makes a Nymph that is one too, and with five of them Psemilla becomes a 5/5."
+  },
+  "Q, Your Illustrious Host": {
+    "tribal": "Tap three Faeries and cast the next card off your library for free, as many times as you have three more."
+  },
+  "RMS Titanic": {
+    "voltron": "It flies, tramples and hits for 7; when it connects it sinks and leaves seven Treasures, enough to cast it again."
+  },
+  "Radiant, Serra Archangel": {
+    "voltron": "It flies with 6 power, and tapping another flyer gives it protection from whatever color is in the way."
+  },
+  "Rakdos, Patron of Chaos": {
+    "voltron": "It flies and tramples with 6 power, and every turn it draws you two cards or costs a rival two permanents."
+  },
+  "Raphael, Most Attitude": {
+    "exilio": "It exiles a card for each creature that enters and lets you play one when it attacks: tokens count too."
+  },
+  "Rayami, First of the Fallen": {
+    "voltron": "It takes on the abilities of creatures that die: flying, double strike or hexproof, and with 5 power it finishes fast."
+  },
+  "Razia, Boros Archangel": {
+    "voltron": "It flies with haste, vigilance and 6 power: four hits, starting the turn it arrives."
+  },
+  "Renari, Merchant of Marvels": {
+    "artefactos": "It casts artifacts on other players' turns, so you never have to choose between spending mana and holding it.",
+    "tribal": "Dragons get flash too: they show up at the end of a rival's turn and attack on yours."
+  },
+  "Rescue, Pepper Potts": {
+    "artefactos": "It returns an artifact to hand to save it or repeat what it does on entering, and grows as it does so."
+  },
+  "Rhonas the Indomitable": {
+    "voltron": "An indestructible 5/5 for three mana; it just needs a creature with power 4 beside it to attack."
+  },
+  "Rick Jones, Destined Sidekick": {
+    "tribal": "It looks for Heroes among four cards every turn, and those that fall into the graveyard can still be recovered."
+  },
+  "Rip, Spawn Hunter": {
+    "vehiculos": "Crewing a Vehicle is enough to tap it, and that gets you creatures and Vehicles of different powers."
+  },
+  "Rorix Bladewing": {
+    "voltron": "It flies and has haste with 6 power: four hits, and the first comes without warning."
+  },
+  "Rulik Mons, Warren Chief": {
+    "tierras": "Each attack puts the top land into play; if there's no land, it leaves a Goblin. It never comes back empty-handed."
+  },
+  "Ruric Thar, Biomagus": {
+    "voltron": "It flies, has prowess twice and draws you a card when a rival targets it: removing it always costs them."
+  },
+  "Ruric Thar, Magecrusher": {
+    "voltron": "It can't be countered, or targeted by rivals until it connects: with 7 power and trample, three hits are enough."
+  },
+  "Ryusei, the Falling Star": {
+    "voltron": "It flies with 5 power, and killing it has a price: it deals 5 damage to everything without flying."
+  },
+  "Sanwell, Avenger Ace": {
+    "vehiculos": "Crewing a Vehicle taps it, and when it taps you can cast another Vehicle or artifact creature from among six cards."
+  },
+  "Saradoc, Master of Buckland": {
+    "tribal": "Every small nontoken creature brings a Halfling, and tapping two gives it lifelink and a stronger hit."
+  },
+  "Sarek, Federation Ambassador": {
+    "tribal": "Unlike most, it wants different types: five of them draw a card each turn, and fifteen grow the whole team."
+  },
+  "Saruman the White": {
+    "tribal": "Your second spell each turn grows your Orc army, on other players' turns too."
+  },
+  "Savra, Queen of the Golgari": {
+    "control": "Sacrificing a black creature makes everyone else lose one: you give up a token and three creatures go away."
+  },
+  "Sazh Katzroy": {
+    "tribal": "It finds a Bird on arrival, and if you keep doubling its counters you get a huge attacker that flies."
+  },
+  "Scientist Supreme of A.I.M.": {
+    "artefactos": "For 2 life it copies an artifact's ability on each of your turns, without spending any mana."
+  },
+  "Scotty, Miracle Worker": {
+    "spellslinger": "Instants and sorceries in your graveyard can be cast again if you return another creature to hand: ideally one that does something on entering."
+  },
+  "Scriv, the Obligator": {
+    "politica": "Each attack leaves a contract on another player’s creature: it hits harder against your opponents, and costs its controller 2 life if it attacks you."
+  },
+  "Senu, Keen-Eyed Protector": {
+    "blink": "It exiles itself to gain life and comes back attacking when another legendary creature isn't blocked."
+  },
+  "Sephara, Sky's Blade": {
+    "voltron": "It costs one mana if you tap four flyers, and with 7 power, flying and lifelink three hits are enough."
+  },
+  "Seton, Krosan Protector": {
+    "tribal": "Every Druid makes a green mana even the turn it arrives, on top of whatever else it brings."
+  },
+  "Seven of Nine, Tertiary Adjunct": {
+    "artefactos": "Discarding a nonland card puts two charge counters on an artifact: plenty of them turn those into mana or cards."
+  },
+  "Shadow the Hedgehog": {
+    "artefactos": "If you pay with mana from an artifact, almost nobody can respond: with rocks and Treasures your spells resolve."
+  },
+  "Shagrat, Loot Bearer": {
+    "tribal": "Its Orc army grows with each Equipment it carries, on every attack."
+  },
+  "Sheoldred, Whispering One": {
+    "control": "Each opponent sacrifices a creature on their turn while you get one back on yours."
+  },
+  "Shimatsu the Bloodcloaked": {
+    "aristocrats": "It sacrifices whatever you want on entering and grows by that much: used Treasures and creatures that give something on death."
+  },
+  "Shisato, Whispering Hunter": {
+    "tribal": "It demands a Snake every turn, so the deck makes piles of them, and whoever it hits skips their untap step.",
+    "aristocrats": "It makes you sacrifice a Snake every turn, and it's one itself: always keep another token to give up."
+  },
+  "Shuri, the Black Panther": {
+    "artefactos": "With three artifacts each attack is a card, and with six all your creatures get +2/+2."
+  },
+  "Sigarda, Host of Herons": {
+    "voltron": "It flies, rivals can't target it or make you sacrifice it: it's among the hardest to get rid of."
+  },
+  "Silvos, Rogue Elemental": {
+    "voltron": "With 8 power and trample three hits are enough, and for one green mana it regenerates."
+  },
+  "Sima Yi, Wei Field Marshal": {
+    "tierras": "Its power is the number of Swamps you control: the more of them, the fewer hits you need."
+  },
+  "Sisters of Stone Death": {
+    "theft": "It forces a creature to block, exiles it and then puts it on your side."
+  },
+  "Skanos Dragonheart": {
+    "tribal": "It adds the power of your biggest Dragon, and one in the graveyard works too."
+  },
+  "Skithiryx, the Blight Dragon": {
+    "voltron": "With infect you need 10 points, not 21: a boost of six makes it a single hit."
+  },
+  "Skysovereign, Consul Flagship": {
+    "voltron": "It flies with 6 power and deals 3 damage to a creature on each attack, so it clears its own way.",
+    "vehiculos": "It's a Vehicle: it sits out sorcery-speed creature wipes and just needs someone to crew it."
+  },
+  "Slinn Voda, the Rising Deep": {
+    "control": "For two extra mana it returns nearly every creature to hand on entering, and stays behind as an 8/8."
+  },
+  "Slinza, the Spiked Stampede": {
+    "tribal": "Beasts cost two less and enter with a counter, and those with power 4 can make it fight."
+  },
+  "Sliver Legion": {
+    "tribal": "Each Sliver grows all the others: with five in play, every one of them has +4/+4."
+  },
+  "Smaug, the Great Calamity // Spew Flame": {
+    "voltron": "It flies with 5 power, and its adventure first removes whoever might block it."
+  },
+  "Sokrates, Athenian Teacher": {
+    "group-hug": "It swaps a creature's damage for cards for both its controller and the player hit: a big one draws plenty."
+  },
+  "Soraya the Falconer": {
+    "tribal": "All Birds get +1/+1, and since nearly all of them fly, the attack gets through."
+  },
+  "Spider-Man 2099": {
+    "exilio": "It deals damage equal to its power each turn you play something from outside your hand, and a land counts too."
+  },
+  "Spider-Rex, Daring Dino": {
+    "voltron": "It tramples with 6 power and targeting it costs rivals two more: four hits."
+  },
+  "Spirit of the Night": {
+    "voltron": "It flies, tramples and has haste with 6 power, and black can't target or block it."
+  },
+  "Splinter, Aging Champion": {
+    "blink": "It destroys a tapped creature on entering and draws a card on leaving: each blink does both."
+  },
+  "Splinter, Radical Rat": {
+    "tribal": "Whatever your Ninjas do when they connect happens twice, and for two mana one of them can't be blocked."
+  },
+  "Squee, the Immortal": {
+    "aristocrats": "You can sacrifice it as often as you like, because you can always cast it again from the graveyard or exile."
+  },
+  "Stegron the Dinosaur Man": {
+    "voltron": "It has menace and 5 power: with any Equipment that adds two points, three hits are enough."
+  },
+  "Super-Adaptoid": {
+    "voltron": "It permanently copies the abilities of creatures it targets: flying, double strike or indestructible, one after another."
+  },
+  "Sydri, Galvanic Genius": {
+    "artefactos": "It turns any artifact into a creature, and an expensive one becomes a huge attacker with deathtouch and lifelink."
+  },
+  "Sygg, River Guide": {
+    "tribal": "It protects any Merfolk for two mana: it saves them from a spell or gets them past blockers of that color."
+  },
+  "Sylvia Brightspear": {
+    "tribal": "It's the Knight half: it gives Dragons double strike, while Khorvath gives Knights flying and haste."
+  },
+  "Taigam, Ojutai Master": {
+    "tribal": "Your Dragons can't be countered, and they finish what the spells set up."
+  },
+  "Takeno, Samurai General": {
+    "tribal": "Your other Samurai grow with their bushido: the higher the number, the better the attacker."
+  },
+  "Taniwha": {
+    "voltron": "With 7 power and trample three hits are enough, but it's gone every other turn and your lands phase out: lean on mana rocks."
+  },
+  "Tannuk, Steadfast Second": {
+    "artefactos": "Artifacts in your hand come out for three mana for a turn, do their thing, and can be cast again from exile."
+  },
+  "Tawnos, Urza's Apprentice": {
+    "artefactos": "For two mana it copies an artifact's ability every turn, and with haste it starts right away."
+  },
+  "Temmet, Vizier of Naktamun": {
+    "copias": "It makes a token unblockable every combat: best when that token is a copy of something big."
+  },
+  "Tetzimoc, Primal Death": {
+    "control": "It marks creatures for one black mana each from your hand, and destroys them all on arrival."
+  },
+  "The Archimandrite": {
+    "tribal": "Advisors, Artificers and Monks work together: three of them draw a card, and gaining life makes them all hit harder."
+  },
+  "The Balrog, Flame of Udûn": {
+    "voltron": "A 7/7 trampler for five mana: three hits, though it goes back to your library if a rival's legendary creature dies."
+  },
+  "The Borg Queen": {
+    "theft": "It takes a creature from a rival's library on entering and on each attack, and your artifact creatures get +2/+2."
+  },
+  "The Destined Thief": {
+    "tribal": "With a Cleric, a Rogue, a Warrior and a Wizard, connecting draws three cards instead of swapping one."
+  },
+  "The Destined Warrior": {
+    "tribal": "Clerics, Rogues, Warriors and Wizards cost one less, and with one of each everyone gets +3/+0."
+  },
+  "The Fire Nation Drill": {
+    "voltron": "It tramples with 6 power, kills a creature on arrival and for one mana strips the protection of whatever resists.",
+    "vehiculos": "It's a Vehicle with crew 2: almost any creature can drive it, and sorcery-speed wipes don't touch it."
+  },
+  "The Ghoul, Gunslinger": {
+    "mill": "Each Zombie or Mutant that dies gives out rad counters, which mill cards and cost life; take them yourself and you get a Treasure."
+  },
+  "The Guardian of Forever": {
+    "blink": "It sacrifices a creature and returns it at end of turn: you get both what it does on dying and on entering."
+  },
+  "The Lord of the Eagles": {
+    "voltron": "It flies with 8 power: three hits. And with other flyers in play it costs much less."
+  },
+  "The Meep": {
+    "aristocrats": "Sacrifice something expensive when attacking and all your creatures take on that size: a six-drop can be enough to finish."
+  },
+  "The Mouth of Sauron": {
+    "tribal": "Its Orc army is as big as the instants and sorceries in a graveyard: pick whoever casts the most."
+  },
+  "The Serpent Society": {
+    "aristocrats": "Each creature of yours with deathtouch that dies makes every opponent sacrifice one: trade them off or sacrifice them.",
+    "control": "Every creature with deathtouch you lose costs each opponent one, so fighting you is always a bad deal."
+  },
+  "The Tarrasque": {
+    "big-mana": "It costs nine mana, but arrives with haste, hardly anyone can pay to target it, and it fights on every attack."
+  },
+  "The Terror of Serpent's Pass": {
+    "voltron": "With 8 power three hits are enough and no rival can target it; the deck just has to make it unblockable."
+  },
+  "The Wasp, Winsome Avenger": {
+    "tribal": "It arrives on someone else's turn to save a Hero, and taps a potential blocker when it attacks."
+  },
+  "Thelon of Havenwood": {
+    "tribal": "It puts spore counters on every Fungus: they grow with them, and many trade them for Saprolings."
+  },
+  "Themberchaud": {
+    "tierras": "On entering it deals damage equal to your Mountains to each player and everything without flying."
+  },
+  "Thor, Guardian of Midgard": {
+    "group-slug": "Every point of noncombat damage to an opponent can be a card to play that turn: bring things that hit everyone.",
+    "voltron": "It flies with 5 power for five mana: Equipment that adds two points brings it down to three hits."
+  },
+  "Thrakkus the Butcher": {
+    "tribal": "It doubles the power of all your Dragons when it attacks, itself included: two are already plenty."
+  },
+  "Thrasta, Tempest's Roar": {
+    "voltron": "It tramples and has haste with 7 power, and each other spell cast that turn makes it cost three less."
+  },
+  "Thromok the Insatiable": {
+    "aristocrats": "It devours creatures on entering and grows by the square: five give it 25 counters, so feed it tokens."
+  },
+  "Thrun, Breaker of Silence": {
+    "voltron": "It can't be countered, only green can target it and it's indestructible on your turn: five hits, or three with Equipment."
+  },
+  "Tombstone, Career Criminal": {
+    "tribal": "Villains cost one less, and on arrival it gets one back from the graveyard."
+  },
+  "Tomik, Wielder of Law": {
+    "pillowfort": "Whoever attacks you or your planeswalkers with two or more creatures loses 3 life and draws you a card."
+  },
+  "Torbran, Thane of Red Fell": {
+    "aggro": "Every red creature hits for 2 more: a 1/1 token already deals 3 damage."
+  },
+  "Torgaar, Famine Incarnate": {
+    "aristocrats": "Each creature sacrificed makes it cost two less, and on arrival it sets a player to half their starting life."
+  },
+  "Totentanz, Swarm Piper": {
+    "tribal": "Every nontoken creature that dies leaves a Rat, and for two mana an attacking one gains deathtouch: nobody wants to block it."
+  },
+  "Ulamog, the Ceaseless Hunger": {
+    "big-mana": "It costs ten mana, but casting it already exiles two permanents, even if it gets countered."
+  },
+  "Ulamog, the Infinite Gyre": {
+    "voltron": "Indestructible and with 10 power, three hits are enough, and each attack costs the defender four permanents.",
+    "big-mana": "It costs eleven mana, but just casting it destroys a permanent, and each attack takes four from the defender."
+  },
+  "Ultimo, Civilization's End": {
+    "control": "Each opponent sacrifices a creature when it enters, and also if you discard it for three mana."
+  },
+  "Umbris, Fear Manifest": {
+    "mill": "It exiles cards from the top of a rival's library until it hits a land, and grows for each one."
+  },
+  "V'Ger, the Intruder": {
+    "voltron": "It flies with 5 power, and each attack draws you a card or softens the counterattack."
+  },
+  "Vaevictis Asmadi, the Dire": {
+    "control": "On each attack you pick every player's best permanent and they lose it; of yours, give up the one worth least."
+  },
+  "Valentina Allegra de Fontaine": {
+    "tribal": "Your other Villains count as Heroes too, so you can combine the cards that reward either."
+  },
+  "Venom, Deadly Devourer": {
+    "tribal": "It grows a Symbiote with creatures from any graveyard, and it is one itself."
+  },
+  "Vial Smasher, Gleeful Grenadier": {
+    "tribal": "Each Assassin, Mercenary, Pirate, Rogue or Warlock that enters is a point of damage, and it costs only two mana."
+  },
+  "Vihaan, Goldwaker": {
+    "tribal": "It gives your other outlaws haste and vigilance, and turns your Treasures into 3/3 Assassins, which are outlaws too."
+  },
+  "Vision, Spectral Synthezoid": {
+    "big-mana": "It casts a noncreature spell or a Robot for free every turn: once it's in play, cost no longer matters."
+  },
+  "Vraska, the Cutting Glare": {
+    "control": "With six lands it destroys any permanent on entering, and making it enter again repeats it."
+  },
+  "Vraska, the Silencer": {
+    "theft": "For one mana it keeps each rival creature that dies as a Treasure that still has its abilities."
+  },
+  "Võx, Child of the Collective": {
+    "artefactos": "It makes one artifact creature cheaper every turn, one less per opponent: at a table of four, that's three."
+  },
+  "Wildsear, Scouring Maw": {
+    "enchantress": "Every enchantment you cast from hand casts another cheaper card for free: expensive ones work best."
+  },
+  "Winter, Tormented Loner": {
+    "aristocrats": "On entering it trades one of your creatures for one from each opponent, and those in your graveyard make it hit harder."
+  },
+  "Witch-king of Angmar": {
+    "voltron": "It flies with 5 power and, by discarding a card, turns indestructible when someone tries to remove it."
+  },
+  "Witch-king, Bringer of Ruin": {
+    "voltron": "It flies with 5 power, and each attack costs the defender their weakest creature."
+  },
+  "Wort, Boggart Auntie": {
+    "tribal": "It returns a Goblin to your hand every turn, so the ones that sacrifice themselves never run out."
+  },
+  "Yidaro, Wandering Monster": {
+    "voltron": "It tramples and has haste with 8 power: three hits, the first as soon as it arrives."
+  },
+  "Yosei, the Morning Star": {
+    "voltron": "It flies with 5 power, and whoever kills it may end up skipping an untap step."
+  },
+  "Yukora, the Prisoner": {
+    "tribal": "If it leaves, you sacrifice everything that isn't an Ogre: play Ogres and you lose nothing."
+  },
+  "Yume, Chronicler of Valor": {
+    "group-hug": "Another player can help pay for your first spell each turn, and if they do you both draw."
+  },
+  "Zagras, Thief of Heartbeats": {
+    "tribal": "It costs less with a Cleric, a Rogue, a Warrior and a Wizard in play, and gives everyone deathtouch."
+  },
+  "Zalto, Fire Giant Duke": {
+    "voltron": "With 7 power and trample three hits are enough, and if damaged you also venture into a dungeon."
+  },
+  "Zara, Renegade Recruiter": {
+    "theft": "Each attack borrows a creature from the defender's hand, which comes in attacking them."
+  },
+  "Zefram Cochrane, Warp Pioneer": {
+    "artefactos": "Each turn you can cast an artifact off the top of your library, and you always know what's there."
+  },
+  "Zhao, the Seething Flame": {
+    "voltron": "It has menace and 5 power, so it takes two blockers: give it Equipment and three hits can be enough."
+  },
+  "Ziatora, the Incinerator": {
+    "aristocrats": "It throws a creature every turn: damage equal to its power, plus three Treasures for you."
+  },
+  "Zilortha, Strength Incarnate": {
+    "voltron": "It tramples with 7 power, and that is also how much damage it can take: the harder it hits, the harder it is to kill."
+  },
+  "Zog, Triceraton Castaway": {
+    "voltron": "It tramples with 5 power and removes a blocker for the turn on arrival; Equipment gets it closer to 21."
+  },
+  "Zul Ashur, Lich Lord": {
+    "tribal": "It casts a Zombie from your graveyard every turn: mill or discard them without fear."
+  },
+  "Éowyn, Shieldmaiden": {
+    "tribal": "If another Human entered on your turn it makes two 2/2 Knights with haste, and with six Humans you draw."
   }
 }
