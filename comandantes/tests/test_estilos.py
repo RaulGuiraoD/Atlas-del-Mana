@@ -27,6 +27,24 @@ class Asignar(TestCase):
         self.importar([carta("Calma", oracle_text="Ward (Instant or sorcery spells too.)")])
         self.assertEqual(self.estilos("Calma"), set())
 
+    def test_pillowfort_por_el_texto(self):
+        for texto in ("Whenever an opponent attacks you with two or more creatures, draw a card.",
+                      "No more than one creature can attack you each combat.",
+                      "Each player may attack only the nearest opponent.",
+                      "Prevent all combat damage that would be dealt this turn."):
+            self.assertIn("pillowfort", estilos.por_texto(texto), texto)
+        for texto in ("Whenever you attack, draw a card.", "Attacking tokens you control have double strike.",
+                      "Whenever a creature attacks one of your opponents, draw a card."):
+            self.assertNotIn("pillowfort", estilos.por_texto(texto), texto)
+
+    def test_el_veneno_es_alt_win(self):
+        for texto in ("Flying\nInfect (This creature deals damage as counters.)",
+                      "Whenever this deals combat damage to a player, that player gets two poison counters.",
+                      "Each opponent who has three or more poison counters loses 1 life."):
+            self.assertIn("alt-win", estilos.por_texto(texto), texto)
+        for texto in ("You can't get poison counters.", "Creatures your opponents control lose infect."):
+            self.assertNotIn("alt-win", estilos.por_texto(texto), texto)
+
     def test_por_etiqueta_de_la_comunidad_y_sus_hijas(self):
         self.importar(
             [carta("Amigo"), carta("Jefe")],
