@@ -69,6 +69,8 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
 - `comandantes/topdeck.py`, `popularidad.py`, orden `actualizar_torneos`: lo más jugado en torneos cEDH. Alimenta la página `/cedh` (pestañas «En solitario» y «Parejas», cada una en orden y con el puesto general) y el filtro `popularidad`; sin datos, ni el filtro ni el enlace salen.
 - `comandantes/precios.py`, orden `actualizar_precios`, `.github/workflows/precios.yml`: precio aproximado de la edición más barata en Cardmarket (datos de Scryfall), en la ficha y en la página de cada comandante, y filtro «Precio del comandante» (`presupuesto`). En parejas, la suma. Se rehace cada día; con más de tres días, ni precio ni filtro salen. El enlace va a la búsqueda por nombre, porque Cardmarket corta los directos al producto. Nunca en la API: Scryfall no deja reenviar sus datos.
+- `comandantes/paginacion.py`, `templates/comandantes/paginacion.html`: moverse por las páginas, igual en resultados y en `/cedh`. Con más de 15 salen los saltos de 10 y la casilla del número; en la web, pasarse lleva a la última (la API no cambia).
+- `comandantes/variados.py`: con todo en «Me da igual» y ningún filtro más, la web saca 12 de colores variados en vez de la lista entera (decisión de Raúl). Son los mismos todo el día, para que no cambien al volver atrás; «Otros 12» pasa a la página siguiente. La API sigue dando la lista.
 - `comandantes/enlaces.py`: la dirección de la página de cada comandante y el enlace a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
@@ -146,6 +148,7 @@ Entre cartas sueltas y parejas no quedan huecos (`grid-auto-flow: dense`). Las c
 Los buscadores son una línea sobre el pergamino, sin caja.
 Nada con el aspecto del navegador (decisión de Raúl): ni `alert`/`confirm`, ni `title`, ni `<select>` o casillas a la vista. Solo queda la hoja de compartir del móvil, que es del sistema.
 Lo obligatorio sin marcar se señala en rojo en el título y en cada opción, nunca en todo el bloque.
+Lo que falta se dice en su propia línea, sobre los botones, que no se mueven. «El resto me da igual» sale solo si ya hay algo elegido (decisión de Raúl): sin nada, para eso están «Sorpréndeme» y «Ver todos los comandantes» (cada uno una vez, sin parejas).
 Dorso oficial de Magic en la partida al azar (decisión de Raúl).
  Adaptado a tablet y móvil.
 
@@ -162,4 +165,5 @@ Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
 (necesita los secretos `DATABASE_URL` y `TOPDECK_API_KEY`).
+Fusionado el repaso de estilos (PR 34 y 35). Si no se ha hecho después, lanzar en GitHub Actions «Actualizar cartas» con forzar: hasta entonces no llega a la web.
 Aún no comprobado: que las parejas cubran cualquier variante futura de Partner.

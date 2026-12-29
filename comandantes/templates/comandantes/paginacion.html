@@ -1,0 +1,18 @@
+{% load atlas %}{% if paginacion %}{% with p=paginacion %}<nav class="paginas" aria-label="{% t "Páginas" %}">
+  <a class="boton suave extremo"{% if p.principio %} href="?{{ p.principio }}"{% else %} role="link" aria-disabled="true"{% endif %}><span aria-hidden="true">«</span> <span class="palabra">{% t "Principio" %}</span></a>
+  {% if p.larga %}<a class="boton suave salto"{% if p.atras %} href="?{{ p.atras }}"{% else %} role="link" aria-disabled="true"{% endif %} aria-label="{% t "Retroceder 10 páginas" %}">−10</a>{% endif %}
+  <a class="boton vecina"{% if p.anterior %} href="?{{ p.anterior }}"{% else %} role="link" aria-disabled="true"{% endif %}>{% t "Anteriores" %}</a>
+  {% if p.larga %}
+  <form class="numero" method="get">
+    {% for clave, valor in p.campos %}<input type="hidden" name="{{ clave }}" value="{{ valor }}">{% endfor %}
+    <label>{% t "Página" %} <input class="linea nombre" name="pagina" value="{{ p.pagina }}" inputmode="numeric" pattern="[0-9]+" maxlength="4" required autocomplete="off" data-falta="{% t "Escribe un número de página." %}"></label>
+    <span>{% t "de {total}" total=p.paginas %}</span>
+    <button class="boton otro ir">{% t "Ir" %}</button>
+  </form>
+  {% else %}
+  <span class="numero">{% t "Página {n} de {total}" n=p.pagina total=p.paginas %}</span>
+  {% endif %}
+  <a class="boton vecina"{% if p.siguiente %} href="?{{ p.siguiente }}"{% else %} role="link" aria-disabled="true"{% endif %}>{% t "Siguientes" %}</a>
+  {% if p.larga %}<a class="boton suave salto"{% if p.adelante %} href="?{{ p.adelante }}"{% else %} role="link" aria-disabled="true"{% endif %} aria-label="{% t "Avanzar 10 páginas" %}">+10</a>{% endif %}
+  <a class="boton suave extremo"{% if p.final %} href="?{{ p.final }}"{% else %} role="link" aria-disabled="true"{% endif %}><span class="palabra">{% t "Final" %}</span> <span aria-hidden="true">»</span></a>
+</nav>{% endwith %}{% endif %}

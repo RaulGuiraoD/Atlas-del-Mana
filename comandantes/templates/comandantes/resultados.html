@@ -11,8 +11,13 @@
     {% if nombre is not None %}
     <h2>{% if hay_mas %}{% t "Los {n} primeros comandantes con «{nombre}»" n=total nombre=nombre %}{% elif total == 1 %}{% t "1 comandante con «{nombre}»" nombre=nombre %}{% elif total %}{% t "{n} comandantes con «{nombre}»" n=total nombre=nombre %}{% else %}{% t "Ningún comandante se llama así" %}{% endif %}</h2>
     {% else %}
-    <h2>{% if sorpresa and total %}{% t "El destino ha elegido" %}{% elif total %}{% cuantos total "{n} comandante" "{n} comandantes" %}{% else %}{% t "No hay ningún comandante con esos filtros" %}{% endif %}</h2>
+    <h2>{% if sorpresa and total %}{% t "El destino ha elegido" %}{% elif variados %}{% t "Un poco de todo" %}{% elif total %}{% cuantos total "{n} comandante" "{n} comandantes" %}{% else %}{% t "No hay ningún comandante con esos filtros" %}{% endif %}</h2>
     {% if sorpresa and total %}<a class="boton" href="?{{ otra }}">{% t "Otra sorpresa" %}</a>{% endif %}
+    {% if variados %}
+    <a class="boton" href="?{{ otros }}">{% t "Otros {n}" n=variados %}</a>
+    <a class="boton suave" href="{{ raiz }}/?colores=any&amp;mv=any&amp;cantidad=1&amp;estilo=any">{% t "Ver todos los comandantes" %}</a>
+    <p class="nota-variados">{% t "Como te da igual todo, aquí tienes unos cuantos de colores variados. Cambian cada día." %}</p>
+    {% endif %}
     {% endif %}
   </header>
   {% if marcados %}
@@ -43,9 +48,5 @@
     {% include "comandantes/grupo.html" %}
     {% endfor %}
   </div>
-  <nav class="paginas">
-    {% if anterior %}<a class="boton" href="?{{ anterior }}">{% t "Anteriores" %}</a>{% endif %}
-    {% if paginas > 1 %}<span>{% t "Página {n} de {total}" n=pagina total=paginas %}</span>{% endif %}
-    {% if siguiente %}<a class="boton" href="?{{ siguiente }}">{% t "Siguientes" %}</a>{% endif %}
-  </nav>
+  {% include "comandantes/paginacion.html" %}
 </section>

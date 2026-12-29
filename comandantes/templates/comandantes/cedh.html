@@ -39,11 +39,7 @@
       {% include "comandantes/grupo.html" %}
       {% endfor %}
     </div>
-    <nav class="paginas">
-      {% if pagina.has_previous %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.previous_page_number }}">{% t "Anteriores" %}</a>{% endif %}
-      {% if pagina.paginator.num_pages > 1 %}<span>{% t "Página {n} de {total}" n=pagina.number total=pagina.paginator.num_pages %}</span>{% endif %}
-      {% if pagina.has_next %}<a class="boton" href="?ver={{ ver }}&amp;pagina={{ pagina.next_page_number }}">{% t "Siguientes" %}</a>{% endif %}
-    </nav>
+    {% include "comandantes/paginacion.html" %}
     {% else %}
     <div class="vacio">
       <p>{% t "Todavía no hay datos de torneos." %}</p>

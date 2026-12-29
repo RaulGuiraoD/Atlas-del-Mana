@@ -45,12 +45,26 @@ class Pulido(TestCase):
         self.assertContains(self.client.get("/"), '<header class="afinar">')
 
     def test_ofrece_dar_igual_lo_que_falta(self):
-        self.assertContains(self.client.get("/"), 'class="boton otro resto" hidden')
+        limpio = self.client.get("/")
+        self.assertContains(limpio, '<p class="pendiente" hidden>')
+        self.assertContains(limpio, 'class="boton otro resto" hidden')
+
+    def test_lo_que_falta_se_dice_junto_a_los_botones(self):
+        pagina = self.client.get("/", {"colores": "any"})
+        self.assertContains(pagina, '<p class="pendiente"><span role="alert">Te falta marcar: Valor de maná')
+        self.assertContains(pagina, 'role="alert"', count=1)
+
+    def test_ver_todos_saca_cada_comandante_una_vez(self):
+        self.importar(3)
+        todos = "/?colores=any&amp;mv=any&amp;cantidad=1&amp;estilo=any"
+        self.assertContains(self.client.get("/"), f'href="{todos}">Ver todos los comandantes</a>')
+        self.assertContains(self.client.get("/en/"), f'href="/en{todos}">See all commanders</a>')
+        self.assertContains(self.client.get(todos.replace("&amp;", "&")), "3 comandantes")
 
     def test_dice_en_que_pagina_estas(self):
         self.importar(POR_PAGINA + 1)
-        self.assertContains(self.client.get("/", TODO), "Página 1 de 2")
-        self.assertContains(self.client.get("/", TODO | {"pagina": "2"}), "Página 2 de 2")
+        self.assertContains(self.client.get("/", TODO | {"cantidad": "1"}), "Página 1 de 2")
+        self.assertContains(self.client.get("/", TODO | {"cantidad": "1", "pagina": "2"}), "Página 2 de 2")
 
     def test_una_sola_pagina_no_se_numera(self):
         self.importar(1)

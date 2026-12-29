@@ -5,8 +5,9 @@ from math import ceil
 from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
-from django.http import Http404
+from django.http import Http404, QueryDict
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
 
@@ -30,11 +31,14 @@ from .marcados import marcados
 from .models import Importacion, Popularidad, Sugerencia
 from .motivos import afinidad, motivos
 from .nombres import por_nombre, quiza
+from .paginacion import MAXIMO as ULTIMA
+from .paginacion import leida, paginacion
 from .parecidos import NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
 from .popularidad import hay as hay_popularidad
 from .serializers import CartaSerializer
 from .sugerencias import MAXIMO, MINIMO, Rechazada, comandante, estilos_de, recibir
+from .variados import MUESTRA
 from .votos import recuento, votar
 
 
@@ -92,6 +96,8 @@ def inicio(request):
     editando = datos.pop("editar", None)
     if not any(f["clave"] == "presupuesto" for f in filtros):
         datos.pop("presupuesto", None)
+    if numero := leida(datos.get("pagina")):
+        datos["pagina"] = numero
     sorpresa = datos.pop("sorpresa", None) and not editando
     if sorpresa:
         # Lo que no se haya marcado da igual.
@@ -108,6 +114,7 @@ def inicio(request):
             contexto["error"] = t("Hay alguna opción que no es válida. Revisa los filtros.")
         else:
             contexto["sorpresa"] = bool(sorpresa)
+            contexto["todo_igual"] = not sorpresa and all(v == "any" for c, v in datos.items() if c not in ("exacto", "pagina"))
             contexto["marcados"] = marcados(request.GET, filtros)
             _resultados(request, formulario.validated_data, contexto)
     return _inicio(request, contexto)
@@ -224,13 +231,13 @@ def cedh(request):
         return render(request, "comandantes/cedh.html")
     ver = "parejas" if request.GET.get("ver") == "parejas" else "solos"
     filas = Popularidad.objects.select_related("primera", "segunda").filter(segunda__isnull=ver == "solos")
-    pagina = Paginator(filas, POR_PAGINA).get_page(request.GET.get("pagina"))
+    pagina = Paginator(filas, POR_PAGINA).get_page(leida(request.GET.get("pagina")))
     grupos = [([c for c in (f.primera, f.segunda) if c], f) for f in pagina]
     idioma = con_artes(actual(), [c for cartas, _ in grupos for c in cartas], web=True)
     fecha = Importacion.objects.filter(archivo="torneos").values_list("fecha", flat=True).first()
     contexto = {
         "ver": ver,
-        "pagina": pagina,
+        "paginacion": paginacion(QueryDict(f"ver={ver}"), pagina.number, pagina.paginator.num_pages),
         "fecha": date.fromisoformat(fecha) if fecha else None,
         "resultados": [
             {"cartas": CartaSerializer(cartas, many=True, context=idioma).data, "edhrec": edhrec(cartas), "torneos": fila}
@@ -293,7 +300,14 @@ def glosario(request):
 
 
 def _resultados(request, datos, contexto):
-    total, grupos = buscar(datos, al_azar=contexto["sorpresa"])
+    # La lista entera no ayuda a elegir. Los mismos todo el día: así no cambian al volver atrás.
+    semilla = f"{timezone.localdate()} {datos['pagina']}" if contexto["todo_igual"] else None
+    total, grupos = buscar(datos, al_azar=contexto["sorpresa"], semilla=semilla)
+    variados = bool(semilla) and total > MUESTRA
+    paginas = ceil(total / POR_PAGINA)
+    if datos["pagina"] > paginas > 0 and not contexto["sorpresa"] and not variados:
+        datos["pagina"] = paginas  # se ha pasado: la última
+        total, grupos = buscar(datos)
     idioma = con_artes(actual(), [c for grupo in grupos for c in grupo], web=True)
     contexto["total"] = total
     contexto["resultados"] = [
@@ -313,12 +327,9 @@ def _resultados(request, datos, contexto):
     if not total and datos["colores"] is not None and datos["exacto"] == "1":
         consulta["exacto"] = "0"
         contexto["ampliar"] = consulta.urlencode()
-    if not contexto["sorpresa"]:
-        contexto["pagina"], contexto["paginas"] = datos["pagina"], ceil(total / POR_PAGINA)
-    for nombre, pagina, hay in (
-        ("anterior", datos["pagina"] - 1, datos["pagina"] > 1),
-        ("siguiente", datos["pagina"] + 1, datos["pagina"] * POR_PAGINA < total),
-    ):
-        if hay and not contexto["sorpresa"]:
-            consulta["pagina"] = pagina
-            contexto[nombre] = consulta.urlencode()
+    if variados:
+        contexto["variados"] = MUESTRA
+        contexto["compartir"] = f"{consulta.urlencode()}&pagina={datos['pagina']}"
+        contexto["otros"] = f"{consulta.urlencode()}&pagina={datos['pagina'] % ULTIMA + 1}"
+    elif not contexto["sorpresa"]:
+        contexto["paginacion"] = paginacion(consulta, datos["pagina"], paginas)

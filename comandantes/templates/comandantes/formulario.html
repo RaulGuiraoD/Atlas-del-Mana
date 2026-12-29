@@ -28,9 +28,10 @@
         <p class="mas-atajos">
           <a class="boton suave" href="{{ raiz }}/cuestionario">{% t "Ayúdame a elegir" %}</a>
           {% if hay_torneos %}<a class="boton suave" href="{{ raiz }}/cedh">{% t "Torneos cEDH" %}</a>{% endif %}
+          <a class="boton suave" href="{{ raiz }}/?colores=any&amp;mv=any&amp;cantidad=1&amp;estilo=any">{% t "Ver todos los comandantes" %}</a>
         </p>
       </div>
-      {% if error %}<p class="{% if faltan %}solo-lector{% else %}aviso{% endif %}" role="alert">{{ error }}</p>{% endif %}
+      {% if error and not faltan %}<p class="aviso" role="alert">{{ error }}</p>{% endif %}
       {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
       <fieldset data-obligatorio="{{ filtro.clave }}"{% if filtro.clave in faltan %} class="falta"{% endif %}>
         <legend>{{ filtro.nombre }} <span class="obligatorio" role="img" aria-label="{% t "Obligatorio" %}" data-pista="{% t "Obligatorio" %}">*</span></legend>
@@ -53,7 +54,7 @@
       </div>
     </div>
     <div class="acciones">
-      <button type="button" class="boton otro resto" hidden>{% t "El resto me da igual" %}</button>
+      <p class="pendiente"{% if not faltan %} hidden{% endif %}><span role="alert">{% if faltan %}{{ error }}{% endif %}</span> <button type="button" class="boton otro resto" hidden>{% t "El resto me da igual" %}</button></p>
       <button type="submit" class="boton">{% t "Buscar comandante" %}</button>
       <button type="submit" class="boton otro" name="sorpresa" value="1">{% t "Sorpréndeme" %}</button>
       <a class="boton suave" href="{{ raiz }}/">{% t "Empezar de cero" %}</a>
