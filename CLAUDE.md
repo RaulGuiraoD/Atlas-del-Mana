@@ -165,4 +165,5 @@ Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
 (necesita los secretos `DATABASE_URL` y `TOPDECK_API_KEY`).
+Fusionado el repaso de estilos (PR 34 y 35). Si no se ha hecho después, lanzar en GitHub Actions «Actualizar cartas» con forzar: hasta entonces no llega a la web.
 Aún no comprobado: que las parejas cubran cualquier variante futura de Partner.
