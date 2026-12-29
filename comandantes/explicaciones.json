@@ -962,5 +962,1135 @@
  "combo": "Cambia una criatura por otra que cueste uno más, directa a la mesa. Las que la enderezan al entrar permiten subir la escalera entera en un turno."},
 "Prime Speaker Zegana": {"principal": "robo",
  "robo": "Robas tantas cartas como fuerza tenga tu criatura más grande, y una más. Primero se baja algo enorme y después a ella.",
- "blink": "Todo ocurre al entrar: exiliarla y devolverla son otras seis u ocho cartas."}
+ "blink": "Todo ocurre al entrar: exiliarla y devolverla son otras seis u ocho cartas."},
+"Admiral Brass, Unsinkable": {
+ "tribal": "Devuelve un Pirata del cementerio en cada combate, así que los Piratas que muelas o descartes son recursos, no pérdidas."},
+"Aeve, Progenitor Ooze": {
+ "spellslinger": "Tiene tormenta: cada hechizo barato que lances antes en el turno es una copia más al llegar ella."},
+"Altaïr Ibn-La'Ahad": {
+ "tribal": "Al atacar guarda un Asesino de tu cementerio y desde entonces ataca con copias de todos los que haya guardado."},
+"Anti-Venom, Horrifying Healer": {
+ "voltron": "El daño no lo mata, lo hace crecer: puede atacar y bloquear sin miedo, y cada pelea lo acerca a los 21 puntos."},
+"Arjun, the Shifting Flame": {
+ "wheels": "Cada hechizo que lanzas cambia tu mano entera por otra del mismo tamaño, justo lo que buscan las cartas que premian robar mucho."},
+"Aryel, Knight of Windgrace": {
+ "tribal": "Crea Caballeros por tu cuenta y luego los gira para destruir criaturas: cuantos más tengas, más grande puede ser la víctima."},
+"Ashad, the Lone Cyberman": {
+ "artefactos": "El primer artefacto no legendario de cada turno puede salir copiado si sacrificas una criatura, así que conviene lanzar uno por turno."},
+"Athreos, Shroud-Veiled": {
+ "theft": "Pone una moneda sobre una criatura en cada turno tuyo: si muere o se exilia, vuelve bajo tu control, aunque fuera de un rival."},
+"Aunt May": {
+ "tribal": "Todas las criaturas dan una vida al entrar, pero las Arañas además llegan con un contador +1/+1."},
+"Baba Lysaga, Night Witch": {
+ "aristocrats": "Sacrifica hasta tres permanentes de una vez y, si suman tres tipos de carta, robas tres. Las criaturas artefacto y encantamiento cuentan por dos."},
+"Barret, Avalanche Leader": {
+ "tribal": "Cada Equipo que entra trae un Rebelde, y en cada combate le pone un Equipo gratis a uno de ellos."},
+"Bifur, Melodic Rider": {
+ "tribal": "Con tres artefactos, legendarias o Sagas en mesa, las habilidades disparadas de tus Enanos ocurren dos veces."},
+"Bladewing the Risen": {
+ "tribal": "Al entrar devuelve un Dragón del cementerio, y con el maná que sobre los hace crecer a todos."},
+"Blech, Loafing Pest": {
+ "tribal": "Cuenta cinco tipos a la vez: Plagas, Murciélagos, Insectos, Víboras y Arañas. Todos crecen cuando ganas vidas."},
+"Braids, Arisen Nightmare": {
+ "aristocrats": "Sacrifica un permanente en cada final de turno tuyo: quien no sacrifique otro del mismo tipo pierde 2 vidas y te da una carta."},
+"Captain Storm, Cosmium Raider": {
+ "tribal": "Reparte los contadores entre tus Piratas, así que cada Tesoro que creen hace crecer a uno de ellos."},
+"Citizen V, Helmut Zemo": {
+ "tribal": "Solo crecen los Villanos, y lo hacen todos a la vez cada vez que ganas vidas."},
+"Clavileño, First of the Blessed": {
+ "tribal": "Cada Vampiro que ataca deja, si muere, una carta y un Demonio 4/3 volador: atacar nunca sale mal."},
+"Dalakos, Crafter of Wonders": {
+ "artefactos": "Da dos manás para artefactos cada turno, y a los Equipos les saca más: quien los lleve vuela y tiene prisa."},
+"Danitha Capashen, Paragon": {
+ "enchantress": "Abarata todas tus Auras, no solo las que lleve ella, y así es más fácil lanzar varias por turno."},
+"Darien, King of Kjeldor": {
+ "pillowfort": "Atacarte sale caro: cada punto de daño que recibes se convierte en un Soldado."},
+"Doctor Spectrum": {
+ "tribal": "Al entrar puede poner un contador +1/+1 a cada uno de los demás Héroes: mejor lanzarlo con la mesa ya montada."},
+"Eddie Brock // Venom, Lethal Protector": {
+ "aristocrats": "Convertido en Venom, sacrifica una criatura en cada ataque: robas según su valor de maná y bajas gratis algo del mismo coste."},
+"Ellivere of the Wild Court": {
+ "enchantress": "Los Roles que reparte son Auras, y cada criatura encantada que golpea a un jugador te da una carta."},
+"Eriette of the Charmed Apple": {
+ "enchantress": "Cuenta todas tus Auras, estén donde estén: cada una quita una vida a cada rival y te la da a ti en cada turno tuyo."},
+"Evelyn, the Covetous": {
+ "theft": "Cada Vampiro que entra aparta una carta de cada biblioteca, y una vez por turno puedes jugar una de ellas."},
+"Ezio Auditore da Firenze": {
+ "tribal": "Tus Asesinos cuestan dos manás negros si ya has hecho daño de combate con uno, sea cual sea su precio."},
+"Finneas, Ace Archer": {
+ "tokens": "Al atacar pone un contador +1/+1 a cada ficha que tengas, y con fuerza total 10 además robas.",
+ "tribal": "Los Conejos reciben el contador aunque no sean fichas, así que mezclan bien con ellas."},
+"Fire Lord Ozai": {
+ "aristocrats": "Cambia una criatura por maná al atacar: cuanta más fuerza tenga la sacrificada, más hechizos en ese combate."},
+"Fíli and Kíli, Joyous": {
+ "tribal": "Sus dos manás solo sirven para Enanos, Equipos y Sagas, y como tienen prisa los dan el mismo turno en que llegan."},
+"Galadriel, Elven-Queen": {
+ "tribal": "Necesita que entre otro Elfo en tu turno para que la mesa vote, así que conviene llevar muchos y baratos."},
+"General Chang, Cold Warrior": {
+ "tribal": "Cada criatura sacrificada pone un contador +1/+1 a todos tus Klingon."},
+"Gimbal, Gremlin Prodigy": {
+ "artefactos": "El Gremlin de cada turno crece con los nombres distintos de tus fichas de artefacto: Tesoros, Pistas, Comidas... mejor una de cada."},
+"Gix, Yawgmoth Praetor": {
+ "aggro": "Cada criatura que golpea a un rival te cambia una vida por una carta. Muchas pequeñas difíciles de bloquear roban más que una grande."},
+"Gluntch, the Bestower": {
+ "group-hug": "En cada final de turno reparte contadores, una carta y dos Tesoros entre tres jugadores, y tú decides quién se lleva qué."},
+"Gowron, Eager for Battle": {
+ "tribal": "Sacrificar cualquier criatura le da arrollar; si es un Klingon, además robas una carta."},
+"Green Goblin, Nemesis": {
+ "tribal": "Descartar hace crecer a tus Trasgos, y él mismo lo es: siempre hay alguien que reciba el contador."},
+"Greven, Predator Captain": {
+ "aristocrats": "Al atacar sacrifica una criatura: robas según su fuerza y, por las vidas que pierdes, él pega más fuerte ese turno."},
+"Grist, the Hunger Tide": {
+ "tribal": "Su +1 sigue moliendo mientras salgan Insectos, y cada uno deja otra ficha y otro contador de lealtad."},
+"Grub, Storied Matriarch // Grub, Notorious Auntie": {
+ "tribal": "Recupera un Trasgo del cementerio cada vez que vuelve a su cara principal, y eso puede ser cada dos turnos."},
+"Gyruda, Doom of Depths": {
+ "reanimator": "Al entrar muele cuatro cartas a cada jugador y pone en mesa una criatura de valor par: mejor que en tu mazo haya buenas.",
+ "theft": "También puede quedarse una criatura de la biblioteca de un rival, y copiarla o hacerla entrar otra vez repite el robo."},
+"Gyrus, Waker of Corpses": {
+ "big-mana": "Entra con tantos contadores como maná gastes, y desde la zona de mando el sobrecoste también cuenta."},
+"Hazel of the Rootbloom": {
+ "tribal": "Copia una ficha en cada final de turno, y si es una Ardilla hace dos copias en lugar de una."},
+"Horde of Notions": {
+ "tribal": "Por cinco manás juega gratis cualquier Elemental de tu cementerio, y los más caros son los que más lo aprovechan."},
+"Human Torch, Johnny Storm": {
+ "group-slug": "Con otro Héroe en mesa, cada carta que robas es un punto de daño a un rival."},
+"Ian Malcolm, Chaotician": {
+ "group-hug": "Todos se benefician: quien robe su segunda carta del turno exilia otra, y los demás pueden lanzarla."},
+"Ich-Tekik, Salvage Splicer": {
+ "tribal": "Trae un Gólem 3/3 y pone un contador a todos cada vez que un artefacto va al cementerio."},
+"Immortus, Master of Eternity": {
+ "wheels": "Su mejora hace que todos barajen mano y cementerio y roben siete, y esas siete cartas son siete manás azules."},
+"Jetfire, Ingenious Scientist // Jetfire, Air Guardian": {
+ "big-mana": "Convierte los contadores +1/+1 de tus artefactos en maná incoloro para más artefactos."},
+"Joel, Resolute Survivor": {
+ "tokens": "Quiere que mueran fichas de criatura: una vez por turno, la suya le da un contador y a ti una carta."},
+"Kalitas, Traitor of Ghet": {
+ "tribal": "Las criaturas de los rivales que mueren se vuelven Zombies tuyos, y sacrificar Vampiros o Zombies lo hace crecer."},
+"Kazuul, Tyrant of the Cliffs": {
+ "pillowfort": "Cada criatura que te ataca cuesta tres manás a su dueño o te regala un Ogro 3/3."},
+"Kibo, Uktabi Prince": {
+ "tribal": "Los Simios y Primates crecen cuando un rival pierde un artefacto, y él mismo reparte Plátanos que acabarán gastando."},
+"Korvold, Gleeful Glutton": {
+ "aristocrats": "Cuesta un maná menos por cada tipo de permanente que hayas sacrificado ese turno: Tesoros, Comidas y tierras lo bajan enseguida."},
+"Krenko, Baron of Tin Street": {
+ "tribal": "Todos tus Trasgos ganan un contador por cada artefacto que él sacrifica, y por un maná rojo llega otro más."},
+"Kuja, Genome Sorcerer // Trance Kuja, Fate Defied": {
+ "tribal": "Deja un Hechicero en cada turno y, con cuatro, dobla el daño que hacen todos."},
+"Kylox, Visionary Inventor": {
+ "aristocrats": "Al atacar sacrifica las criaturas que quieras: la fuerza que sumen son las cartas que miras para lanzar instantáneos y conjuros gratis."},
+"Lady Spider, Maybelle Reilly": {
+ "tribal": "Cada carta que descartas es un contador +1/+1 para una de tus Arañas, y ella ya cuenta como una."},
+"Lagorin, Soul of Alacria": {
+ "vehiculos": "Reparte contadores entre Monturas y Vehículos cada vez que ataca ensillada, y los Vehículos los conservan al dejar de ser criatura."},
+"Laughing Jasper Flint": {
+ "tribal": "Exilia una carta por cada forajido que tengas: Asesinos, Mercenarios, Piratas, Bribones y Brujos cuentan por igual."},
+"Leonardo da Vinci": {
+ "artefactos": "Descarta un artefacto caro y se queda una copia voladora, sin pagar nunca su coste."},
+"Leori, Sparktouched Hunter": {
+ "superfriends": "Cuando golpea a un jugador, las habilidades de un tipo de planeswalker valen por dos ese turno."},
+"Liberator, Urza's Battlethopter": {
+ "artefactos": "Deja lanzar artefactos y hechizos incoloros en el turno de los demás, y crece cuando gastas en ellos más maná que su fuerza."},
+"Lim-Dûl the Necromancer": {
+ "reanimator": "Por dos manás se queda cada criatura rival que muere, así que cada barrido llena tu mesa.",
+ "theft": "Toda criatura rival que muera puede acabar bajo tu control: tus cartas de quitar criaturas valen por dos."},
+"Lo and Li, Royal Advisors": {
+ "tribal": "Cada descarte o molido de un rival pone un contador a todos tus Consejeros."},
+"Lobelia, Defender of Bag End": {
+ "theft": "Se guarda la primera carta de cada rival y, sacrificando un artefacto, juegas una sin pagarla."},
+"Lord of Tresserhorn": {
+ "aristocrats": "Al entrar te obliga a sacrificar dos criaturas: lleva fichas o cartas que den algo al morir."},
+"Lucy MacLean, Positively Armed": {
+ "group-hug": "Una vez por turno regala a otro jugador una copia de la ficha que entre, y tú robas una carta por hacerlo."},
+"Lyra, Archangel of Dawn": {
+ "tribal": "Ganar vidas pone un contador a cada Ángel, y muchos Ángeles ya tienen vínculo vital."},
+"Madame Web, Clairvoyant": {
+ "tribal": "Deja lanzar Arañas desde lo alto de la biblioteca, que de otro modo serían las cartas que atascan ese motor."},
+"Mary Read and Anne Bonny": {
+ "vehiculos": "Descartar un Vehículo, un Pirata o una Isla deja un Tesoro, así que ninguna de esas cartas sobra en la mano."},
+"Mass of Mysteries": {
+ "tribal": "En cada combate copia a otro de tus Elementales hacia los demás rivales: los que hacen algo al entrar o al atacar lo repiten."},
+"Minsc & Boo, Timeless Heroes": {
+ "aristocrats": "Su -2 lanza una criatura y hace tanto daño como su fuerza; si es Boo, además robas esas cartas."},
+"Minwu, White Mage": {
+ "tribal": "Los Clérigos suelen ganar vidas, y con ella cada vez que lo hacen crecen todos."},
+"Mishra, Excavation Prodigy": {
+ "artefactos": "Quiere artefactos en la mano para descartarlos: cambia uno por una carta y dos manás rojos."},
+"Miss Highwater": {
+ "group-hug": "Ofrece siete cartas a quien golpea, y casi nadie las rechaza. Si ese jugador cae, te quedas copias de lo que tenía."},
+"Missy": {
+ "reanimator": "Todo lo que muere y no es artefacto vuelve contigo como Cyberman 2/2: un barrido deja la mesa entera de tu lado.",
+ "theft": "También se lleva las criaturas de los rivales al morir, y ellos ya no las recuperan de su cementerio."},
+"Mog, Moogle Warrior": {
+ "tribal": "Descartar algo que no sea criatura pone un contador a todos tus Moogles, y descartar una criatura crea otro."},
+"Naomi, Pillar of Order": {
+ "artefactos": "Pide un artefacto y un encantamiento a la vez; con ambos, crea un Samurái 2/2 al entrar y en cada ataque.",
+ "enchantress": "Le basta un encantamiento junto a un artefacto, y los que son las dos cosas cumplen solos."},
+"Nashi, Moon's Legacy": {
+ "tribal": "Al atacar lanza de nuevo una Rata o cualquier carta legendaria de tu cementerio, así que perderlas no importa."},
+"Neheb, Dreadhorde Champion": {
+ "wheels": "Al golpear cambias la mano que no te sirva por otra, y cada carta descartada es un maná rojo para jugar la nueva."},
+"Nemata, Grove Guardian": {
+ "tribal": "Crea Saprolines con el maná que sobre, y sacrificar uno hace crecer a todos los demás ese turno."},
+"Nemata, Primeval Warden": {
+ "tribal": "Cada criatura rival que muere se exilia y te deja un Saprolín, que luego cambias por fuerza o por cartas."},
+"Nezahal, Primal Tide": {
+ "control": "No se puede contrarrestar, roba cuando los demás lanzan algo que no es criatura y se esconde en el exilio si lo amenazan."},
+"Ob Nixilis of the Black Oath": {
+ "aristocrats": "Su emblema convierte cada criatura en vidas y cartas para el resto de la partida, y ya nadie te lo puede quitar."},
+"Old Man Willow": {
+ "aristocrats": "Cada ataque cambia una criatura o ficha por -2/-2 a una criatura rival: Comidas y Tesoros también valen."},
+"Olivia Voldaren": {
+ "tribal": "Cada criatura a la que dispara se vuelve Vampiro, y a los Vampiros puede quitárselos a su dueño."},
+"Osgood, Operation Double": {
+ "artefactos": "Llegan dos Osgood por el precio de uno, y cada uno da maná para artefactos."},
+"Otharri, Suns' Glory": {
+ "tribal": "Crea más Rebeldes en cada ataque, y con girar uno vuelve del cementerio las veces que haga falta."},
+"Oviya, Automech Artisan": {
+ "vehiculos": "Por un maná verde pone en mesa cualquier Vehículo de tu mano, y encima con dos contadores +1/+1."},
+"Preston, the Vanisher": {
+ "blink": "Copia las criaturas que entran sin haberlas lanzado, y eso es lo que hace cada exilio con vuelta: entra la carta y sale otra igual."},
+"Quina, Qu Gourmet": {
+ "tribal": "Cada vez que creas fichas llega una Rana de regalo, sean Comidas, Tesoros o criaturas."},
+"Quintorius, Loremaster": {
+ "tribal": "Crea un Espíritu en cada turno, y sacrificarlo lanza gratis el hechizo que exiliaste para crearlo."},
+"Rakdos the Defiler": {
+ "tribal": "Cada ataque te cuesta la mitad de lo que no sea Demonio: cuantos más Demonios lleves, menos pierdes."},
+"Rat King, Verminister": {
+ "tribal": "Crea Ratas al perder permanentes, y con tres devuelve una criatura del cementerio junto a todas las de su mismo nombre."},
+"Reno and Rude": {
+ "aristocrats": "Cada golpe te deja sacrificar una criatura o artefacto para jugar la carta exiliada: un Tesoro ya sirve de pago."},
+"Rocco, Street Chef": {
+ "group-hug": "Todos reciben una carta extra en cada turno tuyo, y cuando cualquiera la juega tú ganas un contador y una Comida."},
+"Roxanne, Starfall Savant": {
+ "artefactos": "Sus Meteoritos dan maná y hacen daño al llegar, y todas tus fichas de artefacto dan un maná más."},
+"Runo Stromkirk // Krothuss, Lord of the Deep": {
+ "tribal": "Transformado, copia a la criatura que ataque con él, y si es Kraken, Leviatán, Pulpo o Serpiente salen dos copias."},
+"Saheeli, Jewel of Avishkar": {
+ "artefactos": "Los Tópteros que crea son artefactos, así que cada hechizo que no sea criatura suma uno más para las cartas que los cuentan."},
+"Saheeli, Radiant Creator": {
+ "artefactos": "Cada artefacto o Artífice que lanzas da energía, y con tres copia un permanente como criatura 5/5 con prisa."},
+"Sekki, Seasons' Guide": {
+ "tribal": "El daño que recibe se convierte en Espíritus, y ocho de ellos la devuelven del cementerio."},
+"Seluma, Light of Aysen": {
+ "tribal": "Permite Ángeles de cualquier color en el mazo, y cada golpe devuelve uno del cementerio."},
+"Shadow, Mysterious Assassin": {
+ "aristocrats": "Al golpear sacrificas un permanente por dos cartas, y cada rival pierde tantas vidas como costaba: mejor algo caro."},
+"Shattergang Brothers": {
+ "control": "Cada sacrificio tuyo obliga a todos los demás a perder una carta del mismo tipo: das una y se van tres."},
+"Silvar, Devourer of the Free": {
+ "tribal": "Sacrifica Humanos para crecer y volverse indestructible, y Trynn, su pareja, los va creando."},
+"Six": {
+ "tierras": "En tu turno, cada tierra que sobra en la mano vuelve a lanzar un permanente del cementerio."},
+"Sliver Gravemother": {
+ "tribal": "Los Fragmentados del cementerio vuelven atacando a todos a la vez, y sin regla de leyendas puedes tener varios legendarios iguales."},
+"Taborax, Hope's Demise": {
+ "tribal": "Crece con cualquier criatura tuya que muera, pero solo los Clérigos te dan además una carta."},
+"Taeko, the Patient Avalanche": {
+ "blink": "Crece cuando tus criaturas se van sin morir: devolverlas a la mano o exiliarlas un momento también cuenta."},
+"The Cyber-Controller": {
+ "reanimator": "Al entrar muele a cada rival y pone en tu mesa todas las criaturas que caigan, así que interesa gastar mucho en su X.",
+ "theft": "Las criaturas de los demás acaban siendo Cybermen tuyos, 3/3 mientras él siga en la mesa."},
+"The Destined Black Mage": {
+ "tribal": "Con un Clérigo, un Bribón, un Guerrero y un Hechicero a la vez, cada hechizo que no sea criatura hace 3 de daño en vez de 1."},
+"The Destined White Mage": {
+ "tribal": "Con un Clérigo, un Bribón, un Guerrero y un Hechicero a la vez, ganar vidas pone tres contadores en lugar de uno."},
+"The First Doctor": {
+ "exilio": "La cascada lanza gratis cartas desde el exilio, y con cada hechizo que la tenga reparte un contador."},
+"The Gitrog, Ravenous Ride": {
+ "aristocrats": "Sacrifica a quien la ensilló cuando golpea: robas según su fuerza y bajas tierras de golpe."},
+"The Indomitable": {
+ "tribal": "Tres Piratas o Vehículos girados bastan para volver a lanzarlo desde el cementerio, y son los mismos que lo tripulan."},
+"The Reaper, King No More": {
+ "reanimator": "Los contadores -1/-1 marcan a la víctima: si muere, vuelve a tu lado del campo de batalla.",
+ "theft": "Se queda una criatura rival por turno, siempre que muera con un contador -1/-1. Lleva más formas de ponerlos."},
+"The Twelfth Doctor": {
+ "exilio": "El primer hechizo que lances en cada turno desde fuera de la mano se copia: exilio, cementerio o biblioteca valen."},
+"The Unluckiest Planeswalker": {
+ "enchantress": "Admite Auras de todos los colores, y su -3 roba dos cartas por cada una que controles."},
+"Thomil, the Destroyer": {
+ "aristocrats": "Sacrifica una criatura cada turno por tres manás negros, y él mismo crea los Zombies que gastar."},
+"Three Dog, Galaxy News DJ": {
+ "enchantress": "Pide Auras que quieras ver repetidas: sacrificas una y cada otra criatura que ataca recibe una copia."},
+"Toxrill, the Corrosive": {
+ "group-slug": "Castiga a todos los rivales a la vez: sus criaturas menguan en cada final de turno hasta morir.",
+ "tribal": "Cada criatura que mata deja una Babosa, y las Babosas se cambian por cartas."},
+"Treebeard, Gracious Host": {
+ "tribal": "Los contadores van a un Mediano o a un Pueblo-arbóreo, y él mismo sirve: tiene arrollar y los guarda bien."},
+"Trystan, Callous Cultivator // Trystan, Penitent Culler": {
+ "tribal": "Pide Elfos en el cementerio: dan vidas por una cara y se las quitan a todos por la otra."},
+"Uglúk of the White Hand": {
+ "tribal": "Crece con cada criatura tuya que muere, y el doble si era un Trasgo o un Orco."},
+"Ultron the Annihilator": {
+ "artefactos": "Cada artefacto que llega a tu cementerio quita una vida a cada rival, tanto si se sacrifica como si lo mueles."},
+"Venom, Eddie Brock": {
+ "tribal": "Cualquier criatura que muera lo hace crecer, pero solo los Villanos te dan además una carta."},
+"Vorinclex // The Grand Evolution": {
+ "big-mana": "Cuesta cinco y luego otros ocho para transformarse, y a cambio busca dos Bosques al llegar."},
+"W'Kabi, Shield of the Nation": {
+ "artefactos": "Necesita un artefacto de valor 4 o más en la mesa para crear un Rinoceronte 4/4 en cada ataque."},
+"Willie Lumpkin, Postman": {
+ "group-hug": "Golpea sin bloqueo y ofrece una carta: quien la acepta no te ataca en su turno."},
+"Winter Soldier, Reborn Avenger": {
+ "tribal": "Devuelve una criatura en cada ataque, y si es un Héroe entra con un contador +1/+1 más."},
+"Yedora, Grave Gardener": {
+ "tierras": "Tus criaturas vuelven al morir convertidas en Bosques: cada baja es una tierra más, y dispara lo que cuente tierras al entrar."},
+"Yenna, Redtooth Regent": {
+ "enchantress": "Copia un encantamiento en cada turno, y si es un Aura se endereza para copiar otro."},
+"Zacama, Primal Calamity": {
+ "big-mana": "Endereza todas tus tierras al llegar, así que nueve manás vuelven a estar listos para sus tres habilidades."},
+"Zaffai, Thunder Conductor": {
+ "big-mana": "Premia los hechizos caros: con valor 5 crea un Elemental 4/4 y con 10 hace 10 de daño."},
+"Zareth San, the Trickster": {
+ "tribal": "Se cambia por un Bribón que no haya sido bloqueado y entra ya atacando por cuatro manás."},
+"Zurzoth, Chaos Rider": {
+ "group-hug": "Cuando tus Diablos atacan, tú y los atacados robáis y descartáis al azar: todos ven cartas, pero tú eliges a quién."},
+"Absorbing Man and Titania": {
+ "aggro": "Todas tus criaturas hacen el doble de daño, sean fichas o gigantes: cada ataque vale por dos."},
+"Anafenza, Kin-Tree Spirit": {
+ "contadores": "Cada criatura que lanzas pone un contador +1/+1 a la más débil, sin gastar maná."},
+"Auntie Ool, Cursewretch": {
+ "contadores": "Funciona con contadores -1/-1: sobre tus criaturas robas, y sobre las ajenas su dueño pierde una vida."},
+"Avalanche of Sector 7": {
+ "group-slug": "Castiga a quien usa artefactos: un punto de daño por cada habilidad que active, y en Commander todos llevan piedras de maná."},
+"Avatar Kyoshi, Earthbender": {
+ "tierras": "Cada turno convierte una tierra en criatura con ocho contadores +1/+1, la endereza y la deja lista para atacar."},
+"Barbara Wright": {
+ "enchantress": "Tus Sagas pueden empezar por el capítulo que prefieras, así que las de buen final lo dan nada más llegar."},
+"Bessie, the Doctor's Roadster": {
+ "vehiculos": "Tiene prisa, se tripula con poco y hace que otra legendaria no pueda ser bloqueada."},
+"Bilbo, Fellow Conspirator": {
+ "tokens": "Cada Comida que creas trae también un Tesoro, así que las cartas que crean varias valen el doble."},
+"Blor the Impervious": {
+ "voltron": "Arrolla, es indestructible y nadie puede señalarlo: ponle fuerza y no tendrás que protegerlo."},
+"Commander Eesha": {
+ "voltron": "Ninguna criatura puede bloquearla, así que cada Equipo que lleve es daño seguro."},
+"Deathleaper, Terror Weapon": {
+ "aggro": "Lo que entra en ese turno daña dos veces, así que lanza criaturas con prisa justo antes de atacar."},
+"Delney, Streetwise Lookout": {
+ "aggro": "Tus criaturas de fuerza 2 o menos esquivan a las grandes, y sus habilidades disparadas ocurren dos veces."},
+"Donna Noble": {
+ "group-slug": "Devuelve a un rival todo el daño que reciban ella o su compañera: cada pelea o barrido por daño se convierte en ataque."},
+"Dosan the Falling Leaf": {
+ "stax": "Nadie puede responder en tu turno: ni contrahechizos ni trucos, así que tus jugadas grandes siempre salen."},
+"Drivnod, Carnage Dominus": {
+ "aristocrats": "Todo lo que se dispara cuando muere una criatura ocurre dos veces: vidas, cartas, Tesoros o fichas."},
+"Dyfed, the Guiding Hand": {
+ "artefactos": "Crea dos piedras de poder en cada turno, y con su última habilidad busca cualquier artefacto."},
+"Ephara, God of the Polis": {
+ "blink": "Robas una carta si entró otra criatura el turno anterior, también en el de los rivales: exiliar y devolver una en cada turno la hace rendir más."},
+"Flaming Fist": {
+ "voltron": "Da daña dos veces a tu comandante en cada ataque, así que cada punto de fuerza cuenta doble."},
+"Florian, Voldaren Scion": {
+ "group-slug": "Cuantas más vidas pierdan los rivales en tu turno, más cartas miras para jugar una de ellas."},
+"Fumiko the Lowblood": {
+ "politica": "Obliga a todas las criaturas de los rivales a atacar: tú pones las defensas y ellos se pegan entre sí."},
+"Gahiji, Honored One": {
+ "politica": "Da +2/+0 a quien ataque a tus oponentes, sea de quien sea, y así atacar a otro sale mejor que atacarte."},
+"General Marhault Elsdragon": {
+ "aggro": "Bloquear a tus criaturas sale mal: ganan +3/+3 por cada bloqueador. O dejan pasar el ataque o pierden lo que pongan delante."},
+"Ghost, Spectral Saboteur": {
+ "voltron": "No puede ser bloqueado y entra en el turno de otro: el siguiente ya golpea con lo que le pongas."},
+"Ghost-Spider, Gwen Stacy": {
+ "aggro": "Hace tanto daño como criaturas ataquen, y lo hace al declarar el ataque, antes de que nadie bloquee."},
+"Glissa Sunslayer": {
+ "voltron": "Con daña primero y toque mortal casi nadie quiere bloquearla, y cada golpe da una carta o quita un encantamiento."},
+"Go-Shintai of Ancient Wars": {
+ "enchantress": "Hace tanto daño como Altares controles; todos son encantamientos y ella ya cuenta como uno."},
+"Go-Shintai of Hidden Cruelty": {
+ "enchantress": "Los Altares son encantamientos: cada uno que sumes le permite destruir una criatura más resistente en cada final de turno."},
+"God-Eternal Rhonas": {
+ "aggro": "Al entrar dobla la fuerza de todas las demás criaturas: lánzalo con la mesa llena, justo antes de atacar."},
+"Goldberry, River-Daughter": {
+ "contadores": "Recoge contadores de un permanente y los pasa a otro, y al soltarlos robas una carta."},
+"Gylwain, Casting Director": {
+ "enchantress": "Cada criatura que entra trae un Rol, que es un Aura: dispara todo lo que cuente encantamientos sin gastar cartas."},
+"Hanna, Ship's Navigator": {
+ "artefactos": "Recupera un artefacto del cementerio en cada turno, así que los que se sacrifican solos no se acaban nunca.",
+ "enchantress": "También recupera encantamientos: quitarte uno solo sirve hasta que ella se gire."},
+"Hit-Monkey": {
+ "voltron": "No se contrarresta, nadie lo puede señalar y tiene prisa: empieza a golpear el turno en que llega."},
+"Horobi, Death's Wail": {
+ "control": "Destruye cualquier criatura a la que se señale, así que hasta la habilidad más barata que señale sirve para matar."},
+"Inferno of the Star Mounts": {
+ "voltron": "Vuela, tiene prisa y no se contrarresta: cada maná rojo es un punto más, y al llegar a 20 hace otros 20 de daño.",
+ "big-mana": "Todo el maná rojo que sobre va a su fuerza: con catorce llega a 20 y puede eliminar a alguien de golpe."},
+"Inga and Esika": {
+ "big-mana": "Cada criatura da maná para lanzar otra, y si pagas con tres de ellas además robas."},
+"Iron Man, Modern Marvel": {
+ "artefactos": "Hace crecer a tus criaturas artefacto, y con una en la mesa cada ataque suyo es una carta."},
+"Itazura, Lingering Wick": {
+ "caos": "En cada turno tuyo los rivales apuestan un número en secreto: el que más ofrece recibe ese daño y lanza gratis una de tus tres cartas."},
+"Kadena, Slinking Sorcerer": {
+ "robo": "Una criatura boca abajo por turno te sale casi gratis y te da una carta: esa es la razón de llenar el mazo de ellas."},
+"Kaervek the Merciless": {
+ "group-slug": "Cada hechizo de un rival hace daño según lo que costó, y tú eliges a quién."},
+"Kagemaro, First to Suffer": {
+ "control": "Guarda la mano llena y tendrás un barrido listo por un solo maná negro."},
+"Karametra, God of Harvests": {
+ "tierras": "Cada criatura que lanzas busca un Bosque o una Llanura: el maná no falta y se dispara lo que cuente tierras al entrar.",
+ "big-mana": "Cada criatura que lanzas pone otra tierra en mesa, así que en pocos turnos hay maná para las más caras."},
+"Karn, Argent Defender": {
+ "stax": "Anula lo que se dispara cuando entran artefactos y criaturas, también lo tuyo: elige cartas que no dependan de ello."},
+"Ketramose, the New Dawn": {
+ "robo": "Robas una carta cuando algo se exilia desde la mesa o un cementerio en tu turno: vaciar cementerios también te da cartas."},
+"Kira Nerys, Firebrand": {
+ "aggro": "Si ya hay alguien atacando, lo que entre entra atacando: las criaturas que llegan en pleno combate pegan enseguida."},
+"Kona, Rescue Beastie": {
+ "big-mana": "Si está girada en tu segunda fase principal, pone en mesa un permanente de tu mano sin pagarlo: lleva los más caros."},
+"Kudo, King Among Bears": {
+ "tribal": "Convierte a todas las demás criaturas en Osos 2/2, también las de los rivales: las cartas que hacen crecer a un tipo deciden la mesa."},
+"Leader, Super-Genius": {
+ "contadores": "Si descartas algo que no sea tierra, la criatura elegida se lleva un contador +1/+1 cada turno."},
+"Loran, Disciple of History": {
+ "artefactos": "Cada legendaria que entra te devuelve un artefacto a la mano, y las que son las dos cosas se ayudan entre sí."},
+"Losheel, Clockwork Scholar": {
+ "artefactos": "Tus criaturas artefacto atacan sin morir en combate, y la primera que entra cada turno te da una carta."},
+"Mahadi, Emporium Master": {
+ "aristocrats": "Cada criatura que muere en tu turno es un Tesoro al acabarlo, también las de los demás."},
+"Mangara of Corondor": {
+ "control": "Exilia cualquier permanente, y si lo devuelves a la mano o lo exilias tú mientras se resuelve, podrás repetirlo."},
+"Marvo, Deep Operative": {
+ "big-mana": "Si ganas el duelo de cartas, robas y lanzas gratis algo de hasta 8 manás: llena el mazo de cartas caras."},
+"Masumaro, First to Live": {
+ "robo": "Mide el doble que tu mano: con siete cartas ya es un 14/14."},
+"Matoya, Archon Elder": {
+ "robo": "Cada vez que miras lo alto de tu biblioteca con sus habilidades robas una carta, y hay tierras que ya lo hacen."},
+"Myojin of Life's Web": {
+ "big-mana": "Cuesta nueve manás, pero al soltar su contador baja todas las criaturas de tu mano de una vez."},
+"Neriv, Heart of the Storm": {
+ "aggro": "Lo que entra este turno hace el doble de daño: criaturas con prisa y fichas que llegan atacando."},
+"Neyith of the Dire Hunt": {
+ "aggro": "Quiere que te bloqueen o pelear: cada vez que ocurre robas una carta, y paga por doblar la fuerza de quien lo provoca."},
+"Nikara, Lair Scavenger": {
+ "aristocrats": "Robas cuando se va una criatura con contadores, así que sacrificar las que los llevan te da una carta por cada una."},
+"Nylea, God of the Hunt": {
+ "aggro": "Da arrollar a todas tus criaturas y es indestructible: poner un bloqueador pequeño delante ya no sirve."},
+"O'aka, Traveling Merchant": {
+ "contadores": "Cambia un contador por una carta en cada turno, y sirven los de cualquier tipo que tengas en la mesa."},
+"Old Stickfingers": {
+ "reanimator": "Llena el cementerio de criaturas de una vez; luego basta una carta que las devuelva."},
+"Omnath, Locus of Mana": {
+ "big-mana": "Tu maná verde no se pierde al acabar el turno: guarda el que sobre y gástalo todo de golpe.",
+ "voltron": "Crece un punto por cada maná verde guardado, así que tras unos turnos de ahorro golpea por todo."},
+"Omo, Queen of Vesuva": {
+ "tierras": "Hace que una tierra tenga todos los tipos: es a la vez Urza, Puerta, Desierto y lo que haga falta."},
+"Perrie, the Pulverizer": {
+ "contadores": "Cuenta los tipos distintos de contador entre tus permanentes: cuanta más variedad, más crece quien ataque."},
+"Radioactive Man": {
+ "voltron": "Cada golpe quita la mitad de las vidas: con dos y un poco de fuerza ya casi no queda rival."},
+"Raised by Giants": {
+ "voltron": "Tu comandante pasa a ser un 10/10, por pequeño que sea: tres golpes, o dos si le sumas un punto más."},
+"Raphael, Tough Turtle": {
+ "tokens": "Cada criatura que entra es un punto de daño, así que crear varias fichas de golpe funciona como un hechizo de daño.",
+ "group-slug": "Cada criatura tuya que entra hace 1 de daño al rival que elijas, sin tener que atacar."},
+"Raphael, the Muscle": {
+ "contadores": "Un solo contador basta para que una criatura haga el doble de daño: mejor uno en cada una que muchos en una."},
+"Rasputin Dreamweaver": {
+ "blink": "Al exiliarlo y devolverlo recupera los siete contadores: cada vez son siete manás más."},
+"Reki, the History of Kamigawa": {
+ "robo": "Cada hechizo legendario te da una carta, y hoy hay legendarios baratos de sobra para llenar el mazo."},
+"Rem Karolus, Stalwart Slayer": {
+ "spellslinger": "Tus hechizos de daño hacen uno más a cada objetivo rival y no te tocan a ti ni a tus demás permanentes: usa los que dañan a todo."},
+"Rescue Girl, First Responder": {
+ "blink": "Devuelve a la mano un permanente tuyo cada turno: vuelve a usar lo que hace algo al entrar, o salva lo que iba a morir."},
+"Satsuki, the Living Lore": {
+ "enchantress": "Adelanta un capítulo de todas tus Sagas en cada turno, y al morir recupera una."},
+"Shanna, Sisay's Legacy": {
+ "tokens": "Mide tanto como criaturas tengas, así que crear fichas la hace crecer y además le cubre las espaldas."},
+"Sharae of Numbing Depths": {
+ "control": "Cada criatura rival que giras te da una carta, una vez por turno: frenar a los demás te llena la mano."},
+"Sidar Kondo of Jamuraa": {
+ "aggro": "Tus criaturas de fuerza 2 o menos solo las pueden bloquear las que vuelan o tienen alcance: pequeñas y muchas."},
+"Snow Villiers": {
+ "tokens": "Su fuerza es el número de criaturas que controlas, así que unas cuantas fichas lo vuelven enorme."},
+"Sokka, Lateral Strategist": {
+ "aggro": "Atacar con él y otra criatura es una carta cada turno, y con vigilancia sigue ahí para defender."},
+"Sophina, Spearsage Deserter": {
+ "aggro": "Investiga una vez por cada criatura que ataque y no sea ficha: cuantas más lances al combate, más cartas."},
+"Soramaro, First to Dream": {
+ "robo": "Vuela y mide lo que tu mano, así que robar cartas es también hacerlo crecer."},
+"Speedball, New Warrior": {
+ "spellslinger": "Puedes cambiar el objetivo de cualquier hechizo que lo señale, incluso el de un rival, y encima crece."},
+"Sun Quan, Lord of Wu": {
+ "aggro": "Da equitación a todas tus criaturas, y casi nadie puede bloquear eso: cada ataque entra entero."},
+"Sygg, River Cutthroat": {
+ "robo": "Si un rival pierde 3 vidas en un turno, robas una carta, y eso vale en el turno de cualquiera."},
+"Tetsuko Umezawa, Fugitive": {
+ "aggro": "Lo que tenga fuerza o resistencia 1 no puede ser bloqueado: también una criatura grande si su resistencia es 1."},
+"The Last Ride": {
+ "voltron": "Es un 13/13 por un maná que mengua con tus vidas: pagarlas, incluso con su propia habilidad, lo hace enorme."},
+"The Regalia": {
+ "vehiculos": "Tiene prisa, se tripula con cualquier criatura y pone una tierra en mesa cada vez que ataca."},
+"The Unagi of Kyoshi Island": {
+ "wheels": "Robas dos cartas cuando un rival roba la segunda del turno: si todos cambian de mano, con tres rivales son seis."},
+"The War Doctor": {
+ "exilio": "Gana un contador cada vez que algo va al exilio, venga de donde venga, y al atacar hace todo ese daño."},
+"Thrun, the Last Troll": {
+ "voltron": "No se contrarresta, nadie lo puede señalar y se regenera: los rivales tienen muy pocas formas de quitarlo."},
+"Trelane, Squire of Gothos": {
+ "voltron": "No puede ser bloqueado y tiene vigilancia: ataca cada turno y sigue ahí para defender."},
+"Tromokratis": {
+ "voltron": "Con 8 de fuerza bastan tres golpes, y para bloquearlo tienen que hacerlo todas las criaturas del rival a la vez."},
+"Xande, Dark Mage": {
+ "spellslinger": "Crece con cada carta de tu cementerio que no sea criatura ni tierra: cada hechizo gastado sigue sumando."},
+"Yargle and Multani": {
+ "voltron": "Con 18 de fuerza, basta un golpe y un empujón de tres puntos. Dale arrollar o algo que lo haga imbloqueable."},
+"Aang, Air Nomad": {
+ "voltron": "Vuela y tiene vigilancia: puede atacar cada turno sin dejar de defenderte, y con 5 de fuerza basta con cinco golpes."},
+"Abomination, World Ravager": {
+ "voltron": "Con 10 de fuerza y arrollar, tres golpes eliminan a cualquiera, y con un solo punto más bastan dos."},
+"Aboshan, Cephalid Emperor": {
+ "tribal": "Cada Pulpo que tengas sirve para girar un permanente de un rival, incluso el turno en que llega."},
+"Absolute Virtue": {
+ "pillowfort": "Tus oponentes no pueden hacerte daño ni señalarte: para ganarte tienen que quitarlo a él primero."},
+"Acolyte of Bahamut": {
+ "tribal": "Abarata en dos manás el primer Dragón de cada turno, así que lleva Dragones que se lancen de uno en uno."},
+"Adrestia": {
+ "vehiculos": "Es un Vehículo, así que no le afectan los barridos de criaturas, y roba al atacar si lo tripula un Asesino."},
+"Adéwalé, Breaker of Chains": {
+ "tribal": "Al llegar busca un Asesino, un Pirata o un Vehículo entre seis cartas: con muchos de los tres no falla nunca."},
+"Aegar, the Freezing Flame": {
+ "tribal": "Robas cuando a una criatura rival le sobra daño, y ese daño puede venir de un Gigante, de un Hechicero o de un hechizo."},
+"Agent Phil Coulson": {
+ "tribal": "Cada turno pone un contador a todos los demás Héroes, sin atacar ni gastar maná."},
+"Akal Pakal, First Among Equals": {
+ "artefactos": "Si entró un artefacto tuyo, al acabar el turno eliges la mejor de dos cartas. También vale en el turno de los demás."},
+"Akroma, Angel of Wrath": {
+ "voltron": "Vuela, arrolla, tiene prisa y es muy difícil de quitar para el negro y el rojo: cuatro golpes, y el primero enseguida."},
+"Akroma, Vision of Ixidor": {
+ "voltron": "Vuela, arrolla y daña primero con 6 de fuerza: cuatro golpes bastan, y su compañero puede llevar las habilidades que ella premia."},
+"Amazing Spider-Girl": {
+ "voltron": "Vuela, tiene vigilancia y puede salir por tres manás devolviendo una criatura girada: cinco golpes y listo."},
+"Anowon, the Ruin Sage": {
+ "tribal": "Todos sacrifican en cada turno tuyo una criatura que no sea Vampiro: si solo llevas Vampiros, tú no pierdes nada."},
+"Anthousa, Setessan Hero": {
+ "tierras": "Convierte hasta tres tierras en atacantes 2/2 cada vez que la señalas, así que interesa tener muchas y recuperar las que caigan."},
+"Arcades Sabboth": {
+ "voltron": "Vuela y pega por 7: tres golpes. Mantenerlo cuesta tres manás en cada turno, así que conviene ir rápido."},
+"Armus, Skin of Evil": {
+ "voltron": "Con 6 de fuerza y amenaza bastan cuatro golpes, y mientras tanto un rival descarta dos cartas en cada turno tuyo."},
+"Arzakon": {
+ "wheels": "Su última habilidad da siete cartas nuevas a cada jugador, y las cartas que castigan robar o descartar la convierten en un final."},
+"Ashnod, Flesh Mechanist": {
+ "aristocrats": "Cambia una criatura por una piedra de poder en cada ataque, y las que mueren vuelven a servir como Zombies artefacto."},
+"Atogatog": {
+ "tribal": "Se come a otros Atogs para sumar su fuerza, y los Atogs ya crecen solos sacrificando cosas."},
+"Avacyn, Angel of Hope": {
+ "voltron": "Vuela, pega por 8 y es indestructible: tres golpes, y casi solo el exilio puede pararla."},
+"Avacyn, Guardian Angel": {
+ "voltron": "Vuela y defiende a la vez, y con 5 de fuerza un solo Equipo ya la deja a tres o cuatro golpes."},
+"Ayesha Tanaka, Armorer": {
+ "artefactos": "Al atacar pone en mesa artefactos sin pagarlos, y cuanta más fuerza tenga, más caros pueden ser."},
+"Azami, Lady of Scrolls": {
+ "tribal": "Cada Hechicero es una carta por turno, incluso recién llegado: con cuatro robas cuatro."},
+"Azog, Moria's Ruin": {
+ "tribal": "Mata una criatura al entrar, y si es tuya te deja un ejército de Trasgos de su tamaño y una carta."},
+"B'Elanna Torres, Scrapper": {
+ "artefactos": "Cuantos más artefactos lleves, más a menudo su habilidad da una carta; cuando falla, crece ella."},
+"Baron Sengir": {
+ "tribal": "Regenera a otro Vampiro en cada turno, así que tu mejor atacante sobrevive al combate y a muchos barridos."},
+"Bartz and Boko": {
+ "tribal": "Cuesta menos por cada Ave que tengas, y al llegar cada una dispara a una criatura rival con su fuerza."},
+"Baxter Stockman": {
+ "artefactos": "Convierte a una criatura artefacto en un atacante serio cada turno, y ya trae una consigo."},
+"Bebop & Rocksteady": {
+ "voltron": "Por tres manás es un 7/5: tres golpes bastan, si tienes cartas que descartar o fichas que sacrificar."},
+"Ben-Ben, Akki Hermit": {
+ "tierras": "Dispara a los atacantes con tantos puntos como Montañas enderezadas tengas, así que llena el mazo de ellas."},
+"Bennie Bracks, Zoologist": {
+ "tokens": "Una ficha por turno ya te da una carta, y cuenta en el turno de cualquiera: mejor crear una cada vez que muchas de golpe."},
+"Bilbo, Luckwearer // Burglar's Plot": {
+ "theft": "Su aventura cambia el control de dos permanentes del mismo tipo: das lo peor y te llevas lo mejor de la mesa."},
+"Bilbo, Thief in the Night": {
+ "exilio": "Todo lo que lances desde fuera de la mano cuesta un maná menos: exilio, cementerio o biblioteca."},
+"Black Tom Cassidy": {
+ "tribal": "Da maná cada turno, y con otro Mutante también una vida: así llegas antes a los Mutantes caros."},
+"Black Widow, Intel Expert": {
+ "voltron": "Cada golpe te da dos cartas. También se las da al golpeado, así que elige a quien menos peligro tenga."},
+"Bolg of the North": {
+ "aristocrats": "Al entrar cambia una criatura tuya por una ajena, y el daño que sobre se convierte en un ejército.",
+ "tribal": "El ejército que deja es de Trasgos, así que crece con las mismas cartas que el resto del mazo."},
+"Boromir, Gondor's Hope": {
+ "artefactos": "Al entrar y al atacar busca un artefacto o un Humano entre seis cartas, casi siempre con acierto.",
+ "tribal": "Los Humanos son la otra mitad de lo que encuentra, y los hay para cualquier función del mazo."},
+"Breena, the Demagogue": {
+ "politica": "Quien ataque a tu oponente con más vidas roba una carta, y casi siempre les conviene más que atacarte."},
+"Bruna, the Fading Light": {
+ "tribal": "Al lanzarla devuelve un Ángel o un Humano del cementerio, y Gisela, su otra mitad, es un Ángel."},
+"Burakos, Party Leader": {
+ "tribal": "Con un Clérigo, un Bribón, un Guerrero y un Hechicero, cada ataque quita 4 vidas y crea cuatro Tesoros. Él ocupa uno de los puestos."},
+"Captain America, Wings of Freedom": {
+ "tribal": "Cada ataque suma su resistencia a todos los demás Héroes: un Equipo que se la suba los hace crecer a todos."},
+"Captain Marvel, Apex Avenger": {
+ "tribal": "Copia los contadores que pongas a quien no sea Kree, así que en este mazo los Kree son la excepción y no la norma."},
+"Captain Marvel, Shooting Star": {
+ "voltron": "Vuela con 6 de fuerza y exilia una criatura en cada ataque: ella misma se despeja el camino."},
+"Chromium": {
+ "voltron": "Vuela y pega por 7: tres golpes. Pide tres manás en cada turno para quedarse, así que no conviene esperar."},
+"Chromium, the Mutable": {
+ "voltron": "No se contrarresta, vuela por 7 y, si lo amenazan, descartas una carta y nadie puede señalarlo."},
+"Clara Oswald": {
+ "tribal": "Las habilidades disparadas de tus Doctores ocurren dos veces, y ella puede ser compañera de cualquiera de ellos."},
+"Commander Greven il-Vec": {
+ "voltron": "Con 7 de fuerza bastan tres golpes, y solo lo bloquean criaturas negras o artefacto."},
+"Count Nefaria": {
+ "aristocrats": "Cuesta tres manás menos si has sacrificado algo ese turno, y sirve hasta un Tesoro."},
+"Crovax the Cursed": {
+ "aristocrats": "Necesita una criatura en cada turno para no menguar: dale fichas y no parará de crecer."},
+"Cultist of the Absolute": {
+ "aristocrats": "El precio de su +3/+3 y volar es una criatura en cada turno tuyo, así que hacen falta fichas que gastar."},
+"Darigaaz Reincarnated": {
+ "voltron": "Vuela, arrolla y tiene prisa con 7 de fuerza: tres golpes. Y si muere, vuelve solo al cabo de tres turnos."},
+"Daxos the Returned": {
+ "enchantress": "Cada encantamiento que lanzas hace más grandes a todos sus Espíritus, y esa experiencia no se pierde aunque lo quiten."},
+"Demonlord Belzenlok": {
+ "voltron": "Vuela y arrolla con 6 de fuerza: cuatro golpes bastan, y al llegar ya te deja al menos una carta en la mano."},
+"Donatello, Turtle Techie": {
+ "artefactos": "Con un artefacto en mesa da una carta al entrar, y eso se cumple casi desde el primer turno."},
+"Dr. Eggman": {
+ "tribal": "Baja gratis Constructos y Robots en cada final de turno si los rivales prefieren no descartar.",
+ "vehiculos": "También baja Vehículos sin pagarlos, así que lleva los más caros."},
+"Elda, Conjurer of Spectacle": {
+ "group-hug": "Copias tu primera criatura de cada turno a cambio de que un rival tenga también la suya: elige a quién le conviene menos."},
+"Ellyn Harbreeze, Busybody": {
+ "tokens": "Miras tantas cartas como fichas hayas creado ese turno y te quedas la mejor: crea muchas y luego gíralo."},
+"Emrakul, the World Anew": {
+ "big-mana": "Cuesta doce manás incoloros, pero al lanzarlo ya te quedas todas las criaturas de un jugador."},
+"Etrata, Deadly Fugitive": {
+ "theft": "Cada Asesino que golpea se lleva boca abajo una carta del rival, y por cuatro manás la descubres o la lanzas gratis."},
+"Evin, Waterdeep Opportunist": {
+ "aristocrats": "Una vez por turno, sacrificar criaturas te da un Tesoro, y cada Tesoro lo hace pegar más fuerte."},
+"Ezekiel Sims, Spider-Totem": {
+ "tribal": "Da +2/+2 a una Araña en cada combate, y como él lo es, nunca se queda sin a quién dárselo."},
+"Faramir, Prince of Ithilien": {
+ "pillowfort": "Cada turno un rival elige: si no te ataca robas una carta, y si te ataca recibes tres Soldados."},
+"Felix Five-Boots": {
+ "voltron": "Tiene amenaza y 5 de fuerza, y lo que ocurre al golpear ocurre dos veces: ponle Equipos que se disparen con el daño."},
+"Felothar, Dawn of the Abzan": {
+ "aristocrats": "Al entrar y al atacar cambia cualquier permanente que no sea tierra por un contador en cada criatura tuya."},
+"Fixer, Techno Terror": {
+ "artefactos": "Es una carta por turno si ha entrado un artefacto, y Pistas, Tesoros o Comidas valen igual."},
+"Folk Hero": {
+ "tribal": "Una vez por turno robas al lanzar algo del mismo tipo que tu comandante: elige uno con un tipo muy común."},
+"Gabriel Lorca, Mirror Menace": {
+ "voltron": "Tiene amenaza y 5 de fuerza, y tu mazo pone los Equipos que le ahorran golpes."},
+"Gaius van Baelsar": {
+ "control": "Al entrar elige qué pierde cada jugador: una ficha, una criatura o un encantamiento. Hazlo entrar otra vez y se repite."},
+"Galactus, Devourer of Worlds": {
+ "voltron": "Con 12 de fuerza, volar y arrollar, dos golpes bastan, y al llegar ya exilia un permanente."},
+"Galadriel of Lothlórien": {
+ "tierras": "Al ordenar lo alto de tu biblioteca puedes dejar una tierra arriba y ponerla en mesa sin gastarla de la mano."},
+"Gallowbraid": {
+ "voltron": "Un 5/5 que arrolla por cinco manás: se paga con vidas, así que cuanto antes golpee, mejor."},
+"Gandalf the White": {
+ "artefactos": "Los artefactos disparan dos veces lo que hacen al entrar o al irse, y puedes lanzarlos en el turno de los demás."},
+"Gargos, Vicious Watcher": {
+ "tribal": "Las Hidras cuestan cuatro manás menos, y todo eso va a su X: llegan mucho más grandes."},
+"Ghalta the Unstoppable": {
+ "voltron": "Con 8 de fuerza y arrollar bastan tres golpes, y si ya tienes una criatura grande sale por muy poco."},
+"Ghalta, Primal Hunger": {
+ "voltron": "Con 12 de fuerza y arrollar elimina a un jugador en dos golpes."},
+"Ghalta, Stampede Tyrant": {
+ "voltron": "Dos golpes bastan con 12 de fuerza y arrollar, y al llegar trae consigo todas las criaturas de tu mano."},
+"Gilgamesh, Master-at-Arms": {
+ "tribal": "Los Equipos que encuentra se los puede poner un Samurái sin pagar nada, y él mismo lo es."},
+"Gisa, Glorious Resurrector": {
+ "theft": "Las criaturas rivales que mueren vuelven contigo en tu siguiente turno: cada carta que mate criaturas te da también la criatura."},
+"Gorbag of Minas Morgul": {
+ "aristocrats": "Cambia al Trasgo u Orco que golpea por una carta o un Tesoro, justo cuando ya ha hecho su trabajo."},
+"Gothmog, Morgul Lieutenant": {
+ "tribal": "Trae un ejército de Orcos, que es una ficha: cada carta que lo haga crecer agranda a un atacante con toque mortal."},
+"Graaz, Unstoppable Juggernaut": {
+ "tribal": "Convierte a todas tus demás criaturas en Destructores 5/3, así que las fichas más pequeñas pegan por 5."},
+"Greasefang, Okiba Boss": {
+ "vehiculos": "Saca del cementerio el Vehículo más caro, le da prisa y luego te lo devuelve a la mano para descartarlo otra vez."},
+"Grishnákh, Brash Instigator": {
+ "tribal": "Deja un ejército de Orcos, y cuanto más grande sea ya, mejor criatura puedes tomar prestada."},
+"Grond, the Gatebreaker": {
+ "vehiculos": "En tu turno es criatura sin tripularlo si controlas un ejército: un 5/5 que arrolla y no necesita a nadie."},
+"Gwafa Hazid, Profiteer": {
+ "group-hug": "Paga con una carta para que una criatura deje de pelear, y ese trato es para el resto de la partida.",
+ "pillowfort": "Cada criatura sobornada ya no puede atacarte ni bloquear: empieza por la más peligrosa."},
+"Gwaihir the Windlord": {
+ "robo": "Cuesta dos manás menos si ya has robado dos cartas ese turno, así que las cartas que roban lo adelantan."},
+"Gyome, Master Chef": {
+ "artefactos": "Crea una Comida por cada criatura que no sea ficha que hayas bajado, y son artefactos que protegen a cualquiera por un maná."},
+"Haakon, Stromgald Scourge": {
+ "tribal": "Lanza Caballeros desde el cementerio todas las veces que quieras, así que descartarlos es prepararlos."},
+"Hakoda, Selfless Commander": {
+ "tribal": "Lanza Aliados desde lo alto de tu biblioteca: con el mazo lleno de ellos casi siempre hay una carta más que jugar."},
+"Haldan, Avid Arcanist": {
+ "theft": "Juega lo que Pako vaya exiliando de todas las bibliotecas, y paga esas cartas con maná de cualquier color."},
+"Hancock, Ghoulish Mayor": {
+ "tribal": "Tus Zombies y Mutantes crecen por cada contador que tenga, y como vuelve al morir con uno, matarlo una vez los agranda."},
+"Hapatra, the Desert Fang": {
+ "control": "Al entrar encoge una criatura de cada rival según tu carta más cara del cementerio: con una cara mata casi todo."},
+"Hargilde, Kindly Runechanter": {
+ "artefactos": "Da dos manás para artefactos cada turno, y con ellos también pagas sus habilidades."},
+"Haunted One": {
+ "tribal": "Cuando tu comandante se gira, todo lo que comparta tipo con él pega más y vuelve si muere en ese turno."},
+"Hazoret, Godseeker": {
+ "voltron": "Por dos manás es un 5/3 indestructible con prisa; hay que quitar vidas unos turnos hasta que pueda atacar."},
+"He Who Hungers": {
+ "tribal": "Cada Espíritu es un descarte que eliges tú, y muchos Espíritus recuperan a otro al morir."},
+"Hei Bai, Forest Guardian": {
+ "enchantress": "Al llegar pone un Altar en mesa, y luego cuenta tus encantamientos legendarios para crear Espíritus."},
+"Hei Bai, Spirit of Balance": {
+ "aristocrats": "Sacrifica una criatura o artefacto al entrar y al atacar por dos contadores, que hereda otra criatura si él se va."},
+"Henrika Domnathi // Henrika, Infernal Seer": {
+ "control": "En su primer turno todos sacrifican una criatura, tú también: ten una ficha que dar. Luego se transforma en una atacante que vuela."},
+"Hivis of the Scale": {
+ "tribal": "Roba Dragones, así que lleva cartas que conviertan a otras criaturas en Dragones o cambien su tipo."},
+"Hugh, First of Many": {
+ "artefactos": "Cada artefacto que lanzas puede copiarse por tres manás, tantas veces como pagues."},
+"Hulk, Bruce Banner": {
+ "voltron": "Con 7 de fuerza y arrollar bastan tres golpes, y no pide nada más que un camino despejado."},
+"Hyperion, Supreme Hero": {
+ "tribal": "Tus Héroes y tú solo recibís 1 punto de cada fuente de daño, así que podéis pelear contra cualquier cosa."},
+"Hythonia the Cruel": {
+ "tribal": "Su mejora destruye todo lo que no sea Gorgona: con varias en tu lado, el barrido solo lo sufren los demás."},
+"Ihsan's Shade": {
+ "voltron": "Con protección contra blanco esquiva buena parte de lo que mejor lo quitaría, y con 5 de fuerza un Equipo acorta mucho la cuenta."},
+"Ilharg, the Raze-Boar": {
+ "big-mana": "Cada ataque pone en mesa una criatura de tu mano sin pagarla, y luego vuelve a la mano: lleva las más caras."},
+"Illuna, Apex of Wishes": {
+ "voltron": "Vuela y arrolla con 6 de fuerza: cuatro golpes, y cada mutación pone además otro permanente en mesa o en la mano."},
+"Imotekh the Stormlord": {
+ "artefactos": "Crea dos Guerreros cuando un artefacto sale de tu cementerio, así que quiere artefactos que vuelvan una y otra vez."},
+"Indominus Rex, Alpha": {
+ "voltron": "Descarta criaturas con volar, daña dos veces o antimaleficio y se queda esas habilidades: 6/6 y muy difícil de parar."},
+"Iron Lad, Diverging Destiny": {
+ "artefactos": "Si la carta de arriba es un artefacto te la llevas, y como puedes mirarla siempre, sabes cuándo usarlo."},
+"Iron Man, Futurist Paragon": {
+ "voltron": "Vuela con 5 de fuerza, y en cada combate hace volar a otro atacante 5/5 a su lado: cinco golpes, menos con un Equipo."},
+"Iron Monger, Sadistic Tycoon": {
+ "tribal": "Cada vez que una criatura tuya confabula crecen todos los Villanos, no solo ella."},
+"Isao, Enlightened Bushi": {
+ "tribal": "Regenera a cualquier Samurái por dos manás, así que tus atacantes sobreviven a casi todos los combates."},
+"Itzquinth, Firstborn of Gishath": {
+ "tribal": "Por dos manás más, un Dinosaurio tuyo golpea a una criatura sin recibir nada a cambio: cuanto más grande, mejor."},
+"Iwamori of the Open Fist": {
+ "voltron": "Un 5/5 que arrolla por cuatro manás es de lo más rápido que hay, pero mira antes qué legendarias pueden bajar los rivales."},
+"Ixhel, Scion of Atraxa": {
+ "theft": "Cada rival con tres contadores de veneno te da una carta en cada turno, y la pagas con maná de cualquier color."},
+"Jeleva, Nephalia's Scourge": {
+ "theft": "Lanza gratis los mejores instantáneos y conjuros de cuatro bibliotecas: cuanto más cueste, más cartas exilia."},
+"Jem Lightfoote, Sky Explorer": {
+ "exilio": "Robas una carta si ese turno no has lanzado nada desde la mano, y lo que juegues desde el exilio no cuenta."},
+"Jhoira of the Ghitu": {
+ "big-mana": "Por dos manás, cualquier hechizo sale gratis cuatro turnos después: lleva los más caros y deja que el tiempo los pague."},
+"Jhoira, Weatherlight Corsair": {
+ "theft": "En cada ataque se queda un artefacto, una legendaria o una Saga de la biblioteca de un rival, y solo te cuesta vidas."},
+"Jolene, the Plunder Queen": {
+ "group-hug": "Paga un Tesoro a quien ataque a tus oponentes, y si el que ataca eres tú, recibes dos."},
+"Jor Kadeen, the Prevailer": {
+ "artefactos": "Con tres artefactos todas tus criaturas pegan por 3 más, y basta con piedras de maná y Tesoros."},
+"Kaheera, the Orphanguard": {
+ "tribal": "Hace crecer a Felinos, Elementales, Pesadillas, Dinosaurios y Bestias, así que puedes mezclar los mejores de cada uno."},
+"Karolina Dean, Runaway": {
+ "exilio": "Da cinco manás cada turno que solo sirven para lanzar cosas desde fuera de la mano: exilio, cementerio o zona de mando."},
+"Kaseto, Orochi Archmage": {
+ "tribal": "Por dos manás, una Víbora no puede ser bloqueada y crece: la pagas las veces que quieras, una por atacante."},
+"Kasla, the Broken Halo": {
+ "robo": "Cada hechizo con convocar que lanzas es una carta más, y tus propias criaturas ayudan a pagarlo.",
+ "voltron": "Vuela, tiene prisa y vigilancia con 5 de fuerza: golpea el turno en que llega y sigue ahí para defender."},
+"Katara, the Fearless": {
+ "tribal": "Lo que tus Aliados hacen al entrar o al atacar ocurre dos veces."},
+"Katilda, Dawnhart Martyr // Katilda's Rising Dawn": {
+ "enchantress": "Mide tanto como Espíritus y encantamientos tengas, y al morir vuelve como Aura que cuenta lo mismo."},
+"Kefnet the Mindful": {
+ "voltron": "Un 5/5 que vuela y es indestructible por tres manás; a cambio, el mazo tiene que llenar la mano."},
+"Kentaro, the Smiling Cat": {
+ "tribal": "Paga todos tus Samuráis con maná de cualquier tipo, así que caben muchas piedras de maná incoloro."},
+"Kethek, Crucible Goliath": {
+ "aristocrats": "Sacrifica una criatura en cada turno y saca otra de menor coste de la biblioteca: empieza por una cara y ve bajando."},
+"Khan, Vengeful Heart": {
+ "aristocrats": "Cambia una criatura o artefacto por dos cartas cada vez que entra, y puede volver a lanzarse desde el exilio."},
+"Khorvath Brightflame": {
+ "tribal": "Es la mitad de los Dragones: da volar y prisa a los Caballeros, y Sylvia da daña dos veces a los Dragones."},
+"Khârn the Betrayer": {
+ "politica": "Cambia de manos cada vez que recibe daño, y perderlo te da dos cartas: todos acaban teniéndolo, y tiene que atacar."},
+"Killmonger, Scourge of Wakanda": {
+ "aristocrats": "Sacrifica otra criatura al entrar y destruye lo que más moleste; la que muere ayuda además a hacerlo crecer."},
+"Kitsune, Dragon's Daughter": {
+ "theft": "Cambia dos criaturas de dueño al entrar y en cada golpe: das una ficha y te llevas la mejor."},
+"Kodama of the North Tree": {
+ "voltron": "Nadie puede señalarlo, ni tú: ponle fuerza con cartas que afecten a todas tus criaturas, y con arrollar llega solo."},
+"Kogla, the Titan Ape": {
+ "tribal": "Devolver un Humano a la mano lo vuelve indestructible, y ese Humano repite lo que haga al entrar."},
+"Koloth, Tribble Hunter": {
+ "tribal": "Llena la mesa de Tribbles que tienen que atacar a otro siempre que puedan, y los tuyos pegan igual que los demás."},
+"Kopala, Warden of Waves": {
+ "tribal": "Tocar a cualquiera de tus Tritones cuesta dos manás más, así que quitarlos de uno en uno sale muy caro."},
+"Korlessa, Scale Singer": {
+ "tribal": "Lanza Dragones desde lo alto de tu biblioteca, y por solo dos manás ya está lista cuando empiezan a llegar."},
+"Kothophed, Soul Hoarder": {
+ "robo": "Cada permanente ajeno que va al cementerio es una carta y una vida menos: un barrido llena la mano, pero cuida tus vidas.",
+ "voltron": "Vuela con 6 de fuerza: cuatro golpes bastan, y lo que vayan perdiendo los rivales te llena la mano para protegerlo."},
+"Krang & Shredder": {
+ "theft": "Exilia una carta de cada rival en cada ataque, y si ese turno se te va un permanente lanzas una de ellas gratis."},
+"Kumena, Tyrant of Orazca": {
+ "tribal": "Tus Tritones trabajan sin atacar: uno lo hace imbloqueable, tres dan una carta y cinco hacen crecer a todos."},
+"Kuon, Ogre Ascendant // Kuon's Essence": {
+ "aristocrats": "Con tres criaturas muertas en un turno se transforma, y desde entonces cada jugador sacrifica una en su turno."},
+"Kurkesh, Onakke Ancient": {
+ "artefactos": "Por un maná rojo copia la habilidad de cualquier artefacto, siempre que no sea de maná."},
+"Kytheon, Hero of Akros // Gideon, Battle-Forged": {
+ "aggro": "Cuesta un maná, y atacando con otras dos criaturas se convierte en un planeswalker que también pega."},
+"La Forge, Perceptive Engineer": {
+ "artefactos": "Un maná extra cada turno, solo para artefactos: con ella los de cuatro salen en el tercero."},
+"Lady Octopus, Inspired Inventor": {
+ "artefactos": "Con unos cuantos contadores lanza gratis los artefactos más caros de tu mano, uno por turno."},
+"Lavinia of the Tenth": {
+ "blink": "Al entrar deja sin atacar, bloquear ni usar habilidades a casi toda la mesa rival; devuélvelo cada turno y nadie se mueve."},
+"Legate Lanius, Caesar's Ace": {
+ "control": "Al entrar, cada rival sacrifica al menos una criatura, y él crece por cada una que pierdan."},
+"Linvala, Shield of Sea Gate": {
+ "tribal": "Con un Clérigo, un Bribón, un Guerrero y un Hechicero, anula el mejor permanente de un rival en cada turno."},
+"Lizard, Connors's Curse": {
+ "voltron": "Un 5/5 que arrolla por cuatro manás, y al llegar deja sin habilidades a la criatura que más estorbe."},
+"Lonis, Cryptozoologist": {
+ "theft": "Cada criatura que entra trae una Pista, y juntándolas te llevas el mejor permanente de la biblioteca de un rival."},
+"Lovisa Coldeyes": {
+ "tribal": "Bárbaros, Guerreros y Berserkers ganan +2/+2 y prisa: los baratos se convierten en amenazas el mismo turno."},
+"Maha, Its Feathers Night": {
+ "voltron": "Vuela y arrolla con 6 de fuerza, y las criaturas rivales tienen resistencia 1: bloquearla no sirve de nada."},
+"Mai and Zuko": {
+ "artefactos": "Lanza artefactos en el turno de los demás, y sus tres manás rojos al atacar ayudan a pagarlos en pleno combate.",
+ "tribal": "También da destello a los Aliados, así que puedes bajarlos después de ver qué hace cada rival."},
+"Mai, Scornful Striker": {
+ "group-slug": "Cada hechizo que no sea criatura cuesta 2 vidas a quien lo lance, también a ti: lleva muchas criaturas."},
+"Mairsil, the Pretender": {
+ "combo": "Reúne las habilidades de varias cartas en una sola criatura, y hay parejas que juntas no tienen fin: solo falta llevarlas al exilio."},
+"Malcator, Purity Overseer": {
+ "artefactos": "Con tres artefactos en un turno crea otro Gólem 3/3, y Tesoros, Pistas o Comidas cuentan."},
+"Malik, Grim Manipulator": {
+ "control": "Al entrar un rival puede perder dos criaturas, y cada una que sacrifique cualquiera de ellos te da un Tesoro."},
+"Mangara, the Diplomat": {
+ "pillowfort": "Quien te ataque con dos o más criaturas te regala una carta, y con vínculo vital él también defiende bien."},
+"Mauhúr, Uruk-hai Captain": {
+ "tribal": "Trasgos, Orcos y ejércitos reciben un contador más cada vez, así que cada pequeño refuerzo cunde el doble."},
+"Mikey & Don, Party Planners": {
+ "tribal": "Mutantes, Ninjas y Tortugas salen desde lo alto de tu biblioteca y con un contador de más."},
+"Mirri, Weatherlight Duelist": {
+ "pillowfort": "Mientras está girado solo te puede atacar una criatura en cada combate, y para girarlo basta con atacar."},
+"Molten Man, Inferno Incarnate": {
+ "tierras": "Crece con cada Montaña y busca una al entrar, así que casi todas tus tierras deberían serlo."},
+"Mona Lisa, Ever Adaptable": {
+ "contadores": "Cada criatura que lance cualquiera te da una ficha que se cambia por un contador +1/+1.",
+ "artefactos": "Esas fichas son artefactos, y en una mesa de cuatro se acumulan deprisa."},
+"Morinfen": {
+ "voltron": "Un 5/4 que vuela por cinco manás: mantenerlo cuesta cada vez más vidas, así que hay que cerrar pronto."},
+"Naban, Dean of Iteration": {
+ "tribal": "Lo que hacen tus Hechiceros al entrar ocurre dos veces, y cuesta solo dos manás."},
+"Nalia de'Arnise": {
+ "tribal": "Lanza Clérigos, Bribones, Guerreros y Hechiceros desde lo alto de tu biblioteca, y con uno de cada crecen todos."},
+"Namor, Scourge of the Seas": {
+ "tribal": "Tus Tritones con un contador +1/+1 vuelan, y en cada combate ayuda a poner otro."},
+"Nephilim Epochal": {
+ "tribal": "Hay muy pocos Nefilim, así que ayudan las cartas que dan un tipo a todas tus criaturas: con ellas crecen todas."},
+"Nine-Fingers Keene": {
+ "tierras": "Busca Puertas en cada golpe, y con nueve en mesa te llevas a la mano casi nueve cartas."},
+"Nogi, Draco-Zealot": {
+ "tribal": "Los Dragones cuestan un maná menos, y con tres en mesa él mismo ataca como uno."},
+"Odric, Blood-Cursed": {
+ "artefactos": "Crea una Sangre por cada habilidad distinta entre tus criaturas: son artefactos que cambian cartas malas por buenas."},
+"Okaun, Eye of Chaos": {
+ "voltron": "Cada moneda ganada dobla su fuerza: con tres seguidas pasa de 3 a 24. Dale arrollar y cualquier turno puede ser el último."},
+"Old One Eye": {
+ "voltron": "Arrolla con 6 de fuerza y, si muere, vuelve a tu mano a cambio de dos cartas."},
+"Olivia, Crimson Bride": {
+ "tribal": "Las criaturas que devuelve solo se quedan mientras tengas un Vampiro legendario: lleva alguno más por si ella cae."},
+"Olivia, Opulent Outlaw": {
+ "tribal": "Asesinos, Mercenarios, Piratas, Bribones y Brujos dan un Tesoro cuando golpean, y dos Tesoros hacen crecer a todos."},
+"Owen Grady, Raptor Trainer": {
+ "tribal": "Cada turno le da a un Dinosaurio arrollar, prisa, amenaza o alcance, y se lo queda para siempre."},
+"Paladin Danse, Steel Maverick": {
+ "tribal": "Guárdalo para el barrido: exiliarlo vuelve indestructibles a tus Humanos y a tus criaturas artefacto."},
+"Palladia-Mors": {
+ "voltron": "Vuela, arrolla y pega por 7: tres golpes. Pide tres manás cada turno, así que protégela y ve deprisa."},
+"Palladia-Mors, the Ruiner": {
+ "voltron": "Nadie puede señalarla hasta que haga daño, así que el primer golpe casi siempre llega; luego faltan tres."},
+"Patron of the Akki": {
+ "tribal": "Sacrificando un Trasgo sale mucho antes y en el turno de otro, y al atacar da +2/+0 a todos."},
+"Patron of the Kitsune": {
+ "lifegain": "Ganas una vida por cada criatura que ataque, sea de quien sea y ataque a quien ataque."},
+"Patron of the Moon": {
+ "tribal": "Sacrificar a alguien del Pueblo-lunar lo adelanta, y ellos devuelven tierras a la mano que él vuelve a bajar."},
+"Patron of the Nezumi": {
+ "group-slug": "Cada permanente que un rival pierde le cuesta una vida: un barrido castiga a toda la mesa, y sacrificar una Rata lo adelanta."},
+"Patron of the Orochi": {
+ "big-mana": "Endereza todos los Bosques y las criaturas verdes una vez por turno: casi todo tu maná sale dos veces."},
+"Piru, the Volatile": {
+ "voltron": "Vuela con 7 de fuerza y vínculo vital: tres golpes. Pide tres manás cada turno, y si muere barre la mesa."},
+"Pramikon, Sky Rampart": {
+ "pillowfort": "Cada jugador solo puede atacar hacia un lado, así que solo uno de tus rivales puede atacarte."},
+"Proft, Sinister Mastermind": {
+ "voltron": "Un 5/5 con amenaza por tres manás, siempre que antes llenes el cementerio con siete cartas."},
+"Progenitus": {
+ "voltron": "Protección contra todo: no se puede bloquear, señalar ni dañar. Con 10 de fuerza, tres golpes, o dos con un punto más."},
+"Psemilla, Meletian Poet": {
+ "enchantress": "El primer encantamiento de cada turno crea una Ninfa que también lo es, y con cinco Psemilla es un 5/5."},
+"Q, Your Illustrious Host": {
+ "tribal": "Gira tres Hadas y lanza gratis lo siguiente que salga de tu biblioteca, todas las veces que tengas tres más."},
+"RMS Titanic": {
+ "voltron": "Vuela, arrolla y pega por 7; al golpear se hunde y deja siete Tesoros, suficientes para volver a lanzarlo."},
+"Radiant, Serra Archangel": {
+ "voltron": "Vuela con 6 de fuerza, y girar a otra criatura voladora le da protección contra el color que estorbe."},
+"Rakdos, Patron of Chaos": {
+ "voltron": "Vuela y arrolla con 6 de fuerza, y en cada turno te da dos cartas o le cuesta dos permanentes a un rival."},
+"Raphael, Most Attitude": {
+ "exilio": "Exilia una carta por cada criatura que entra y juega una al atacar: las fichas también cuentan."},
+"Rayami, First of the Fallen": {
+ "voltron": "Se queda con las habilidades de las criaturas que mueren: volar, daña dos veces o antimaleficio, y con 5 de fuerza remata rápido."},
+"Razia, Boros Archangel": {
+ "voltron": "Vuela, tiene prisa y vigilancia con 6 de fuerza: cuatro golpes, empezando el turno en que llega."},
+"Renari, Merchant of Marvels": {
+ "artefactos": "Lanza artefactos en el turno de los demás, así que nunca tienes que elegir entre gastar maná o guardarlo.",
+ "tribal": "Los Dragones también ganan destello: aparecen al final del turno de un rival y atacan en el tuyo."},
+"Rescue, Pepper Potts": {
+ "artefactos": "Devuelve un artefacto a la mano para salvarlo o para repetir lo que haga al entrar, y crece al hacerlo."},
+"Rhonas the Indomitable": {
+ "voltron": "Un 5/5 indestructible por tres manás; solo necesita a su lado una criatura de fuerza 4 para atacar."},
+"Rick Jones, Destined Sidekick": {
+ "tribal": "Busca Héroes entre cuatro cartas cada turno, y los que caen al cementerio aún se pueden recuperar."},
+"Rip, Spawn Hunter": {
+ "vehiculos": "Tripular un Vehículo ya lo gira, y con eso te llevas a la mano criaturas y Vehículos de fuerzas distintas."},
+"Rorix Bladewing": {
+ "voltron": "Vuela y tiene prisa con 6 de fuerza: cuatro golpes, y el primero llega sin avisar."},
+"Rulik Mons, Warren Chief": {
+ "tierras": "Cada ataque pone en mesa la tierra de arriba; si no hay tierra, deja un Trasgo. Nunca se va de vacío."},
+"Ruric Thar, Biomagus": {
+ "voltron": "Vuela, tiene prestreza dos veces y te da una carta si un rival lo señala: quitarlo siempre les sale caro."},
+"Ruric Thar, Magecrusher": {
+ "voltron": "No se contrarresta ni se puede señalar hasta que golpee: con 7 de fuerza y arrollar, tres golpes bastan."},
+"Ryusei, the Falling Star": {
+ "voltron": "Vuela con 5 de fuerza, y matarlo sale caro: hace 5 de daño a todo lo que no vuele."},
+"Sanwell, Avenger Ace": {
+ "vehiculos": "Tripular un Vehículo lo gira, y al girarse lanza otro o una criatura artefacto de entre seis cartas."},
+"Saradoc, Master of Buckland": {
+ "tribal": "Cada criatura pequeña que lanzas trae un Mediano, y girando dos gana vínculo vital y pega más."},
+"Sarek, Federation Ambassador": {
+ "tribal": "Al revés que otros, quiere tipos distintos: cinco dan una carta por turno, y con quince crecen todas."},
+"Saruman the White": {
+ "tribal": "El segundo hechizo de cada turno hace crecer a tu ejército de Orcos, también en el turno de los demás."},
+"Savra, Queen of the Golgari": {
+ "control": "Sacrificar una criatura negra obliga a los demás a perder una cada uno: das una ficha y se van tres criaturas."},
+"Sazh Katzroy": {
+ "tribal": "Encuentra un Ave al llegar, y si le vas doblando los contadores tienes un atacante enorme que vuela."},
+"Scientist Supreme of A.I.M.": {
+ "artefactos": "Por 2 vidas copia una habilidad de un artefacto en cada turno tuyo, y no gasta nada de maná."},
+"Scotty, Miracle Worker": {
+ "spellslinger": "Los instantáneos y conjuros de tu cementerio se lanzan otra vez si devuelves otra criatura a la mano: mejor una que haga algo al entrar."},
+"Scriv, the Obligator": {
+ "politica": "Cada ataque deja un contrato en una criatura ajena: pega más si ataca a tus oponentes, y si te ataca a ti su dueño pierde 2 vidas."},
+"Senu, Keen-Eyed Protector": {
+ "blink": "Se exilia sola para ganar vidas y vuelve atacando cuando otra legendaria no es bloqueada."},
+"Sephara, Sky's Blade": {
+ "voltron": "Sale por un maná si giras cuatro voladoras, y con 7 de fuerza, volar y vínculo vital bastan tres golpes."},
+"Seton, Krosan Protector": {
+ "tribal": "Cada Druida da un maná verde aunque acabe de llegar, y los que ya lo daban siguen sirviendo."},
+"Seven of Nine, Tertiary Adjunct": {
+ "artefactos": "Descartar una carta pone dos contadores de carga en un artefacto: hay muchos que los gastan en maná o cartas."},
+"Shadow the Hedgehog": {
+ "artefactos": "Si pagas con maná de un artefacto, nadie puede responder: con piedras y Tesoros tus hechizos siempre salen."},
+"Shagrat, Loot Bearer": {
+ "tribal": "Su ejército de Orcos crece con cada Equipo que lleve, en todos los ataques."},
+"Sheoldred, Whispering One": {
+ "control": "Cada rival sacrifica una criatura en su turno mientras tú recuperas una en el tuyo."},
+"Shimatsu the Bloodcloaked": {
+ "aristocrats": "Sacrifica todo lo que quieras al entrar y crece lo mismo: Tesoros usados y criaturas que dan algo al morir."},
+"Shisato, Whispering Hunter": {
+ "tribal": "Pide una Víbora en cada turno, así que el mazo las crea a montones y él deja sin enderezar a quien golpea.",
+ "aristocrats": "Te obliga a sacrificar una Víbora en cada turno, y él mismo lo es: ten siempre otra ficha que dar."},
+"Shuri, the Black Panther": {
+ "artefactos": "Con tres artefactos cada ataque es una carta, y con seis todas tus criaturas ganan +2/+2."},
+"Sigarda, Host of Herons": {
+ "voltron": "Vuela, los rivales no la pueden señalar ni obligarte a sacrificarla: es de las más difíciles de quitar."},
+"Silvos, Rogue Elemental": {
+ "voltron": "Con 8 de fuerza y arrollar bastan tres golpes, y por un maná verde se regenera."},
+"Sima Yi, Wei Field Marshal": {
+ "tierras": "Su fuerza es el número de Pantanos que tengas: cuantas más tierras de ese tipo, menos golpes."},
+"Sisters of Stone Death": {
+ "theft": "Obliga a una criatura a bloquearlas, la exilia y luego la pone de tu lado."},
+"Skanos Dragonheart": {
+ "tribal": "Suma la fuerza de tu Dragón más grande, y también vale uno que esté en el cementerio."},
+"Skithiryx, the Blight Dragon": {
+ "voltron": "Con infectar bastan 10 puntos y no 21: un empujón de seis y es un solo golpe."},
+"Skysovereign, Consul Flagship": {
+ "voltron": "Vuela con 6 de fuerza y hace 3 de daño a una criatura en cada ataque, así que se despeja el camino.",
+ "vehiculos": "Es un Vehículo: aguanta los barridos de criaturas en tu turno, y luego solo necesita quien lo tripule."},
+"Slinn Voda, the Rising Deep": {
+ "control": "Con dos manás más devuelve a la mano casi todas las criaturas de la mesa al entrar, y se queda como un 8/8."},
+"Slinza, the Spiked Stampede": {
+ "tribal": "Las Bestias cuestan dos manás menos y entran con un contador, y las de fuerza 4 pueden hacerlo pelear."},
+"Sliver Legion": {
+ "tribal": "Cada Fragmentado hace crecer a todos los demás: con cinco en mesa, cada uno tiene +4/+4."},
+"Smaug, the Great Calamity // Spew Flame": {
+ "voltron": "Vuela con 5 de fuerza, y su aventura quita antes a quien pudiera bloquearlo."},
+"Sokrates, Athenian Teacher": {
+ "group-hug": "Cambia el daño de una criatura por cartas para su dueño y para quien lo recibe: con una grande robáis muchas."},
+"Soraya the Falconer": {
+ "tribal": "Todas las Aves ganan +1/+1, y como casi todas vuelan, el ataque llega entero."},
+"Spider-Man 2099": {
+ "exilio": "Hace daño según su fuerza en cada turno en que juegues algo desde fuera de la mano, y una tierra también vale."},
+"Spider-Rex, Daring Dino": {
+ "voltron": "Arrolla con 6 de fuerza y señalarlo cuesta dos manás más: cuatro golpes."},
+"Spirit of the Night": {
+ "voltron": "Vuela, arrolla y tiene prisa con 6 de fuerza, y el negro no puede señalarlo ni bloquearlo."},
+"Splinter, Aging Champion": {
+ "blink": "Destruye una criatura girada al entrar y da una carta al irse: cada ida y vuelta hace las dos cosas."},
+"Splinter, Radical Rat": {
+ "tribal": "Lo que hacen tus Ninjas al golpear ocurre dos veces, y por dos manás uno de ellos no puede ser bloqueado."},
+"Squee, the Immortal": {
+ "aristocrats": "Se sacrifica las veces que quieras, porque siempre puedes lanzarlo otra vez desde el cementerio o el exilio."},
+"Stegron the Dinosaur Man": {
+ "voltron": "Tiene amenaza y 5 de fuerza: con cualquier Equipo que sume dos puntos, tres golpes bastan."},
+"Super-Adaptoid": {
+ "voltron": "Copia para siempre las habilidades de las criaturas que toca: volar, daña dos veces o indestructible, una detrás de otra."},
+"Sydri, Galvanic Genius": {
+ "artefactos": "Convierte cualquier artefacto en criatura, y si es caro sale un atacante enorme con toque mortal y vínculo vital."},
+"Sygg, River Guide": {
+ "tribal": "Protege a cualquier Tritón por dos manás: lo salva de un hechizo o lo hace pasar entre bloqueadores de ese color."},
+"Sylvia Brightspear": {
+ "tribal": "Es la mitad de los Caballeros: da daña dos veces a los Dragones, y Khorvath da volar y prisa a los Caballeros."},
+"Taigam, Ojutai Master": {
+ "tribal": "Tus Dragones no se pueden contrarrestar, y son los que rematan lo que preparan los hechizos."},
+"Takeno, Samurai General": {
+ "tribal": "Los demás Samuráis crecen según su bushido: cuanto más alto sea el número, mejor atacante."},
+"Taniwha": {
+ "voltron": "Con 7 de fuerza y arrollar bastan tres golpes, pero desaparece un turno de cada dos y se lleva tus tierras: usa artefactos de maná."},
+"Tannuk, Steadfast Second": {
+ "artefactos": "Los artefactos de tu mano salen por tres manás un turno, hacen lo suyo y puedes volver a lanzarlos desde el exilio."},
+"Tawnos, Urza's Apprentice": {
+ "artefactos": "Por dos manás copia una habilidad de un artefacto en cada turno, y con prisa empieza enseguida."},
+"Temmet, Vizier of Naktamun": {
+ "copias": "Hace imbloqueable a una ficha en cada combate: lo mejor es que esa ficha sea copia de una criatura grande."},
+"Tetzimoc, Primal Death": {
+ "control": "Marca criaturas por un maná negro cada una sin salir de la mano, y al llegar las destruye todas."},
+"The Archimandrite": {
+ "tribal": "Consejeros, Artífices y Monjes trabajan juntos: tres dan una carta, y al ganar vidas pegan todos más."},
+"The Balrog, Flame of Udûn": {
+ "voltron": "Un 7/7 que arrolla por cinco manás: tres golpes, aunque vuelve a tu biblioteca si muere una legendaria rival."},
+"The Borg Queen": {
+ "theft": "Se lleva una criatura de la biblioteca de un rival al entrar y en cada ataque, y la hace crecer si es artefacto."},
+"The Destined Thief": {
+ "tribal": "Con un Clérigo, un Bribón, un Guerrero y un Hechicero, golpear da tres cartas en vez de cambiar una."},
+"The Destined Warrior": {
+ "tribal": "Clérigos, Bribones, Guerreros y Hechiceros cuestan un maná menos, y con uno de cada todos ganan +3/+0."},
+"The Fire Nation Drill": {
+ "voltron": "Arrolla con 6 de fuerza, mata una criatura al llegar y por un maná deja sin protección a lo que se resista.",
+ "vehiculos": "Es un Vehículo con tripular 2: casi cualquier criatura lo mueve, y los barridos en tu turno no lo tocan."},
+"The Ghoul, Gunslinger": {
+ "mill": "Cada Zombie o Mutante que muere da radiación, que muele cartas y quita vidas; si te la das tú, además ganas un Tesoro."},
+"The Guardian of Forever": {
+ "blink": "Sacrifica una criatura y la devuelve al acabar el turno: aprovecha tanto lo que hace al morir como lo que hace al entrar."},
+"The Lord of the Eagles": {
+ "voltron": "Vuela con 8 de fuerza: tres golpes. Y con otras voladoras en mesa cuesta mucho menos."},
+"The Meep": {
+ "aristocrats": "Sacrifica algo caro al atacar y todas tus criaturas pasan a tener esa fuerza: una de seis manás basta para cerrar."},
+"The Mouth of Sauron": {
+ "tribal": "Su ejército de Orcos es tan grande como instantáneos y conjuros haya en un cementerio: elige al que más lance."},
+"The Serpent Society": {
+ "aristocrats": "Cada criatura tuya con toque mortal que muere obliga a los rivales a sacrificar una: interesa cambiarlas o sacrificarlas.",
+ "control": "Cada baja tuya con toque mortal le cuesta una criatura a cada rival, así que atacarte o bloquearte siempre les sale caro."},
+"The Tarrasque": {
+ "big-mana": "Cuesta nueve manás, pero llega con prisa, casi nadie puede pagar para señalarlo y pelea en cada ataque."},
+"The Terror of Serpent's Pass": {
+ "voltron": "Con 8 de fuerza bastan tres golpes y ningún rival lo puede señalar; el mazo solo tiene que hacerlo imbloqueable."},
+"The Wasp, Winsome Avenger": {
+ "tribal": "Llega en el turno de otro para salvar a un Héroe, y al atacar gira a un posible bloqueador."},
+"Thelon of Havenwood": {
+ "tribal": "Pone contadores de espora en todos los Hongos, que crecen con ellos y muchos los cambian por Saprolines."},
+"Themberchaud": {
+ "tierras": "Hace tanto daño al entrar como Montañas tengas, a los jugadores y a lo que no vuele."},
+"Thor, Guardian of Midgard": {
+ "group-slug": "Cada punto de daño que hagas fuera del combate es una carta que puedes jugar ese turno: lleva cosas que dañen a todos.",
+ "voltron": "Vuela con 5 de fuerza por cinco manás: un Equipo que sume dos puntos deja la cuenta en tres golpes."},
+"Thrakkus the Butcher": {
+ "tribal": "Dobla la fuerza de todos tus Dragones al atacar, incluido él: con dos ya se nota mucho."},
+"Thrasta, Tempest's Roar": {
+ "voltron": "Arrolla y tiene prisa con 7 de fuerza, y cada hechizo que se haya lanzado antes en el turno lo abarata tres manás."},
+"Thromok the Insatiable": {
+ "aristocrats": "Devora criaturas al entrar y crece con el cuadrado: cinco le dan 25 contadores, así que llénalo de fichas."},
+"Thrun, Breaker of Silence": {
+ "voltron": "No se contrarresta, solo el verde puede señalarlo y en tu turno es indestructible: cinco golpes, o tres con un Equipo."},
+"Tombstone, Career Criminal": {
+ "tribal": "Los Villanos cuestan un maná menos, y al llegar recupera uno del cementerio."},
+"Tomik, Wielder of Law": {
+ "pillowfort": "Quien ataque con dos o más criaturas a ti o a tus planeswalkers pierde 3 vidas y te da una carta."},
+"Torbran, Thane of Red Fell": {
+ "aggro": "Cada criatura roja pega por 2 más: una ficha 1/1 ya hace 3 de daño."},
+"Torgaar, Famine Incarnate": {
+ "aristocrats": "Cada criatura sacrificada la abarata dos manás, y al llegar deja a un jugador con la mitad de las vidas iniciales."},
+"Totentanz, Swarm Piper": {
+ "tribal": "Cada criatura que muere deja una Rata, y por dos manás la que ataque tiene toque mortal: nadie quiere bloquearla."},
+"Ulamog, the Ceaseless Hunger": {
+ "big-mana": "Cuesta diez manás, pero al lanzarlo ya exilia dos permanentes, aunque lo contrarresten."},
+"Ulamog, the Infinite Gyre": {
+ "voltron": "Con 10 de fuerza e indestructible bastan tres golpes, y cada ataque le cuesta al rival cuatro permanentes.",
+ "big-mana": "Cuesta once manás, pero solo con lanzarlo ya destruye un permanente, y cada ataque le quita cuatro al rival."},
+"Ultimo, Civilization's End": {
+ "control": "Cada rival sacrifica una criatura cuando entra, y también si lo descartas por tres manás."},
+"Umbris, Fear Manifest": {
+ "mill": "Exilia cartas de lo alto de la biblioteca de un rival hasta dar con una tierra, y crece por cada una."},
+"V'Ger, the Intruder": {
+ "voltron": "Vuela con 5 de fuerza, y cada ataque te da una carta o frena el golpe de vuelta."},
+"Vaevictis Asmadi, the Dire": {
+ "control": "En cada ataque eliges el mejor permanente de cada jugador y lo pierden; de los tuyos, da el que menos valga."},
+"Valentina Allegra de Fontaine": {
+ "tribal": "Tus Villanos cuentan también como Héroes, así que puedes juntar las cartas que premian a los dos."},
+"Venom, Deadly Devourer": {
+ "tribal": "Hace crecer a un Simbionte con las criaturas de cualquier cementerio, y él mismo lo es."},
+"Vial Smasher, Gleeful Grenadier": {
+ "tribal": "Cada Asesino, Mercenario, Pirata, Bribón o Brujo que entra es un punto de daño, y ella cuesta solo dos manás."},
+"Vihaan, Goldwaker": {
+ "tribal": "Da prisa y vigilancia a los demás forajidos, y convierte tus Tesoros en Asesinos 3/3 que también lo son."},
+"Vision, Spectral Synthezoid": {
+ "big-mana": "Lanza gratis un hechizo cada turno que no sea criatura, o un Robot: una vez en mesa, el precio ya no importa."},
+"Vraska, the Cutting Glare": {
+ "control": "Con seis tierras destruye cualquier permanente al entrar, y puedes repetirlo si lo haces entrar otra vez."},
+"Vraska, the Silencer": {
+ "theft": "Por un maná se queda cada criatura rival que muere y la convierte en un Tesoro que conserva sus habilidades."},
+"Võx, Child of the Collective": {
+ "artefactos": "Abarata una criatura artefacto cada turno, un maná por cada oponente: en una mesa de cuatro son tres menos."},
+"Wildsear, Scouring Maw": {
+ "enchantress": "Cada encantamiento que lanzas desde la mano lanza gratis otra carta más barata: mejor que sean caros."},
+"Winter, Tormented Loner": {
+ "aristocrats": "Cambia una criatura tuya por una de cada rival al entrar, y las que mueren lo hacen pegar más fuerte."},
+"Witch-king of Angmar": {
+ "voltron": "Vuela con 5 de fuerza y, descartando una carta, se vuelve indestructible cuando intentan quitarlo."},
+"Witch-king, Bringer of Ruin": {
+ "voltron": "Vuela con 5 de fuerza, y cada ataque le cuesta al rival su criatura más débil."},
+"Wort, Boggart Auntie": {
+ "tribal": "Te devuelve un Trasgo a la mano en cada turno, así que los que se sacrifican solos no se acaban."},
+"Yidaro, Wandering Monster": {
+ "voltron": "Arrolla y tiene prisa con 8 de fuerza: tres golpes, y el primero nada más llegar."},
+"Yosei, the Morning Star": {
+ "voltron": "Vuela con 5 de fuerza, y quien lo mate puede quedarse un turno sin enderezar nada."},
+"Yukora, the Prisoner": {
+ "tribal": "Si se va, sacrificas todo lo que no sea Ogro: lleva Ogros y no perderás nada."},
+"Yume, Chronicler of Valor": {
+ "group-hug": "Otro jugador puede ayudarte a pagar tu primer hechizo, y si lo hace robáis los dos."},
+"Zagras, Thief of Heartbeats": {
+ "tribal": "Cuesta menos con un Clérigo, un Bribón, un Guerrero y un Hechicero en mesa, y da toque mortal a todos."},
+"Zalto, Fire Giant Duke": {
+ "voltron": "Con 7 de fuerza y arrollar bastan tres golpes, y si lo bloquean avanzas además por una mazmorra."},
+"Zara, Renegade Recruiter": {
+ "theft": "En cada ataque toma prestada una criatura de la mano del rival, que entra atacándolo a él."},
+"Zefram Cochrane, Warp Pioneer": {
+ "artefactos": "Cada turno puedes lanzar un artefacto desde lo alto de tu biblioteca, y siempre sabes qué carta hay."},
+"Zhao, the Seething Flame": {
+ "voltron": "Tiene amenaza y 5 de fuerza, así que hacen falta dos bloqueadores: dale un Equipo y bastan tres golpes."},
+"Ziatora, the Incinerator": {
+ "aristocrats": "Lanza una criatura en cada turno: hace tanto daño como su fuerza y te deja tres Tesoros."},
+"Zilortha, Strength Incarnate": {
+ "voltron": "Arrolla con 7 de fuerza, y el daño que aguanta depende de ella: cuanto más pegue, más cuesta matarlo."},
+"Zog, Triceraton Castaway": {
+ "voltron": "Arrolla con 5 de fuerza y al llegar aparta a un bloqueador; un Equipo la acerca a los 21 puntos."},
+"Zul Ashur, Lich Lord": {
+ "tribal": "Lanza un Zombie del cementerio en cada turno: muélelos o descártalos sin miedo."},
+"Éowyn, Shieldmaiden": {
+ "tribal": "Si ha entrado otro Humano en tu turno, crea dos Caballeros 2/2 con prisa, y con seis Humanos robas."}
 }
