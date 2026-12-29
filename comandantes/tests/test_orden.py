@@ -59,3 +59,31 @@ class OrdenYMotivos(TestCase):
         respuesta = self.client.get("/", {"colores": "W", "mv": "5", "cantidad": "1", "estilo": "voltron"})
         self.assertContains(respuesta, "Sale por")
         self.assertContains(respuesta, "Valor de maná 5")
+
+
+class ParejasRepetidas(TestCase):
+    """Una carta con muchas parejas posibles no puede llenar los primeros resultados."""
+
+    @classmethod
+    def setUpTestData(cls):
+        partner = {"oracle_text": "Partner", "keywords": ["Partner"], "color_identity": ["W"]}
+        importacion.importar_cartas([carta(n, **partner) for n in ("Ana", "Bea", "Cid", "Dan", "Eva")]
+                                    + [carta("Zoe", color_identity=["W"])])
+        importacion.importar_estilos([], {"Ana": {"añadir": ["voltron", "aggro"]}, "Bea": {"añadir": ["voltron"]},
+                                          "Zoe": {"añadir": ["voltron"]}})
+        importacion.calcular_parejas()
+
+    def setUp(self):
+        cache.clear()
+        params = {"colores": "any", "mv": "any", "cantidad": "any", "estilo": "voltron"}
+        datos = self.client.get("/api/comandantes", params).json()
+        self.total = datos["total"]
+        self.filas = [tuple(c["nombre_en"] for c in r["cartas"]) for r in datos["resultados"]]
+
+    def test_la_pareja_sin_estilo_no_adelanta(self):
+        self.assertEqual(set(self.filas[:2]), {("Bea",), ("Zoe",)})
+
+    def test_las_repeticiones_van_detras(self):
+        self.assertEqual(self.filas[2], ("Ana",))
+        self.assertEqual(len(self.filas), len(set(self.filas)))
+        self.assertEqual(len(self.filas), self.total)

@@ -30,6 +30,18 @@ function naipe(carta) {
   return crear("img", { className: "naipe", src: carta.imagen, alt: carta.nombre, width: 488, height: 680 });
 }
 
+// Se cierra al tocar fuera. No basta con que el campo pierda el foco: en iPhone lo pierde
+// al cerrar el teclado y a veces al tocar una opción, y la lista se iba sin elegir nada.
+let abierto = null;
+const fuera = (nodo) => abierto && !abierto.nodo.parentElement?.contains(nodo);
+document.addEventListener("pointerup", (e) => {
+  // Con un respiro: si la página se mueve antes del clic, se pulsa otra cosa.
+  if (fuera(e.target)) setTimeout(abierto.cerrar, 150);
+});
+document.addEventListener("focusin", (e) => {
+  if (fuera(e.target)) setTimeout(abierto.cerrar, 150);
+});
+
 // Lista bajo un campo: cada opción, con su carta en pequeño.
 function desplegable(campo, id, elegir) {
   const nodo = crear("ul", { className: "opciones-carta", id, hidden: true });
@@ -45,6 +57,8 @@ function desplegable(campo, id, elegir) {
     cartas = lista;
     marcada = -1;
     nodo.hidden = !lista.length;
+    if (lista.length) abierto = { nodo, cerrar };
+    else if (abierto?.nodo === nodo) abierto = null;
     campo.setAttribute("aria-expanded", String(lista.length > 0));
     nodo.replaceChildren(...lista.map((c) => {
       const mini = naipe(c);
@@ -81,6 +95,5 @@ function desplegable(campo, id, elegir) {
     [...nodo.children].forEach((o, n) => o.setAttribute("aria-selected", String(n === marcada)));
     nodo.children[marcada].scrollIntoView({ block: "nearest" });
   });
-  campo.addEventListener("blur", () => mostrar([]));
   return { nodo, mostrar, cerrar, marcada: () => cartas[marcada] };
 }
