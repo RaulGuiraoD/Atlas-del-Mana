@@ -20,12 +20,13 @@ class Estilo(NamedTuple):
     descripcion_en: str
     etiquetas: str = ""
     patron: str = ""
+    exige: str = ""  # Lo que debe decir la carta para que cuente la etiqueta.
 
 
 ESTILOS = {
     "voltron": Estilo("Voltron", "Equipar y mejorar a tu comandante para ganar con 21 de daño de comandante.",
         "Suit up your commander and win with 21 commander damage.",
-        "synergy-equipment synergy-aura quick-equip", r"\bequipment\b|\bequipped\b|\bauras?\b|commander damage"),
+        "synergy-equipment synergy-aura quick-equip", r"(?<!non-)\b(equipment|equipped|auras?)\b|commander damage"),
     "tokens": Estilo("Tokens", "Crear muchas criaturas pequeñas y potenciarlas a todas.",
         "Make lots of small creatures and pump them all.",
         "synergy-token synergy-token-creature", r"\bcreates?\b[^.]*creature tokens?"),
@@ -46,7 +47,7 @@ ESTILOS = {
     "aristocrats": Estilo("Aristocrats", "Sacrificar tus criaturas y cobrar cada vez que una muere.",
         "Sacrifice your creatures and profit from each death.",
         "sacrifice-outlet-creature your-sacrifice-matters",
-        r"sacrifice (a|another) creature|whenever (a|another|one or more)[^.]*creatures?[^.]* dies?\b"),
+        r"sacrifice (a|another) creature|whenever (a|another|one or more)(?![^.,]*opponents? controls?)[^.]*creatures?[^.]* dies?\b"),
     "reanimator": Estilo("Reanimator", "Llenar el cementerio y devolver las cartas más potentes.",
         "Fill your graveyard and bring back the biggest cards.",
         "reanimate", r"return[^.]*creature cards?[^.]*from[^.]*graveyard to the battlefield"
@@ -72,13 +73,14 @@ ESTILOS = {
         r"|discard (any number of |a )?land cards?|\bdomain\b|basic land types? among"),
     "blink": Estilo("Blink", "Exiliar y devolver criaturas para repetir sus efectos de entrada.",
         "Exile and return creatures to reuse their enter effects.",
-        "flicker", r"exile[^.]*(creature|permanent)[^.]*\. ?return[^.]*to the battlefield"
-        r"|exile[^.]*, then return[^.]*to the battlefield"),
+        "flicker", r"exile[^.]*(creature|permanent)[^.]*\. ?return[^.]*to the battlefield(?! transformed)"
+        r"|exile[^.]*, then return[^.]*to the battlefield(?! transformed)",
+        r"(return|put)[^.]*(on)?to the battlefield(?! transformed)"),
     "lifegain": Estilo("Lifegain", "Ganar vidas y convertirlas en ventaja.", "Gain life and turn it into value.",
         "lifegain-matters", r"whenever you gain life|you gain (\d+|x|that much) life"),
     "superfriends": Estilo("Superfriends", "Reunir planeswalkers y protegerlos.",
         "Gather planeswalkers and protect them.",
-        "synergy-planeswalker", r"planeswalkers you control|loyalty counters?|planeswalker spells?"),
+        "synergy-planeswalker", r"(?<!you or )(?<!and/or )planeswalkers you control|loyalty counters?|planeswalker spells?"),
     "big-mana": Estilo("Big mana", "Acelerar el maná para lanzar cosas enormes antes de tiempo.",
         "Ramp hard to cast huge things early.",
         "mana-increaser high-mana-value-matters", r"add (\{[wubrgc]\}){3}|mana value [5-7] or greater"
@@ -91,7 +93,8 @@ ESTILOS = {
         "Make hands get discarded and redrawn.",
         "wheel wheel-one-sided discard-matters", r"each player discards|discards? (their|your) hand"),
     "mill": Estilo("Mill", "Mandar cartas de la biblioteca al cementerio.",
-        "Put cards from libraries into graveyards.", "mill-opponent synergy-mill", r"\bmills?\b"),
+        "Put cards from libraries into graveyards.", "mill-opponent synergy-mill", r"\bmills?\b",
+        r"graveyard|\brad counter|exiles? the top (\w+ cards|half|card of target player's library)|your opponents own in exile"),
     "copias": Estilo("Copias", "Duplicar criaturas, hechizos o habilidades.",
         "Duplicate creatures, spells or abilities.",
         "copy", r"\bcopy (it|that|target)|a copy of"),
@@ -112,7 +115,8 @@ ESTILOS = {
         "Set restrictions that hurt everyone but you.",
         "tax", r"(players|opponents) can't|don't untap|(spells|abilities)[^.]*costs? \{\d\} more"
         r"|(opponents control|nonbasic lands) enter tapped|opponents control can't be activated"
-        r"|only any time they could cast a sorcery|maximum hand size is reduced|\bdetain\b"),
+        r"|only any time they could cast a sorcery|maximum hand size is reduced|\bdetain\b",
+        r"unless|can't|costs?[^.]*more|(don't|doesn't) untap|enters? tapped|\bskips?\b"),
     "group-hug": Estilo("Group hug", "Dar cartas o maná a toda la mesa.", "Give cards or mana to the whole table.",
         "group-hug selective-group-hug", r"each player (may )?draws?"),
     "group-slug": Estilo("Group slug", "Hacer daño a todos los oponentes a la vez.",
@@ -164,6 +168,12 @@ def por_texto(texto, nombre=""):
     texto = _sin_recordatorio(texto)
     claves = {clave for clave, e in ESTILOS.items() if e.patron and re.search(e.patron, texto, re.IGNORECASE)}
     return claves | ({"voltron"} if nombre and voltron.golpea(nombre, texto) else set())
+
+
+def etiqueta_vale(clave, texto):
+    """La etiqueta de la comunidad es más amplia que el estilo: en algunos, el texto tiene que acompañar."""
+    exige = ESTILOS[clave].exige
+    return not exige or bool(re.search(exige, _sin_recordatorio(texto), re.IGNORECASE))
 
 
 def por_defecto(texto, fuerza):
