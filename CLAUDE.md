@@ -140,7 +140,7 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
-cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH (falta la clave de TopDeck para tener datos), web sencilla y glosario (textos pendientes de revisión de Raúl).
+cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH, web sencilla y glosario (textos pendientes de revisión de Raúl).
 Falta: seguir revisando estilos, pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.

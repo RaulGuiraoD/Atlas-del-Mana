@@ -96,15 +96,17 @@ ESTILOS = {
         "Deals, votes and goading others into fighting.",
         "", r"\bgoads?\b|\bvotes?\b|voting|the monarch|tempting offer"),
     "pillowfort": Estilo("Pillowfort", "Hacer que atacarte no compense.", "Make attacking you not worth it.",
-        "pillowfort", r"can't attack you|attacks you or a planeswalker you control"),
+        "pillowfort", r"\battack(s|ed|ing)? you\b|may attack only"
+        r"|prevent all combat damage that would be dealt this turn"),
     "caos": Estilo("Chaos", "Efectos aleatorios que cambian la partida.", "Random effects that swing the game.",
         "coin-flip", r"at random|flips? a coin|roll (a|one or more) (d\d+|dice)"),
     # No se deduce del texto: sale de combos.py.
     "combo": Estilo("Combo", "Juntar piezas que ganan de golpe o generan un bucle.",
         "Assemble pieces that win at once or loop."),
-    "alt-win": Estilo("Alt win", "Ganar con cartas que dicen que ganas la partida.",
-        "Win with cards that say you win the game.",
-        "alternate-win-condition", r"you win the game"),
+    "alt-win": Estilo("Alt win", "Ganar sin quitar vidas: con cartas que te dan la partida o con veneno.",
+        "Win without draining life: with cards that win the game or with poison.",
+        "alternate-win-condition", r"you win the game|(^|\n)infect\b"
+        r"|(player|opponent)s?\b[^.]*\bpoison counter|poison counters? your opponents"),
 }
 
 

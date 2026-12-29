@@ -30,7 +30,7 @@
     "pillowfort": "Pone un precio a atacarte para que los golpes se vayan a otra parte. Te da tiempo, pero necesitas una forma de ganar cuando solo quede un rival.",
     "caos": "Monedas, dados y cartas al azar: nadie sabe qué pasará el próximo turno. Es para divertirse más que para ganar siempre, y puede alargar la partida.",
     "combo": "Dos o tres cartas que juntas hacen algo sin límite o ganan en el acto. Suele llevar cartas que buscan otras. Conviene acordar con la mesa si se juegan combos.",
-    "alt-win": "Cumples la condición de una carta y ganas, sin quitar vidas. En cuanto se vea el plan irán a por ti: guarda protección para el turno decisivo."
+    "alt-win": "Cumples la condición de una carta y ganas, sin quitar vidas. El veneno también cuenta: con diez contadores, un rival pierde. En cuanto se vea el plan irán a por ti: guarda protección para el turno decisivo."
   },
   "pareja": {
     "partner": "Empiezas con los dos en la zona de mando y 98 cartas en la biblioteca. Cada uno lleva su propio impuesto de comandante y su propia cuenta de daño, así que un mazo puede tener dos planes a la vez.",
