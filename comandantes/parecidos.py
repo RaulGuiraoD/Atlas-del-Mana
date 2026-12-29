@@ -48,9 +48,13 @@ def _indice():
     return candidatas, rasgos, cuentas
 
 
+def indice():
+    return cache.get_or_set("parecidos", _indice, 60 * 60)
+
+
 def parecidos(cartas, lang, limite):
     """Los más parecidos a una carta o pareja: [(carta, [en qué coincide])]."""
-    candidatas, rasgos, cuentas = cache.get_or_set("parecidos", _indice, 60 * 60)
+    candidatas, rasgos, cuentas = indice()
     propias = {c.pk for c in cartas}
     suyos = set().union(*(rasgos.get(pk, set()) for pk in propias))
     colores = set("".join(c.identidad for c in cartas))

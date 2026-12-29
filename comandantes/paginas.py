@@ -5,6 +5,7 @@ from math import ceil
 from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
+from django.http import Http404
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
@@ -13,8 +14,12 @@ from .artes import contexto as con_artes
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
 from .colores import tabla
+from .comandante import estilos as sus_estilos
+from .comandante import popularidad, por_direccion
+from .curiosidades import curiosidades, del_color, uno_del_color
 from .cuestionario import PREGUNTAS, elegidas, proponer
 from .enlaces import edhrec
+from .enlaces import pagina as direccion
 from .estilos import ESTILOS
 from .ficha import con_simbolos, ficha
 from .filtros import Filtros
@@ -28,6 +33,7 @@ from .parecidos import parecidos as buscar_parecidos
 from .popularidad import hay as hay_popularidad
 from .serializers import CartaSerializer
 from .sugerencias import MAXIMO, MINIMO, Rechazada, comandante, estilos_de, recibir
+from .votos import recuento, votar
 
 
 DESCRIPCION = ("Encuentra tu próximo comandante de Magic por colores, estilo de juego, mecánicas y más."
@@ -163,6 +169,49 @@ def parecidos(request):
         ],
     }
     return render(request, "comandantes/parecidos.html", contexto)
+
+
+@require_GET
+def ir_a_comandante(request):
+    """/comandante?carta=<id>, para quien solo conoce el identificador."""
+    carta = comandante(request.GET.get("carta", ""))
+    if not carta:
+        raise Http404
+    return redirect(direccion(carta.nombre_en))
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def un_comandante(request, trozo):
+    if not AnonRateThrottle().allow_request(request, None):
+        return _demasiadas(request)
+    carta = por_direccion(trozo)
+    if not carta:
+        raise Http404
+    error, estado = None, 200
+    if request.method == "POST":
+        try:
+            votar(request, carta)
+            return redirect(f"{request.path}#votos")
+        except Rechazada as rechazo:
+            error, estado = str(rechazo), rechazo.estado
+    votos = recuento(request, carta)
+    estilos = sus_estilos(carta, [f["clave"] for f in votos["filas"]] if votos else [])
+    datos = CartaSerializer(carta, context=con_artes("es", [carta])).data
+    nombre = datos["nombre"].split(" // ")[0]
+    nombres = [e["nombre"] for e in estilos]
+    color = del_color(carta.identidad)
+    resumen = f"{uno_del_color(carta.identidad)} de valor de maná {carta.valor_mana}"
+    if nombres:
+        resumen += f". Se juega como {', '.join(nombres[:-1]) + ' o ' if nombres[1:] else ''}{nombres[-1]}"
+    contexto = {
+        "lang": "es", "nombre": nombre, "nombre_en": carta.nombre_en.split(" // ")[0], "color": color, "resumen": f"{resumen}.",
+        "descripcion": f"{nombre}: cómo se juega, por qué, cuánto se ve en torneos y sus curiosidades. {resumen}."[:300],
+        "grupo": {"cartas": [datos], "edhrec": edhrec([carta])},
+        "estilos": estilos, "otros": sorted(((c, e.nombre) for c, e in ESTILOS.items() if e.nombre not in nombres), key=lambda par: par[1]),
+        "votos": votos, "error": error, "escrito": request.POST.get("texto", "")[:60],
+        "popularidad": popularidad(carta), "curiosidades": curiosidades(carta),
+    }
+    return render(request, "comandantes/comandante.html", contexto, status=estado)
 
 
 @require_GET

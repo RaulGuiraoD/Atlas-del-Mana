@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from .enlaces import pagina
 from .models import Carta
 
 
@@ -9,12 +10,13 @@ class CartaSerializer(serializers.ModelSerializer):
     texto = serializers.SerializerMethodField()
     artes = serializers.SerializerMethodField()
     sin_espanol = serializers.SerializerMethodField()
+    pagina = serializers.SerializerMethodField()
 
     class Meta:
         model = Carta
         fields = [
             "oracle_id", "nombre", "nombre_en", "nombre_es", "tipo", "texto",
-            "sin_espanol", "identidad", "valor_mana", "imagen", "imagen_dorso", "url_scryfall", "artes",
+            "sin_espanol", "identidad", "valor_mana", "imagen", "imagen_dorso", "url_scryfall", "pagina", "artes",
         ]
 
     def _idioma(self, carta, campo):
@@ -30,6 +32,9 @@ class CartaSerializer(serializers.ModelSerializer):
 
     def get_texto(self, carta):
         return self._idioma(carta, "texto")
+
+    def get_pagina(self, carta):
+        return pagina(carta.nombre_en)
 
     def get_artes(self, carta):
         return self.context.get("artes", {}).get(carta.pk, [])

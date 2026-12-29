@@ -1,0 +1,147 @@
+"""«¿Cómo lo juegas tú?»: recibir votos, entender los escritos a mano y contarlos."""
+
+import re
+from collections import Counter
+from difflib import get_close_matches
+
+from django.core.cache import cache
+from django.db import DatabaseError
+from django.utils import timezone
+
+from .estilos import ESTILOS
+from .models import Rasgo, Voto
+from .nombres import sin_acentos
+from .sugerencias import Demasiadas, Rechazada, huella_de
+from .temas import basura, limpiar
+
+MAXIMO_TEXTO = 60
+MINIMO_VOTOS = 10  # con menos, los porcentajes engañan
+POR_PERSONA = 30
+MAXIMO_DIA = 2000
+
+# Cómo se dicen en la mesa, sin acentos. Para que se reconozcan más, basta con añadirlas aquí.
+SINONIMOS = {
+    "voltron": "21 de dano,dano de comandante,equipos,equipo,equipamiento,auras",
+    "tokens": "token,fichas,ficha,go wide,criaturitas",
+    "aggro": "agresivo,agro,combate,ataque,atacar,combates extra",
+    "tribal": "tribu,typal,kindred,raza",
+    "contadores": "contador,counters,1 1,proliferar,prolifera",
+    "vehiculos": "vehiculo,coches,naves,vehicles",
+    "aristocrats": "aristocratas,aristocrata,sacrificio,sacrificios,sacrificar,sacrifice,sac",
+    "reanimator": "reanimar,reanimacion,cementerio,graveyard,recursion",
+    "spellslinger": "hechizos,instantaneos,conjuros,spells,storm,tormenta",
+    "enchantress": "encantamientos,encantamiento,enchantments",
+    "artefactos": "artefacto,artifacts,tesoros,treasures",
+    "tierras": "tierra,lands,landfall,aterrizaje",
+    "blink": "flicker,parpadeo,etb,efectos de entrada",
+    "lifegain": "vidas,ganar vidas,vida,ganar vida",
+    "superfriends": "superamigos,planeswalkers,planeswalker,walkers",
+    "big-mana": "bigmana,mucho mana,ramp,rampa,mana infinito",
+    "robo": "robar,card draw,draw,robar cartas",
+    "wheels": "ruedas,rueda,wheel,descarte,discard",
+    "mill": "molino,moler,biblioteca,mazo rival",
+    "copias": "copiar,clones,clonar,copia,clone",
+    "theft": "robar criaturas,cartas ajenas,steal,quitar criaturas",
+    "exilio": "exile,impulso,jugar desde el exilio",
+    "control": "controlar,counterspell,contrahechizos,removal",
+    "stax": "stacks,bloqueo,impuestos,prision,prison",
+    "group-hug": "grouphug,abrazo,ayudar a todos",
+    "group-slug": "groupslug,burn,dano directo,quemar,drenar,drain,pingers",
+    "politica": "politico,politics,monarca,goad,incitar",
+    "pillowfort": "defensa,defensivo,fortaleza,fuerte",
+    "caos": "chaos,dados,moneda,monedas,azar",
+    "combo": "combos,infinito,infinitos,cedh",
+    "alt-win": "veneno,infect,infectar,poison,toxico,victoria alternativa,ganar sin dano",
+}
+
+
+def _frase(texto):
+    return " ".join(re.findall(r"\w+", sin_acentos(texto)))
+
+
+def _terminos():
+    """{término: estilo}: el nombre oficial, los sinónimos y las razas, que son Tribal."""
+    terminos = {}
+    for es, en in Rasgo.objects.filter(grupo="raza").values_list("nombre_es", "nombre_en"):
+        for nombre in filter(None, (es, en)):
+            raza = _frase(nombre)
+            for forma in (raza, raza + "s", raza + "es", raza[:-1] + "ces" if raza.endswith("z") else raza):
+                terminos[forma] = "tribal"
+    for clave, dichos in SINONIMOS.items():
+        terminos |= dict.fromkeys([_frase(ESTILOS[clave].nombre), clave.replace("-", " "), *dichos.split(",")], clave)
+    return terminos
+
+
+def encajar(texto):
+    """El estilo que nombra, o "". Si nombra varios, el primero; con el mismo principio, el más largo."""
+    frase, terminos = _frase(texto), cache.get_or_set("votos-terminos", _terminos, 60 * 60)
+    hallados = [(m.start(), -len(t), clave) for t, clave in terminos.items() if (m := re.search(rf"\b{t}\b", frase))]
+    if hallados:
+        return min(hallados)[2]
+    # Una letra bailada: «aristocrts».
+    for palabra in frase.split():
+        if len(palabra) > 4 and (cerca := get_close_matches(palabra, terminos, 1, 0.85)):
+            return terminos[cerca[0]]
+    return ""
+
+
+def _leer(datos):
+    if (estilo := datos.get("estilo")) in ESTILOS:
+        return {"estilo": estilo, "texto": ""}
+    texto = limpiar(datos.get("texto", ""))
+    if len(texto) < 3:
+        raise Rechazada("Elige un estilo o escribe cómo lo juegas.")
+    if len(texto) > MAXIMO_TEXTO:
+        raise Rechazada(f"Dilo en menos de {MAXIMO_TEXTO} letras.")
+    if motivo := basura(texto):
+        raise Rechazada(motivo)
+    return {"estilo": encajar(texto), "texto": texto}
+
+
+def votar(request, carta):
+    """Un voto por persona, comandante y día; votar otra vez lo cambia."""
+    if request.POST.get("web"):  # campo oculto: solo lo rellenan los bots
+        return
+    campos = _leer(request.POST)
+    olvidar_huellas()
+    dia = timezone.localdate()
+    huella = huella_de(request, dia)
+    suyos = Voto.objects.filter(huella=huella)
+    if not suyos.filter(carta=carta).exists():
+        if suyos.count() >= POR_PERSONA:
+            raise Demasiadas("Ya has votado mucho hoy. ¡Gracias! Vuelve mañana.")
+        if Voto.objects.filter(dia=dia).count() >= MAXIMO_DIA:
+            raise Demasiadas("Hoy ya no caben más votos. Prueba mañana.")
+    Voto.objects.update_or_create(carta=carta, huella=huella, defaults=campos | {"dia": dia})
+
+
+def olvidar_huellas():
+    Voto.objects.filter(dia__lt=timezone.localdate()).exclude(huella="").update(huella="")
+
+
+def repasar():
+    """Vuelve a leer los que no se entendieron, por si hay sinónimos nuevos."""
+    cache.delete("votos-terminos")
+    cuantos = 0
+    for voto in Voto.objects.filter(estilo=""):
+        if clave := encajar(voto.texto):
+            voto.estilo = clave
+            voto.save(update_fields=["estilo"])
+            cuantos += 1
+    return cuantos
+
+
+def recuento(request, carta):
+    """Lo que enseña la página. Lo escrito a mano y sin reconocer nunca se publica."""
+    try:
+        votos = Counter(Voto.objects.filter(carta=carta).exclude(estilo="").values_list("estilo", flat=True))
+        mio = Voto.objects.filter(carta=carta, huella=huella_de(request, timezone.localdate())).first()
+    except DatabaseError:  # la web se publica antes de crear la tabla
+        return None
+    total = sum(votos.values())
+    filas = [{"clave": c, "nombre": ESTILOS[c].nombre, "por_ciento": round(n * 100 / total)}
+             for c, n in sorted(votos.items(), key=lambda par: (-par[1], par[0])) if c in ESTILOS]
+    return {
+        "total": total, "minimo": MINIMO_VOTOS, "filas": filas[:6] if total >= MINIMO_VOTOS else [],
+        "mio": mio and (ESTILOS[mio.estilo].nombre if mio.estilo in ESTILOS else mio.texto),
+    }

@@ -9,6 +9,8 @@ urlpatterns = [
     path("cuestionario", paginas.cuestionario),
     path("partida", paginas.partida),
     path("parecidos", paginas.parecidos),
+    path("comandante", paginas.ir_a_comandante),
+    path("comandante/<slug:trozo>", paginas.un_comandante),
     path("favoritos", paginas.favoritos),
     path("cedh", paginas.cedh),
     path("sugerencias", paginas.sugerencias),

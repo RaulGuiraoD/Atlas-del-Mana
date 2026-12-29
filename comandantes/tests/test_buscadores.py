@@ -1,6 +1,7 @@
 import re
 from xml.etree import ElementTree
 
+from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
@@ -12,6 +13,9 @@ PAGINAS = ("/", "/glosario", "/cedh", "/cuestionario", "/partida", "/sugerencias
 
 
 class Buscadores(TestCase):
+    def setUp(self):
+        cache.clear()
+
     def pagina(self, ruta):
         return self.client.get(ruta).content.decode()
 
@@ -47,7 +51,8 @@ class Buscadores(TestCase):
         self.assertEqual(self.rutas_del_mapa(), [r for r in PAGINAS if r != "/cedh"])
         importacion.importar_cartas([carta("Ana")])
         Popularidad.objects.create(puesto=1, primera=Carta.objects.get(), mazos=3)
-        self.assertEqual(set(self.rutas_del_mapa()), set(PAGINAS))
+        cache.clear()
+        self.assertEqual(set(self.rutas_del_mapa()), {*PAGINAS, "/comandante/ana"})
 
     def test_icono(self):
         self.assertRedirects(self.client.get("/favicon.ico"), "/static/comandantes/logo/icono.png", 301, fetch_redirect_response=False)

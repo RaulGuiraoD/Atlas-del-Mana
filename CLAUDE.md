@@ -45,6 +45,10 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
 - `templates/comandantes/cabecera.html`: la cabecera de todas las páginas menos el buscador (`lema`, y `buscador` en el glosario): «Volver» a la izquierda, accesos a la derecha.
 - `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
+- `comandantes/comandante.py`, `templates/comandantes/comandante.html`: la página de cada comandante (`/comandante/<nombre-en-ingles>`; `/comandante?carta=<id>` lleva a ella): por qué se juega en cada estilo, votos, torneos y curiosidades. Una parte sin datos no sale. No repite el glosario: lo enlaza.
+- `comandantes/explicaciones.py`: por qué va con cada estilo, deducido del papel de la carta. Manda `explicaciones.json`, escrito a mano (`principal`: el estilo más habitual, solo si está comprobado).
+- `comandantes/curiosidades.py`: rarezas calculadas con nuestras cartas.
+- `comandantes/votos.py`: «¿Cómo lo juegas tú?» (tabla `Voto`). Se elige un estilo o se escribe; `SINONIMOS` lo encaja en los nuestros y lo que no se entiende no se publica y se relee cada noche. Porcentajes desde 10 votos. Los votos no cambian los estilos solos: el documento de `/admin` avisa de los que faltan.
 - `comandantes/ficha.py`: características que acompañan a la búsqueda por nombre.
 - `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`) y qué proponer si no sale ninguno (`quiza`).
 - `comandantes/sugerencias.py`, `temas.py`: página `/sugerencias`, general o sobre un comandante. `temas.py` descarta la basura y pone tema sin IA; lo que no reconoce queda como «dudosa» y se borra a los 30 días. Tres al día por persona y 100 en total (tabla `Envio`, con una huella cifrada de la IP que se borra cada noche: `limpiar_sugerencias`, `.github/workflows/limpiar.yml`).
@@ -61,7 +65,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `templates/comandantes/aviso.html`: página para 400, 404, 429 y 500.
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
 - `comandantes/topdeck.py`, `popularidad.py`, orden `actualizar_torneos`: lo más jugado en torneos cEDH. Alimenta la página `/cedh` (pestañas «En solitario» y «Parejas», cada una en orden y con el puesto general) y el filtro `popularidad`; sin datos, ni el filtro ni el enlace salen.
-- `comandantes/enlaces.py`: enlace de cada resultado a EDHREC (solo enlazar, sin consultas).
+- `comandantes/enlaces.py`: la dirección de la página de cada comandante y el enlace a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
 - `comandantes/glosario_detalles.json`: el segundo párrafo de cada término (en razas, solo las más jugadas). `glosario_datos.py`: colores, estilos y número de comandantes de cada término, calculados con nuestras cartas.
@@ -103,7 +107,7 @@ Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mec�
   sus estadísticas; por eso las cifras son propias, contadas desde la API oficial de TopDeck.gg (180 días, torneos de 16 o más).
   TopDeck obliga a citarlo con enlace donde se vean sus datos (pie y `/cedh`) y a guardar solo lo necesario: nunca nombres ni identificadores de jugadores.
   En una pareja cuenta la pareja entera, no cada carta.
-- Seguridad: solo ORM, parámetros contra listas cerradas, API de solo lectura con límite de peticiones, HTTPS. Lo único que se escribe desde fuera son las sugerencias, por formulario con CSRF.
+- Seguridad: solo ORM, parámetros contra listas cerradas, API de solo lectura con límite de peticiones, HTTPS. Lo único que se escribe desde fuera son las sugerencias y los votos, por formulario con CSRF.
 
 ## Orden de filtros
 (*) obligatorio, admite «Me da igual».
@@ -119,7 +123,7 @@ Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y en
 Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
 Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
-Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `sugerencias`, `grimorios`. Fondo en `static/comandantes/fondo`.
+Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `sugerencias`, `comandante`, `grimorios`. Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
 Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término a la derecha con hasta tres cartas de ejemplo que se pasan con flechas; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
@@ -146,7 +150,7 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
 cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH, web sencilla y glosario (textos pendientes de revisión de Raúl).
-Falta: seguir revisando estilos, pulir el diseño.
+Falta: repasar por tandas el estilo principal y las variantes de cada comandante (hechos unos 70 en `explicaciones.json`), seguir revisando estilos, pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
