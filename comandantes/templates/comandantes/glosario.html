@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Glosario · El Atlas del Maná</title>
+  <title>{% t "Glosario" %} · El Atlas del Maná</title>
   {% include "comandantes/metadatos.html" with titulo="Glosario de Commander" descripcion="Estilos de juego, habilidades, mecánicas y razas de Commander explicados en español, con comandantes de ejemplo para cada término." %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -27,14 +28,14 @@
     {% for seccion in secciones %}
     <details class="capitulo" data-clave="{{ seccion.clave }}" data-titulo="{{ seccion.titulo }}"{% if seccion.abierta %} open{% endif %}>
       <summary>{{ seccion.titulo }} ({{ seccion.terminos|length }})</summary>
-      <p class="lema">{% if seccion.clave == "estilo" %}Cómo se juega{% elif seccion.clave == "habilidad" %}Rasgos de la carta{% elif seccion.clave == "mecanica" %}Sistemas de juego{% elif seccion.clave == "raza" %}Tipos de criatura{% else %}Cómo se emparejan{% endif %}</p>
+      <p class="lema">{% if seccion.clave == "estilo" %}{% t "Cómo se juega" %}{% elif seccion.clave == "habilidad" %}{% t "Rasgos de la carta" %}{% elif seccion.clave == "mecanica" %}{% t "Sistemas de juego" %}{% elif seccion.clave == "raza" %}{% t "Tipos de criatura" %}{% else %}{% t "Cómo se emparejan" %}{% endif %}</p>
       <div class="hojas">
         {% for termino in seccion.terminos %}
         <article class="entrada">
           <div class="ejemplos">
             {% for ejemplo in termino.ejemplos %}
             <a class="ejemplo" href="{{ ejemplo.url }}" target="_blank" rel="noopener"{% if not forloop.first %} hidden{% endif %}>
-              <img src="{{ ejemplo.imagen }}" alt="Carta de ejemplo: {{ ejemplo.nombre }}" loading="lazy" width="488" height="680">
+              <img src="{{ ejemplo.imagen }}" alt="{% t "Carta de ejemplo: {carta}" carta=ejemplo.nombre %}" loading="lazy" width="488" height="680">
               <small>{{ ejemplo.nombre }}</small>
             </a>
             {% empty %}
@@ -47,10 +48,10 @@
             {% if termino.detalle %}<p class="detalle">{{ termino.detalle }}</p>{% endif %}
             {% with datos=termino.datos %}{% if datos %}
             <dl class="datos">
-              {% if datos.colores %}<dt>Más habitual en</dt><dd>{% for c in datos.colores %}<i class="mana mana-{{ c.letra }}" aria-hidden="true"></i> {{ c.nombre }}{% if not forloop.last %} y {% endif %}{% endfor %}</dd>{% endif %}
-              {% if datos.estilos %}<dt>Suele verse con</dt><dd>{{ datos.estilos|join:", " }}</dd>{% endif %}
+              {% if datos.colores %}<dt>{% t "Más habitual en" %}</dt><dd>{% for c in datos.colores %}<i class="mana mana-{{ c.letra }}" aria-hidden="true"></i> {{ c.nombre }}{% if not forloop.last %} {% t "y" %} {% endif %}{% endfor %}</dd>{% endif %}
+              {% if datos.estilos %}<dt>{% t "Suele verse con" %}</dt><dd>{{ datos.estilos|join:", " }}</dd>{% endif %}
             </dl>
-            <a class="ver-comandantes" href="/?{{ datos.busqueda }}">{% if seccion.clave == "pareja" %}Ver {{ datos.total }} pareja{{ datos.total|pluralize }}{% else %}Ver {{ datos.total }} comandante{{ datos.total|pluralize }}{% endif %} <span aria-hidden="true">❯</span></a>
+            <a class="ver-comandantes" href="{{ raiz }}/?{{ datos.busqueda }}">{% if seccion.clave == "pareja" %}{% cuantos datos.total "Ver {n} pareja" "Ver {n} parejas" %}{% else %}{% cuantos datos.total "Ver {n} comandante" "Ver {n} comandantes" %}{% endif %} <span aria-hidden="true">❯</span></a>
             {% endif %}{% endwith %}
           </div>
         </article>
@@ -58,7 +59,7 @@
       </div>
     </details>
     {% empty %}
-    <p class="aviso">No hay nada que coincida. Prueba con parte del nombre, en español o en inglés.</p>
+    <p class="aviso">{% t "No hay nada que coincida. Prueba con parte del nombre, en español o en inglés." %}</p>
     {% endfor %}
   </div>
 </main>

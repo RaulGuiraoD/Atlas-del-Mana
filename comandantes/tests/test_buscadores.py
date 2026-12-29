@@ -48,11 +48,11 @@ class Buscadores(TestCase):
         return [nodo.text.removeprefix("http://testserver") for nodo in ElementTree.fromstring(respuesta.content).iter() if nodo.tag.endswith("loc")]
 
     def test_mapa_del_sitio(self):
-        self.assertEqual(self.rutas_del_mapa(), [r for r in PAGINAS if r != "/cedh"])
+        self.assertEqual(self.rutas_del_mapa(), [i + r for r in PAGINAS if r != "/cedh" for i in ("", "/en")])
         importacion.importar_cartas([carta("Ana")])
         Popularidad.objects.create(puesto=1, primera=Carta.objects.get(), mazos=3)
         cache.clear()
-        self.assertEqual(set(self.rutas_del_mapa()), {*PAGINAS, "/comandante/ana"})
+        self.assertEqual(set(self.rutas_del_mapa()), {i + r for r in (*PAGINAS, "/comandante/ana") for i in ("", "/en")})
 
     def test_icono(self):
         self.assertRedirects(self.client.get("/favicon.ico"), "/static/comandantes/logo/icono.png", 301, fetch_redirect_response=False)

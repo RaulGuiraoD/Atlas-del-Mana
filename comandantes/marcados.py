@@ -20,7 +20,7 @@ def marcados(consulta, filtros):
             if not resto and filtro["obligatorio"]:
                 resto = ["any"]
             nueva.setlist(clave, resto)
-            for sobra in ("pagina", "sorpresa"):
+            for sobra in ("pagina", "sorpresa", "lang"):
                 nueva.pop(sobra, None)
             lista.append({"texto": texto, "quitar": nueva.urlencode()})
     return lista

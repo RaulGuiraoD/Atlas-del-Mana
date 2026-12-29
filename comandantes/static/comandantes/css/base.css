@@ -93,6 +93,10 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
 .aviso-favoritos button { font: inherit; font-weight: 700; color: var(--destaca); background: none; border: 0; padding: .2rem; text-decoration: underline; cursor: pointer; }
 .aviso-favoritos button:focus-visible { outline-color: var(--destaca); }
 
+/* El otro idioma: solo sus letras, para no competir con los accesos. */
+.cambia-idioma { padding: .5rem .55rem; font: 700 .9rem/1.2 Cinzel, Georgia, serif; color: var(--cuero); text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.cambia-idioma:hover { color: var(--granate); border-color: currentColor; }
+
 /* «?» unido a su botón: explica adónde lleva. */
 .con-pista { position: relative; grid-row: 1; display: flex; gap: .5rem; align-items: center; }
 .con-pista.izquierda { grid-column: 1; justify-self: start; }
@@ -136,6 +140,8 @@ main { flex: 1; min-height: 0; }
   .con-pista .boton-glosario { grid-column: auto; grid-row: 2; justify-self: stretch; flex-direction: column; gap: .1rem; margin: 0; padding: .35rem .1rem .3rem; font: 700 .9rem/1.15 Alegreya, Georgia, serif; }
   .con-pista .boton-glosario svg, .con-pista .icono-corazon { width: 1.35rem; height: 1.35rem; }
   .con-pista .cuenta-favoritos { right: .2rem; }
+  body:not(.suelta) .cabecera { position: relative; }
+  .con-pista .cambia-idioma { position: absolute; top: .5rem; right: 0; padding: .6rem; }
   .logo { height: 3.4rem; }
 }
 /* En el móvil, las páginas interiores van en una fila: sin logo, cabe el título. */
@@ -143,9 +149,16 @@ main { flex: 1; min-height: 0; }
   .suelta .cabecera { grid-template-columns: auto minmax(0, 1fr) auto; }
   .suelta .marca-atlas { grid-template-columns: auto; }
   .suelta .logo-enlace { display: none; }
-  .suelta .marca-atlas h1 { font-size: 1.05rem; text-align: center; }
+  .suelta .marca-atlas h1 { font-size: clamp(.75rem, 3.8vw, 1.05rem); text-align: center; white-space: nowrap; }
   .suelta .accesos { gap: .35rem; }
+  .suelta .cambia-idioma { padding: .6rem .3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* Los móviles más estrechos: que el título no pise al idioma. */
+@media (max-width: 599px) { body:not(.suelta) .marca-atlas h1 { font-size: clamp(.95rem, 4.9vw, 1.25rem); } }
+@media (max-width: 340px) {
+  .logo { height: 2.6rem; }
+  .suelta .marca-atlas h1 { white-space: normal; }
 }

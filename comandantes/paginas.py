@@ -24,6 +24,7 @@ from .estilos import ESTILOS
 from .ficha import con_simbolos, ficha
 from .filtros import Filtros
 from .glosario import secciones
+from .idioma import actual, lista, raiz, t
 from .marcados import marcados
 from .models import Importacion, Popularidad, Sugerencia
 from .motivos import afinidad, motivos
@@ -57,7 +58,7 @@ def _parametros(consulta):
 
 
 def _demasiadas(request):
-    aviso = {"titulo": "Demasiadas peticiones", "texto": "Espera un minuto y vuelve a intentarlo."}
+    aviso = {"titulo": t("Demasiadas peticiones"), "texto": t("Espera un minuto y vuelve a intentarlo.")}
     return render(request, "comandantes/aviso.html", aviso, status=429)
 
 
@@ -66,20 +67,18 @@ def inicio(request):
     if not AnonRateThrottle().allow_request(request, None):
         return _demasiadas(request)
 
-    lang = "en" if request.GET.get("lang") == "en" else "es"
-    filtros = catalogo(lang)
+    filtros = catalogo(actual())
     for filtro in filtros:
         filtro["marcados"] = request.GET.getlist(filtro["clave"])
     contexto = {
-        "lang": lang,
         "exacto": request.GET.get("exacto", "1"),
         "obligatorios": [f for f in filtros if f["obligatorio"]],
         "opcionales": [f for f in filtros if not f["obligatorio"]],
         "resultados": None,
         "carruseles": CARRUSELES,
         "hay_torneos": any(f["clave"] == "popularidad" for f in filtros),
-        "nombres_colores": tabla(),
-        "descripcion": DESCRIPCION,
+        "nombres_colores": tabla(actual()),
+        "descripcion": t(DESCRIPCION),
         "oculta": bool(request.GET),
     }
 
@@ -88,21 +87,22 @@ def inicio(request):
         return _inicio(request, contexto)
 
     datos = _parametros(request.GET)
+    datos.pop("lang", None)  # de enlaces antiguos
     editando = datos.pop("editar", None)
     sorpresa = datos.pop("sorpresa", None) and not editando
     if sorpresa:
         # Lo que no se haya marcado da igual.
         for filtro in contexto["obligatorios"]:
             datos.setdefault(filtro["clave"], "any")
-    if not editando and set(datos) - {"lang", "exacto"}:
+    if not editando and set(datos) - {"exacto"}:
         sin_marcar = [f for f in contexto["obligatorios"] if f["clave"] not in datos]
         faltan = [f["nombre"] for f in sin_marcar]
         contexto["faltan"] = [f["clave"] for f in sin_marcar]
-        formulario = Filtros(data=datos)
+        formulario = Filtros(data=datos | {"lang": actual()})
         if faltan:
-            contexto["error"] = f"Te falta marcar: {', '.join(faltan)}."
+            contexto["error"] = t("Te falta marcar: {filtros}.", filtros=", ".join(faltan))
         elif not formulario.is_valid():
-            contexto["error"] = "Hay alguna opción que no es válida. Revisa los filtros."
+            contexto["error"] = t("Hay alguna opción que no es válida. Revisa los filtros.")
         else:
             contexto["sorpresa"] = bool(sorpresa)
             contexto["marcados"] = marcados(request.GET, filtros)
@@ -115,7 +115,7 @@ def _inicio(request, contexto):
     if contexto["resultados"] is not None:
         buscado = ", ".join(m["texto"] for m in contexto.get("marcados", []))
         total = contexto["total"]
-        contexto["descripcion"] = f"{total} comandante{'' if total == 1 else 's'}" + (f": {buscado}" if buscado else "")
+        contexto["descripcion"] = t("{n} comandante" if total == 1 else "{n} comandantes", n=total) + (f": {buscado}" if buscado else "")
     return render(request, "comandantes/inicio.html", contexto)
 
 
@@ -123,7 +123,7 @@ def _por_nombre(texto, contexto):
     cartas = por_nombre(texto, POR_PAGINA + 1)
     hay_mas = len(cartas) > POR_PAGINA
     cartas = cartas[:POR_PAGINA]
-    datos = CartaSerializer(cartas, many=True, context=con_artes(contexto["lang"], cartas)).data
+    datos = CartaSerializer(cartas, many=True, context=con_artes("en", cartas)).data
     contexto.update(
         nombre=texto, total=len(cartas), hay_mas=hay_mas, sorpresa=False, compartir=urlencode({"nombre": texto}),
         quiza=[] if cartas else [(n, urlencode({"nombre": n})) for n in quiza(texto)],
@@ -149,19 +149,17 @@ def favoritos(request):
 def parecidos(request):
     if not AnonRateThrottle().allow_request(request, None):
         return _demasiadas(request)
-    lang = "en" if request.GET.get("lang") == "en" else "es"
     try:
         cartas, estado = leer(request.GET.get("carta", "")), 404
     except NoValida:
         cartas, estado = None, 400
     if not cartas:
         return render(request, "comandantes/parecidos.html", status=estado)
-    hallados = buscar_parecidos(cartas, lang, 12)
-    idioma = con_artes(lang, [*cartas, *(c for c, _ in hallados)])
+    hallados = buscar_parecidos(cartas, actual(), 12)
+    idioma = con_artes("en", [*cartas, *(c for c, _ in hallados)])
     datos = CartaSerializer(cartas, many=True, context=idioma).data
     contexto = {
-        "lang": lang,
-        "nombre": " y ".join(c["nombre"] for c in datos),
+        "nombre": lista([c["nombre"] for c in datos]),
         "origen": {"cartas": datos, "edhrec": edhrec(cartas)},
         "resultados": [
             {"cartas": [CartaSerializer(c, context=idioma).data], "edhrec": edhrec([c]), "coincide": coincide}
@@ -177,7 +175,7 @@ def ir_a_comandante(request):
     carta = comandante(request.GET.get("carta", ""))
     if not carta:
         raise Http404
-    return redirect(direccion(carta.nombre_en))
+    return redirect(raiz() + direccion(carta.nombre_en))
 
 
 @require_http_methods(["GET", "HEAD", "POST"])
@@ -196,18 +194,18 @@ def un_comandante(request, trozo):
             error, estado = str(rechazo), rechazo.estado
     votos = recuento(request, carta)
     estilos = sus_estilos(carta, [f["clave"] for f in votos["filas"]] if votos else [])
-    datos = CartaSerializer(carta, context=con_artes("es", [carta])).data
+    datos = CartaSerializer(carta, context=con_artes("en", [carta])).data
     nombre = datos["nombre"].split(" // ")[0]
     nombres = [e["nombre"] for e in estilos]
     color = del_color(carta.identidad)
-    resumen = f"{uno_del_color(carta.identidad)} de valor de maná {carta.valor_mana}"
+    resumen = t("{color} de valor de maná {n}", color=uno_del_color(carta.identidad), n=carta.valor_mana)
     if nombres:
-        resumen += f". Se juega como {', '.join(nombres[:-1]) + ' o ' if nombres[1:] else ''}{nombres[-1]}"
+        resumen += t(". Se juega como {estilos}", estilos=lista(nombres, "o"))
     contexto = {
-        "lang": "es", "nombre": nombre, "nombre_en": carta.nombre_en.split(" // ")[0], "color": color, "resumen": f"{resumen}.",
-        "descripcion": f"{nombre}: cómo se juega, por qué, cuánto se ve en torneos y sus curiosidades. {resumen}."[:300],
+        "nombre": nombre, "nombre_es": carta.nombre_es.split(" // ")[0], "color": color, "resumen": f"{resumen}.",
+        "descripcion": t("{nombre}: cómo se juega, por qué, cuánto se ve en torneos y sus curiosidades. {resumen}.", nombre=nombre, resumen=resumen)[:300],
         "grupo": {"cartas": [datos], "edhrec": edhrec([carta])},
-        "estilos": estilos, "otros": sorted(((c, e.nombre) for c, e in ESTILOS.items() if e.nombre not in nombres), key=lambda par: par[1]),
+        "estilos": estilos, "otros": sorted(((c, e.titulo) for c, e in ESTILOS.items() if e.titulo not in nombres), key=lambda par: par[1]),
         "votos": votos, "error": error, "escrito": request.POST.get("texto", "")[:60],
         "popularidad": popularidad(carta), "curiosidades": curiosidades(carta),
     }
@@ -225,10 +223,9 @@ def cedh(request):
     filas = Popularidad.objects.select_related("primera", "segunda").filter(segunda__isnull=ver == "solos")
     pagina = Paginator(filas, POR_PAGINA).get_page(request.GET.get("pagina"))
     grupos = [([c for c in (f.primera, f.segunda) if c], f) for f in pagina]
-    idioma = con_artes("es", [c for cartas, _ in grupos for c in cartas])
+    idioma = con_artes("en", [c for cartas, _ in grupos for c in cartas])
     fecha = Importacion.objects.filter(archivo="torneos").values_list("fecha", flat=True).first()
     contexto = {
-        "lang": "es",
         "ver": ver,
         "pagina": pagina,
         "fecha": date.fromisoformat(fecha) if fecha else None,
@@ -246,7 +243,7 @@ def cuestionario(request):
         return _demasiadas(request)
     respuestas = elegidas(request.GET) if request.GET else None
     if respuestas:
-        return redirect("/?" + urlencode(proponer(respuestas), doseq=True))
+        return redirect(f"{raiz()}/?" + urlencode(proponer(respuestas), doseq=True))
     preguntas = [(p, request.GET.getlist(p.clave)) for p in PREGUNTAS]
     contexto = {"preguntas": preguntas, "error": bool(request.GET)}
     return render(request, "comandantes/cuestionario.html", contexto)
@@ -260,7 +257,7 @@ def sugerencias(request):
     if request.method == "POST":
         try:
             recibir(request)
-            return redirect("/sugerencias?gracias=1")
+            return redirect(f"{raiz()}/sugerencias?gracias=1")
         except Rechazada as rechazo:
             error, estado = str(rechazo), rechazo.estado
     datos = request.POST or request.GET
@@ -269,17 +266,17 @@ def sugerencias(request):
     contexto = {
         "sobre": sobre, "error": error, "gracias": "gracias" in request.GET and not error,
         "texto": datos.get("texto", "")[:MAXIMO[sobre]], "maximo": MAXIMO[sobre], "minimo": MINIMO,
-        "carta": carta, "comandante": (carta.nombre_es or carta.nombre_en) if carta else datos.get("comandante", "")[:100],
+        "carta": carta, "comandante": carta.nombre_en if carta else datos.get("comandante", "")[:100],
         "tiene": ",".join(sorted(estilos_de(carta))),
-        "motivo": datos.get("motivo"), "motivos": Sugerencia.MOTIVOS,
-        "estilo": datos.get("estilo"), "estilos": sorted(ESTILOS.items(), key=lambda par: par[1].nombre),
+        "motivo": datos.get("motivo"), "motivos": {clave: t(nombre) for clave, nombre in Sugerencia.MOTIVOS.items()},
+        "estilo": datos.get("estilo"), "estilos": sorted(((c, e.titulo) for c, e in ESTILOS.items()), key=lambda par: par[1]),
     }
     return render(request, "comandantes/sugerencias.html", contexto, status=estado)
 
 
 def caducada(request, reason=""):
     """Un formulario sin el permiso de la página (CSRF)."""
-    aviso = {"titulo": "La página ha caducado", "texto": "Vuelve atrás, recárgala y envíalo otra vez. Hacen falta las cookies."}
+    aviso = {"titulo": t("La página ha caducado"), "texto": t("Vuelve atrás, recárgala y envíalo otra vez. Hacen falta las cookies.")}
     return render(request, "comandantes/aviso.html", aviso, status=403)
 
 
@@ -294,7 +291,7 @@ def glosario(request):
 
 def _resultados(request, datos, contexto):
     total, grupos = buscar(datos, al_azar=contexto["sorpresa"])
-    idioma = con_artes(datos["lang"], [c for grupo in grupos for c in grupo])
+    idioma = con_artes("en", [c for grupo in grupos for c in grupo])
     contexto["total"] = total
     contexto["resultados"] = [
         {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones,
@@ -304,6 +301,7 @@ def _resultados(request, datos, contexto):
     consulta = request.GET.copy()
     consulta.pop("pagina", None)
     consulta.pop("sorpresa", None)
+    consulta.pop("lang", None)
     contexto["compartir"] = consulta.urlencode()
     contexto["otra"] = f"{consulta.urlencode()}&sorpresa=1"
     consulta["editar"] = "1"

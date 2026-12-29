@@ -40,9 +40,9 @@ function apuntar(jugador, texto, carta) {
 }
 
 function traer(jugador, i) {
-  const campo = crear("input", { className: "linea", maxLength: 100, required: true, autocomplete: "off", spellcheck: false, placeholder: "Comandante que ha traído" });
+  const campo = crear("input", { className: "linea", maxLength: 100, required: true, autocomplete: "off", spellcheck: false, placeholder: Idioma.t("Comandante que ha traído") });
   const opciones = desplegable(campo, `opciones-${i}`, (c) => elegir(c));
-  campo.setAttribute("aria-label", `Comandante de ${quien(i)}`);
+  campo.setAttribute("aria-label", Idioma.t("Comandante de {jugador}", { jugador: quien(i) }));
 
   function elegir(carta) {
     const texto = campo.value.trim();
@@ -53,7 +53,7 @@ function traer(jugador, i) {
   }
 
   const formulario = crear("form", { className: "traer" }, campo,
-    crear("button", { className: "boton otro", textContent: "Añadir" }));
+    crear("button", { className: "boton otro", textContent: Idioma.t("Añadir") }));
   formulario.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (opciones.marcada()) return elegir(opciones.marcada());
@@ -73,25 +73,25 @@ function traer(jugador, i) {
 }
 
 function ficha(jugador, i) {
-  const nombre = crear("input", { className: "linea nombre", value: jugador.nombre, maxLength: 30, autocomplete: "off", spellcheck: false, placeholder: `Jugador ${i + 1}` });
-  nombre.setAttribute("aria-label", `Nombre del jugador ${i + 1}`);
+  const nombre = crear("input", { className: "linea nombre", value: jugador.nombre, maxLength: 30, autocomplete: "off", spellcheck: false, placeholder: Idioma.t("Jugador {n}", { n: i + 1 }) });
+  nombre.setAttribute("aria-label", Idioma.t("Nombre del jugador {n}", { n: i + 1 }));
   const buscador = traer(jugador, i);
   // Sin repintar: se perdería el campo que se acaba de tocar.
   nombre.addEventListener("change", () => {
     jugador.nombre = nombre.value.trim();
-    buscador.querySelector("input").setAttribute("aria-label", `Comandante de ${quien(i)}`);
+    buscador.querySelector("input").setAttribute("aria-label", Idioma.t("Comandante de {jugador}", { jugador: quien(i) }));
     recordar();
   });
   const suyos = crear("ul", { className: "traidos" }, ...jugador.comandantes.map((c, n) => {
     const quitar = crear("button", { type: "button", className: "quitar", textContent: "×" });
-    quitar.setAttribute("aria-label", `Quitar ${c.nombre}`);
+    quitar.setAttribute("aria-label", Idioma.t("Quitar {que}", { que: c.nombre }));
     quitar.addEventListener("click", () => { jugador.comandantes.splice(n, 1); guardar(); });
     return crear("li", {}, naipe(c), quitar);
   }));
   return crear("li", { className: "jugador" }, nombre, suyos, buscador);
 }
 
-const quien = (i) => mesa.jugadores[i].nombre || `Jugador ${i + 1}`;
+const quien = (i) => mesa.jugadores[i].nombre || Idioma.t("Jugador {n}", { n: i + 1 });
 const carta = ({ de, n }) => mesa.jugadores[de].comandantes[n];
 
 // Mazos que le pueden tocar: los suyos, o los de todos sin los ya cogidos.
@@ -139,7 +139,7 @@ function pintarTurno(i) {
   const hueco = crear("div", { className: "mazo" });
   const botones = crear("div", { className: "mandos" });
   const partes = [
-    crear("p", { textContent: `Turno ${i + 1} de ${mesa.jugadores.length}` }),
+    crear("p", { textContent: Idioma.t("Turno {n} de {total}", { n: i + 1, total: mesa.jugadores.length }) }),
     crear("h2", { textContent: quien(i) }),
     hueco,
   ];
@@ -147,18 +147,18 @@ function pintarTurno(i) {
     const sale = carta(jugador.elegido);
     hueco.append(sale.url ? crear("a", { href: sale.url, target: "_blank", rel: "noopener" }, naipe(sale)) : naipe(sale));
     partes.push(crear("strong", { className: "elegido", textContent: sale.nombre }));
-    if (jugador.elegido.de !== i) partes.push(crear("p", { textContent: `Del mazo de ${quien(jugador.elegido.de)}` }));
-    const otra = boton(jugador.reroll ? "Reroll usado" : "Reroll", "otro reroll", () => {
+    if (jugador.elegido.de !== i) partes.push(crear("p", { textContent: Idioma.t("Del mazo de {jugador}", { jugador: quien(jugador.elegido.de) }) }));
+    const otra = boton(jugador.reroll ? Idioma.t("Reroll usado") : "Reroll", "otro reroll", () => {
       jugador.reroll = true;
       sacar(i);
     });
     otra.disabled = jugador.reroll || !otros(i).length;
-    botones.append(boton("Jugar con este", "jugar", () => { mesa.turno++; guardar(); }), otra);
+    botones.append(boton(Idioma.t("Jugar con este"), "jugar", () => { mesa.turno++; guardar(); }), otra);
   } else {
     hueco.append(dorso(), dorso(), dorso());
-    botones.append(boton("Barajar", "barajar", () => sacar(i)));
+    botones.append(boton(Idioma.t("Barajar"), "barajar", () => sacar(i)));
   }
-  botones.append(boton("Atrás", "suave editar", editar));
+  botones.append(boton(Idioma.t("Atrás"), "suave editar", editar));
   turno.replaceChildren(...partes, botones);
 }
 
@@ -167,16 +167,16 @@ function pintarFinal() {
     const sale = carta(j.elegido);
     const nodo = crear("li", { className: "jugador" }, crear("h3", { textContent: quien(i) }), naipe(sale),
       crear("strong", { textContent: sale.nombre }));
-    if (j.elegido.de !== i) nodo.append(crear("small", { textContent: `Del mazo de ${quien(j.elegido.de)}` }));
+    if (j.elegido.de !== i) nodo.append(crear("small", { textContent: Idioma.t("Del mazo de {jugador}", { jugador: quien(j.elegido.de) }) }));
     return nodo;
   }));
   final.replaceChildren(
-    crear("h2", { textContent: "¡A jugar!" }),
+    crear("h2", { textContent: Idioma.t("¡A jugar!") }),
     resumen,
     crear("div", { className: "mandos" },
-      boton("Repetir sorteo", "repetir", empezar),
-      boton("Cambiar la mesa", "otro editar", editar),
-      boton("Borrar la mesa", "suave vaciar", vaciar)),
+      boton(Idioma.t("Repetir sorteo"), "repetir", empezar),
+      boton(Idioma.t("Cambiar la mesa"), "otro editar", editar),
+      boton(Idioma.t("Borrar la mesa"), "suave vaciar", vaciar)),
   );
 }
 
@@ -193,9 +193,9 @@ function editar() {
 
 async function vaciar() {
   const borrar = await Avisos.confirmar({
-    titulo: "¿Borrar la mesa?",
-    texto: "Se quitarán todos los jugadores y sus comandantes.",
-    si: "Borrar",
+    titulo: Idioma.t("¿Borrar la mesa?"),
+    texto: Idioma.t("Se quitarán todos los jugadores y sus comandantes."),
+    si: Idioma.t("Borrar"),
   });
   if (!borrar) return;
   mesa = { modo: "suyos", jugadores: [], turno: null };
@@ -229,8 +229,8 @@ preparar.querySelector(".modo").addEventListener("change", (e) => { mesa.modo = 
 preparar.querySelector(".sortear").addEventListener("click", () => {
   const total = mesa.jugadores.reduce((suma, j) => suma + j.comandantes.length, 0);
   const falta = mesa.modo === "todos"
-    ? total < mesa.jugadores.length && "Hace falta al menos un comandante por jugador."
-    : mesa.jugadores.some((j) => !j.comandantes.length) && "Cada jugador necesita algún comandante.";
+    ? total < mesa.jugadores.length && Idioma.t("Hace falta al menos un comandante por jugador.")
+    : mesa.jugadores.some((j) => !j.comandantes.length) && Idioma.t("Cada jugador necesita algún comandante.");
   if (!falta) return empezar();
   aviso.textContent = falta;
   aviso.hidden = false;

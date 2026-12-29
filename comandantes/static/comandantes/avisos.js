@@ -8,7 +8,7 @@ const Avisos = (() => {
   }
 
   // Pregunta en una ventana propia. Escape o pulsar fuera es que no.
-  function confirmar({ titulo, texto, si, no = "Cancelar" }) {
+  function confirmar({ titulo, texto, si, no = Idioma.t("Cancelar") }) {
     const ventana = crear("dialog", "ventana");
     const cabecera = crear("h2", "", titulo);
     const detalle = crear("p", "", texto);
@@ -67,10 +67,10 @@ const Avisos = (() => {
   function falta(campo) {
     const v = campo.validity;
     if (v.valueMissing && campo.dataset.falta) return campo.dataset.falta;
-    if (v.valueMissing && campo.type === "radio") return "Elige una opción.";
-    if (v.valueMissing) return campo.type === "search" ? "Escribe un nombre para buscar." : "Escribe el nombre de un comandante.";
-    if (v.tooShort) return `Escribe al menos ${campo.minLength} letras.`;
-    return "Revisa este campo.";
+    if (v.valueMissing && campo.type === "radio") return Idioma.t("Elige una opción.");
+    if (v.valueMissing) return campo.type === "search" ? Idioma.t("Escribe un nombre para buscar.") : Idioma.t("Escribe el nombre de un comandante.");
+    if (v.tooShort) return Idioma.t("Escribe al menos {n} letras.", { n: campo.minLength });
+    return Idioma.t("Revisa este campo.");
   }
   document.addEventListener("invalid", (e) => {
     e.preventDefault();

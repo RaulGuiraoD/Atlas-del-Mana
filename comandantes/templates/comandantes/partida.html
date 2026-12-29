@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Partida al azar · El Atlas del Maná</title>
+  <title>{% t "Partida al azar" %} · El Atlas del Maná</title>
   {% include "comandantes/metadatos.html" with titulo="Partida al azar" descripcion="Reparte comandantes al azar entre uno y ocho jugadores para montar una partida de Commander distinta, por turnos y con una segunda tirada." %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -24,21 +25,21 @@
 {% include "comandantes/fondo.html" %}
 {% include "comandantes/cabecera.html" with lema="Partida al azar" %}
 <main class="partida">
-  <noscript><p class="aviso">Esta página necesita JavaScript.</p></noscript>
+  <noscript><p class="aviso">{% t "Esta página necesita JavaScript." %}</p></noscript>
   <section class="preparar">
-    <div class="cuantos" role="group" aria-label="Número de jugadores">
-      <h2>¿Cuántos vais a jugar?</h2>
+    <div class="cuantos" role="group" aria-label="{% t "Número de jugadores" %}">
+      <h2>{% t "¿Cuántos vais a jugar?" %}</h2>
     </div>
     <fieldset class="modo">
-      <legend>¿De qué mazos?</legend>
-      <label><input type="radio" name="modo" value="suyos" checked> Cada uno los suyos</label>
-      <label><input type="radio" name="modo" value="todos"> Mezclados entre todos</label>
+      <legend>{% t "¿De qué mazos?" %}</legend>
+      <label><input type="radio" name="modo" value="suyos" checked> {% t "Cada uno los suyos" %}</label>
+      <label><input type="radio" name="modo" value="todos"> {% t "Mezclados entre todos" %}</label>
     </fieldset>
     <ul class="jugadores"></ul>
     <p class="aviso" role="alert" hidden></p>
     <div class="mandos">
-      <button type="button" class="boton sortear">Empezar el sorteo</button>
-      <button type="button" class="boton suave vaciar">Borrar la mesa</button>
+      <button type="button" class="boton sortear">{% t "Empezar el sorteo" %}</button>
+      <button type="button" class="boton suave vaciar">{% t "Borrar la mesa" %}</button>
     </div>
   </section>
   <section class="turno" aria-live="polite" hidden></section>

@@ -6,6 +6,7 @@ from django.templatetags.static import static
 from django.views.decorators.http import require_GET
 
 from .comandante import direcciones
+from .idioma import INGLES
 from .popularidad import hay as hay_popularidad
 
 RUTAS = ("/", "/glosario", "/cedh", "/cuestionario", "/partida", "/sugerencias")
@@ -21,7 +22,7 @@ def robots(request):
 @require_GET
 def mapa(request):
     rutas = [r for r in RUTAS if r != "/cedh" or hay_popularidad()]
-    contexto = {"direcciones": [request.build_absolute_uri(r) for r in (*rutas, *sorted(direcciones()))]}
+    contexto = {"direcciones": [(request.build_absolute_uri(r), request.build_absolute_uri(INGLES + r)) for r in (*rutas, *sorted(direcciones()))]}
     return render(request, "comandantes/mapa.xml", contexto, content_type="application/xml")
 
 

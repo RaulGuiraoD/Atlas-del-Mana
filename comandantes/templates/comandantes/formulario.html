@@ -1,15 +1,15 @@
-<form id="por-nombre" method="get" action="/"></form>
-<form class="libro" method="get" action="/">
+{% load atlas %}<form id="por-nombre" method="get" action="{{ raiz }}/"></form>
+<form class="libro" method="get" action="{{ raiz }}/">
   <section class="pagina-izquierda">
     {% for filtro in obligatorios %}{% if filtro.clave == "colores" %}
     <fieldset data-obligatorio="colores" class="{% if 'colores' in faltan %}falta {% endif %}colores centro">
-      <legend>{{ filtro.nombre }} <span class="obligatorio" role="img" aria-label="Obligatorio" data-pista="Obligatorio">*</span></legend>
+      <legend>{{ filtro.nombre }} <span class="obligatorio" role="img" aria-label="{% t "Obligatorio" %}" data-pista="{% t "Obligatorio" %}">*</span></legend>
       {% include "comandantes/pentagono.html" %}
-      <p class="nombre-colores" aria-live="polite">Elige tus colores</p>
-      <label class="exacto">Buscar
+      <p class="nombre-colores" aria-live="polite">{% t "Elige tus colores" %}</p>
+      <label class="exacto">{% t "Buscar" %}
         <select name="exacto">
-          <option value="1">exactamente esos</option>
-          <option value="0"{% if exacto == "0" %} selected{% endif %}>como mucho esos</option>
+          <option value="1">{% t "exactamente esos" %}</option>
+          <option value="0"{% if exacto == "0" %} selected{% endif %}>{% t "como mucho esos" %}</option>
         </select>
       </label>
     </fieldset>
@@ -22,25 +22,25 @@
       <div class="centro">
       <div class="atajos">
         <p class="por-nombre">
-          <input form="por-nombre" type="search" autocomplete="off" spellcheck="false" name="nombre" required minlength="2" maxlength="60" aria-label="Buscar por nombre" placeholder="Buscar por nombre...">
-          <button form="por-nombre" class="boton otro">Buscar</button>
+          <input form="por-nombre" type="search" autocomplete="off" spellcheck="false" name="nombre" required minlength="2" maxlength="60" aria-label="{% t "Buscar por nombre" %}" placeholder="{% t "Buscar por nombre..." %}">
+          <button form="por-nombre" class="boton otro">{% t "Buscar" %}</button>
         </p>
         <p class="mas-atajos">
-          <a class="boton suave" href="/cuestionario">Ayúdame a elegir</a>
-          {% if hay_torneos %}<a class="boton suave" href="/cedh">Torneos cEDH</a>{% endif %}
+          <a class="boton suave" href="{{ raiz }}/cuestionario">{% t "Ayúdame a elegir" %}</a>
+          {% if hay_torneos %}<a class="boton suave" href="{{ raiz }}/cedh">{% t "Torneos cEDH" %}</a>{% endif %}
         </p>
       </div>
       {% if error %}<p class="{% if faltan %}solo-lector{% else %}aviso{% endif %}" role="alert">{{ error }}</p>{% endif %}
       {% for filtro in obligatorios %}{% if filtro.clave != "colores" %}
       <fieldset data-obligatorio="{{ filtro.clave }}"{% if filtro.clave in faltan %} class="falta"{% endif %}>
-        <legend>{{ filtro.nombre }} <span class="obligatorio" role="img" aria-label="Obligatorio" data-pista="Obligatorio">*</span></legend>
+        <legend>{{ filtro.nombre }} <span class="obligatorio" role="img" aria-label="{% t "Obligatorio" %}" data-pista="{% t "Obligatorio" %}">*</span></legend>
         {% include "comandantes/filtro.html" %}
       </fieldset>
       {% endif %}{% endfor %}
 
       <header class="afinar">
-        <h2>Si quieres afinar</h2>
-        <p>Opcional: abre solo lo que te interese</p>
+        <h2>{% t "Si quieres afinar" %}</h2>
+        <p>{% t "Opcional: abre solo lo que te interese" %}</p>
       </header>
       {% for filtro in opcionales %}
       <details{% if filtro.marcados %} open{% endif %}>
@@ -49,20 +49,14 @@
       </details>
       {% endfor %}
 
-      <label class="idioma">Idioma de las cartas
-        <select name="lang">
-          <option value="es">Español</option>
-          <option value="en"{% if lang == "en" %} selected{% endif %}>English</option>
-        </select>
-      </label>
-      <a class="boton suave de-cero" href="/">Empezar de cero</a>
+      <a class="boton suave de-cero" href="{{ raiz }}/">{% t "Empezar de cero" %}</a>
       </div>
     </div>
     <div class="acciones">
-      <button type="button" class="boton otro resto" hidden>El resto me da igual</button>
-      <button type="submit" class="boton">Buscar comandante</button>
-      <button type="submit" class="boton otro" name="sorpresa" value="1">Sorpréndeme</button>
-      <a class="boton suave" href="/">Empezar de cero</a>
+      <button type="button" class="boton otro resto" hidden>{% t "El resto me da igual" %}</button>
+      <button type="submit" class="boton">{% t "Buscar comandante" %}</button>
+      <button type="submit" class="boton otro" name="sorpresa" value="1">{% t "Sorpréndeme" %}</button>
+      <a class="boton suave" href="{{ raiz }}/">{% t "Empezar de cero" %}</a>
     </div>
   </section>
 </form>

@@ -7,6 +7,8 @@ from math import log
 from django.core.cache import cache
 from django.db.models import Q
 
+from .estilos import ESTILOS
+from .idioma import traducir
 from .models import Carta, Pareja, Rasgo
 
 PESOS = {"estilo": 3, "mecanica": 2, "habilidad": 1}
@@ -81,7 +83,8 @@ def parecidos(cartas, lang, limite):
     nombres = _nombres({r for *_, comunes in hallados for r in comunes}, lang)
     return [
         (por_pk[pk], list(dict.fromkeys(
-            nombres[r] for r in sorted(comunes, key=lambda r: (-peso(r), r)) if peso(r) > 0
+            # El estilo y la mecánica de los contadores son lo mismo.
+            nombres.get(("estilo", r[1]), nombres[r]) for r in sorted(comunes, key=lambda r: (-peso(r), r)) if peso(r) > 0
         ))[:3])
         for *_, pk, comunes in hallados
     ]
@@ -90,4 +93,5 @@ def parecidos(cartas, lang, limite):
 def _nombres(claves, lang):
     campo = "nombre_en" if lang == "en" else "nombre_es"
     hallados = Rasgo.objects.filter(grupo__in={g for g, _ in claves}, clave__in={c for _, c in claves})
-    return {(r.grupo, r.clave): getattr(r, campo) or r.nombre_en for r in hallados}
+    nombres = {(r.grupo, r.clave): getattr(r, campo) or r.nombre_en for r in hallados}
+    return nombres | {(g, c): traducir(ESTILOS[c].nombre, lang) for g, c in claves if g == "estilo" and c in ESTILOS}

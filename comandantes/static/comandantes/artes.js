@@ -60,8 +60,8 @@
     const caja = crear("div", "artes");
     const nombre = nodo.querySelector("strong").textContent;
     caja.setAttribute("role", "group");
-    caja.setAttribute("aria-label", `Artes de ${nombre}`);
-    const [antes, despues] = [[-1, "❮", "Arte anterior"], [1, "❯", "Arte siguiente"]].map(([paso, signo, texto]) => {
+    caja.setAttribute("aria-label", Idioma.t("Artes de {nombre}", { nombre }));
+    const [antes, despues] = [[-1, "❮", Idioma.t("Arte anterior")], [1, "❯", Idioma.t("Arte siguiente")]].map(([paso, signo, texto]) => {
       const boton = crear("button", "paso-arte", signo);
       boton.type = "button";
       boton.dataset.paso = paso;
@@ -93,7 +93,7 @@
     caja.querySelector(".coleccion").textContent = artes[i].coleccion;
     caja.querySelector(".anio").textContent = `, ${artes[i].anio}`;
     caja.querySelector(".cual").dataset.pista = origen;
-    caja.querySelector(".solo-lector").textContent = `Arte ${i + 1} de ${artes.length}: ${origen}`;
+    caja.querySelector(".solo-lector").textContent = Idioma.t("Arte {n} de {total}: {origen}", { n: i + 1, total: artes.length, origen });
     mostrar(nodo, artes[i]);
   }
 

@@ -20,8 +20,8 @@ function pintarColores() {
   const nombres = JSON.parse(datos.textContent);
   const elegidos = marcadas("colores");
   const letras = [..."WUBRG"].filter((c) => elegidos.includes(c));
-  let nombre = "Elige tus colores";
-  if (elegidos.includes("any")) nombre = "Me da igual";
+  let nombre = Idioma.t("Elige tus colores");
+  if (elegidos.includes("any")) nombre = Idioma.t("Me da igual");
   else if (elegidos.includes("C")) nombre = nombres[""];
   else if (letras.length) nombre = nombres[letras.join("")];
   const texto = document.querySelector(".nombre-colores");
@@ -86,7 +86,7 @@ function laminas() {
     opciones.forEach((o) => (o.hidden = !visibles.has(o)));
     zona.querySelector(".sin-estilos").hidden = validas.length > 0;
     hojear.hidden = total === 1;
-    hojear.querySelector(".cuenta").textContent = `${pagina + 1} de ${total}`;
+    hojear.querySelector(".cuenta").textContent = Idioma.t("{n} de {total}", { n: pagina + 1, total });
     antes.disabled = pagina === 0;
     despues.disabled = pagina === total - 1;
     rejilla.classList.toggle("arrastrable", total > 1);
@@ -139,7 +139,7 @@ function laminas() {
     const nombres = opciones.filter((o) => o.querySelector("input").checked)
       .map((o) => o.querySelector("span").firstChild.textContent.trim());
     elegidos.hidden = !nombres.length;
-    elegidos.textContent = `Elegido: ${nombres.join(", ")}`;
+    elegidos.textContent = Idioma.t("Elegido: {estilos}", { estilos: nombres.join(", ") });
   }
 
   zona.querySelector(".buscar-estilo").hidden = false;
@@ -208,7 +208,7 @@ function senalar(grupos) {
     document.querySelector(".filtros").prepend(aviso);
   }
   document.querySelector(".resto").hidden = false;
-  aviso.textContent = `Te falta marcar: ${grupos.map((g) => g.querySelector("legend").firstChild.textContent.trim()).join(", ")}.`;
+  aviso.textContent = Idioma.t("Te falta marcar: {filtros}.", { filtros: grupos.map((g) => g.querySelector("legend").firstChild.textContent.trim()).join(", ") });
   grupos[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
@@ -234,7 +234,7 @@ function contar() {
     }
     cuenta.hidden = !total;
     cuenta.textContent = total;
-    cuenta.setAttribute("aria-label", `${total} marcadas`);
+    cuenta.setAttribute("aria-label", Idioma.t("{n} marcadas", { n: total }));
   }
 }
 
@@ -243,7 +243,7 @@ async function buscar(evento) {
   evento.preventDefault();
   const pendientes = evento.submitter?.name === "sorpresa" ? [] : sinMarcar();
   if (pendientes.length) return senalar(pendientes);
-  const url = "/?" + new URLSearchParams(new FormData(evento.target, evento.submitter));
+  const url = `${Idioma.raiz}/?` + new URLSearchParams(new FormData(evento.target, evento.submitter));
   const carga = document.querySelector(".carga");
   carga.classList.add("activa");
   try {
@@ -308,8 +308,8 @@ vista.addEventListener("click", async (e) => {
       await navigator.share({ title: document.title, url });
     } else {
       await navigator.clipboard.writeText(url);
-      boton.textContent = "Enlace copiado";
-      setTimeout(() => (boton.textContent = "Compartir"), 2000);
+      boton.textContent = Idioma.t("Enlace copiado");
+      setTimeout(() => (boton.textContent = Idioma.t("Compartir")), 2000);
     }
   } catch (error) {
     if (error.name !== "AbortError") location.assign(url);

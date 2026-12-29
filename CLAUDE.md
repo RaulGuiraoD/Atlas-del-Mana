@@ -43,6 +43,8 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/busqueda.py`: consultas.
 - `comandantes/serializers.py`, `views.py`, `urls.py`: API.
 - `comandantes/paginas.py`, `templates/`, `static/`: la web. HTML, CSS y JavaScript sin librerías; fuentes propias en `static/comandantes/fuentes`.
+- `comandantes/idioma.py`: la web en español y, bajo `/en`, en inglés. Los textos se escriben en español con `t("...")` (en plantillas, `{% t "..." %}` y `{% cuantos %}`) y su traducción va en `textos_en.json`. Los del glosario y las explicaciones, en `glosario_en.json`, `glosario_detalles_en.json` y `explicaciones_en.json`. Los de los scripts, en `static/comandantes/idioma.js`. Si falta alguno, `test_idioma.py` lo dice. Los enlaces propios llevan `{{ raiz }}` delante. `tests/textos.py` los reúne.
+- `templates/comandantes/barra_nombre.html`: el buscador por nombre que sigue arriba en los resultados, con lo buscado.
 - `templates/comandantes/cabecera.html`: la cabecera de todas las páginas menos el buscador (`lema`, y `buscador` en el glosario): «Volver» a la izquierda, accesos a la derecha.
 - `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
 - `comandantes/comandante.py`, `templates/comandantes/comandante.html`: la página de cada comandante (`/comandante/<nombre-en-ingles>`; `/comandante?carta=<id>` lleva a ella): por qué se juega en cada estilo, votos, torneos y curiosidades. Una parte sin datos no sale. No repite el glosario: lo enlaza.
@@ -99,7 +101,9 @@ Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mec�
 
 ## Decisiones
 - Datos propios importados de Scryfall (archivos JSONL). La actualización nunca borra ni pisa datos propios.
-- El español es el texto impreso, nunca una traducción propia.
+- En la web las cartas van siempre en inglés (nombre, tipo y texto), porque muchas no existen en español y salían mezcladas (decisión de Raúl). Se encuentran también por su nombre en español.
+- La jerga que se usa en inglés (estilos, habilidades) no se traduce. El idioma lo manda la dirección, no el navegador.
+- En la API, el español es el texto impreso, nunca una traducción propia.
 - Scryfall prohíbe cobrar por sus datos: la web es gratuita y sin registro.
 - Símbolos de maná (decisión de Raúl): se usan los de `static/comandantes/mana` sabiendo que la política de fans de Wizards
   restringe sus logotipos. Si Wizards lo pide, se cambian ahí. Sin logotipos ni símbolos de gremio.

@@ -1,0 +1,4 @@
+{% load atlas %}<form class="por-nombre" method="get" action="{{ raiz }}/" role="search">
+  <input type="search" autocomplete="off" spellcheck="false" name="nombre" value="{{ nombre|default:'' }}" required minlength="2" maxlength="60" aria-label="{% t "Buscar por nombre" %}" placeholder="{% t "Buscar por nombre..." %}">
+  <button class="boton otro">{% t "Buscar" %}</button>
+</form>

@@ -18,7 +18,7 @@ def por_nombre(texto, limite):
     filas = Carta.objects.filter(prohibida=False).values_list("pk", "nombre_en", "nombre_es")
     halladas = [
         # Primero los que empiezan así.
-        (not any(sin_acentos(n).startswith(buscado) for n in (en, es) if n), es or en, pk)
+        (not any(sin_acentos(n).startswith(buscado) for n in (en, es) if n), en, pk)
         for pk, en, es in filas
         if buscado in sin_acentos(en) or buscado in sin_acentos(es)
     ]
@@ -38,9 +38,9 @@ def quiza(texto, limite=3):
             plano = sin_acentos(nombre)
             primera, *otras = plano.replace(",", "").split()
             for trozo in (plano, plano[:len(buscado)], primera):
-                empiezan.setdefault(trozo, es or en)
+                empiezan.setdefault(trozo, en)
             for trozo in otras:
-                contienen.setdefault(trozo, es or en)
+                contienen.setdefault(trozo, en)
     opciones = contienen | empiezan  # si coinciden, gana quien empieza así
     cercanos = get_close_matches(buscado, opciones, n=limite * 3, cutoff=0.7)
     return list(dict.fromkeys(opciones[c] for c in cercanos))[:limite]

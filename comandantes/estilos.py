@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from . import voltron
+from .idioma import actual, t
 
 CORRECCIONES = Path(__file__).with_name("correcciones_estilos.json")
 
@@ -21,6 +22,15 @@ class Estilo(NamedTuple):
     etiquetas: str = ""
     patron: str = ""
     exige: str = ""  # Lo que debe decir la carta para que cuente la etiqueta.
+
+    @property
+    def titulo(self):
+        """El nombre en el idioma de la página."""
+        return t(self.nombre)
+
+    @property
+    def descripcion(self):
+        return self.descripcion_en if actual() == "en" else self.descripcion_es
 
 
 ESTILOS = {

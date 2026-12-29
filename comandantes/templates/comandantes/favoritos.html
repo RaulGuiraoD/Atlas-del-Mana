@@ -1,9 +1,9 @@
-{% load static %}<!doctype html>
-<html lang="es">
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Favoritos · El Atlas del Maná</title>
+  <title>{% t "Favoritos" %} · El Atlas del Maná</title>
   {% include "comandantes/metadatos.html" with titulo="Favoritos" descripcion="Los comandantes que has guardado en este navegador y otros que se les parecen." oculta=True %}
   <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
   <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
   <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
   <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
   <script src="{% static 'comandantes/fondo.js' %}" defer></script>
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
@@ -25,13 +26,13 @@
 {% include "comandantes/fondo.html" %}
 {% include "comandantes/cabecera.html" with lema="Tus favoritos" %}
 <main class="resultados">
-  <h2 class="portadilla">Tus favoritos <span class="total"></span></h2>
-  <p class="nota">Se guardan solo en este dispositivo. Si borras los datos del navegador, se pierden.</p>
-  <noscript><p class="vacio">Esta página necesita JavaScript.</p></noscript>
+  <h2 class="portadilla">{% t "Tus favoritos" %} <span class="total"></span></h2>
+  <p class="nota">{% t "Se guardan solo en este dispositivo. Si borras los datos del navegador, se pierden." %}</p>
+  <noscript><p class="vacio">{% t "Esta página necesita JavaScript." %}</p></noscript>
   <div class="vacio sin-favoritos" hidden>
-    <p>Aún no has guardado ninguno. Pulsa el corazón de un comandante y aparecerá aquí.</p>
-    <a class="boton" href="/">Buscar comandantes</a>
-    <a class="boton suave" href="/cuestionario">Ayúdame a elegir</a>
+    <p>{% t "Aún no has guardado ninguno. Pulsa el corazón de un comandante y aparecerá aquí." %}</p>
+    <a class="boton" href="{{ raiz }}/">{% t "Buscar comandantes" %}</a>
+    <a class="boton suave" href="{{ raiz }}/cuestionario">{% t "Ayúdame a elegir" %}</a>
   </div>
   <div class="cartas guardados"></div>
   <div class="porque"></div>

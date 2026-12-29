@@ -1,40 +1,41 @@
-<section class="resultados">
+{% load atlas %}<section class="resultados">
+  <div class="barra">
+    {% include "comandantes/barra_nombre.html" %}
+    <p class="mandos-barra">
+      {% if nombre is None %}<a class="boton otro" href="?{{ editar }}">{% t "Cambiar filtros" %}</a>{% endif %}
+      <a class="boton suave compartir" href="?{{ compartir }}">{% t "Compartir" %}</a>
+      <a class="boton suave" href="{{ raiz }}/">{% t "Empezar de cero" %}</a>
+    </p>
+  </div>
   <header>
     {% if nombre is not None %}
-    <h2>{% if hay_mas %}Los {{ total }} primeros comandantes con{% elif total %}{{ total }} comandante{{ total|pluralize }} con «{{ nombre }}»{% else %}Ningún comandante se llama así{% endif %}</h2>
+    <h2>{% if hay_mas %}{% t "Los {n} primeros comandantes con «{nombre}»" n=total nombre=nombre %}{% elif total == 1 %}{% t "1 comandante con «{nombre}»" nombre=nombre %}{% elif total %}{% t "{n} comandantes con «{nombre}»" n=total nombre=nombre %}{% else %}{% t "Ningún comandante se llama así" %}{% endif %}</h2>
     {% else %}
-    <h2>{% if sorpresa and total %}El destino ha elegido{% elif total == 1 %}1 comandante{% elif total %}{{ total }} comandantes{% else %}No hay ningún comandante con esos filtros{% endif %}</h2>
-    {% if sorpresa and total %}<a class="boton" href="?{{ otra }}">Otra sorpresa</a>{% endif %}
-    <a class="boton otro" href="?{{ editar }}">Cambiar filtros</a>
+    <h2>{% if sorpresa and total %}{% t "El destino ha elegido" %}{% elif total %}{% cuantos total "{n} comandante" "{n} comandantes" %}{% else %}{% t "No hay ningún comandante con esos filtros" %}{% endif %}</h2>
+    {% if sorpresa and total %}<a class="boton" href="?{{ otra }}">{% t "Otra sorpresa" %}</a>{% endif %}
     {% endif %}
-    <a class="boton suave compartir" href="?{{ compartir }}">Compartir</a>
-    <a class="boton suave" href="/">Empezar de cero</a>
   </header>
   {% if marcados %}
-  <ul class="marcados" aria-label="Filtros marcados">
+  <ul class="marcados" aria-label="{% t "Filtros marcados" %}">
     {% for marcado in marcados %}
-    <li><a href="?{{ marcado.quitar }}" aria-label="Quitar {{ marcado.texto }}">{{ marcado.texto }} <span aria-hidden="true">×</span></a></li>
+    <li><a href="?{{ marcado.quitar }}" aria-label="{% t "Quitar {que}" que=marcado.texto %}">{{ marcado.texto }} <span aria-hidden="true">×</span></a></li>
     {% endfor %}
   </ul>
   {% endif %}
   {% if not total and nombre is not None %}
   <div class="vacio">
     {% if quiza %}
-    <p>¿Buscabas alguno de estos?</p>
-    <p class="quiza">{% for texto, consulta in quiza %}<a class="boton suave" href="/?{{ consulta }}">{{ texto }}</a>{% endfor %}</p>
+    <p>{% t "¿Buscabas alguno de estos?" %}</p>
+    <p class="quiza">{% for texto, consulta in quiza %}<a class="boton suave" href="{{ raiz }}/?{{ consulta }}">{{ texto }}</a>{% endfor %}</p>
     {% else %}
-    <p>Prueba con otra palabra del nombre, en español o en inglés.</p>
+    <p>{% t "Prueba con otra palabra del nombre, en español o en inglés." %}</p>
     {% endif %}
-    <form class="por-nombre" method="get" action="/">
-      <input type="search" autocomplete="off" spellcheck="false" name="nombre" value="{{ nombre }}" required minlength="2" maxlength="60" aria-label="Buscar por nombre">
-      <button class="boton otro">Buscar</button>
-    </form>
   </div>
   {% endif %}
   {% if not total and nombre is None %}
   <div class="vacio">
-    <p>Quita algún filtro de los de arriba o cámbialos.</p>
-    {% if ampliar %}<a class="boton" href="?{{ ampliar }}">Buscar también con menos colores</a>{% endif %}
+    <p>{% t "Quita algún filtro de los de arriba o cámbialos." %}</p>
+    {% if ampliar %}<a class="boton" href="?{{ ampliar }}">{% t "Buscar también con menos colores" %}</a>{% endif %}
   </div>
   {% endif %}
   <div class="cartas{% if sorpresa %} una{% endif %}{% if nombre is not None %} fichas-carta{% endif %}">
@@ -43,8 +44,8 @@
     {% endfor %}
   </div>
   <nav class="paginas">
-    {% if anterior %}<a class="boton" href="?{{ anterior }}">Anteriores</a>{% endif %}
-    {% if paginas > 1 %}<span>Página {{ pagina }} de {{ paginas }}</span>{% endif %}
-    {% if siguiente %}<a class="boton" href="?{{ siguiente }}">Siguientes</a>{% endif %}
+    {% if anterior %}<a class="boton" href="?{{ anterior }}">{% t "Anteriores" %}</a>{% endif %}
+    {% if paginas > 1 %}<span>{% t "Página {n} de {total}" n=pagina total=paginas %}</span>{% endif %}
+    {% if siguiente %}<a class="boton" href="?{{ siguiente }}">{% t "Siguientes" %}</a>{% endif %}
   </nav>
 </section>

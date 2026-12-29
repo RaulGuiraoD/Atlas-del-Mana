@@ -15,7 +15,7 @@ summary { cursor: pointer; padding: .6rem 0; }
 details { border-top: 1px solid var(--linea); }
 details[open] { padding-bottom: .75rem; }
 .acciones { display: flex; gap: .75rem; align-items: center; justify-content: center; flex-wrap: wrap; padding: .7rem; border-top: 1px solid var(--linea); position: sticky; bottom: 0; background: var(--pergamino); z-index: 2; }
-.exacto, .idioma { display: block; margin-top: .75rem; }
+.exacto { display: block; margin-top: .75rem; }
 
 /* Pentágono sobre su astrolabio */
 .pentagono { position: relative; width: min(100%, 23rem, 52dvh); min-width: 16rem; aspect-ratio: 1; margin: .5rem auto 2.75rem; }
@@ -176,7 +176,12 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 
 /* Resultados */
 .resultados { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem 1rem; }
-.resultados > header { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; padding: .5rem 0 1.25rem; }
+/* El buscador sigue arriba, con lo buscado, y a su lado lo demás. */
+.barra { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; padding: .5rem 0 1rem; border-bottom: 1px solid var(--linea); }
+.barra .por-nombre { flex: 0 1 26rem; }
+.mandos-barra { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.barra .boton { font-size: .85rem; padding: .45rem .9rem; }
+.resultados > header { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; padding: .75rem 0 1rem; }
 .resultados > header h2 { margin: .5rem auto .5rem 0; }
 .cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(14rem, 44%), 1fr)); gap: 2rem 1.25rem; align-items: start; }
 .cartas article { animation: reparte .5s ease-out backwards; }
@@ -264,7 +269,10 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
   .paginas span { order: 1; flex-basis: 100%; text-align: center; }
   .acciones .suave { display: none; }
   .filtros .de-cero { display: flex; width: fit-content; margin: 1.5rem auto 0; font-size: .85rem; }
-  .resultados > header .boton { flex: 1; text-align: center; white-space: nowrap; font-size: .76rem; padding-inline: .3rem; }
+  .barra { gap: .6rem; }
+  .barra .por-nombre, .mandos-barra { flex: 1 0 100%; }
+  .mandos-barra { gap: .4rem; flex-wrap: nowrap; }
+  .mandos-barra .boton { flex: 1 1 auto; text-align: center; white-space: nowrap; font-size: .76rem; padding-inline: .3rem; }
   .resultados > header { gap: .4rem; padding-bottom: .75rem; }
   .resultados > header h2 { margin-block: .25rem; }
 }
@@ -285,7 +293,6 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 /* Cuántas hay marcadas en un filtro plegado. */
 .marcadas { display: inline-block; min-width: 1.5rem; margin-left: .5rem; padding: 0 .4rem; border-radius: 1rem; background: var(--sello); color: var(--sobre); font: 700 .85rem/1.5rem Alegreya, Georgia, serif; text-align: center; }
 .vacio { text-align: center; padding: 2rem 0; }
-.vacio .por-nombre { margin: 1.5rem auto 0; }
 .quiza { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
 .resultados h2:focus { outline: none; }
 

@@ -4,6 +4,7 @@ from typing import NamedTuple
 
 from .busqueda import buscar
 from .filtros import Filtros
+from .idioma import t
 
 
 class Opcion(NamedTuple):
@@ -11,12 +12,20 @@ class Opcion(NamedTuple):
     texto: str
     filtros: dict
 
+    @property
+    def titulo(self):
+        return t(self.texto)
+
 
 class Pregunta(NamedTuple):
     clave: str
     texto: str
     opciones: list
     varias: bool = False
+
+    @property
+    def titulo(self):
+        return t(self.texto)
 
 
 def _estilos(valor, texto, *estilos):

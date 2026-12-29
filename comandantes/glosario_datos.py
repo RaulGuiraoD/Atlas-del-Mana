@@ -7,6 +7,7 @@ from django.db.models import Q
 
 from .colores import SUELTOS
 from .estilos import ESTILOS
+from .idioma import actual
 from .models import Carta, Pareja
 from .rasgos import CUALQUIERA
 from .reglas import ORDEN_COLORES
@@ -23,7 +24,7 @@ def _colores(identidades):
     """Los dos más repetidos, si los tiene al menos un tercio."""
     cuenta = Counter(letra for i in identidades for letra in i)
     comunes = sorted(cuenta, key=lambda c: (-cuenta[c], ORDEN_COLORES.index(c)))[:2]
-    return [{"letra": c, "nombre": SUELTOS[c][0].lower()} for c in comunes if cuenta[c] * 3 >= len(identidades)]
+    return [{"letra": c, "nombre": SUELTOS[c][actual() == "en"].lower()} for c in comunes if cuenta[c] * 3 >= len(identidades)]
 
 
 def _estilos(propias, estilos_de, globales, total, fuera):
@@ -31,7 +32,7 @@ def _estilos(propias, estilos_de, globales, total, fuera):
     cuenta = Counter(e for carta in propias for e in estilos_de[carta] if e != fuera)
     claves = [e for e, n in cuenta.items() if n >= MINIMO and n * 4 >= len(propias)]
     claves.sort(key=lambda e: (-(cuenta[e] / len(propias)) / (globales[e] / total), e))
-    return [ESTILOS[e].nombre for e in claves[:3]]
+    return [ESTILOS[e].titulo for e in claves[:3]]
 
 
 class Datos:

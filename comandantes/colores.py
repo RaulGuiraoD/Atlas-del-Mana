@@ -22,7 +22,7 @@ def tabla(lang="es"):
     for letra, (es, en) in SUELTOS.items():
         nombres[letra] = f"Mono-{en if ingles else es}"
     nombres |= {identidad(letras): nombre for letras, nombre in COMBINACIONES.items()}
-    nombres[ORDEN_COLORES] = "Five colours" if ingles else "Cinco colores"
+    nombres[ORDEN_COLORES] = "Five colors" if ingles else "Cinco colores"
     return nombres
 
 
