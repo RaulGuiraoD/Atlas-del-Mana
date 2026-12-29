@@ -28,6 +28,7 @@
       <dt>{% t "Colores" %}</dt><dd>{% for c in datos.colores %}<i class="mana mana-{{ c }}" role="img" aria-label="{{ c }}"></i>{% endfor %}</dd>
       {% if datos.combate %}<dt>{% t "Fuerza y resistencia" %}</dt><dd>{{ datos.combate }}</dd>{% endif %}
       <dt>{% t "Rareza" %}</dt><dd>{{ datos.rareza }}</dd>
+      {% if grupo.precio %}<dt>{% t "Precio" %}</dt><dd class="precio">{% include "comandantes/precio.html" with precio=grupo.precio %}</dd>{% endif %}
       {% if datos.estilos %}<dt>{% t "Estilo de juego" %}</dt><dd>{{ datos.estilos|join:", " }}</dd>{% endif %}
       {% if datos.game_changer %}<dt>Game Changer</dt><dd>{% t "Sí" %}</dd>{% endif %}
     </dl>

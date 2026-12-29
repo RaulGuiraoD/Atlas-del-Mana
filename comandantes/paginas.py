@@ -10,7 +10,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
 
-from . import cartas_es
+from . import cartas_es, precios
 from .artes import contexto as con_artes
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
@@ -68,7 +68,7 @@ def inicio(request):
     if not AnonRateThrottle().allow_request(request, None):
         return _demasiadas(request)
 
-    filtros = catalogo(actual())
+    filtros = catalogo(actual(), web=True)
     for filtro in filtros:
         filtro["marcados"] = request.GET.getlist(filtro["clave"])
     contexto = {
@@ -90,6 +90,8 @@ def inicio(request):
     datos = _parametros(request.GET)
     datos.pop("lang", None)  # de enlaces antiguos
     editando = datos.pop("editar", None)
+    if not any(f["clave"] == "presupuesto" for f in filtros):
+        datos.pop("presupuesto", None)
     sorpresa = datos.pop("sorpresa", None) and not editando
     if sorpresa:
         # Lo que no se haya marcado da igual.
@@ -128,7 +130,7 @@ def _por_nombre(texto, contexto):
     contexto.update(
         nombre=texto, total=len(cartas), hay_mas=hay_mas, sorpresa=False, compartir=urlencode({"nombre": texto}),
         quiza=[] if cartas else [(n, urlencode({"nombre": n})) for n in quiza(texto)],
-        resultados=[{"cartas": [d], "edhrec": edhrec([c]), "ficha": ficha(c), "texto": con_simbolos(d["texto"]), "traducida": actual() == "es" and cartas_es.propia(c)} for c, d in zip(cartas, datos)],
+        resultados=[{"cartas": [d], "edhrec": edhrec([c]), "ficha": ficha(c), "precio": precios.ficha(c, actual()), "texto": con_simbolos(d["texto"]), "traducida": actual() == "es" and cartas_es.propia(c)} for c, d in zip(cartas, datos)],
     )
 
 
@@ -208,7 +210,7 @@ def un_comandante(request, trozo):
         "grupo": {"cartas": [datos], "edhrec": edhrec([carta])},
         "estilos": estilos, "otros": sorted(((c, e.titulo) for c, e in ESTILOS.items() if e.titulo not in nombres), key=lambda par: par[1]),
         "votos": votos, "error": error, "escrito": request.POST.get("texto", "")[:60],
-        "popularidad": popularidad(carta), "curiosidades": curiosidades(carta),
+        "popularidad": popularidad(carta), "curiosidades": curiosidades(carta), "precio": precios.ficha(carta, actual()),
     }
     return render(request, "comandantes/comandante.html", contexto, status=estado)
 

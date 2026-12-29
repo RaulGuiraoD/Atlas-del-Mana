@@ -68,6 +68,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `templates/comandantes/aviso.html`: página para 400, 404, 429 y 500.
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
 - `comandantes/topdeck.py`, `popularidad.py`, orden `actualizar_torneos`: lo más jugado en torneos cEDH. Alimenta la página `/cedh` (pestañas «En solitario» y «Parejas», cada una en orden y con el puesto general) y el filtro `popularidad`; sin datos, ni el filtro ni el enlace salen.
+- `comandantes/precios.py`, orden `actualizar_precios`, `.github/workflows/precios.yml`: precio aproximado de la edición más barata en Cardmarket (datos de Scryfall), en la ficha y en la página de cada comandante, y filtro «Precio del comandante» (`presupuesto`). En parejas, la suma. Se rehace cada día; con más de tres días, ni precio ni filtro salen. Nunca en la API: Scryfall no deja reenviar sus datos.
 - `comandantes/enlaces.py`: la dirección de la página de cada comandante y el enlace a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
@@ -119,7 +120,7 @@ Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mec�
 (*) obligatorio, admite «Me da igual».
 1 Colores*, 2 Valor de maná*, 3 Uno o dos comandantes*, 4 Tipo de pareja, 5 Raza o clase,
 6 Habilidades, 7 Mecánicas, 8 Estilo de juego* (varios), 9 Tipo de carta, 10 Rareza,
-11 Fuerza y resistencia, 12 Game Changer, 13 Popularidad en torneos, 14 Magic o Universes Beyond, 15 Colección o año.
+11 Fuerza y resistencia, 12 Game Changer, 13 Popularidad en torneos, 14 Precio, 15 Magic o Universes Beyond, 16 Colección o año.
 
 Estilo (cómo se juega: voltron), mecánica (sistema: energía) y habilidad (rasgo: volar) son filtros distintos.
 Los estilos son datos propios, una carta puede tener varios.

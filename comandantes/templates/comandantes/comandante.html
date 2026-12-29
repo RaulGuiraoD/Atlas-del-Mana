@@ -33,6 +33,7 @@
     <h2 class="nombre-carta">{{ nombre }}</h2>
     {% if nombre_es and nombre_es != nombre and not ingles %}<p class="en-espanol">En español: {{ nombre_es }}</p>{% endif %}
     <p class="resumen">{{ resumen }}</p>
+    {% if precio %}<p class="precio">{% include "comandantes/precio.html" %}</p>{% endif %}
 
     {% if estilos %}
     <section>

@@ -1,5 +1,6 @@
 """Ordena los resultados: primero lo que más encaja con lo marcado."""
 
+from . import precios
 from .filtros import GRUPOS
 from .models import Carta
 from .popularidad import en_tramo, puestos
@@ -66,4 +67,7 @@ def ordenar(filtros, sueltas, parejas):
     if popularidad:
         # Cuenta la pareja entera, no cada carta por su lado.
         filas = [f for f in filas if en_tramo(puesto.get(frozenset(f[0])), popularidad)]
+    if presupuesto := filtros.get("presupuesto"):
+        euros = precios.de()
+        filas = [f for f in filas if precios.en_tramo(precios.suma(f[0], euros), presupuesto)]
     return alternar(sorted(filas, key=peso), encaje)

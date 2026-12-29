@@ -1,5 +1,6 @@
 """Explica por qué sale cada resultado."""
 
+from . import precios
 from .colores import nombre_colores
 from .estilos import ESTILOS
 from .filtros import TRAMOS_MANA
@@ -24,7 +25,12 @@ def motivos(filtros, grupos):
     } | {("estilo", clave): traducir(e.nombre, lang) for clave, e in ESTILOS.items()}
     orden = [(g, v) for g in FILTROS_CON_RASGOS for v in filtros.get(g) or []]
     puesto = puestos() if filtros.get("popularidad") else {}
-    return [_de_grupo(filtros, cartas, marcados, nombres, orden, puesto) for cartas in grupos]
+    listas = [_de_grupo(filtros, cartas, marcados, nombres, orden, puesto) for cartas in grupos]
+    if filtros.get("presupuesto"):
+        euros = precios.de([c.pk for cartas in grupos for c in cartas])
+        for motivos_, cartas in zip(listas, grupos):
+            motivos_.append(precios.escrito(precios.suma([c.pk for c in cartas], euros), lang))
+    return listas
 
 
 def _de_grupo(filtros, cartas, marcados, nombres, orden, puesto):
