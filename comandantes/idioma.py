@@ -1,4 +1,4 @@
-"""La web en español y, bajo /en, en inglés. Las cartas van siempre en inglés.
+"""La web en español y, bajo /en, en inglés. El nombre de las cartas va siempre en inglés.
 
 Los textos se escriben en español; textos_en.json tiene cada uno con su traducción.
 """

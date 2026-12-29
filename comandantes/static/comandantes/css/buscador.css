@@ -340,6 +340,7 @@ img.llegando { opacity: .55; }
 .ficha dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin: 0; border-top: 1px solid var(--linea); padding-top: .75rem; }
 .ficha dt { font-weight: 700; }
 .ficha dd { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; }
+.traducida { margin: .4rem 0 0; font-size: .88rem; font-style: italic; color: var(--cuero); }
 .algo-mal { display: block; width: fit-content; margin: .25rem -.6rem -.5rem auto; padding: .6rem; font-size: .92rem; color: var(--cuero); text-underline-offset: .2em; }
 .algo-mal:hover { color: var(--granate); }
 .ficha .mana { width: 1.1rem; height: 1.1rem; }

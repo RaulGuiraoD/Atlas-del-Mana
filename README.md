@@ -48,3 +48,7 @@ Más contexto para continuar el proyecto en [CLAUDE.md](CLAUDE.md).
 ## Aviso
 
 Proyecto de aficionados no oficial, permitido por la Fan Content Policy. No aprobado ni respaldado por Wizards. Parte del material es propiedad de Wizards of the Coast. ©Wizards of the Coast LLC.
+
+## Derechos
+
+© 2026 Raúl Guirao Díaz. Todos los derechos reservados: el código se puede leer, pero no copiar, distribuir ni monetizar sin permiso. Detalles en [LICENSE](LICENSE). Lo de Wizards of the Coast y otros titulares es suyo.

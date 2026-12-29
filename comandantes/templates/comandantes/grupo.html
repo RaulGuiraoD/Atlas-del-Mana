@@ -22,6 +22,7 @@
     <h3>{{ carta.nombre }}</h3>
     <p class="linea-tipo">{{ carta.tipo }}</p>
     <p class="texto-carta">{{ grupo.texto }}</p>
+    {% if grupo.traducida %}<p class="traducida">Texto traducido por el Atlas.</p>{% endif %}
     <dl>
       <dt>{% t "Valor de maná" %}</dt><dd>{{ datos.mana }}</dd>
       <dt>{% t "Colores" %}</dt><dd>{% for c in datos.colores %}<i class="mana mana-{{ c }}" role="img" aria-label="{{ c }}"></i>{% endfor %}</dd>

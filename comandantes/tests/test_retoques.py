@@ -65,7 +65,7 @@ class Portada(Base):
 class FichaPorNombre(Base):
     def test_muestra_texto_y_caracteristicas(self):
         pagina = self.pagina("/", {"nombre": "sabia"})
-        for trozo in ("Vuela.<br>Roba una carta.", "Legendary Creature", "Valor de maná", "2/3", "Rara", "Voltron"):
+        for trozo in ("Vuela.<br>Roba una carta.", "Criatura legendaria", "Valor de maná", "2/3", "Rara", "Voltron"):
             self.assertIn(trozo, pagina)
 
 

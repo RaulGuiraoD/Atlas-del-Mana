@@ -28,7 +28,7 @@ def _simbolo(encontrado):
     if valor in "WUBRGC" and len(valor) == 1:
         return f'<i class="mana mana-{valor}" role="img" aria-label="{{{valor}}}"></i>'
     if valor == "T":
-        return '<b class="simbolo" title="Girar">⟳</b>'
+        return f'<b class="simbolo" role="img" aria-label="{t("Girar esta carta")}">⟳</b>'
     return f'<b class="simbolo">{valor}</b>'
 
 

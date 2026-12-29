@@ -10,6 +10,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
 
+from . import cartas_es
 from .artes import contexto as con_artes
 from .busqueda import POR_PAGINA, buscar
 from .catalogo import filtros as catalogo
@@ -123,11 +124,11 @@ def _por_nombre(texto, contexto):
     cartas = por_nombre(texto, POR_PAGINA + 1)
     hay_mas = len(cartas) > POR_PAGINA
     cartas = cartas[:POR_PAGINA]
-    datos = CartaSerializer(cartas, many=True, context=con_artes("en", cartas)).data
+    datos = CartaSerializer(cartas, many=True, context=con_artes(actual(), cartas, web=True)).data
     contexto.update(
         nombre=texto, total=len(cartas), hay_mas=hay_mas, sorpresa=False, compartir=urlencode({"nombre": texto}),
         quiza=[] if cartas else [(n, urlencode({"nombre": n})) for n in quiza(texto)],
-        resultados=[{"cartas": [d], "edhrec": edhrec([c]), "ficha": ficha(c), "texto": con_simbolos(d["texto"])} for c, d in zip(cartas, datos)],
+        resultados=[{"cartas": [d], "edhrec": edhrec([c]), "ficha": ficha(c), "texto": con_simbolos(d["texto"]), "traducida": actual() == "es" and cartas_es.propia(c)} for c, d in zip(cartas, datos)],
     )
 
 
@@ -156,7 +157,7 @@ def parecidos(request):
     if not cartas:
         return render(request, "comandantes/parecidos.html", status=estado)
     hallados = buscar_parecidos(cartas, actual(), 12)
-    idioma = con_artes("en", [*cartas, *(c for c, _ in hallados)])
+    idioma = con_artes(actual(), [*cartas, *(c for c, _ in hallados)], web=True)
     datos = CartaSerializer(cartas, many=True, context=idioma).data
     contexto = {
         "nombre": lista([c["nombre"] for c in datos]),
@@ -194,7 +195,7 @@ def un_comandante(request, trozo):
             error, estado = str(rechazo), rechazo.estado
     votos = recuento(request, carta)
     estilos = sus_estilos(carta, [f["clave"] for f in votos["filas"]] if votos else [])
-    datos = CartaSerializer(carta, context=con_artes("en", [carta])).data
+    datos = CartaSerializer(carta, context=con_artes(actual(), [carta], web=True)).data
     nombre = datos["nombre"].split(" // ")[0]
     nombres = [e["nombre"] for e in estilos]
     color = del_color(carta.identidad)
@@ -223,7 +224,7 @@ def cedh(request):
     filas = Popularidad.objects.select_related("primera", "segunda").filter(segunda__isnull=ver == "solos")
     pagina = Paginator(filas, POR_PAGINA).get_page(request.GET.get("pagina"))
     grupos = [([c for c in (f.primera, f.segunda) if c], f) for f in pagina]
-    idioma = con_artes("en", [c for cartas, _ in grupos for c in cartas])
+    idioma = con_artes(actual(), [c for cartas, _ in grupos for c in cartas], web=True)
     fecha = Importacion.objects.filter(archivo="torneos").values_list("fecha", flat=True).first()
     contexto = {
         "ver": ver,
@@ -291,7 +292,7 @@ def glosario(request):
 
 def _resultados(request, datos, contexto):
     total, grupos = buscar(datos, al_azar=contexto["sorpresa"])
-    idioma = con_artes("en", [c for grupo in grupos for c in grupo])
+    idioma = con_artes(actual(), [c for grupo in grupos for c in grupo], web=True)
     contexto["total"] = total
     contexto["resultados"] = [
         {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones,

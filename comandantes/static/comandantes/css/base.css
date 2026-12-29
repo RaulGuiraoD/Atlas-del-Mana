@@ -93,9 +93,14 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
 .aviso-favoritos button { font: inherit; font-weight: 700; color: var(--destaca); background: none; border: 0; padding: .2rem; text-decoration: underline; cursor: pointer; }
 .aviso-favoritos button:focus-visible { outline-color: var(--destaca); }
 
-/* El otro idioma: solo sus letras, para no competir con los accesos. */
-.cambia-idioma { padding: .5rem .55rem; font: 700 .9rem/1.2 Cinzel, Georgia, serif; color: var(--cuero); text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-.cambia-idioma:hover { color: var(--granate); border-color: currentColor; }
+/* Los dos idiomas en una pieza, con el actual sellado. */
+.idiomas { position: relative; align-self: stretch; display: flex; border: 1px solid var(--sepia); border-bottom-width: 3px; border-radius: 3px; overflow: hidden; font: 700 .85rem/1 Cinzel, Georgia, serif; }
+.idiomas > * { display: grid; place-items: center; min-width: 2.1rem; padding: .62rem .4rem .55rem; font: inherit; }
+.idiomas b { background: var(--sello); color: var(--sobre); }
+.cambia-idioma { color: var(--granate); text-decoration: none; transition: background-color .2s; }
+.cambia-idioma::after { content: ""; position: absolute; inset: 0; } /* toda la pieza cambia de idioma */
+.idiomas:hover .cambia-idioma { background: var(--papel); }
+.idiomas:has(:focus-visible) { outline: 2px solid var(--granate); outline-offset: 2px; }
 
 /* «?» unido a su botón: explica adónde lleva. */
 .con-pista { position: relative; grid-row: 1; display: flex; gap: .5rem; align-items: center; }
@@ -141,7 +146,10 @@ main { flex: 1; min-height: 0; }
   .con-pista .boton-glosario svg, .con-pista .icono-corazon { width: 1.35rem; height: 1.35rem; }
   .con-pista .cuenta-favoritos { right: .2rem; }
   body:not(.suelta) .cabecera { position: relative; }
-  .con-pista .cambia-idioma { position: absolute; top: .5rem; right: 0; padding: .6rem; }
+  /* En el móvil, uno sobre otro: ocupa lo que un acceso. */
+  .idiomas { flex-direction: column; align-self: center; height: 2.6rem; font-size: .72rem; }
+  .idiomas > * { flex: 1; min-width: 1.8rem; padding: 0 .3rem; }
+  .con-pista .idiomas { position: absolute; top: .4rem; right: 0; }
   .logo { height: 3.4rem; }
 }
 /* En el móvil, las páginas interiores van en una fila: sin logo, cabe el título. */
@@ -151,7 +159,6 @@ main { flex: 1; min-height: 0; }
   .suelta .logo-enlace { display: none; }
   .suelta .marca-atlas h1 { font-size: clamp(.75rem, 3.8vw, 1.05rem); text-align: center; white-space: nowrap; }
   .suelta .accesos { gap: .35rem; }
-  .suelta .cambia-idioma { padding: .6rem .3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -1,4 +1,4 @@
-"""La web en español y en inglés; las cartas, siempre en inglés."""
+"""La web en español y en inglés; el nombre de las cartas, siempre en inglés."""
 
 import json
 import re
@@ -60,22 +60,37 @@ class Paginas(TestCase):
     @classmethod
     def setUpTestData(cls):
         importacion.importar_cartas([
-            carta("Aminatou, Veil Piercer", oracle_text="Flying"),
+            carta("Aminatou, Veil Piercer", oracle_text="Flying, haste\nWhenever you sacrifice a creature, draw a card."),
             carta("Aminatou, the Fateshifter", oracle_text="Whenever you gain life, draw a card."),
         ])
         Carta.objects.filter(nombre_en__contains="Fateshifter").update(
-            nombre_es="Aminatou, la Altera Destinos", tipo_es="Criatura legendaria", texto_es="Roba una carta.")
+            nombre_es="Aminatou, la Altera Destinos", tipo_es="Criatura legendaria", texto_es="Siempre que ganes vidas, roba una carta.")
 
     def setUp(self):
         cache.clear()
 
-    def test_las_cartas_van_siempre_en_ingles(self):
-        for ruta in ("/", "/en/"):
-            pagina = self.client.get(ruta, {"nombre": "aminatou"})
-            self.assertContains(pagina, "Aminatou, the Fateshifter")
-            self.assertContains(pagina, "Whenever you gain life")
-            self.assertNotContains(pagina, "Altera Destinos")
-            self.assertNotContains(pagina, "Roba una carta")
+    def test_en_espanol_todas_las_descripciones_van_en_espanol(self):
+        pagina = self.client.get("/", {"nombre": "aminatou"})
+        self.assertContains(pagina, "Aminatou, the Fateshifter")
+        self.assertContains(pagina, "Siempre que ganes vidas, roba una carta.")
+        self.assertContains(pagina, "Vuela, prisa.<br>Siempre que sacrifiques una criatura, roba una carta.")
+        self.assertNotContains(pagina, "Whenever")
+        self.assertNotContains(pagina, "Legendary")
+        # Solo se avisa en la que no tiene texto impreso en español.
+        self.assertContains(pagina, "Texto traducido por el Atlas", count=1)
+
+    def test_la_api_solo_da_el_espanol_impreso(self):
+        datos = self.client.get("/api/comandantes?colores=any&mv=any&cantidad=any&estilo=any").json()
+        textos = {c["nombre_en"]: c["texto"] for r in datos["resultados"] for c in r["cartas"]}
+        self.assertEqual(textos["Aminatou, the Fateshifter"], "Siempre que ganes vidas, roba una carta.")
+        self.assertIn("Whenever", textos["Aminatou, Veil Piercer"])
+
+    def test_en_ingles_todas_van_en_ingles(self):
+        pagina = self.client.get("/en/", {"nombre": "aminatou"})
+        self.assertContains(pagina, "Whenever you gain life")
+        self.assertContains(pagina, "Whenever you sacrifice a creature")
+        self.assertNotContains(pagina, "Siempre que")
+        self.assertNotContains(pagina, "Texto traducido")
 
     def test_se_encuentran_tambien_por_su_nombre_en_espanol(self):
         self.assertContains(self.client.get("/", {"nombre": "altera destinos"}), "Aminatou, the Fateshifter")
