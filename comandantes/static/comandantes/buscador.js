@@ -201,15 +201,20 @@ const sinMarcar = () => [...document.querySelectorAll("[data-obligatorio]")]
 // Lo que falta se queda en rojo hasta que se marque algo.
 function senalar(grupos) {
   for (const grupo of grupos) grupo.classList.add("falta");
-  let aviso = document.querySelector(".filtros [role=alert]");
-  if (!aviso) {
-    aviso = Object.assign(document.createElement("p"), { className: "solo-lector" });
-    aviso.setAttribute("role", "alert");
-    document.querySelector(".filtros").prepend(aviso);
-  }
-  document.querySelector(".resto").hidden = false;
-  aviso.textContent = Idioma.t("Te falta marcar: {filtros}.", { filtros: grupos.map((g) => g.querySelector("legend").firstChild.textContent.trim()).join(", ") });
+  decirFaltan();
   grupos[0].scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+// Sobre los botones, qué falta. «El resto me da igual» solo si ya hay algo elegido.
+function decirFaltan() {
+  const linea = document.querySelector(".pendiente");
+  const grupos = [...document.querySelectorAll(".falta")];
+  linea.hidden = !grupos.length;
+  linea.querySelector(".resto").hidden = !document.querySelector(".libro input:checked");
+  const nombres = grupos.map((g) => g.querySelector("legend").firstChild.textContent.trim());
+  const texto = Idioma.t("Te falta marcar: {filtros}.", { filtros: nombres.join(", ") });
+  const aviso = linea.querySelector("[role=alert]");
+  if (grupos.length && aviso.textContent !== texto) aviso.textContent = texto;
 }
 
 // Marca «Me da igual» en lo que falta y busca.
@@ -270,9 +275,7 @@ function preparar() {
   const formulario = document.querySelector(".libro");
   document.body.classList.toggle("fija", Boolean(formulario));
   if (!formulario) return;
-  const resto = formulario.querySelector(".resto");
-  resto.hidden = !formulario.querySelector(".falta");
-  resto.addEventListener("click", darIgual);
+  formulario.querySelector(".resto").addEventListener("click", darIgual);
   formulario.addEventListener("change", (e) => {
     excluir(e.target);
     pintarColores();
@@ -280,9 +283,10 @@ function preparar() {
     if (e.target.name === "colores" && e.isTrusted) invocar(e.target);
     const grupo = e.target.closest("[data-obligatorio]");
     if (grupo && marcadas(grupo.dataset.obligatorio).length) grupo.classList.remove("falta");
-    if (!sinMarcar().length) resto.hidden = true;
+    decirFaltan();
   });
   formulario.addEventListener("submit", buscar);
+  decirFaltan();
   pintarColores();
   contar();
   carruseles();

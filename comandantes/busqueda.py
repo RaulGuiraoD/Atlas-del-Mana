@@ -6,6 +6,7 @@ from .filtros import GRUPOS, TRAMOS_MANA, subconjuntos
 from .rasgos import CUALQUIERA
 from .models import Carta, Pareja
 from .orden import ordenar
+from .variados import MUESTRA, variar
 
 POR_PAGINA = 24
 
@@ -46,8 +47,8 @@ def _opcionales(filtros, sueltas, parejas):
     return sueltas, parejas
 
 
-def buscar(filtros, al_azar=False):
-    """Devuelve el total y las cartas de la página pedida (o una al azar), agrupadas."""
+def buscar(filtros, al_azar=False, semilla=None):
+    """Devuelve el total y las cartas de la página pedida, agrupadas. Al azar, una; con semilla, unas pocas variadas."""
     sueltas = Carta.objects.none()
     parejas = Pareja.objects.none()
     if filtros["cantidad"] in ("1", "any"):
@@ -65,5 +66,9 @@ def buscar(filtros, al_azar=False):
     pagina = claves[inicio : inicio + POR_PAGINA]
     if al_azar:
         pagina = [random.choice(claves)] if claves else []
+    elif semilla and len(claves) > MUESTRA:
+        identidades = {(pk,): i for pk, i in sueltas.values_list("pk", "identidad")}
+        identidades |= {(a, b): i for a, b, i in parejas.values_list("primera_id", "segunda_id", "identidad")}
+        pagina = variar(identidades, semilla)
     cartas = Carta.objects.in_bulk({pk for ids in pagina for pk in ids})
     return len(claves), [[cartas[pk] for pk in ids] for ids in pagina]

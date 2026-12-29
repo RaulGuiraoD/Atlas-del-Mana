@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 from django.core.paginator import Paginator
 from django.http import Http404, QueryDict
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
 
@@ -30,12 +31,14 @@ from .marcados import marcados
 from .models import Importacion, Popularidad, Sugerencia
 from .motivos import afinidad, motivos
 from .nombres import por_nombre, quiza
+from .paginacion import MAXIMO as ULTIMA
 from .paginacion import leida, paginacion
 from .parecidos import NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
 from .popularidad import hay as hay_popularidad
 from .serializers import CartaSerializer
 from .sugerencias import MAXIMO, MINIMO, Rechazada, comandante, estilos_de, recibir
+from .variados import MUESTRA
 from .votos import recuento, votar
 
 
@@ -111,6 +114,7 @@ def inicio(request):
             contexto["error"] = t("Hay alguna opción que no es válida. Revisa los filtros.")
         else:
             contexto["sorpresa"] = bool(sorpresa)
+            contexto["todo_igual"] = not sorpresa and all(v == "any" for c, v in datos.items() if c not in ("exacto", "pagina"))
             contexto["marcados"] = marcados(request.GET, filtros)
             _resultados(request, formulario.validated_data, contexto)
     return _inicio(request, contexto)
@@ -296,9 +300,12 @@ def glosario(request):
 
 
 def _resultados(request, datos, contexto):
-    total, grupos = buscar(datos, al_azar=contexto["sorpresa"])
+    # La lista entera no ayuda a elegir. Los mismos todo el día: así no cambian al volver atrás.
+    semilla = f"{timezone.localdate()} {datos['pagina']}" if contexto["todo_igual"] else None
+    total, grupos = buscar(datos, al_azar=contexto["sorpresa"], semilla=semilla)
+    variados = bool(semilla) and total > MUESTRA
     paginas = ceil(total / POR_PAGINA)
-    if datos["pagina"] > paginas > 0 and not contexto["sorpresa"]:
+    if datos["pagina"] > paginas > 0 and not contexto["sorpresa"] and not variados:
         datos["pagina"] = paginas  # se ha pasado: la última
         total, grupos = buscar(datos)
     idioma = con_artes(actual(), [c for grupo in grupos for c in grupo], web=True)
@@ -320,5 +327,9 @@ def _resultados(request, datos, contexto):
     if not total and datos["colores"] is not None and datos["exacto"] == "1":
         consulta["exacto"] = "0"
         contexto["ampliar"] = consulta.urlencode()
-    if not contexto["sorpresa"]:
+    if variados:
+        contexto["variados"] = MUESTRA
+        contexto["compartir"] = f"{consulta.urlencode()}&pagina={datos['pagina']}"
+        contexto["otros"] = f"{consulta.urlencode()}&pagina={datos['pagina'] % ULTIMA + 1}"
+    elif not contexto["sorpresa"]:
         contexto["paginacion"] = paginacion(consulta, datos["pagina"], paginas)

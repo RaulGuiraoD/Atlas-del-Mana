@@ -12,7 +12,7 @@ from comandantes.paginacion import leida, paginacion
 
 from .cartas import carta
 
-TODO = {"colores": "any", "mv": "any", "cantidad": "any", "estilo": "any"}
+TODO = {"colores": "any", "mv": "any", "cantidad": "1", "estilo": "any"}
 
 
 class Calculo(SimpleTestCase):

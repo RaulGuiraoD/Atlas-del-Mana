@@ -302,9 +302,12 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .falta legend, .falta .obligatorio, .falta .gema b { color: var(--error); }
 .falta .opciones label > span, .falta .gema.any > span { border-color: var(--error); }
 .falta .gema > span { --borde: var(--error); }
-.resto { margin-inline: 20%; }
+/* En su propia línea: los botones de siempre no se mueven. */
+.pendiente { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; justify-content: center; margin: 0; color: var(--error); font-weight: 700; text-align: center; }
+.acciones .resto { font-size: .82rem; padding: .35rem .8rem; }
 /* Cuántas hay marcadas en un filtro plegado. */
 .marcadas { display: inline-block; min-width: 1.5rem; margin-left: .5rem; padding: 0 .4rem; border-radius: 1rem; background: var(--sello); color: var(--sobre); font: 700 .85rem/1.5rem Alegreya, Georgia, serif; text-align: center; }
+.nota-variados { flex: 1 0 100%; margin: 0; font-style: italic; }
 .vacio { text-align: center; padding: 2rem 0; }
 .quiza { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
 .resultados h2:focus { outline: none; }
