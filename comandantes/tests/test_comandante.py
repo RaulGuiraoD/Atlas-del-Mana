@@ -46,6 +46,28 @@ class Explicaciones(ConCartas):
         self.assertNotIn("tus propias", self.explica("mill", "Whenever Ana deals combat damage to a player, that player mills a card."))
         self.assertIn("tus propias", self.explica("mill", "When Ana enters, mill four cards."))
 
+    def test_no_dice_lo_contrario_de_la_carta(self):
+        casos = (
+            ("voltron", "Ana can't be the target of Aura spells.", "Pide auras"),
+            ("voltron", "When Ana enters, choose flying, double strike, or haste.", "dos veces"),
+            ("tokens", "{G}: Target opponent creates a 1/1 green Hippo creature token.", "pagues su habilidad"),
+            ("reanimator", "Whenever a land is put into a graveyard from the battlefield, create a token.", "una y otra vez"),
+            ("control", "{1}: Exile up to one other target permanent you control.", "amenazas"),
+            ("tribal", "Flip a coin for each creature that isn't a Demon.", "Sus números"),
+            ("combo", "Whenever Ana deals combat damage to a player, that player loses the game.", "remate"),
+        )
+        for clave, texto, falso in casos:
+            self.assertNotIn(falso, self.explica(clave, texto), texto)
+
+    def test_el_tribal_dice_que_tipos(self):
+        for clave, nombre in (("elf", "Elfo"), ("warrior", "Guerrero"), ("ally", "Aliado"), ("equipment", "Equipo")):
+            Rasgo.objects.create(grupo="raza", clave=clave, nombre_en=clave.capitalize(), nombre_es=nombre)
+        texto = "Other Elves and Warriors you control get +1/+1. Attach an Equipment."
+        self.assertIn("Tipos que nombra: Elfo y Guerrero.", self.explica("tribal", texto))
+        self.assertIn("Tipo que nombra: Aliado.", self.explica("tribal", "Allies you control have haste."))
+        self.assertNotIn("nombra", self.explica("tribal", "Choose a creature type."))
+        self.assertNotIn("nombra", self.explica("tribal", "Other non-Elf creatures you control get +1/+1."))
+
     def test_ningun_estilo_se_queda_sin_palabras(self):
         for clave in ESTILOS:
             self.assertTrue(self.explica(clave, "Flying"), clave)

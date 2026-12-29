@@ -220,5 +220,11 @@
 "The First Sliver": {"principal": "tribal"},
 "Koma, Cosmos Serpent": {"principal": "tokens",
  "tokens": "Crea una Serpiente 3/3 en el mantenimiento de cada jugador, no solo en el tuyo: cuatro por ronda.",
- "aristocrats": "Sacrificando una Serpiente gira algo de un rival o se vuelve indestructible, así que cuesta mucho quitarla de en medio."}
+ "aristocrats": "Sacrificando una Serpiente gira algo de un rival o se vuelve indestructible, así que cuesta mucho quitarla de en medio."},
+"Volo, Guide to Monsters": {"principal": "copias",
+ "copias": "Copia la criatura que lanzas si no comparte tipo con ninguna de las que controlas ni con las de tu cementerio.",
+ "tribal": "Es el tribal al revés: quiere que cada criatura sea de un tipo distinto."},
+"Grandmother Goby": {
+ "spellslinger": "Contrarresta tus propios hechizos que no son criaturas y los cambia por tantos Tritones como maná hayas gastado. Cuanto más caros, mejor.",
+ "tokens": "Cada hechizo grande se convierte en una mesa llena de Tritones, así que el maná cuenta más que lo que haga la carta."}
 }
