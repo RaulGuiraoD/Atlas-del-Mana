@@ -43,9 +43,5 @@
     {% include "comandantes/grupo.html" %}
     {% endfor %}
   </div>
-  <nav class="paginas">
-    {% if anterior %}<a class="boton" href="?{{ anterior }}">{% t "Anteriores" %}</a>{% endif %}
-    {% if paginas > 1 %}<span>{% t "Página {n} de {total}" n=pagina total=paginas %}</span>{% endif %}
-    {% if siguiente %}<a class="boton" href="?{{ siguiente }}">{% t "Siguientes" %}</a>{% endif %}
-  </nav>
+  {% include "comandantes/paginacion.html" %}
 </section>

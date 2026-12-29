@@ -221,7 +221,13 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .enlaces a { flex: 1 1 auto; text-align: center; padding: .4rem .6rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font-weight: 700; transition: background-color .2s, color .2s; }
 .enlaces a:hover { background: var(--sello); color: var(--sobre); }
 .motivos { margin: .6rem 0 0; padding: .4rem .6rem; border-radius: 6px; background: var(--papel); border-left: 2px solid var(--sepia); font-size: .95rem; }
-.paginas { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: center; margin-top: 1.5rem; }
+.paginas { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: center; margin-top: 1.5rem; }
+.paginas .boton { font-size: .85rem; padding: .5rem .9rem; white-space: nowrap; }
+.paginas [aria-disabled] { opacity: .35; pointer-events: none; }
+.numero { display: flex; align-items: center; justify-content: center; gap: .4rem; margin: 0 .5rem; white-space: nowrap; }
+.numero .linea { width: 3.4rem; text-align: center; font-weight: 700; }
+.numero .ir { display: none; }
+@media (pointer: coarse) { .numero .ir { display: inline-flex; } }
 
 /* Los botones y motivos de una misma fila, a la misma altura. */
 .cartas:not(.fichas-carta) { row-gap: 0; grid-auto-flow: dense; } /* una pareja que no cabe no deja hueco */
@@ -266,7 +272,14 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 /* En el móvil el total va en su línea y los botones, a la par. */
 @media (max-width: 599px) {
   .resultados > header h2 { flex-basis: 100%; }
-  .paginas span { order: 1; flex-basis: 100%; text-align: center; }
+  /* La página, las vecinas y, debajo, los saltos. */
+  .paginas { gap: .6rem; }
+  .paginas .boton { flex: 1 1 18%; padding: .6rem .4rem; }
+  .paginas .vecina { order: 1; flex-basis: 40%; }
+  .paginas .extremo, .paginas .salto { order: 2; }
+  .paginas .palabra { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .numero { flex: 1 0 100%; margin: 0; }
+  .paginas .numero .ir { display: inline-flex; flex: none; padding: .45rem .9rem; }
   .acciones .suave { display: none; }
   .filtros .de-cero { display: flex; width: fit-content; margin: 1.5rem auto 0; font-size: .85rem; }
   .barra { gap: .6rem; }

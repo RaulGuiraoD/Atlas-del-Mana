@@ -5,7 +5,7 @@ from math import ceil
 from urllib.parse import urlencode
 
 from django.core.paginator import Paginator
-from django.http import Http404
+from django.http import Http404, QueryDict
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
 from rest_framework.throttling import AnonRateThrottle
@@ -30,6 +30,7 @@ from .marcados import marcados
 from .models import Importacion, Popularidad, Sugerencia
 from .motivos import afinidad, motivos
 from .nombres import por_nombre, quiza
+from .paginacion import leida, paginacion
 from .parecidos import NoValida, leer
 from .parecidos import parecidos as buscar_parecidos
 from .popularidad import hay as hay_popularidad
@@ -92,6 +93,8 @@ def inicio(request):
     editando = datos.pop("editar", None)
     if not any(f["clave"] == "presupuesto" for f in filtros):
         datos.pop("presupuesto", None)
+    if numero := leida(datos.get("pagina")):
+        datos["pagina"] = numero
     sorpresa = datos.pop("sorpresa", None) and not editando
     if sorpresa:
         # Lo que no se haya marcado da igual.
@@ -224,13 +227,13 @@ def cedh(request):
         return render(request, "comandantes/cedh.html")
     ver = "parejas" if request.GET.get("ver") == "parejas" else "solos"
     filas = Popularidad.objects.select_related("primera", "segunda").filter(segunda__isnull=ver == "solos")
-    pagina = Paginator(filas, POR_PAGINA).get_page(request.GET.get("pagina"))
+    pagina = Paginator(filas, POR_PAGINA).get_page(leida(request.GET.get("pagina")))
     grupos = [([c for c in (f.primera, f.segunda) if c], f) for f in pagina]
     idioma = con_artes(actual(), [c for cartas, _ in grupos for c in cartas], web=True)
     fecha = Importacion.objects.filter(archivo="torneos").values_list("fecha", flat=True).first()
     contexto = {
         "ver": ver,
-        "pagina": pagina,
+        "paginacion": paginacion(QueryDict(f"ver={ver}"), pagina.number, pagina.paginator.num_pages),
         "fecha": date.fromisoformat(fecha) if fecha else None,
         "resultados": [
             {"cartas": CartaSerializer(cartas, many=True, context=idioma).data, "edhrec": edhrec(cartas), "torneos": fila}
@@ -294,6 +297,10 @@ def glosario(request):
 
 def _resultados(request, datos, contexto):
     total, grupos = buscar(datos, al_azar=contexto["sorpresa"])
+    paginas = ceil(total / POR_PAGINA)
+    if datos["pagina"] > paginas > 0 and not contexto["sorpresa"]:
+        datos["pagina"] = paginas  # se ha pasado: la última
+        total, grupos = buscar(datos)
     idioma = con_artes(actual(), [c for grupo in grupos for c in grupo], web=True)
     contexto["total"] = total
     contexto["resultados"] = [
@@ -314,11 +321,4 @@ def _resultados(request, datos, contexto):
         consulta["exacto"] = "0"
         contexto["ampliar"] = consulta.urlencode()
     if not contexto["sorpresa"]:
-        contexto["pagina"], contexto["paginas"] = datos["pagina"], ceil(total / POR_PAGINA)
-    for nombre, pagina, hay in (
-        ("anterior", datos["pagina"] - 1, datos["pagina"] > 1),
-        ("siguiente", datos["pagina"] + 1, datos["pagina"] * POR_PAGINA < total),
-    ):
-        if hay and not contexto["sorpresa"]:
-            consulta["pagina"] = pagina
-            contexto[nombre] = consulta.urlencode()
+        contexto["paginacion"] = paginacion(consulta, datos["pagina"], paginas)

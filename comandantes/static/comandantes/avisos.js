@@ -66,7 +66,7 @@ const Avisos = (() => {
 
   function falta(campo) {
     const v = campo.validity;
-    if (v.valueMissing && campo.dataset.falta) return campo.dataset.falta;
+    if ((v.valueMissing || v.patternMismatch) && campo.dataset.falta) return campo.dataset.falta;
     if (v.valueMissing && campo.type === "radio") return Idioma.t("Elige una opción.");
     if (v.valueMissing) return campo.type === "search" ? Idioma.t("Escribe un nombre para buscar.") : Idioma.t("Escribe el nombre de un comandante.");
     if (v.tooShort) return Idioma.t("Escribe al menos {n} letras.", { n: campo.minLength });
