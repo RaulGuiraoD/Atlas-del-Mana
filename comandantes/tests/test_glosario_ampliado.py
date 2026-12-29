@@ -17,6 +17,16 @@ class Textos(TestCase):
             self.assertEqual(set(largos[grupo]), set(textos[grupo]), grupo)
         self.assertLessEqual(set(largos["raza"]), set(textos["raza"]))
 
+    def test_sin_notas_internas(self):
+        for textos in (descripciones(), detalles()):
+            self.assertNotIn("seek", textos["mecanica"])
+            self.assertNotIn("Scryfall", str(textos))
+
+    def test_el_chacal_no_se_llama_perro(self):
+        Rasgo.objects.create(grupo="raza", clave="jackal", nombre_en="Jackal")
+        importacion._nombrar_razas({(("jackal",), ("perro",)): 3, (("dog",), ("perro",)): 1})
+        self.assertEqual(Rasgo.objects.get(clave="jackal").nombre_es, "Chacal")
+
     def test_los_detalles_son_breves(self):
         for grupo, terminos in detalles().items():
             for clave, texto in terminos.items():
