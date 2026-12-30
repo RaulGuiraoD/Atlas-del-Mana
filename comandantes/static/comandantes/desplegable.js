@@ -1,4 +1,4 @@
-// Elegir una carta escribiendo su nombre: lo usan la partida y las sugerencias.
+// Elegir una carta escribiendo su nombre: lo usan la partida, las sugerencias y la página del comandante.
 const conocidas = new Map();
 
 function crear(etiqueta, propiedades = {}, ...hijos) {

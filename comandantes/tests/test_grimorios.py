@@ -67,6 +67,18 @@ class Grimorios(TestCase):
         for ruta in PAGINAS:
             self.assertRegex(self.client.get(ruta).content.decode(), r"(?s)fondo\.js.*pase\.js")
 
+    def test_se_explica_que_es_un_grimorio(self):
+        self.assertContains(self.client.get("/"), "El grimorio es el libro en el que lees el Atlas", count=1)
+
+    def test_cada_grimorio_tiene_sus_marcadores(self):
+        css = (ESTATICOS / "css" / "marcadores.css").read_text(encoding="utf-8")
+        formas = [re.search(rf'\[data-grimorio="{n}"\] \.marca \{{\s*--forma: (.*?);', css)[1] for n in NUEVOS]
+        self.assertEqual(len(set(formas)), len(NUEVOS))
+        for clave in ("estilo", "habilidad", "mecanica", "raza", "pareja"):
+            self.assertIn(f"capitulo-{clave}.svg", css)
+            self.assertTrue((ESTATICOS / "fondo" / f"capitulo-{clave}.svg").exists())
+        self.assertContains(self.client.get("/glosario"), "css/marcadores.css")
+
     def test_el_fondo_se_puede_parar(self):
         self.assertContains(self.client.get("/"), 'class="fondo-vivo"', count=1)
 

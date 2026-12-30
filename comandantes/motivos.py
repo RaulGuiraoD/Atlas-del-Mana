@@ -56,6 +56,14 @@ def _de_grupo(filtros, cartas, marcados, nombres, orden, puesto):
     return lista
 
 
+def distintivos(listas):
+    """Sin lo que cumplen todas las cartas a la vista: eso ya lo dicen los filtros."""
+    if len(listas) < 2:
+        return listas
+    comunes = set.intersection(*map(set, listas))
+    return [[m for m in lista if m not in comunes or m.startswith("≈")] for lista in listas]
+
+
 def _en_tramo(valor, tramo):
     campo, limite = TRAMOS_MANA[tramo].children[0]
     if campo.endswith("lte"):

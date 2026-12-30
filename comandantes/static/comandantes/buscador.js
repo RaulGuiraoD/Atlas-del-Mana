@@ -57,7 +57,7 @@ function invocar(casilla) {
   }
 }
 
-const limpio = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const sinTildes = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 // Estilos: láminas que se pasan, buscador y lo elegido siempre a la vista.
 function laminas() {
@@ -78,8 +78,8 @@ function laminas() {
     const ancha = window.matchMedia("(min-width: 900px)").matches;
     const filas = ancha && window.innerHeight / letra < 56 ? 2 : 3;
     const porPagina = Math.max(6, columnas * filas);
-    const buscado = limpio(filtrar.value);
-    const validas = opciones.filter((o) => limpio(o.textContent).includes(buscado));
+    const buscado = sinTildes(filtrar.value);
+    const validas = opciones.filter((o) => sinTildes(o.textContent).includes(buscado));
     const total = Math.max(1, Math.ceil(validas.length / porPagina));
     pagina = Math.min(Math.max(pagina, 0), total - 1);
     const visibles = new Set(validas.slice(pagina * porPagina, (pagina + 1) * porPagina));
@@ -187,7 +187,7 @@ function carruseles() {
     filtrar.hidden = false;
     filtrar.addEventListener("input", () => {
       for (const opcion of pista.children) {
-        opcion.hidden = !limpio(opcion.textContent).includes(limpio(filtrar.value));
+        opcion.hidden = !sinTildes(opcion.textContent).includes(sinTildes(filtrar.value));
       }
       pista.scrollLeft = 0;
     });

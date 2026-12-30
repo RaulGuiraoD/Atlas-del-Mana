@@ -25,36 +25,7 @@
 </head>
 <body>
 {% include "comandantes/fondo.html" %}
-<header class="cabecera">
-  <div class="marca-atlas">
-    {% include "comandantes/logo.html" %}
-    <h1><a href="{{ raiz }}/">El Atlas del Maná</a></h1>
-    <p>{% t "Compendio de Commander" %}</p>
-  </div>
-  <div class="con-pista izquierda">
-    <span class="con-ayuda">
-    <a class="boton-glosario boton-ayuda" href="{{ raiz }}/partida">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.500"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.800" stroke-linecap="round"/></svg>
-      <span>{% if ingles %}Random<span class="largo"> game</span>{% else %}Partida<span class="largo"> al azar</span>{% endif %}</span>
-    </a>
-    <button type="button" class="que-es" aria-label="{% t "Qué es la partida al azar" %}" aria-describedby="pista-partida">?</button>
-    </span>
-    <span class="pista-boton" role="tooltip" id="pista-partida">{% t "Apuntad los comandantes que habéis traído y el azar decide con cuál juega cada uno." %}</span>
-    {% include "comandantes/estanteria.html" %}
-  </div>
-  <div class="con-pista derecha">
-    {% include "comandantes/cambia_idioma.html" %}
-    {% include "comandantes/enlace_favoritos.html" %}
-    <span class="con-ayuda">
-    <a class="boton-glosario" href="{{ raiz }}/glosario">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.500 4.200 6 4 3 5v14c3-1 6.500-.8 9 1 2.500-1.800 6-2 9-1V5c-3-1-6.500-.8-9 1zm0 0v14"/></svg>
-      <span>{% t "Glosario" %}</span>
-    </a>
-    <button type="button" class="que-es" aria-label="{% t "Qué es el glosario" %}" aria-describedby="pista-glosario">?</button>
-    </span>
-    <span class="pista-boton" role="tooltip" id="pista-glosario">{% t "Qué significa cada estilo, habilidad, mecánica y raza, con una carta de ejemplo." %}</span>
-  </div>
-</header>
+{% include "comandantes/cabecera.html" with lema="Compendio de Commander" portada=True %}
 <main id="vista">
   {% if resultados is None %}
   {% include "comandantes/formulario.html" %}

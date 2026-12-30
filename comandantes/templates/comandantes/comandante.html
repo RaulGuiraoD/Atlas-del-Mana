@@ -23,16 +23,20 @@
   <script src="{% static 'comandantes/buscador.js' %}" defer></script>
   <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
   <script src="{% static 'comandantes/artes.js' %}" defer></script>
+  <script src="{% static 'comandantes/desplegable.js' %}" defer></script>
   <script src="{% static 'comandantes/comandante.js' %}" defer></script>
 </head>
 <body class="suelta">
 {% include "comandantes/fondo.html" %}
 {% include "comandantes/cabecera.html" with lema="Comandante" %}
 <main id="vista" class="comandante">
-  <div class="cartas una">{% include "comandantes/grupo.html" with en_su_pagina=True %}</div>
-  <div class="cuenta-carta">
+  <div class="otra-carta">{% include "comandantes/barra_nombre.html" with nombre="" %}</div>
+  <div class="quien-es">
     <h2 class="nombre-carta">{{ nombre }}</h2>
     {% if nombre_es and nombre_es != nombre and not ingles %}<p class="en-espanol">En español: {{ nombre_es }}</p>{% endif %}
+  </div>
+  <div class="cartas una">{% include "comandantes/grupo.html" with en_su_pagina=True %}</div>
+  <div class="cuenta-carta">
     <p class="resumen">{{ resumen }}</p>
     {% if precio %}<p class="precio">{% include "comandantes/precio.html" %}</p>{% endif %}
 

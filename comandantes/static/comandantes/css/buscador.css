@@ -212,16 +212,12 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 .pareja { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; align-content: start; }
 .pareja .motivos, .pareja .enlaces { grid-column: 1 / -1; }
 .enlaces { display: flex; flex-wrap: wrap; gap: .4rem; align-content: start; margin-top: .75rem; }
-/* En el móvil, el corazón comparte fila con «Parecidos». */
-@media (max-width: 699px) {
-  .cartas:not(.una, .fichas-carta) article:not(.pareja) .enlaces:has(.ver-parecidos) .edhrec { order: 1; flex-basis: 100%; }
-}
-/* Pareja junto a cartas sueltas: sus botones, en dos líneas como los de ellas. */
-@media (min-width: 700px) {
-  .cartas:has(> article:not(.pareja)) .pareja .enlaces a + a { flex-basis: 100%; }
-}
 .enlaces a { flex: 1 1 auto; text-align: center; padding: .4rem .6rem; border: 1px solid var(--sepia); border-radius: 3px; background: var(--papel); color: var(--granate); font-weight: 700; transition: background-color .2s, color .2s; }
-.enlaces a:hover { background: var(--sello); color: var(--sobre); }
+/* Lo primero, nuestra página, junto al corazón; debajo, «Parecidos» y EDHREC, más discretos. */
+.enlaces .ver-comandante { flex-basis: calc(50% - 3rem); }
+.enlaces .ver-comandante ~ :not(.ver-comandante) { flex-basis: calc(50% - .2rem); padding: .3rem .2rem; border-color: var(--linea); background: none; font-weight: 500; }
+@media (max-width: 699px) { .cartas:not(.una, .fichas-carta) article:not(.pareja) .ver-comandante { padding-inline: .2rem; font-size: .95rem; } }
+.enlaces a:hover, .enlaces .ver-comandante ~ :not(.ver-comandante):hover { background: var(--sello); color: var(--sobre); }
 .motivos { margin: .6rem 0 0; padding: .4rem .6rem; border-radius: 6px; background: var(--papel); border-left: 2px solid var(--sepia); font-size: .95rem; }
 .paginas { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; justify-content: center; margin-top: 1.5rem; }
 .paginas .boton { font-size: .85rem; padding: .5rem .9rem; white-space: nowrap; }

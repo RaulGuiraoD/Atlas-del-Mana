@@ -15,3 +15,17 @@
     votos.querySelector(".votar").hidden = true;
   }
 })();
+
+// Buscar otro comandante: al elegirlo, a su página. Sin elegir, los resultados de siempre.
+(() => {
+  const formulario = document.querySelector(".otra-carta form");
+  const campo = formulario.elements.nombre;
+  const ir = (c) => location.assign(`${Idioma.raiz}/comandante?carta=${encodeURIComponent(c.oracle_id)}`);
+  const opciones = desplegable(campo, "opciones-otra", ir);
+  formulario.append(opciones.nodo);
+  formulario.addEventListener("submit", (e) => {
+    if (!opciones.marcada()) return;
+    e.preventDefault();
+    ir(opciones.marcada());
+  });
+})();

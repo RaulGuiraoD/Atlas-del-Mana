@@ -7,6 +7,7 @@ const final = document.querySelector(".final");
 const lista = document.querySelector(".jugadores");
 const cuantos = document.querySelector(".cuantos");
 const aviso = preparar.querySelector(".aviso");
+const abanico = preparar.querySelector(".abanico");
 // Dorso de las cartas de Magic, servido por Scryfall.
 const DORSO = "https://backs.scryfall.io/large/0/a/0aeebaf5-8c7d-4636-9e82-8c27447861f7.jpg";
 let mesa = leer();
@@ -214,14 +215,25 @@ function pintar() {
   preparar.querySelector(`[value=${mesa.modo}]`).checked = true;
   for (const parte of preparar.querySelectorAll(".modo, .mandos")) parte.hidden = !mesa.jugadores.length;
   lista.replaceChildren(...mesa.jugadores.map(ficha));
+  abanico.hidden = mesa.jugadores.length > 0;
+  if (!abanico.hidden) abrirAbanico(4);
+}
+
+// Antes de elegir cuántos, un dorso por jugador: cambia al pasar por los números.
+function abrirAbanico(n) {
+  while (abanico.children.length > n) abanico.lastChild.remove();
+  while (abanico.children.length < n) abanico.append(dorso());
+  [...abanico.children].forEach((d, i) => d.style.setProperty("--giro", i - (n - 1) / 2));
 }
 
 for (let n = 1; n <= MAXIMO; n++) {
-  cuantos.append(boton(String(n), "suave", () => {
+  const numero = boton(String(n), "suave", () => {
     while (mesa.jugadores.length < n) mesa.jugadores.push({ nombre: "", comandantes: [], elegido: null, reroll: false });
     mesa.jugadores.length = n;
     guardar();
-  }));
+  });
+  for (const llegar of ["pointerenter", "focus"]) numero.addEventListener(llegar, () => abanico.hidden || abrirAbanico(n));
+  cuantos.append(numero);
 }
 
 preparar.querySelector(".modo").addEventListener("change", (e) => { mesa.modo = e.target.value; guardar(); });

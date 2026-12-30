@@ -36,8 +36,7 @@
 [data-grimorio] [data-clave="mecanica"] { --capitulo: #BFCF8E; }
 [data-grimorio] [data-clave="raza"] { --capitulo: #DDB48E; }
 [data-grimorio] [data-clave="pareja"] { --capitulo: #D9A9D0; }
-[data-grimorio] .marca, [data-grimorio] .indice button[aria-current="true"] { background: color-mix(in srgb, var(--capitulo) 32%, var(--papel)); color: var(--tinta); }
-[data-grimorio] .marca[aria-current="true"] { background: color-mix(in srgb, var(--capitulo) 48%, var(--papel)); }
+[data-grimorio] .indice button[aria-current="true"] { background: color-mix(in srgb, var(--capitulo) 32%, var(--papel)); color: var(--tinta); }
 /* El mismo pergamino, teñido. */
 [data-grimorio] body { background: var(--pergamino) url(../fondo/pergamino.jpg) center / cover fixed; background-blend-mode: multiply; }
 @media (max-width: 899px) {
@@ -61,20 +60,40 @@
 .estanteria::backdrop { background: #0009; }
 .estanteria[open] { animation: asoma .3s ease-out; }
 @keyframes asoma { from { opacity: 0; transform: translateY(1rem); } }
-.estanteria h2 { margin: 0 0 1.5rem; font-size: 1.3rem; color: var(--granate); }
-.balda { display: flex; justify-content: center; align-items: flex-end; gap: .35rem; padding: 0 .5rem; border-bottom: .8rem solid #6b4a2e; }
-.lomo { --cinta: #c9a24d; flex: 0 1 5rem; min-width: 0; height: 15rem; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: .5rem; padding: 1.6rem .25rem 1.4rem; border: 0; border-radius: 5px 5px 0 0; cursor: pointer; color: var(--cinta); font: 700 1.25rem Cinzel, Georgia, serif; background: linear-gradient(var(--cinta), var(--cinta)) 0 .8rem / 100% 2px no-repeat, linear-gradient(var(--cinta), var(--cinta)) 0 calc(100% - .8rem) / 100% 2px no-repeat, linear-gradient(90deg, #0006, transparent 25% 75%, #0006), var(--piel); transition: transform .25s, height .25s; }
-.lomo b { writing-mode: vertical-rl; letter-spacing: .06em; }
-.lomo svg { width: 2.4rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.estanteria h2 { margin: 0 0 .5rem; font-size: 1.3rem; color: var(--granate); }
+.que-es-grimorio { max-width: 28rem; margin: 0 auto 1.75rem; line-height: 1.35; text-wrap: balance; }
+/* La balda: madera con veta, canto y sombra. */
+.balda { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: .2rem; padding: 0 .5rem; border-bottom: .9rem solid; border-image: linear-gradient(#a87a4e, #7a5333 .15rem, #5c3c23 80%, #3a2413) 1; }
+.balda::after { content: ""; position: absolute; inset: calc(100% + .9rem) 1.5% auto; height: .7rem; background: linear-gradient(#0006, transparent); }
+/* El lomo: piel, materia de cada libro, luz de canto redondo, nervios y filetes. */
+.lomo {
+  --cinta: #c9a24d; --nervio: linear-gradient(#0007, #ffffff3d 30%, #ffffff14 60%, #0008);
+  position: relative; flex: 0 1 5rem; min-width: 0; height: 15.5rem; display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: .9rem; padding: 1.75rem .2rem 2.1rem; border: 0; border-radius: .55rem .55rem .15rem .15rem / .4rem .4rem .1rem .1rem; cursor: pointer; color: var(--cinta); font: 700 1.05rem Cinzel, Georgia, serif;
+  background:
+    var(--nervio) 0 1.05rem / 100% .38rem no-repeat, var(--nervio) 0 5.3rem / 100% .38rem no-repeat, var(--nervio) 0 calc(100% - 1.25rem) / 100% .38rem no-repeat,
+    linear-gradient(var(--cinta), var(--cinta)) 0 .7rem / 100% 1px no-repeat, linear-gradient(var(--cinta), var(--cinta)) 0 calc(100% - .85rem) / 100% 1px no-repeat,
+    linear-gradient(90deg, #000a, transparent 22%, #ffffff26 38%, transparent 58%, #0009),
+    var(--materia, none), var(--piel);
+  box-shadow: 0 0 .5rem #0007; transition: transform .25s, height .25s;
+}
+.lomo b { writing-mode: vertical-rl; letter-spacing: .05em; text-shadow: 0 1px 2px #000a; }
+.lomo svg { width: min(2.5rem, 100%); padding: .3rem; border: 1px solid; border-radius: 50%; background: #0005; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+/* El abierto lleva puesta la cinta, que cuelga sobre la balda. */
+.lomo::after { content: ""; position: absolute; z-index: 1; top: 100%; left: 50%; width: .8rem; height: 0; margin-left: -.4rem; background: linear-gradient(#0006, transparent .5rem), var(--sello); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - .4rem), 0 100%); transition: height .25s; }
+.lomo[aria-pressed="true"]::after { height: 1.7rem; }
 .lomo:hover, .lomo:focus-visible { transform: translateY(-.5rem); }
-.lomo[aria-pressed="true"] { height: 16.2rem; box-shadow: 0 0 0 2px var(--cinta); }
+.lomo[aria-pressed="true"] { height: 16.7rem; }
 .lomo:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
-[data-libro="atlas"] { --piel: #792D35; --cinta: #F0DCAE; } [data-libro="maldito"] { --piel: #1d1212; --cinta: #EC6A58; }
-[data-libro="abisal"] { --piel: #0b3a48; --cinta: #7FE3D6; } [data-libro="feerico"] { --piel: #2c5230; --cinta: #E8CE72; }
-[data-libro="estelar"] { --piel: #252a63; --cinta: #F0D58A; } [data-libro="draconico"] { --piel: #7a3c1a; --cinta: #F7C67E; }
-.lomo:nth-child(2) { height: 14.2rem; } .lomo:nth-child(4) { height: 14.5rem; } .lomo:nth-child(6) { height: 14rem; }
+[data-libro="atlas"] { --piel: #792D35; --cinta: #F0DCAE; --materia: repeating-linear-gradient(#f0dcae99 0 .3rem, transparent .3rem .55rem) .3rem 0 / 1px 100% no-repeat, repeating-linear-gradient(#f0dcae99 0 .3rem, transparent .3rem .55rem) calc(100% - .3rem) 0 / 1px 100% no-repeat; }
+[data-libro="maldito"] { --piel: #2a1614; --cinta: #EC6A58; --materia: radial-gradient(ellipse at 0 100%, #e8622cb3, #7a1f1066 1.4rem, transparent 3rem), radial-gradient(ellipse at 100% 30%, #0a0404, transparent 2.6rem), radial-gradient(ellipse at 10% 45%, #0a0404, transparent 2rem); }
+[data-libro="abisal"] { --piel: #0b3a48; --cinta: #7FE3D6; --ventosa: radial-gradient(circle, #04181f .16rem, #7fe3d666 .19rem .27rem, transparent .31rem); --materia: var(--ventosa) .1rem .3rem / .9rem 1.05rem repeat-y, var(--ventosa) calc(100% - .1rem) .8rem / .9rem 1.05rem repeat-y; }
+[data-libro="feerico"] { --piel: #2c5230; --cinta: #E8CE72; --materia: linear-gradient(#e8ce7240, #e8ce7240) 50% 0 / 1px 100% no-repeat, repeating-linear-gradient(35deg, transparent 0 .8rem, #e8ce7238 .8rem .86rem) 0 0 / 50% 100% no-repeat, repeating-linear-gradient(-35deg, transparent 0 .8rem, #e8ce7238 .8rem .86rem) 100% 0 / 50% 100% no-repeat; }
+[data-libro="estelar"] { --piel: #252a63; --cinta: #F0D58A; --materia: radial-gradient(circle, #ffffffb3 .04rem, transparent .08rem) .2rem .4rem / 1.7rem 2.3rem, radial-gradient(circle, #f0d58a99 .05rem, transparent .09rem) 1rem 1.3rem / 2.3rem 3.1rem, linear-gradient(#0b0e24b3, transparent 60%); }
+[data-libro="draconico"] { --piel: #7a3c1a; --cinta: #F7C67E; --escama: radial-gradient(circle at 50% 10%, #ffd99a40 0 .3rem, transparent .42rem .52rem, #1409059e .55rem .62rem, transparent .64rem); --materia: var(--escama) 0 0 / 1.2rem .8rem, var(--escama) .6rem .4rem / 1.2rem .8rem; }
+.lomo:nth-child(2) { height: 14.7rem; } .lomo:nth-child(4) { height: 15rem; } .lomo:nth-child(6) { height: 14.4rem; }
+@media (max-width: 599px) { .balda { padding: 0; } }
 .quietud { margin: 0 0 1rem; }
-.frase { min-height: 2.9em; margin: 1rem 0 .75rem; font-style: italic; text-wrap: balance; }
+.frase { min-height: 2.9em; margin: 2rem 0 .75rem; font-style: italic; text-wrap: balance; }
 
 /* Cambio de grimorio: lo dibuja pase.js. Sin WebGL, la página se pasa y descubre el estilo nuevo. */
 .pase { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; }
@@ -84,7 +103,3 @@
 ::view-transition-new(root) { animation-name: descubre; animation-timing-function: ease-out; }
 @keyframes pasa-hoja { from { transform: perspective(180vmax) rotateY(0); } to { transform: perspective(180vmax) rotateY(-92deg); filter: brightness(.65); } }
 @keyframes descubre { from { filter: brightness(.55); } }
-
-@media (max-width: 899px) {
-  .accesos .boton-glosario span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}

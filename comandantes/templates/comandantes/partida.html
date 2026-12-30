@@ -24,13 +24,15 @@
 </head>
 <body class="suelta">
 {% include "comandantes/fondo.html" %}
-{% include "comandantes/cabecera.html" with lema="Partida al azar" %}
+{% include "comandantes/cabecera.html" with lema="Partida al azar" aqui="partida" %}
 <main class="partida">
   <noscript><p class="aviso">{% t "Esta página necesita JavaScript." %}</p></noscript>
   <section class="preparar">
     <div class="cuantos" role="group" aria-label="{% t "Número de jugadores" %}">
       <h2>{% t "¿Cuántos vais a jugar?" %}</h2>
+      <p>{% t "Apuntad los comandantes que habéis traído y el azar decide con cuál juega cada uno." %}</p>
     </div>
+    <div class="abanico" aria-hidden="true" hidden></div>
     <fieldset class="modo">
       <legend>{% t "¿De qué mazos?" %}</legend>
       <label><input type="radio" name="modo" value="suyos" checked> {% t "Cada uno los suyos" %}</label>
