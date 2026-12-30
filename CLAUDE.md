@@ -161,10 +161,9 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
 cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH, web sencilla y glosario (textos pendientes de revisión de Raúl).
-Falta: repasar el estilo principal y las variantes de los comandantes que faltan (hechos unos 285; otros 550 llevan en `explicaciones.json` solo el texto de algún estilo, y el resto lo deduce de su carta), seguir revisando estilos, pulir el diseño.
+Falta: repasar el estilo principal y las variantes de los comandantes que faltan (hechos unos 675, con todos los que han jugado torneos; otros 490 llevan en `explicaciones.json` solo el texto de algún estilo, y el resto lo deduce de su carta), seguir revisando estilos, pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
 Hosting decidido: Vercel (web) + Neon (PostgreSQL). GitHub Actions actualiza las cartas los días 1 y 18
 (necesita los secretos `DATABASE_URL` y `TOPDECK_API_KEY`).
-Fusionado el repaso de estilos (PR 34 y 35). Si no se ha hecho después, lanzar en GitHub Actions «Actualizar cartas» con forzar: hasta entonces no llega a la web.
 Aún no comprobado: que las parejas cubran cualquier variante futura de Partner.
