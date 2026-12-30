@@ -26,7 +26,7 @@ void main() {
 `;
   const ESCENAS = {
     // Un mapa que se redibuja: curvas de nivel, costa con sus aguas y papel envejecido.
-    atlas: { escala: 1, cuadros: 20, codigo: `
+    atlas: { escala: 1, cada: 2, codigo: `
   float h = nube(vec3(q * 1.5 + 7., t * .006));
   float v = h * 22., g = fwidth(v);
   float curva = 1. - smoothstep(.4, 1.5, abs(fract(v + .5) - .5) / g);
@@ -43,7 +43,7 @@ void main() {
   echar(c, tinta, (tierra * (curva * .17 + maestra * .17) + aguas * .22) * fuerza);
   echar(c, tinta, costa * .42 * fuerza);` },
     // La página arde muy despacio por los bordes.
-    maldito: { escala: .6, cuadros: 30, codigo: `
+    maldito: { escala: .6, cada: 1, codigo: `
   float n = nube(vec3(q * 4.5, t * .012)), fino = nube(vec3(q * 17., 3.));
   // Arriba y abajo hay botones y texto: ahí el fuego se queda en el filo.
   float filo = min(min(q.x, ancho - q.x), min(p.y * 9., (1. - p.y) * 2.8)) / corto;
@@ -58,7 +58,7 @@ void main() {
   luz(c, vec3(1., .72, .35), viva * viva * .3 * exp(-abs(f) * 800.));
   luz(c, vec3(.9, .2, .05), .15 * viva * smoothstep(.62, .7, fino) * (1. - smoothstep(-.03, 0., f)) * exp(f * 40.));` },
     // Luz que baja del agua y algo muy grande al fondo.
-    abisal: { escala: .6, cuadros: 30, codigo: `
+    abisal: { escala: .6, cada: 1, codigo: `
   float red = pow(clamp(ruido(vec3(q * 9. + ruido(vec3(q * 4., t * .15)) * 2.5, t * .18)), 0., 1.), 2.);
   float hondo = smoothstep(.2, 1.05, p.y);
   float haz = ruido(vec3((q.x + q.y * .35) * 5., 1., t * .05)) * ruido(vec3((q.x + q.y * .35) * 11., 5., t * .08));
@@ -84,7 +84,7 @@ void main() {
     luz(c, vec3(.5, .8, .78), step(.72, azar(id + 3.)) * .3 * smoothstep(.06, 0., length(fract(z) - .2 - .6 * o)) * mix(.4, 1., lado));
   }` },
     // Claro de bosque: hojas en sombra alrededor, sol entre ellas y pocas luciérnagas.
-    feerico: { escala: .7, cuadros: 30, codigo: `
+    feerico: { escala: .7, cada: 1, codigo: `
   float r = q.x + q.y * .62;
   float haz = ruido(vec3(r * 4.5, 2., t * .03)) * ruido(vec3(r * 12., 8., t * .05));
   luz(c, vec3(.72, .68, .3), .32 * haz * smoothstep(.1, 1., p.y) * mix(.45, 1., lado));
@@ -116,7 +116,7 @@ void main() {
     luz(c, vec3(.95, .88, .35), late * (.9 * smoothstep(.0035, .001, d) + .3 * exp(-d * 70.)));
   }` },
     // Carta celeste: nebulosa, estrellas, constelaciones en los lados y los círculos de un planisferio.
-    estelar: { escala: 1, cuadros: 24, codigo: `
+    estelar: { escala: 1, cada: 1, codigo: `
   vec2 giro = q + vec2(t * .0012, 0);
   float velo1 = nube(vec3(giro * 1.7 + nube(vec3(giro * 2., 3.)) * .9, t * .006));
   float via = exp(-pow((p.y - .25 - p.x * .5 + (velo1 - .5) * .5) * 3.2, 2.));
@@ -158,7 +158,7 @@ void main() {
     luz(c, vec3(.9, .92, 1.), step(0., detras) * exp(-detras * 14.) * smoothstep(1.6 / tam.y, 0., fuera) * sin(u / 1.1 * 3.1416));
   }` },
     // Alas de dragón plegadas en los márgenes, a contraluz de un fuego que respira.
-    draconico: { escala: .6, cuadros: 30, codigo: `
+    draconico: { escala: .6, cada: 1, codigo: `
   float aliento = .5 + .5 * sin(t * .42), der = step(.5, p.x);
   float humo = nube(vec3(q * 2. + vec2(nube(vec3(q * 2., t * .04)), -t * .04), t * .03));
   luz(c, vec3(.75, .27, .06), (.12 + .1 * aliento) * exp(-p.y * 3.2) * mix(.3, 1., lado) * (.5 + humo));
@@ -227,7 +227,7 @@ void main() {
 
   const escena = () => (raiz.dataset.grimorio in ESCENAS ? raiz.dataset.grimorio : "atlas");
   const quieto = () => reducido.matches || "quieto" in raiz.dataset;
-  let turno = 0;
+  let latidos = 0;
   let ultimo = 0;
   let anterior = 0;
   let reloj = 40;
@@ -247,27 +247,26 @@ void main() {
     gl.uniform1f(listo.t, reloj);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  // Lo llama latido.js; `cada` dice en cuántos latidos se pinta una vez.
   function seguir(ahora) {
     // Si el equipo va justo, el fondo se queda quieto.
     lentos = ahora - anterior > 45 && ahora - anterior < 500 ? lentos + 1 : Math.max(0, lentos - 1);
     anterior = ahora;
-    if (lentos > 40) return;
-    turno = requestAnimationFrame(seguir);
-    const paso = ahora - ultimo;
-    if (paso < 1000 / ESCENAS[escena()].cuadros - 2) return;
-    reloj += Math.min(paso, 100) / 1000;
+    if (lentos > 40) return Latido.apagar(seguir);
+    if (++latidos % ESCENAS[escena()].cada) return;
+    reloj += Math.min(ahora - ultimo, 100) / 1000;
     ultimo = ahora;
     pintar();
   }
   function arrancar() {
-    cancelAnimationFrame(turno);
     lentos = 0;
     pintar();
-    if (!quieto()) turno = requestAnimationFrame(seguir);
+    if (quieto()) Latido.apagar(seguir);
+    else Latido.encender(seguir);
   }
   new MutationObserver(arrancar).observe(raiz, { attributeFilter: ["data-grimorio", "data-quieto"] });
   reducido.addEventListener("change", arrancar);
   addEventListener("resize", pintar);
-  lienzo.addEventListener("webglcontextlost", () => { cancelAnimationFrame(turno); lienzo.remove(); });
+  lienzo.addEventListener("webglcontextlost", () => { Latido.apagar(seguir); lienzo.remove(); });
   arrancar();
 })();

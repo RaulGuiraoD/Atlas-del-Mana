@@ -101,6 +101,8 @@ details[open] { padding-bottom: .75rem; }
 /* Opciones */
 .opciones label { position: relative; cursor: pointer; }
 .opciones label > span { display: block; border: 1px solid var(--linea); border-radius: 3px; padding: .35rem .8rem; background: var(--papel); transition: background-color .2s, border-color .2s, transform .2s; }
+/* Dentro de un desplegable cerrado las transiciones no acaban nunca y siguen gastando. */
+details:not([open]) .opciones label > span { transition: none; }
 .opciones label:hover > span { border-color: var(--cuero); transform: translateY(-1px); }
 .opciones :checked + span { background: var(--sello); border-color: var(--sello); color: var(--sobre); animation: sello .35s ease-out; }
 .opciones :focus-visible + span { outline: 2px solid var(--granate); outline-offset: 2px; }
