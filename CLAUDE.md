@@ -74,7 +74,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/variados.py`: con todo en «Me da igual» y ningún filtro más, la web saca 12 de colores variados en vez de la lista entera (decisión de Raúl). Son los mismos todo el día, para que no cambien al volver atrás; «Otros 12» pasa a la página siguiente. La API sigue dando la lista.
 - `comandantes/enlaces.py`: la dirección de la página de cada comandante y el enlace a EDHREC (solo enlazar, sin consultas).
 - `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
-- `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`).
+- `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`). Algunas razas dicen «el único comandante es…»: si sale otro, hay que cambiarlas a mano.
 - `comandantes/glosario_detalles.json`: el segundo párrafo de cada término (en razas, solo las más jugadas). `glosario_datos.py`: colores, estilos y número de comandantes de cada término, calculados con nuestras cartas.
 
 ## API
@@ -160,7 +160,7 @@ Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/coma
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
-cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH, web sencilla y glosario (textos pendientes de revisión de Raúl).
+cartas de dos caras, importación, español, parejas, API con todos los filtros (incluido estilo), `/api/filtros`, favoritos y parecidos, artes alternativos, sugerencias, torneos cEDH, web sencilla y glosario (textos repasados).
 Falta: repasar el estilo principal y las variantes de los comandantes que faltan (hechos unos 675, con todos los que han jugado torneos; otros 490 llevan en `explicaciones.json` solo el texto de algún estilo, y el resto lo deduce de su carta), seguir revisando estilos, pulir el diseño.
 Estilos: lista aprobada, con los nombres que se usan en la mesa (https://claude.ai/artifact/2r1mr87nLfZHNSRPes2g6e).
 El glosario lleva una descripción breve de cada estilo, habilidad, mecánica y raza.
