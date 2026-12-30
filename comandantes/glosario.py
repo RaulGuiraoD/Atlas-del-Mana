@@ -5,6 +5,7 @@ import unicodedata
 from collections import Counter
 from pathlib import Path
 
+from .enlaces import pagina
 from .estilos import ESTILOS
 from .glosario_datos import Datos
 from .idioma import actual, t
@@ -13,6 +14,7 @@ from .rasgos import CUALQUIERA
 
 DESCRIPCIONES = {"es": Path(__file__).with_name("glosario.json"), "en": Path(__file__).with_name("glosario_en.json")}
 DETALLES = {"es": Path(__file__).with_name("glosario_detalles.json"), "en": Path(__file__).with_name("glosario_detalles_en.json")}
+A_MANO = Path(__file__).with_name("glosario_ejemplos.json")
 EJEMPLOS = 3
 SECCIONES = {
     "estilo": "Estilos de juego",
@@ -39,14 +41,20 @@ def detalles():
     return json.loads(DETALLES[actual()].read_text(encoding="utf-8"))
 
 
+def ejemplos_a_mano():
+    """Las cartas elegidas para cada término; la primera es la portada y no se repite."""
+    return json.loads(A_MANO.read_text(encoding="utf-8"))
+
+
 def _plano(texto):
     sin_marcas = unicodedata.normalize("NFD", texto.casefold())
     return "".join(c for c in sin_marcas if not unicodedata.combining(c))
 
 
-def _variados(cartas):
-    """De la más sencilla en adelante, prefiriendo que cambien los colores y el personaje."""
-    elegidas = cartas[:1]
+def _variados(cartas, nombres=()):
+    """Las elegidas a mano y, si faltan, de la más sencilla en adelante, prefiriendo que cambien los colores y el personaje."""
+    por_nombre = {c["nombre_en"].split(" // ")[0]: c for c in cartas}
+    elegidas = [por_nombre[n] for n in nombres if n in por_nombre][:EJEMPLOS] or cartas[:1]
     for permitidas in range(3):
         for carta in cartas:
             if len(elegidas) == EJEMPLOS:
@@ -61,11 +69,12 @@ def _variados(cartas):
 
 
 def _ejemplos(grupo):
-    """Las cartas más sencillas de cada término: las que menos valores tienen del grupo."""
-    campos = ("pk", "nombre_en", "imagen", "url_scryfall", "identidad")
+    """Las de glosario_ejemplos.json que tengan el término; el resto, las que menos valores tienen del grupo."""
+    campos = ("pk", "nombre_en", "imagen", "identidad")
+    a_mano = ejemplos_a_mano().get(grupo, {})
     cartas = Carta.objects.filter(prohibida=False).exclude(imagen="").order_by("nombre_en")
     if grupo == "pareja":
-        return {c: _variados(list(cartas.filter(tipo_pareja=c).values(*campos))) for c in PAREJAS}
+        return {c: _variados(list(cartas.filter(tipo_pareja=c).values(*campos)), a_mano.get(c, ())) for c in PAREJAS}
     por_pk = {c["pk"]: c for c in cartas.values(*campos)}
     filas = [
         (clave, pk) for clave, pk in
@@ -76,11 +85,11 @@ def _ejemplos(grupo):
     por_clave = {}
     for clave, pk in sorted(filas, key=lambda f: (cuantos[f[1]], por_pk[f[1]]["nombre_en"])):
         por_clave.setdefault(clave, []).append(por_pk[pk])
-    return {clave: _variados(lista) for clave, lista in por_clave.items()}
+    return {clave: _variados(lista, a_mano.get(clave, ())) for clave, lista in por_clave.items()}
 
 
 def _ejemplo(carta):
-    return {"nombre": carta["nombre_en"], "imagen": carta["imagen"], "url": carta["url_scryfall"]}
+    return {"nombre": carta["nombre_en"], "imagen": carta["imagen"], "url": pagina(carta["nombre_en"])}
 
 
 def _terminos(grupo, textos):

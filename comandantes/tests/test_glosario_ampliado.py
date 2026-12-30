@@ -1,9 +1,12 @@
+from collections import defaultdict
+from unittest.mock import patch
+
 from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
 from comandantes.estilos import ESTILOS
-from comandantes.glosario import descripciones, detalles
+from comandantes.glosario import descripciones, detalles, ejemplos_a_mano
 from comandantes.models import Carta, Rasgo
 
 from .cartas import carta
@@ -33,6 +36,33 @@ class Textos(TestCase):
                 self.assertTrue(40 <= len(texto) <= 300, (grupo, clave, len(texto)))
 
 
+class EjemplosAMano(TestCase):
+    # Términos con las mismas pocas cartas: no hay otra portada que poner.
+    SIN_ALTERNATIVA = [
+        {"habilidad/daybound", "habilidad/nightbound"},
+        {"habilidad/mountaincycling", "habilidad/typecycling"},
+        {"habilidad/reconfigure", "raza/equipment"},
+        {"habilidad/vanishing", "mecanica/imprint", "raza/incarnation"},
+        {"mecanica/pack tactics", "raza/gnoll"},
+    ]
+
+    def test_ninguna_portada_se_repite(self):
+        portadas = defaultdict(set)
+        for grupo, terminos in ejemplos_a_mano().items():
+            for clave, nombres in terminos.items():
+                portadas[nombres[0]].add(f"{grupo}/{clave}")
+        for nombre, terminos in portadas.items():
+            if len(terminos) > 1:
+                self.assertIn(terminos, self.SIN_ALTERNATIVA, nombre)
+
+    def test_son_terminos_del_glosario_y_no_mas_de_tres(self):
+        textos = {**descripciones(), "estilo": ESTILOS}
+        for grupo, terminos in ejemplos_a_mano().items():
+            self.assertLessEqual(set(terminos), set(textos[grupo]), grupo)
+            for clave, nombres in terminos.items():
+                self.assertTrue(1 <= len(set(nombres)) == len(nombres) <= 3, (grupo, clave))
+
+
 class Terminos(TestCase):
     def setUp(self):
         cache.clear()
@@ -59,7 +89,19 @@ class Terminos(TestCase):
     def test_solo_se_ve_uno_sin_javascript(self):
         pagina = self.client.get("/glosario", {"q": "flying"}).content.decode()
         self.assertEqual(pagina.count('<a class="ejemplo"'), 3)
-        self.assertEqual(pagina.count('rel="noopener" hidden>'), 2)
+        self.assertEqual(pagina.count('" hidden>\n              <img'), 2)
+
+    def test_la_carta_lleva_a_su_pagina(self):
+        for raiz in ("", "/en"):
+            pagina = self.client.get(f"{raiz}/glosario", {"q": "flying"}).content.decode()
+            self.assertIn(f'<a class="ejemplo" href="{raiz}/comandante/ave-0">', pagina)
+
+    def test_mandan_los_ejemplos_a_mano_si_encajan(self):
+        a_mano = {"habilidad": {"flying": ["Ave 4", "No existe", "Ave 2"]}}
+        with patch("comandantes.glosario.ejemplos_a_mano", return_value=a_mano):
+            ejemplos = [e["nombre"] for e in self.termino()["ejemplos"]]
+        self.assertEqual(ejemplos[:2], ["Ave 4", "Ave 2"])
+        self.assertEqual(len(ejemplos), 3)
 
     def test_datos_del_termino(self):
         datos = self.termino()["datos"]
