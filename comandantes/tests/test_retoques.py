@@ -26,11 +26,30 @@ class Comunes(Base):
             self.assertIn('class="logo-enlace" href="/"', pagina, url)
 
     def test_misma_cabecera_en_las_paginas_interiores(self):
-        for ruta in ("/partida", "/cedh", "/glosario", "/cuestionario", "/favoritos", "/sugerencias", "/nada"):
+        for ruta in ("/partida", "/cedh", "/glosario", "/cuestionario", "/favoritos", "/sugerencias", "/nada", "/comandante/ave-sabia", "/parecidos?carta=id-Ave Sabia"):
             with self.subTest(ruta):
                 cabecera = self.client.get(ruta).content.decode().split("</header>")[0]
-                for parte in ('class="boton suave volver"', 'class="accesos"', 'href="/favoritos"', "data-abre-estanteria"):
+                for parte in ('class="boton suave volver"', 'href="/partida"', 'href="/glosario"', 'href="/favoritos"', "data-abre-estanteria"):
                     self.assertIn(parte, cabecera)
+
+    def test_la_pagina_en_la_que_estas_va_marcada(self):
+        for ruta in ("/partida", "/glosario", "/favoritos"):
+            self.assertRegex(self.pagina(ruta), f'href="{ruta}" aria-current="page"')
+        self.assertNotIn("aria-current", self.pagina("/comandante/ave-sabia").split("</header>")[0])
+
+    def test_desde_un_comandante_se_busca_otro(self):
+        pagina = self.pagina("/comandante/ave-sabia")
+        self.assertIn('name="nombre" value=""', pagina)
+        self.assertIn("comandantes/desplegable.js", pagina)
+
+    def test_el_nombre_va_antes_que_la_carta(self):
+        pagina = self.pagina("/comandante/ave-sabia")
+        self.assertLess(pagina.index('class="nombre-carta"'), pagina.index('class="cartas una"'))
+
+    def test_la_partida_se_explica_antes_de_empezar(self):
+        principal = self.pagina("/partida").split("</header>")[1]
+        self.assertIn("el azar decide con cuál juega cada uno", principal)
+        self.assertIn('class="abanico"', principal)
 
     def test_pie_legal_en_todas(self):
         for url in PAGINAS:

@@ -1,0 +1,65 @@
+/* Marcadores del glosario: cintas que asoman del tomo. La silueta (`--forma`), el canto y la materia, de cada grimorio. */
+.marcapaginas { display: flex; align-items: flex-end; gap: .35rem; padding: 0 1.75rem; }
+.marca { --alto: 2.9rem; position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: .5rem; height: var(--alto); padding: .55rem 1.15rem 0; border: 0; background: none; color: var(--letra); font-weight: 700; font-size: .92rem; cursor: pointer; transition: height .25s ease-out; }
+.marca::before, .marca::after { content: ""; position: absolute; inset: 0; z-index: -2; clip-path: var(--forma); background: var(--canto); }
+.marca::after { inset: 2px 1px 0; z-index: -1; background: linear-gradient(transparent 60%, #0005), var(--materia), var(--tela); }
+.marca i { flex: none; width: 1.25rem; height: 1.25rem; background: currentColor; mask: var(--dibujo) center / contain no-repeat; }
+.marca .corto { display: none; }
+.marca:hover { --alto: 3.2rem; }
+.marca[aria-current="true"] { --alto: 3.55rem; }
+.marca[data-clave="estilo"] { --dibujo: url(../fondo/capitulo-estilo.svg); }
+.marca[data-clave="habilidad"] { --dibujo: url(../fondo/capitulo-habilidad.svg); }
+.marca[data-clave="mecanica"] { --dibujo: url(../fondo/capitulo-mecanica.svg); }
+.marca[data-clave="raza"] { --dibujo: url(../fondo/capitulo-raza.svg); }
+.marca[data-clave="pareja"] { --dibujo: url(../fondo/capitulo-pareja.svg); }
+
+/* Atlas: cinta de tela, de puntas cortadas y cosida por los lados. */
+.marca {
+  --forma: polygon(0 0, 50% .6rem, 100% 0, 100% 100%, 0 100%);
+  --letra: var(--papel); --tela: var(--capitulo); --canto: color-mix(in srgb, var(--capitulo) 70%, #000);
+  --hilo: repeating-linear-gradient(#f3e6c9a6 0 .3rem, transparent .3rem .5rem);
+  --materia: var(--hilo) .3rem 0 / 1px 100% no-repeat, var(--hilo) calc(100% - .3rem) 0 / 1px 100% no-repeat, repeating-linear-gradient(90deg, #ffffff0f 0 1px, transparent 1px 3px);
+}
+/* Los oscuros: la tinta del capítulo, sobre la hoja de cada uno. */
+[data-grimorio] .marca { --letra: var(--tinta); --tela: color-mix(in srgb, var(--capitulo) 30%, var(--papel)); --canto: color-mix(in srgb, var(--capitulo) 75%, var(--papel)); }
+[data-grimorio] .marca[aria-current="true"] { --tela: color-mix(in srgb, var(--capitulo) 44%, var(--papel)); }
+/* Maldito: papel quemado, con la brasa aún viva en el borde. */
+[data-grimorio="maldito"] .marca {
+  --forma: polygon(0% 0.5rem, 5% 0.2rem, 10% 0.35rem, 15% 0.05rem, 20% 0.3rem, 25% 0.42rem, 30% 0.15rem, 35% 0.28rem, 40% 0rem, 45% 0.2rem, 50% 0.5rem, 55% 0.3rem, 60% 0.45rem, 65% 0.1rem, 70% 0.25rem, 75% 0.02rem, 80% 0.3rem, 85% 0.18rem, 90% 0.4rem, 95% 0.12rem, 100% 0.48rem, 100% 100%, 0 100%);
+  --canto: linear-gradient(#ffb35c, #d8481f .55rem, #3a140c 1.3rem);
+  --materia: linear-gradient(#0d0605, #0d0605d9 .35rem, transparent 1.25rem), radial-gradient(circle at 12% 70%, #0d060599, transparent .7rem), radial-gradient(circle at 88% 45%, #0d060599, transparent .8rem);
+}
+/* Abisal: una ola, con burbujas que suben. */
+[data-grimorio="abisal"] .marca {
+  --forma: polygon(0% 0.43rem, 4.2% 0.35rem, 8.3% 0.26rem, 12.5% 0.16rem, 16.7% 0.08rem, 20.8% 0.02rem, 25% 0rem, 29.2% 0.02rem, 33.3% 0.07rem, 37.5% 0.15rem, 41.7% 0.24rem, 45.8% 0.34rem, 50% 0.42rem, 54.2% 0.48rem, 58.3% 0.5rem, 62.5% 0.48rem, 66.7% 0.43rem, 70.8% 0.35rem, 75% 0.26rem, 79.2% 0.16rem, 83.3% 0.08rem, 87.5% 0.02rem, 91.7% 0rem, 95.8% 0.02rem, 100% 0.07rem, 100% 100%, 0 100%);
+  --canto: linear-gradient(#a5f3e8, color-mix(in srgb, var(--capitulo) 60%, var(--papel)) 1rem);
+  --materia: radial-gradient(circle, transparent .13rem, #a5f3e88c .15rem .19rem, transparent .22rem) .35rem .75rem / .6rem .6rem no-repeat, radial-gradient(circle, transparent .07rem, #a5f3e88c .09rem .13rem, transparent .15rem) .75rem 1.45rem / .4rem .4rem no-repeat, radial-gradient(circle, transparent .1rem, #a5f3e88c .12rem .16rem, transparent .18rem) calc(100% - .4rem) 1.2rem / .5rem .5rem no-repeat, linear-gradient(#58c9c440, transparent 1.4rem);
+}
+/* Feérico: una hoja, con sus nervios. */
+[data-grimorio="feerico"] .marca {
+  --forma: polygon(0% 1rem, 4.2% 0.65rem, 8.3% 0.51rem, 12.5% 0.41rem, 16.7% 0.33rem, 20.8% 0.26rem, 25% 0.21rem, 29.2% 0.16rem, 33.3% 0.11rem, 37.5% 0.08rem, 41.7% 0.05rem, 45.8% 0.02rem, 50% 0rem, 54.2% 0.02rem, 58.3% 0.05rem, 62.5% 0.08rem, 66.7% 0.11rem, 70.8% 0.16rem, 75% 0.21rem, 79.2% 0.26rem, 83.3% 0.33rem, 87.5% 0.41rem, 91.7% 0.51rem, 95.8% 0.65rem, 100% 1rem, 100% 100%, 0 100%);
+  --materia: linear-gradient(#e8ce7238, #e8ce7238) 50% 0 / 1px 100% no-repeat, repeating-linear-gradient(28deg, transparent 0 .55rem, #e8ce7224 .55rem .6rem) 0 0 / 50% 100% no-repeat, repeating-linear-gradient(-28deg, transparent 0 .55rem, #e8ce7224 .55rem .6rem) 100% 0 / 50% 100% no-repeat;
+}
+/* Estelar: un remate en punta y un trozo de cielo. */
+[data-grimorio="estelar"] .marca {
+  --forma: polygon(0 .75rem, .55rem .3rem, calc(50% - .45rem) .3rem, 50% 0, calc(50% + .45rem) .3rem, calc(100% - .55rem) .3rem, 100% .75rem, 100% 100%, 0 100%);
+  --canto: linear-gradient(#f0d58a, #f0d58a80 1.5rem, var(--sepia));
+  --materia: radial-gradient(circle, #ffffffb3 .04rem, transparent .07rem) .5rem 1rem / 2.3rem 1.5rem, radial-gradient(circle, #f0d58a80 .05rem, transparent .08rem) 1.6rem .4rem / 3.1rem 1.9rem, linear-gradient(#0b0e2499, transparent);
+}
+/* Dracónico: escamas y una cresta de púas. */
+[data-grimorio="draconico"] .marca {
+  --forma: polygon(0% 0.55rem, 2% 0.53rem, 4% 0.48rem, 6% 0.41rem, 8% 0.34rem, 10% 0.24rem, 12% 0.14rem, 14% 0.02rem, 16% 0.23rem, 18% 0.4rem, 20% 0.55rem, 22% 0.53rem, 24% 0.48rem, 26% 0.41rem, 28% 0.34rem, 30% 0.24rem, 32% 0.14rem, 34% 0.02rem, 36% 0.23rem, 38% 0.4rem, 40% 0.55rem, 42% 0.53rem, 44% 0.48rem, 46% 0.41rem, 48% 0.34rem, 50% 0.24rem, 52% 0.14rem, 54% 0.02rem, 56% 0.23rem, 58% 0.4rem, 60% 0.55rem, 62% 0.53rem, 64% 0.48rem, 66% 0.41rem, 68% 0.34rem, 70% 0.24rem, 72% 0.14rem, 74% 0.02rem, 76% 0.23rem, 78% 0.4rem, 80% 0.55rem, 82% 0.53rem, 84% 0.48rem, 86% 0.41rem, 88% 0.34rem, 90% 0.24rem, 92% 0.14rem, 94% 0.02rem, 96% 0.23rem, 98% 0.4rem, 100% 0.55rem, 100% 100%, 0 100%);
+  --canto: linear-gradient(#f7c67e, #b8662a 1rem, #5a2c12);
+  --escama: radial-gradient(circle at 50% 10%, #ffd99a1f 0 .3rem, transparent .42rem .52rem, #1409058c .55rem .62rem, transparent .64rem);
+  --materia: var(--escama) 0 0 / 1.2rem .8rem, var(--escama) .6rem .4rem / 1.2rem .8rem;
+}
+@media (max-width: 899px) {
+  .marcapaginas { gap: .15rem; padding: 0 .2rem; }
+  :root:not([data-grimorio]) .marca { --hilo: none; } /* sin costura: tocaría el nombre */
+  .marca { --alto: 3.5rem; flex: 1 1 auto; min-width: 0; flex-direction: column; gap: .1rem; padding: .7rem .3rem 0; font: 700 .78rem/1.1 Alegreya, Georgia, serif; }
+  .marca:hover { --alto: 3.5rem; }
+  .marca[aria-current="true"] { --alto: 4rem; }
+  .marca .largo-marca { display: none; }
+  .marca .corto { display: inline; }
+}
+@media (max-width: 350px) { .marca { padding-inline: .15rem; font-size: .7rem; } }

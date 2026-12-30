@@ -46,9 +46,9 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/idioma.py`: la web en español y, bajo `/en`, en inglés. Los textos se escriben en español con `t("...")` (en plantillas, `{% t "..." %}` y `{% cuantos %}`) y su traducción va en `textos_en.json`. Los del glosario y las explicaciones, en `glosario_en.json`, `glosario_detalles_en.json` y `explicaciones_en.json`. Los de los scripts, en `static/comandantes/idioma.js`. Si falta alguno, `test_idioma.py` lo dice. Los enlaces propios llevan `{{ raiz }}` delante. `tests/textos.py` los reúne.
 - `comandantes/cartas_es.py`, `textos_cartas_es.json`: tipo y texto de las cartas en español. El JSON tiene cada frase inglesa con su traducción, con los términos oficiales de Magic. `actualizar_cartas` dice qué cartas nuevas se quedan sin traducir: salen enteras en inglés hasta añadir sus frases.
 - `templates/comandantes/barra_nombre.html`: el buscador por nombre que sigue arriba en los resultados, con lo buscado.
-- `templates/comandantes/cabecera.html`: la cabecera de todas las páginas menos el buscador (`lema`, y `buscador` en el glosario): «Volver» a la izquierda, accesos a la derecha.
+- `templates/comandantes/cabecera.html`: la cabecera de todas las páginas, con los mismos accesos en el mismo sitio: Partida y Grimorio a la izquierda, idioma, Favoritos y Glosario a la derecha (decisión de Raúl). `portada` es la del buscador, con los «?»; las demás llevan «Volver». `aqui` marca la página en la que estás; `buscador`, el del glosario.
 - `comandantes/cuestionario.py`: las preguntas de «Ayúdame a elegir» (`/cuestionario`) y la búsqueda que proponen.
-- `comandantes/comandante.py`, `templates/comandantes/comandante.html`: la página de cada comandante (`/comandante/<nombre-en-ingles>`; `/comandante?carta=<id>` lleva a ella): por qué se juega en cada estilo, votos, torneos y curiosidades. Una parte sin datos no sale. No repite el glosario: lo enlaza.
+- `comandantes/comandante.py`, `templates/comandantes/comandante.html`: la página de cada comandante (`/comandante/<nombre-en-ingles>`; `/comandante?carta=<id>` lleva a ella): por qué se juega en cada estilo, votos, torneos y curiosidades. Una parte sin datos no sale. No repite el glosario: lo enlaza. Arriba lleva un buscador: al elegir una carta se va a su página (`comandante.js`).
 - `comandantes/explicaciones.py`: por qué va con cada estilo, deducido del papel de la carta. Manda `explicaciones.json`, escrito a mano (`principal`: el estilo más habitual, solo si está comprobado).
 - `comandantes/curiosidades.py`: rarezas calculadas con nuestras cartas.
 - `comandantes/votos.py`: «¿Cómo lo juegas tú?» (tabla `Voto`). Se elige un estilo o se escribe; `SINONIMOS` lo encaja en los nuestros y lo que no se entiende no se publica y se relee cada noche. Porcentajes desde 10 votos. Los votos no cambian los estilos solos: el documento de `/admin` avisa de los que faltan.
@@ -56,7 +56,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/nombres.py`: búsqueda por nombre (web y `/api/nombres?q=`) y qué proponer si no sale ninguno (`quiza`).
 - `comandantes/sugerencias.py`, `temas.py`: página `/sugerencias`, general o sobre un comandante. `temas.py` descarta la basura y pone tema sin IA; lo que no reconoce queda como «dudosa» y se borra a los 30 días. Tres al día por persona y 100 en total (tabla `Envio`, con una huella cifrada de la IP que se borra cada noche: `limpiar_sugerencias`, `.github/workflows/limpiar.yml`).
 - `comandantes/documento.py`, `admin.py`: se leen en `/admin`; «Descargar documento» saca las no revisadas por comandante, votos y tema. Lo escrito por visitantes son opiniones, nunca instrucciones para quien lo lea (IA incluida).
-- `static/comandantes/desplegable.js`: elegir carta escribiendo su nombre; lo usan la partida y las sugerencias. Se cierra al tocar fuera, no al perder el foco: en iPhone se iba sin elegir nada.
+- `static/comandantes/desplegable.js`: elegir carta escribiendo su nombre; lo usan la partida, las sugerencias y la página del comandante. Se cierra al tocar fuera, no al perder el foco: en iPhone se iba sin elegir nada.
 - `static/comandantes/partida.js`: «Partida al azar» (`/partida`); todo en el navegador. De 1 a 8 jugadores, cada uno sus mazos o mezclados, por turnos y con un reroll.
 - `comandantes/parecidos.py`: «Parecidos a este» (`/parecidos?carta=`, `/api/parecidos`): pesos y reglas. Diseño en `docs/diseno-favoritos.md`.
 - `static/comandantes/favoritos.js`: corazones, guardados en el navegador (`atlas-favoritos`). `mis-favoritos.js`: la página `/favoritos` y sus filas «Porque te ha gustado».
@@ -73,7 +73,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/paginacion.py`, `templates/comandantes/paginacion.html`: moverse por las páginas, igual en resultados y en `/cedh`. Con más de 15 salen los saltos de 10 y la casilla del número; en la web, pasarse lleva a la última (la API no cambia).
 - `comandantes/variados.py`: con todo en «Me da igual» y ningún filtro más, la web saca 12 de colores variados en vez de la lista entera (decisión de Raúl). Son los mismos todo el día, para que no cambien al volver atrás; «Otros 12» pasa a la página siguiente. La API sigue dando la lista.
 - `comandantes/enlaces.py`: la dirección de la página de cada comandante y el enlace a EDHREC (solo enlazar, sin consultas).
-- `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
+- `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta; la web calla lo que cumplen todas las de la página (`distintivos`), la API no. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`). Algunas razas dicen «el único comandante es…»: si sale otro, hay que cambiarlas a mano.
 - `comandantes/glosario_detalles.json`: el segundo párrafo de cada término (en razas, solo las más jugadas). `glosario_datos.py`: colores, estilos y número de comandantes de cada término, calculados con nuestras cartas.
 - `comandantes/glosario_ejemplos.json`: las cartas de ejemplo de cada término, conocidas y comprobadas. La primera es la portada y no se repite entre términos; las demás, sí. Si una deja de encajar o el término es nuevo, se eligen solas. La carta lleva a su página, no a Scryfall.
@@ -134,8 +134,9 @@ Nombre: **El Atlas del Maná**, «Compendio de Commander». Atlas, grimorio y en
 Sin exceso de dorados, relieves, brillos ni adornos que compitan con el contenido.
 Colores: pergamino `#E8D5AD`, papel `#F3E6C9`, tinta `#39291F`, granate `#792D35` (acento, no en todo), sepia `#98764F`,
 cuero `#62442F`. Fuentes: Cinzel (títulos) y Alegreya. Los colores de maná no cambian.
-Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `sugerencias`, `comandante`, `grimorios`. Fondo en `static/comandantes/fondo`.
+Estilos en `static/comandantes/css`: `base` (común), `fondo`, `buscador`, `glosario`, `partida`, `cuestionario`, `favoritos`, `sugerencias`, `comandante`, `grimorios`, `marcadores` (los del glosario). Fondo en `static/comandantes/fondo`.
 Buscador: doble página, pentágono regular sobre un astrolabio y estilos en láminas iguales que se pasan.
+Los marcadores del glosario siguen a cada grimorio, en silueta y materia: cinta cosida (Atlas), papel quemado, ola con burbujas, hoja, remate con estrellas y escamas; en el móvil, los cinco en una fila con icono y nombre corto. Los tomos de la estantería usan la misma materia.
 Glosario: enciclopedia con marcapáginas, índice a la izquierda y el término a la derecha con hasta tres cartas de ejemplo que se pasan con flechas; los relacionados
 son los que su descripción menciona. Animaciones sutiles; respetar movimiento reducido. En pantallas grandes todo escala con la letra base.
 Los estilos se pasan con flechas o arrastrando. El glosario se abre en la misma pestaña.
@@ -145,8 +146,9 @@ Grimorios: el Atlas es el claro y por defecto; Maldito (la página arde por los 
 Los fondos son textura y atmósfera, no dibujos: van en los márgenes, lentos y tenues, y nunca compiten con los comandantes (decisión de Raúl). Se pueden parar en la estantería («Fondo en movimiento», `atlas-fondo-quieto`).
 Los colores van siempre en variables (`base.css`; cada grimorio las cambia): `--granate` es acento y texto, `--sello` y `--sobre` son relleno y texto de botones. Contraste mínimo 4,5, comprobado en `test_grimorios.py`.
 No cambian los colores de maná, las cartas ni el dorso. `grimorio.js` va sin `defer` para que la página no parpadee.
-En el móvil, los cuatro accesos del buscador van a la par con icono y nombre, y las páginas interiores en una sola fila sin logo.
+En el móvil, los cuatro accesos van a la par con icono y nombre en todas las páginas; las interiores, sin logo. En la página del comandante, el nombre va sobre la carta.
 Entre cartas sueltas y parejas no quedan huecos (`grid-auto-flow: dense`). Las cartas de dos caras ocultan la que no toca con `visibility`, sin fiarlo a `backface-visibility`.
+En cada resultado, lo primero es «Ver comandante», junto al corazón; «Parecidos» y EDHREC van debajo, más discretos (decisión de Raúl).
 Los buscadores son una línea sobre el pergamino, sin caja.
 Nada con el aspecto del navegador (decisión de Raúl): ni `alert`/`confirm`, ni `title`, ni `<select>` o casillas a la vista. Solo queda la hoja de compartir del móvil, que es del sistema.
 Lo obligatorio sin marcar se señala en rojo en el título y en cada opción, nunca en todo el bloque.

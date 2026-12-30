@@ -18,16 +18,17 @@
   <script src="{% static 'comandantes/pase.js' %}" defer></script>
   <script src="{% static 'comandantes/avisos.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/glosario.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/marcadores.css' %}">
   <script src="{% static 'comandantes/glosario.js' %}" defer></script>
   <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
 </head>
 <body class="suelta">
 {% include "comandantes/fondo.html" %}
-{% include "comandantes/cabecera.html" with lema="Enciclopedia · Glosario" buscador="comandantes/buscador_glosario.html" %}
+{% include "comandantes/cabecera.html" with lema="Enciclopedia · Glosario" buscador="comandantes/buscador_glosario.html" aqui="glosario" %}
 <main>
   <div class="tomo">
     {% for seccion in secciones %}
-    <details class="capitulo" data-clave="{{ seccion.clave }}" data-titulo="{{ seccion.titulo }}"{% if seccion.abierta %} open{% endif %}>
+    <details class="capitulo" data-clave="{{ seccion.clave }}" data-titulo="{{ seccion.titulo }}" data-corto="{% if seccion.clave == "estilo" %}{% t "Estilos" %}{% elif seccion.clave == "raza" %}{% t "Razas" %}{% elif seccion.clave == "pareja" %}{% t "Parejas" %}{% else %}{{ seccion.titulo }}{% endif %}"{% if seccion.abierta %} open{% endif %}>
       <summary>{{ seccion.titulo }} ({{ seccion.terminos|length }})</summary>
       <p class="lema">{% if seccion.clave == "estilo" %}{% t "Cómo se juega" %}{% elif seccion.clave == "habilidad" %}{% t "Rasgos de la carta" %}{% elif seccion.clave == "mecanica" %}{% t "Sistemas de juego" %}{% elif seccion.clave == "raza" %}{% t "Tipos de criatura" %}{% else %}{% t "Cómo se emparejan" %}{% endif %}</p>
       <div class="hojas">

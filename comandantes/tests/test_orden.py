@@ -56,9 +56,9 @@ class OrdenYMotivos(TestCase):
         self.assertNotIn("Tokens", oso["motivos"])
 
     def test_la_web_muestra_los_motivos(self):
-        respuesta = self.client.get("/", {"colores": "W", "mv": "5", "cantidad": "1", "estilo": "voltron"})
+        respuesta = self.client.get("/", {"colores": "W", "mv": "5", "cantidad": "1", "estilo": ["voltron", "aggro"]})
         self.assertContains(respuesta, "Sale por")
-        self.assertContains(respuesta, "Valor de maná 5")
+        self.assertEqual(respuesta.context["resultados"][0]["motivos"], ["Aggro"])
 
 
 class ParejasRepetidas(TestCase):

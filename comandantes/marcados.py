@@ -1,6 +1,18 @@
 """Los filtros marcados, con el enlace para quitar cada uno."""
 
 
+def separados(consulta, filtros):
+    """Cada valor por su lado, también si llegan juntos como en la API (colores=BG, mv=3,4)."""
+    nueva = consulta.copy()
+    for clave in {f["clave"] for f in filtros} & set(consulta):
+        valores = []
+        for valor in consulta.getlist(clave):
+            juntos = clave == "colores" and valor != "any"
+            valores += valor if juntos else valor.split(",")
+        nueva.setlist(clave, dict.fromkeys(valores))
+    return nueva
+
+
 def marcados(consulta, filtros):
     lista = []
     for filtro in filtros:

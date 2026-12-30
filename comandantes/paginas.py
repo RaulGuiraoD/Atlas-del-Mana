@@ -27,9 +27,9 @@ from .ficha import con_simbolos, ficha
 from .filtros import Filtros
 from .glosario import secciones
 from .idioma import actual, lista, raiz, t
-from .marcados import marcados
+from .marcados import marcados, separados
 from .models import Importacion, Popularidad, Sugerencia
-from .motivos import afinidad, motivos
+from .motivos import afinidad, distintivos, motivos
 from .nombres import por_nombre, quiza
 from .paginacion import MAXIMO as ULTIMA
 from .paginacion import leida, paginacion
@@ -73,8 +73,9 @@ def inicio(request):
         return _demasiadas(request)
 
     filtros = catalogo(actual(), web=True)
+    consulta = separados(request.GET, filtros)
     for filtro in filtros:
-        filtro["marcados"] = request.GET.getlist(filtro["clave"])
+        filtro["marcados"] = consulta.getlist(filtro["clave"])
     contexto = {
         "exacto": request.GET.get("exacto", "1"),
         "obligatorios": [f for f in filtros if f["obligatorio"]],
@@ -115,7 +116,7 @@ def inicio(request):
         else:
             contexto["sorpresa"] = bool(sorpresa)
             contexto["todo_igual"] = not sorpresa and all(v == "any" for c, v in datos.items() if c not in ("exacto", "pagina"))
-            contexto["marcados"] = marcados(request.GET, filtros)
+            contexto["marcados"] = marcados(consulta, filtros)
             _resultados(request, formulario.validated_data, contexto)
     return _inicio(request, contexto)
 
@@ -313,7 +314,7 @@ def _resultados(request, datos, contexto):
     contexto["resultados"] = [
         {"cartas": CartaSerializer(g, many=True, context=idioma).data, "motivos": razones,
          "afinidad": cuanto, "edhrec": edhrec(g)}
-        for g, razones, cuanto in zip(grupos, motivos(datos, grupos), afinidad(datos, grupos))
+        for g, razones, cuanto in zip(grupos, distintivos(motivos(datos, grupos)), afinidad(datos, grupos))
     ]
     consulta = request.GET.copy()
     consulta.pop("pagina", None)

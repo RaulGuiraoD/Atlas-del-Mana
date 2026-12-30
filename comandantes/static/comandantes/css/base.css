@@ -85,8 +85,9 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
 .mana-R { --icono: url(../mana/r.svg); } .mana-G { --icono: url(../mana/g.svg); } .mana-C { --icono: url(../mana/c.svg); }
 
 /* Favoritos en la cabecera. */
-.volver { grid-column: 1; grid-row: 1; justify-self: start; }
-.accesos { grid-column: 3; grid-row: 1; justify-self: end; display: flex; gap: .5rem; align-items: center; }
+.suelta .largo { display: none; }
+.boton-glosario[aria-current] { background: var(--papel); color: var(--granate); }
+.volver { min-height: 2.6rem; padding: .3rem .9rem; }
 .a-favoritos { position: relative; }
 .derecha .a-favoritos { margin-right: .8rem; }
 .icono-corazon { width: 1.25rem; height: 1.25rem; background: var(--granate); mask: url(../fondo/corazon.svg) center / contain no-repeat; }
@@ -116,7 +117,7 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
 .izquierda .pista-boton { left: 0; }
 .derecha .pista-boton { right: 0; }
 .con-pista:has(.que-es:hover, .que-es:focus-visible) .pista-boton { visibility: visible; opacity: 1; }
-@media (min-width: 900px) { .con-ayuda .boton-glosario { border-radius: 3px 0 0 3px; } }
+@media (min-width: 900px) { .con-ayuda .boton-glosario:has(+ .que-es) { border-radius: 3px 0 0 3px; } }
 
 /* Pestañas entre dos vistas de una misma página. */
 .pestanas { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.5rem; border-bottom: 1px solid var(--sepia); }
@@ -130,6 +131,9 @@ input[type=search]:focus, .linea:focus { background-size: 1.15rem, 100% 2px, 100
   .con-pista .idiomas > * { flex: 1; min-width: 1.8rem; padding: 0 .3rem; }
 }
 @media (min-width: 900px) and (max-width: 1199px) {
+  /* Dentro, con «Volver» delante, los accesos se quedan en su icono. */
+  .suelta .volver b, .suelta .con-pista .boton-glosario span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .suelta .con-pista .boton-glosario { padding-inline: .8rem; }
   .derecha .con-ayuda .boton-glosario { padding-inline: .8rem; }
   .derecha .con-ayuda .boton-glosario span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -148,29 +152,26 @@ main { flex: 1; min-height: 0; }
   body::before { content: ""; position: fixed; inset: 0 0 -10vh; z-index: -1; background: url(../fondo/marcas.svg) center / cover, var(--pergamino) url(../fondo/pergamino.jpg) center / cover; }
   .que-es, .pista-boton { display: none; }
   .cabecera { gap: .5rem; margin: 0 .75rem; }
-  .volver, .accesos .boton-glosario { width: 2.6rem; height: 2.6rem; padding: 0; }
+  .volver { position: absolute; top: .55rem; left: 0; width: 2.6rem; height: 2.6rem; padding: 0; }
   .volver b { display: none; }
-  /* En el buscador, los cuatro accesos a la par: icono y nombre. */
-  body:not(.suelta) .cabecera { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem .4rem; }
-  body:not(.suelta) .marca-atlas { grid-column: 1 / -1; }
+  /* Los cuatro accesos a la par: icono y nombre. */
+  .cabecera { position: relative; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem .4rem; }
+  .marca-atlas { grid-column: 1 / -1; }
   .con-pista, .con-ayuda { display: contents; }
   .con-pista .boton-glosario { grid-column: auto; grid-row: 2; justify-self: stretch; flex-direction: column; gap: .1rem; margin: 0; padding: .35rem .1rem .3rem; font: 700 .9rem/1.15 Alegreya, Georgia, serif; }
   .con-pista .boton-glosario svg, .con-pista .icono-corazon { width: 1.35rem; height: 1.35rem; }
   .con-pista .cuenta-favoritos { right: .2rem; }
-  body:not(.suelta) .cabecera { position: relative; }
   /* En el móvil, uno sobre otro: ocupa lo que un acceso. */
   .idiomas { flex-direction: column; align-self: center; height: 2.6rem; font-size: .72rem; }
   .idiomas > * { flex: 1; min-width: 1.8rem; padding: 0 .3rem; }
   .con-pista .idiomas { position: absolute; top: .4rem; right: 0; }
   .logo { height: 3.4rem; }
 }
-/* En el móvil, las páginas interiores van en una fila: sin logo, cabe el título. */
+/* En el móvil, las páginas interiores van sin logo: el título, entre «Volver» y el idioma. */
 @media (max-width: 599px) {
-  .suelta .cabecera { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .suelta .marca-atlas { grid-template-columns: auto; }
+  .suelta .marca-atlas { grid-template-columns: auto; min-height: 2.6rem; align-content: center; }
   .suelta .logo-enlace { display: none; }
-  .suelta .marca-atlas h1 { font-size: clamp(.75rem, 3.8vw, 1.05rem); text-align: center; white-space: nowrap; }
-  .suelta .accesos { gap: .35rem; }
+  .suelta .marca-atlas h1 { font-size: clamp(.95rem, 4.9vw, 1.25rem); text-align: center; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

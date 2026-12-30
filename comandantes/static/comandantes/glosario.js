@@ -88,7 +88,9 @@ if (capitulos.length) {
   const marcas = crear("nav", "marcapaginas");
   marcas.setAttribute("aria-label", Idioma.t("Capítulos"));
   for (const capitulo of capitulos) {
-    const boton = crear("button", "marca", capitulo.dataset.titulo);
+    const boton = crear("button", "marca");
+    // En el móvil caben los cinco en una fila con el nombre corto.
+    boton.append(crear("i"), crear("span", "largo-marca", capitulo.dataset.titulo), crear("span", "corto", capitulo.dataset.corto));
     boton.dataset.clave = capitulo.dataset.clave;
     boton.addEventListener("click", () => ver(terminos.find((t) => t.capitulo === capitulo)));
     marcas.append(boton);

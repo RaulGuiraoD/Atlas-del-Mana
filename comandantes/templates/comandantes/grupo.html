@@ -38,8 +38,9 @@
   {% endif %}
   <div class="enlaces">
     <button type="button" class="corazon" aria-pressed="false" hidden></button>
-    <a class="edhrec" href="{{ grupo.edhrec }}" target="_blank" rel="noopener">{% t "Ver en EDHREC" %}</a>
+    {% if not en_su_pagina %}{% for carta in grupo.cartas %}<a class="ver-comandante" href="{{ raiz }}{{ carta.pagina }}" aria-label="{% t "Ver comandante: {carta}" carta=carta.nombre %}">{% t "Ver comandante" %}</a>{% endfor %}{% endif %}
     {% if not sin_parecidos %}<a class="ver-parecidos" href="{{ raiz }}/parecidos?carta={% for carta in grupo.cartas %}{{ carta.oracle_id }}{% if not forloop.last %},{% endif %}{% endfor %}">{% t "Parecidos" %}</a>{% endif %}
+    <a class="edhrec" href="{{ grupo.edhrec }}" target="_blank" rel="noopener" aria-label="{% t "Ver en EDHREC" %}">EDHREC</a>
   </div>
   {% if grupo.afinidad %}
   <p class="afinidad"><span aria-hidden="true">{% for si in grupo.afinidad.marcas %}<i{% if si %} class="si"{% endif %}></i>{% endfor %}</span> {% t "Coincide en {n} de {total}" n=grupo.afinidad.hechos total=grupo.afinidad.total %}</p>
