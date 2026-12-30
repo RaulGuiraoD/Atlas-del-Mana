@@ -1,0 +1,2285 @@
+{
+ "estilo": {
+  "voltron": [
+   "Uril, the Miststalker",
+   "Sram, Senior Edificer",
+   "Rafiq of the Many"
+  ],
+  "tokens": [
+   "Rhys the Redeemed",
+   "Jetmir, Nexus of Revels",
+   "Chatterfang, Squirrel General"
+  ],
+  "aggro": [
+   "Najeela, the Blade-Blossom",
+   "Isshin, Two Heavens as One",
+   "Winota, Joiner of Forces"
+  ],
+  "tribal": [
+   "The Ur-Dragon",
+   "Krenko, Mob Boss",
+   "Lathril, Blade of the Elves"
+  ],
+  "contadores": [
+   "Ezuri, Claw of Progress",
+   "Hamza, Guardian of Arashin",
+   "Animar, Soul of Elements"
+  ],
+  "vehiculos": [
+   "Shorikai, Genesis Engine",
+   "Greasefang, Okiba Boss",
+   "Kotori, Pilot Prodigy"
+  ],
+  "aristocrats": [
+   "Teysa Karlov",
+   "Korvold, Fae-Cursed King",
+   "Yawgmoth, Thran Physician"
+  ],
+  "reanimator": [
+   "Meren of Clan Nel Toth",
+   "Karador, Ghost Chieftain",
+   "Muldrotha, the Gravetide"
+  ],
+  "spellslinger": [
+   "Niv-Mizzet, Parun",
+   "Kess, Dissident Mage",
+   "Mizzix of the Izmagnus"
+  ],
+  "enchantress": [
+   "Sythis, Harvest's Hand",
+   "Tuvasa the Sunlit",
+   "Zur the Enchanter"
+  ],
+  "artefactos": [
+   "Urza, Lord High Artificer",
+   "Breya, Etherium Shaper",
+   "Osgir, the Reconstructor"
+  ],
+  "tierras": [
+   "Lord Windgrace",
+   "Azusa, Lost but Seeking",
+   "The Gitrog Monster"
+  ],
+  "blink": [
+   "Brago, King Eternal",
+   "Roon of the Hidden Realm",
+   "Yorion, Sky Nomad"
+  ],
+  "lifegain": [
+   "Oloro, Ageless Ascetic",
+   "Karlov of the Ghost Council",
+   "Lathiel, the Bounteous Dawn"
+  ],
+  "superfriends": [
+   "Commodore Guff",
+   "Atraxa, Praetors' Voice",
+   "Esika, God of the Tree"
+  ],
+  "big-mana": [
+   "Kinnan, Bonder Prodigy",
+   "Omnath, Locus of Mana",
+   "Zacama, Primal Calamity"
+  ],
+  "robo": [
+   "Chulane, Teller of Tales",
+   "Tatyova, Benthic Druid",
+   "Toothy, Imaginary Friend"
+  ],
+  "wheels": [
+   "Nekusar, the Mindrazer",
+   "The Locust God",
+   "Xyris, the Writhing Storm"
+  ],
+  "mill": [
+   "Bruvac the Grandiloquent",
+   "Phenax, God of Deception",
+   "Captain N'ghathrod"
+  ],
+  "copias": [
+   "Riku of Two Reflections",
+   "Sakashima of a Thousand Faces",
+   "Volo, Guide to Monsters"
+  ],
+  "theft": [
+   "Sen Triplets",
+   "Merieke Ri Berit",
+   "Etali, Primal Storm"
+  ],
+  "exilio": [
+   "Prosper, Tome-Bound",
+   "The Tenth Doctor",
+   "Etali, Primal Storm"
+  ],
+  "control": [
+   "Baral, Chief of Compliance",
+   "Child of Alara",
+   "Nicol Bolas, the Ravager"
+  ],
+  "stax": [
+   "Grand Arbiter Augustin IV",
+   "Derevi, Empyrial Tactician",
+   "Thalia, Guardian of Thraben"
+  ],
+  "group-hug": [
+   "Kynaios and Tiro of Meletis",
+   "Phelddagrif",
+   "Kwain, Itinerant Meddler"
+  ],
+  "group-slug": [
+   "Purphoros, God of the Forge",
+   "Mogis, God of Slaughter",
+   "Syr Konrad, the Grim"
+  ],
+  "politica": [
+   "Zedruu the Greathearted",
+   "Queen Marchesa",
+   "Kardur, Doomscourge"
+  ],
+  "pillowfort": [
+   "Eriette of the Charmed Apple",
+   "Queen Marchesa",
+   "Angus Mackenzie"
+  ],
+  "caos": [
+   "Krark, the Thumbless",
+   "Zndrsplt, Eye of Wisdom",
+   "Okaun, Eye of Chaos"
+  ],
+  "combo": [
+   "Kenrith, the Returned King",
+   "Thrasios, Triton Hero",
+   "K'rrik, Son of Yawgmoth"
+  ],
+  "alt-win": [
+   "Skithiryx, the Blight Dragon",
+   "Fynn, the Fangbearer",
+   "Atraxa, Praetors' Voice"
+  ]
+ },
+ "habilidad": {
+  "affinity": [
+   "Emry, Lurker of the Loch",
+   "Imskir Iron-Eater",
+   "Nahiri, Forged in Fury"
+  ],
+  "afflict": [
+   "Neheb, the Eternal"
+  ],
+  "annihilator": [
+   "Ulamog, the Infinite Gyre",
+   "Kozilek, Butcher of Truth"
+  ],
+  "backup": [
+   "Bright-Palm, Soul Awakener"
+  ],
+  "banding": [
+   "Ayesha Tanaka"
+  ],
+  "battle cry": [
+   "Ria Ivor, Bane of Bladehold",
+   "Rosnakht, Heir of Rohgahh",
+   "Iraxxa, Empress of Mars"
+  ],
+  "bestow": [
+   "Kestia, the Cultivator"
+  ],
+  "blitz": [
+   "Jaxis, the Troublemaker",
+   "Sabin, Master Monk"
+  ],
+  "bloodthirst": [
+   "Indoraptor, the Perfect Hybrid"
+  ],
+  "boast": [
+   "Varragoth, Bloodsky Sire",
+   "Arni Brokenbrow",
+   "Sigurd, Jarl of Ravensthorpe"
+  ],
+  "bushido": [
+   "Toshiro Umezawa",
+   "Konda, Lord of Eiganjo",
+   "Sensei Golden-Tail"
+  ],
+  "cascade": [
+   "Maelstrom Wanderer",
+   "The First Sliver",
+   "Imoti, Celebrant of Bounty"
+  ],
+  "changeling": [
+   "Morophon, the Boundless",
+   "Orvar, the All-Form",
+   "Moritte of the Frost"
+  ],
+  "commander ninjutsu": [
+   "Yuriko, the Tiger's Shadow"
+  ],
+  "companion": [
+   "Lurrus of the Dream-Den",
+   "Yorion, Sky Nomad",
+   "Lutri, the Spellchaser"
+  ],
+  "craft": [
+   "Tetzin, Gnome Champion"
+  ],
+  "crew": [
+   "Esika's Chariot",
+   "Shorikai, Genesis Engine",
+   "Heart of Kiran"
+  ],
+  "cumulative upkeep": [
+   "Gallowbraid",
+   "Morinfen"
+  ],
+  "dash": [
+   "Ragavan, Nimble Pilferer",
+   "Kolaghan, the Storm's Fury",
+   "Zurgo Bellstriker"
+  ],
+  "daybound": [
+   "Tovolar, Dire Overlord"
+  ],
+  "deathtouch": [
+   "Glissa Sunslayer",
+   "Queen Marchesa",
+   "The Gitrog Monster"
+  ],
+  "defender": [
+   "Pramikon, Sky Rampart",
+   "Opal-Eye, Konda's Yojimbo",
+   "The Walls of Ba Sing Se"
+  ],
+  "delve": [
+   "Tasigur, the Golden Fang",
+   "Hogaak, Arisen Necropolis"
+  ],
+  "desertwalk": [
+   "Hazezon, Shaper of Sand"
+  ],
+  "dethrone": [
+   "Marchesa, the Black Rose"
+  ],
+  "devoid": [
+   "Ulalek, Fused Atrocity"
+  ],
+  "devour": [
+   "Thromok the Insatiable"
+  ],
+  "disguise": [
+   "Bayek of Siwa",
+   "Arno Dorian",
+   "Aveline de Grandpré"
+  ],
+  "disturb": [
+   "Dennick, Pious Apprentice",
+   "Dorothea, Vengeful Victim",
+   "Katilda, Dawnhart Martyr"
+  ],
+  "double strike": [
+   "Drizzt Do'Urden",
+   "Marneus Calgar",
+   "Snapdax, Apex of the Hunt"
+  ],
+  "embalm": [
+   "Temmet, Vizier of Naktamun"
+  ],
+  "emerge": [
+   "Herigast, Erupting Nullkite"
+  ],
+  "enchant": [
+   "Katilda, Dawnhart Martyr",
+   "Dorothea, Vengeful Victim"
+  ],
+  "encore": [
+   "Sliver Gravemother"
+  ],
+  "enlist": [
+   "Aradesh, the Founder"
+  ],
+  "equip": [
+   "Halvar, God of Battle",
+   "Toralf, God of Fury"
+  ],
+  "escape": [
+   "Uro, Titan of Nature's Wrath",
+   "Kroxa, Titan of Death's Hunger",
+   "Polukranos, Unchained"
+  ],
+  "evolve": [
+   "Lonis, Genetics Expert",
+   "Darwin, Adaptive Mutant",
+   "Ray Fillet, Wave Warrior"
+  ],
+  "exalted": [
+   "Rafiq of the Many",
+   "Nefarox, Overlord of Grixis"
+  ],
+  "exhaust": [
+   "Loot, the Pathfinder",
+   "Redshift, Rocketeer Chief",
+   "Winter, Cursed Rider"
+  ],
+  "exploit": [
+   "Sidisi, Undead Vizier",
+   "Colonel Autumn"
+  ],
+  "extort": [
+   "Sorin of House Markov",
+   "The Kingpin of Crime"
+  ],
+  "fabricate": [
+   "Cayth, Famed Mechanist"
+  ],
+  "fear": [
+   "Wort, Boggart Auntie",
+   "Commander Greven il-Vec"
+  ],
+  "firebending": [
+   "Fire Lord Azula",
+   "Fire Lord Zuko",
+   "Avatar Aang"
+  ],
+  "first strike": [
+   "Thalia, Guardian of Thraben",
+   "Edgar Markov",
+   "Alesha, Who Smiles at Death"
+  ],
+  "flanking": [
+   "Sidar Kondo of Jamuraa",
+   "Telim'Tor",
+   "Sidar Jabari"
+  ],
+  "flash": [
+   "Teferi, Mage of Zhalfir",
+   "Nymris, Oona's Trickster",
+   "Gandalf the White"
+  ],
+  "flying": [
+   "Kaalia of the Vast",
+   "Niv-Mizzet, Parun",
+   "Avacyn, Angel of Hope"
+  ],
+  "forestcycling": [
+   "Rocksteady, Crash Courser"
+  ],
+  "forestwalk": [
+   "Chatterfang, Squirrel General",
+   "Mirri, Cat Warrior",
+   "Jedit Ojanen of Efrava"
+  ],
+  "freerunning": [
+   "Achilles Davenport"
+  ],
+  "haste": [
+   "Zurgo Helmsmasher",
+   "Dragonlord Kolaghan",
+   "Gishath, Sun's Avatar"
+  ],
+  "hexproof": [
+   "Geist of Saint Traft",
+   "Sigarda, Host of Herons",
+   "Narset, Enlightened Master"
+  ],
+  "hexproof from": [
+   "Niv-Mizzet, Supreme",
+   "Nevinyrral, Urborg Tyrant",
+   "Elenda, Saint of Dusk"
+  ],
+  "horsemanship": [
+   "Guan Yu, Sainted Warrior",
+   "Lu Xun, Scholar General",
+   "Sun Ce, Young Conquerer"
+  ],
+  "improvise": [
+   "Ironheart, Clever Champion"
+  ],
+  "increment": [
+   "Berta, Wise Extrapolator"
+  ],
+  "indestructible": [
+   "Avacyn, Angel of Hope",
+   "Heliod, Sun-Crowned",
+   "Purphoros, God of the Forge"
+  ],
+  "intimidate": [
+   "Mikaeus, the Unhallowed",
+   "Vela the Night-Clad",
+   "Geth, Lord of the Vault"
+  ],
+  "islandcycling": [
+   "Stockman, Mad Fly-entist",
+   "Monstrosity of the Lake"
+  ],
+  "islandwalk": [
+   "Sygg, River Guide",
+   "Thada Adel, Acquisitor",
+   "Wrexial, the Risen Deep"
+  ],
+  "kicker": [
+   "Josu Vess, Lich Knight",
+   "Slinn Voda, the Rising Deep",
+   "Verdeloth the Ancient"
+  ],
+  "landcycling": [
+   "Monstrosity of the Lake",
+   "Bebop, Warthog Warrior",
+   "Zog, Triceraton Castaway"
+  ],
+  "landwalk": [
+   "Wrexial, the Risen Deep",
+   "Chatterfang, Squirrel General",
+   "Mirri, Cat Warrior"
+  ],
+  "legendary landwalk": [
+   "Livonya Silone",
+   "Ayumi, the Last Visitor"
+  ],
+  "lifelink": [
+   "Liesa, Shroud of Dusk",
+   "Dragonlord Dromoka",
+   "Atraxa, Praetors' Voice"
+  ],
+  "living metal": [
+   "Optimus Prime, Hero",
+   "Megatron, Tyrant",
+   "Slicer, Hired Muscle"
+  ],
+  "madness": [
+   "Emrakul, the World Anew"
+  ],
+  "max speed": [
+   "Vnwxt, Verbose Host",
+   "Mendicant Core, Guidelight",
+   "Far Fortune, End Boss"
+  ],
+  "mayhem": [
+   "Carnage, Crimson Chaos",
+   "Ultimate Green Goblin",
+   "Chameleon, Master of Disguise"
+  ],
+  "melee": [
+   "Adriana, Captain of the Guard",
+   "Wulfgar of Icewind Dale",
+   "Tifa, Martial Artist"
+  ],
+  "menace": [
+   "Tergrid, God of Fright",
+   "Lathril, Blade of the Elves",
+   "Obeka, Splitter of Seconds"
+  ],
+  "mentor": [
+   "Aurelia, Exemplar of Justice",
+   "Tajic, Legion's Edge",
+   "Felisa, Fang of Silverquill"
+  ],
+  "modular": [
+   "Zabaz, the Glimmerwasp",
+   "Blaster, Combat DJ"
+  ],
+  "more than meets the eye": [
+   "Megatron, Tyrant",
+   "Optimus Prime, Hero",
+   "Slicer, Hired Muscle"
+  ],
+  "morph": [
+   "Akroma, Angel of Fury"
+  ],
+  "mountaincycling": [
+   "Zog, Triceraton Castaway"
+  ],
+  "multikicker": [
+   "Zethi, Arcane Blademaster",
+   "Batroc the Leaper"
+  ],
+  "myriad": [
+   "The Master, Multiplied"
+  ],
+  "nightbound": [
+   "Tovolar, Dire Overlord"
+  ],
+  "offering": [
+   "Patron of the Orochi",
+   "Patron of the Nezumi",
+   "Patron of the Moon"
+  ],
+  "phasing": [
+   "Taniwha"
+  ],
+  "plainscycling": [
+   "Jennika, Bad Apple Big Sister"
+  ],
+  "power-up": [
+   "Black Panther, Most Dangerous",
+   "Thanos, the Mad Titan",
+   "Hulk, Gamma Goliath"
+  ],
+  "protection": [
+   "Akroma, Angel of Wrath",
+   "Animar, Soul of Elements",
+   "Emrakul, the Promised End"
+  ],
+  "prowess": [
+   "Shu Yun, the Silent Tempest",
+   "Elsha of the Infinite",
+   "Bria, Riptide Rogue"
+  ],
+  "rampage": [
+   "Chromium",
+   "Marhault Elsdragon",
+   "Hunding Gjornersen"
+  ],
+  "reach": [
+   "Kodama of the East Tree",
+   "Zacama, Primal Calamity",
+   "Arasta of the Endless Web"
+  ],
+  "reconfigure": [
+   "The Reality Chip"
+  ],
+  "riot": [
+   "Spider-Punk"
+  ],
+  "saddle": [
+   "The Gitrog, Ravenous Ride",
+   "Calamity, Galloping Inferno",
+   "Fortune, Loyal Steed"
+  ],
+  "shadow": [
+   "The Weaver King",
+   "Lyna, Veil of Vengeance",
+   "Boss Uramon, Shadow's Reach"
+  ],
+  "shroud": [
+   "Kodama of the North Tree",
+   "Multani, Maro-Sorcerer",
+   "Autumn Willow"
+  ],
+  "skulk": [
+   "Gollum, Obsessed Stalker",
+   "Gregor, Shrewd Magistrate"
+  ],
+  "sneak": [
+   "Leonardo, Leader in Blue",
+   "Shredder, Unrelenting",
+   "Donatello, Gadget Master"
+  ],
+  "soulbond": [
+   "Donna Noble"
+  ],
+  "soulshift": [
+   "He Who Hungers"
+  ],
+  "station": [
+   "Hearthhull, the Worldseed",
+   "Inspirit, Flagship Vessel",
+   "Enterprise NX-01"
+  ],
+  "storied": [
+   "Thorin Oakenshield",
+   "Balin, Loremaster",
+   "Dáin, Lord of the Iron Hills"
+  ],
+  "storm": [
+   "Aeve, Progenitor Ooze"
+  ],
+  "suspend": [
+   "Ith, High Arcanist"
+  ],
+  "swampcycling": [
+   "Bebop, Warthog Warrior"
+  ],
+  "swampwalk": [
+   "Sheoldred, Whispering One",
+   "Sol'kanar the Swamp King",
+   "Wrexial, the Risen Deep"
+  ],
+  "training": [
+   "Torens, Fist of the Angels",
+   "Paul Atreides, Ducal Heir",
+   "Jenny Flint"
+  ],
+  "trample": [
+   "Ghalta, Primal Hunger",
+   "Gishath, Sun's Avatar",
+   "Etali, Primal Conqueror"
+  ],
+  "typecycling": [
+   "Zog, Triceraton Castaway",
+   "Bebop, Warthog Warrior",
+   "Jennika, Bad Apple Big Sister"
+  ],
+  "undying": [
+   "Witch-king, Sky Scourge",
+   "Hancock, Ghoulish Mayor",
+   "Nardole, Resourceful Cyborg"
+  ],
+  "unearth": [
+   "Tri-Sentinel, Act of Vengeance"
+  ],
+  "unleash": [
+   "Exava, Rakdos Blood Witch",
+   "Tesak, Judith's Hellhound"
+  ],
+  "vanishing": [
+   "Idris, Soul of the TARDIS"
+  ],
+  "vigilance": [
+   "Adeline, Resplendent Cathar",
+   "Atraxa, Praetors' Voice",
+   "Gishath, Sun's Avatar"
+  ],
+  "ward": [
+   "Adrix and Nev, Twincasters",
+   "Miirym, Sentinel Wyrm",
+   "Sauron, the Dark Lord"
+  ],
+  "warp": [
+   "Haliya, Guided by Light"
+  ],
+  "web-slinging": [
+   "Spider-Man, Web-Slinger",
+   "Silk, Web Weaver",
+   "Scarlet Spider, Ben Reilly"
+  ]
+ },
+ "mecanica": {
+  "adapt": [
+   "Zegana, Utopian Speaker",
+   "Jetfire, Ingenious Scientist"
+  ],
+  "adivinar": [
+   "Thassa, God of the Sea",
+   "Thrasios, Triton Hero",
+   "The Scarab God"
+  ],
+  "airbend": [
+   "Aang, the Last Airbender",
+   "Appa, Loyal Sky Bison",
+   "Monk Gyatso"
+  ],
+  "alliance": [
+   "Galadriel, Light of Valinor",
+   "Raphael, Most Attitude",
+   "The Neutrinos"
+  ],
+  "amasar": [
+   "Sauron, the Dark Lord",
+   "Saruman, the White Hand",
+   "Grishnákh, Brash Instigator"
+  ],
+  "assimilate": [
+   "Borg Queen, Perfection Manifest",
+   "The Borg Queen"
+  ],
+  "aterrizaje": [
+   "Omnath, Locus of Creation",
+   "Aesi, Tyrant of Gyre Strait",
+   "Tatyova, Benthic Druid"
+  ],
+  "battalion": [
+   "Tajic, Blade of the Legion",
+   "Captain America, Skybound",
+   "Sentinel Sarah Lyons"
+  ],
+  "battlefront": [
+   "Worf, Defiant Commander",
+   "Martok, Hero of the Empire",
+   "Kurn, Son of Mogh"
+  ],
+  "behold": [
+   "Sarkhan, Dragon Ascendant"
+  ],
+  "blight": [
+   "Auntie Ool, Cursewretch",
+   "High Perfect Morcant",
+   "Grub, Storied Matriarch"
+  ],
+  "bolster": [
+   "Dromoka, the Eternal",
+   "Anafenza, Kin-Tree Spirit",
+   "Optimus Prime, Hero"
+  ],
+  "celebration": [
+   "Goddric, Cloaked Reveler",
+   "Ash, Party Crasher"
+  ],
+  "cementerio": [
+   "Muldrotha, the Gravetide",
+   "Karador, Ghost Chieftain",
+   "Chainer, Nightmare Adept"
+  ],
+  "channel": [
+   "Shigeki, Jukai Visionary",
+   "Arashi, the Sky Asunder",
+   "Jiwari, the Earth Aflame"
+  ],
+  "ciclo": [
+   "The Balrog of Moria",
+   "Yidaro, Wandering Monster",
+   "Cid, Timeless Artificer"
+  ],
+  "clash": [
+   "Marvo, Deep Operative"
+  ],
+  "cloak": [
+   "Vannifar, Evolved Enigma",
+   "Etrata, Deadly Fugitive"
+  ],
+  "collect evidence": [
+   "Izoni, Center of the Web"
+  ],
+  "comida": [
+   "Gyome, Master Chef",
+   "Greta, Sweettooth Scourge",
+   "Treebeard, Gracious Host"
+  ],
+  "connive": [
+   "Raffine, Scheming Seer",
+   "Kamiz, Obscura Oculus",
+   "Doctor Doom, King of Latveria"
+  ],
+  "constellation": [
+   "Calix, Guided by Fate",
+   "Eutropia the Twice-Favored"
+  ],
+  "contadores": [
+   "Ghave, Guru of Spores",
+   "Hamza, Guardian of Arashin",
+   "Marath, Will of the Wild"
+  ],
+  "convert": [
+   "Starscream, Power Hungry",
+   "Megatron, Tyrant",
+   "Jetfire, Ingenious Scientist"
+  ],
+  "convocar": [
+   "Hogaak, Arisen Necropolis",
+   "Kasla, the Broken Halo",
+   "The Wandering Rescuer"
+  ],
+  "corrupted": [
+   "Ixhel, Scion of Atraxa"
+  ],
+  "council's dilemma": [
+   "Tivit, Seller of Secrets"
+  ],
+  "coven": [
+   "Sigarda, Champion of Light",
+   "Leinore, Autumn Sovereign"
+  ],
+  "delirium": [
+   "Ishkanah, Grafwidow",
+   "Winter, Cynical Opportunist",
+   "The Swarmweaver"
+  ],
+  "descend": [
+   "The Ancient One",
+   "Uchbenbak, the Great Mistake",
+   "Akawalli, the Seething Tower"
+  ],
+  "detain": [
+   "Lavinia of the Tenth"
+  ],
+  "disappear": [
+   "Michelangelo, Game Master",
+   "Krang & Shredder",
+   "Rat King, Verminister"
+  ],
+  "discover": [
+   "Pantlaza, Sun-Favored",
+   "Caparocti Sunborn",
+   "Ellie and Alan, Paleontologists"
+  ],
+  "domain": [
+   "Nael, Avizoa Aeronaut",
+   "Radha, Coalition Warlord",
+   "Zar Ojanen, Scion of Efrava"
+  ],
+  "double": [
+   "Gisela, Blade of Goldnight",
+   "Okaun, Eye of Chaos",
+   "Mr. Orfeo, the Boulder"
+  ],
+  "earthbend": [
+   "Toph, the First Metalbender",
+   "Avatar Kyoshi, Earthbender",
+   "Bumi, Unleashed"
+  ],
+  "eerie": [
+   "Victor, Valgavoth's Seneschal"
+  ],
+  "eminence": [
+   "Edgar Markov",
+   "The Ur-Dragon",
+   "Inalla, Archmage Ritualist"
+  ],
+  "endure": [
+   "Anafenza, Unyielding Lineage"
+  ],
+  "energia": [
+   "Satya, Aetherflux Genius",
+   "Saheeli, Radiant Creator",
+   "Dr. Madison Li"
+  ],
+  "enrage": [
+   "Vrondiss, Rage of Ancients",
+   "Red Hulk",
+   "Indoraptor, the Perfect Hybrid"
+  ],
+  "escrutar": [
+   "Glarb, Calamity's Augur",
+   "Aminatou, Veil Piercer",
+   "Lazav, the Multifarious"
+  ],
+  "exert": [
+   "Themberchaud",
+   "Basri, Tomorrow's Champion",
+   "Anep, Vizier of Hazoret"
+  ],
+  "experiencia": [
+   "Mizzix of the Izmagnus",
+   "Meren of Clan Nel Toth",
+   "Ezuri, Claw of Progress"
+  ],
+  "explore": [
+   "Hakbal of the Surging Soul",
+   "Amalia Benavides Aguirre",
+   "Nicanzil, Current Conductor"
+  ],
+  "face a dilemma": [
+   "Seven of Nine",
+   "Captain Benjamin Sisko",
+   "Elim Garak, Simple Tailor"
+  ],
+  "federation": [
+   "Captain Jonathan Archer",
+   "Jean-Luc, Mon Capitaine",
+   "Sarek, Federation Ambassador"
+  ],
+  "ferocious": [
+   "The Chief Warg"
+  ],
+  "fichas": [
+   "Krenko, Tin Street Kingpin",
+   "Rhys the Redeemed",
+   "Edgar Markov"
+  ],
+  "fight": [
+   "Gargos, Vicious Watcher",
+   "Kogla, the Titan Ape",
+   "Ayula, Queen Among Bears"
+  ],
+  "flurry": [
+   "Shiko and Narset, Unified",
+   "Taigam, Master Opportunist"
+  ],
+  "forage": [
+   "Camellia, the Seedmiser"
+  ],
+  "formidable": [
+   "Surrak, the Hunt Caller",
+   "Ultra Magnus, Tactician"
+  ],
+  "grandeur": [
+   "Korlash, Heir to Blackblade",
+   "Tarox Bladewing",
+   "Baru, Fist of Krosa"
+  ],
+  "heal": [
+   "Wolverine, Best There Is",
+   "Dr. McCoy, Surly Surgeon",
+   "Wolverine, Fierce Fighter"
+  ],
+  "heroic": [
+   "Anax and Cymede",
+   "Anthousa, Setessan Hero",
+   "Cleon, Merry Champion"
+  ],
+  "imprint": [
+   "Idris, Soul of the TARDIS"
+  ],
+  "incitar": [
+   "Marisi, Breaker of the Coil",
+   "Alela, Cunning Conqueror",
+   "Karazikar, the Eye Tyrant"
+  ],
+  "incubate": [
+   "Brimaz, Blight of Oreskos",
+   "Glissa, Herald of Predation",
+   "Elesh Norn"
+  ],
+  "infusion": [
+   "Moseo, Vein's New Dean"
+  ],
+  "inspired": [
+   "King Macar, the Gold-Cursed"
+  ],
+  "investigar": [
+   "Morska, Undersea Sleuth",
+   "Tivit, Seller of Secrets",
+   "Sarah Jane Smith"
+  ],
+  "magecraft": [
+   "Veyran, Voice of Duality",
+   "Octavia, Living Thesis",
+   "Zaffai, Thunder Conductor"
+  ],
+  "manifest": [
+   "Kozilek, the Broken Reality",
+   "Omarthis, Ghostfire Initiate",
+   "Zimone, Mystery Unraveler"
+  ],
+  "manifest dread": [
+   "Zimone, Mystery Unraveler"
+  ],
+  "meld": [
+   "Urza, Lord Protector",
+   "Gisela, the Broken Blade",
+   "Mishra, Claimed by Gix"
+  ],
+  "metalcraft": [
+   "Jor Kadeen, the Prevailer"
+  ],
+  "moler": [
+   "Captain N'ghathrod",
+   "Phenax, God of Deception",
+   "Sidisi, Brood Tyrant"
+  ],
+  "monarca": [
+   "Queen Marchesa",
+   "Aragorn, King of Gondor",
+   "Starscream, Power Hungry"
+  ],
+  "monstrosity": [
+   "Polukranos, World Eater",
+   "Hythonia the Cruel",
+   "Maester Seymour"
+  ],
+  "movilizar": [
+   "Zurgo Stormrender",
+   "Zurgo, Thunder's Decree"
+  ],
+  "mutar": [
+   "Nethroi, Apex of Death",
+   "Illuna, Apex of Wishes",
+   "Brokkos, Apex of Forever"
+  ],
+  "ninjutsu": [
+   "Ink-Eyes, Servant of Oni",
+   "Higure, the Still Wind",
+   "Nashi, Moon Sage's Scion"
+  ],
+  "open an attraction": [
+   "Myra the Magnificent",
+   "Dee Kay, Finder of the Lost",
+   "Spinnerette, Arachnobat"
+  ],
+  "pack tactics": [
+   "Targ Nar, Demon-Fang Gnoll"
+  ],
+  "paradox": [
+   "The Thirteenth Doctor",
+   "Osgood, Operation Double",
+   "Graham O'Brien"
+  ],
+  "parley": [
+   "Selvala, Explorer Returned",
+   "Phabine, Boss's Confidant",
+   "Ambassador K'Ehleyr"
+  ],
+  "plot": [
+   "Fblthp, Lost on the Range",
+   "Lilah, Undefeated Slickshot",
+   "Mohiam, Imperial Truthsayer"
+  ],
+  "populate": [
+   "Trostani, Selesnya's Voice",
+   "Ghired, Conclave Exile",
+   "Cayth, Famed Mechanist"
+  ],
+  "prepared": [
+   "Codie, Ravenous Codex",
+   "Jadzi, Steward of Fate",
+   "Abigale, Poet Laureate"
+  ],
+  "proliferar": [
+   "Atraxa, Praetors' Voice",
+   "Yawgmoth, Thran Physician",
+   "Ezuri, Stalker of Spheres"
+  ],
+  "raid": [
+   "Alesha, Who Laughs at Fate",
+   "Lara Croft, Tomb Raider",
+   "Rose, Cutthroat Raider"
+  ],
+  "rally": [
+   "Munda, Ambush Leader"
+  ],
+  "recruit": [
+   "The Queen of Dale"
+  ],
+  "regenerate": [
+   "Ezuri, Renegade Leader",
+   "Skithiryx, the Blight Dragon",
+   "Wolverine, Best There Is"
+  ],
+  "role token": [
+   "Ellivere of the Wild Court",
+   "Gylwain, Casting Director",
+   "Syr Armont, the Redeemer"
+  ],
+  "sacrificio": [
+   "Korvold, Fae-Cursed King",
+   "Ghave, Guru of Spores",
+   "Breya, Etherium Shaper"
+  ],
+  "secret council": [
+   "Elrond of the White Council",
+   "Círdan the Shipwright"
+  ],
+  "seek out": [
+   "Jean-Luc Picard, Luminary",
+   "Data, Exploring Humanity",
+   "Worf, Son of Mogh"
+  ],
+  "start your engines!": [
+   "Samut, the Driving Force",
+   "Hazoret, Godseeker",
+   "Far Fortune, End Boss"
+  ],
+  "strange new worlds": [
+   "Captain Pike, Fullness of Time",
+   "Commander Spock",
+   "Chief Montgomery Scott"
+  ],
+  "survival": [
+   "Kona, Rescue Beastie",
+   "Rip, Spawn Hunter"
+  ],
+  "suspect": [
+   "Nelly Borca, Impulsive Accuser",
+   "Agrus Kos, Spirit of Justice",
+   "J. Jonah Jameson"
+  ],
+  "tesoros": [
+   "Smaug the Impenetrable",
+   "Prosper, Tome-Bound",
+   "Gluntch, the Bestower"
+  ],
+  "threshold": [
+   "Kiora, the Rising Tide",
+   "Loot, the Anomaly",
+   "Proft, Sinister Mastermind"
+  ],
+  "time travel": [
+   "The Tenth Doctor"
+  ],
+  "transform": [
+   "Nicol Bolas, the Ravager",
+   "Tovolar, Dire Overlord",
+   "Etali, Primal Conqueror"
+  ],
+  "triple": [
+   "Jeska, Thrice Reborn",
+   "Sulu, Heroic Helmsman"
+  ],
+  "undergrowth": [
+   "Izoni, Thousand-Eyed"
+  ],
+  "veneno": [
+   "Fynn, the Fangbearer",
+   "Ixhel, Scion of Atraxa",
+   "Skithiryx, the Blight Dragon"
+  ],
+  "venture into the dungeon": [
+   "Sefris of the Hidden Ways",
+   "Acererak the Archlich",
+   "Nadaar, Selfless Paladin"
+  ],
+  "vivid": [
+   "Sanar, Innovative First-Year"
+  ],
+  "void": [
+   "Alpharael, Stonechosen"
+  ],
+  "waterbend": [
+   "Katara, Water Tribe's Hope",
+   "Hama, the Bloodbender",
+   "Aang, Swift Savior"
+  ],
+  "will of the council": [
+   "Galadriel, Elven-Queen"
+  ]
+ },
+ "raza": {
+  "advisor": [
+   "Sram, Senior Edificer",
+   "Grand Arbiter Augustin IV",
+   "Teysa Karlov"
+  ],
+  "aenar": [
+   "Hemmer, Fixing What Is Broken"
+  ],
+  "aetherborn": [
+   "Gonti, Lord of Luxury",
+   "Yahenni, Undying Partisan",
+   "Gonti, Canny Acquisitor"
+  ],
+  "alien": [
+   "Galactus, Devourer of Worlds",
+   "Davros, Dalek Creator",
+   "Jenova, Ancient Calamity"
+  ],
+  "ally": [
+   "General Tazri",
+   "Drana, Liberator of Malakir",
+   "Zada, Hedron Grinder"
+  ],
+  "android": [
+   "Data, Exploring Humanity",
+   "Lore, Positronic Provocateur",
+   "Lieutenant Commander Data"
+  ],
+  "angel": [
+   "Giada, Font of Hope",
+   "Avacyn, Angel of Hope",
+   "Aurelia, the Warleader"
+  ],
+  "ape": [
+   "Kogla, the Titan Ape",
+   "Grunn, the Lonely King",
+   "Flopsie, Bumi's Buddy"
+  ],
+  "archer": [
+   "Legolas, Master Archer",
+   "Finneas, Ace Archer",
+   "Brigid, Hero of Kinsbaile"
+  ],
+  "archon": [
+   "Krond the Dawn-Clad",
+   "Ezrim, Agency Chief"
+  ],
+  "artificer": [
+   "Jhoira, Weatherlight Captain",
+   "Urza, Lord High Artificer",
+   "Osgir, the Reconstructor"
+  ],
+  "assassin": [
+   "Ezio Auditore da Firenze",
+   "Queen Marchesa",
+   "Massacre Girl"
+  ],
+  "astartes": [
+   "Marneus Calgar",
+   "Abaddon the Despoiler",
+   "Lucius the Eternal"
+  ],
+  "atog": [
+   "Atogatog"
+  ],
+  "avatar": [
+   "Child of Alara",
+   "The Ur-Dragon",
+   "Muldrotha, the Gravetide"
+  ],
+  "azra": [
+   "Virtus the Veiled",
+   "Kels, Fight Fixer"
+  ],
+  "background": [
+   "Faceless One"
+  ],
+  "badger": [
+   "Hugs, Grisly Guardian"
+  ],
+  "bajoran": [
+   "Kira Nerys, Firebrand",
+   "Kai Winn, Faithless Leader",
+   "Ro Laren, Double Agent"
+  ],
+  "barbarian": [
+   "Karlach, Fury of Avernus",
+   "Wulfgar of Icewind Dale",
+   "Kamahl, Pit Fighter"
+  ],
+  "bard": [
+   "Tom Bombadil",
+   "Bello, Bard of the Brambles",
+   "Kitt Kanto, Mayhem Diva"
+  ],
+  "bat": [
+   "Zoraline, Cosmos Caller",
+   "Aclazotz, Deepest Betrayal",
+   "Momo, Friendly Flier"
+  ],
+  "bear": [
+   "Ayula, Queen Among Bears",
+   "Goreclaw, Terror of Qal Sisma",
+   "Wilson, Refined Grizzly"
+  ],
+  "beast": [
+   "Questing Beast",
+   "Gahiji, Honored One",
+   "Uril, the Miststalker"
+  ],
+  "beholder": [
+   "Xanathar, Guild Kingpin",
+   "Karazikar, the Eye Tyrant"
+  ],
+  "berserker": [
+   "Vial Smasher the Fierce",
+   "Kardur, Doomscourge",
+   "Okaun, Eye of Chaos"
+  ],
+  "betazoid": [
+   "Deanna Troi, Psychic Counsel",
+   "Lwaxana Troi, Charming Guest",
+   "Cmdr. Troi, Outgoing Empath"
+  ],
+  "bird": [
+   "Derevi, Empyrial Tactician",
+   "Kykar, Wind's Fury",
+   "Ishai, Ojutai Dragonspeaker"
+  ],
+  "bison": [
+   "Appa, Loyal Sky Bison",
+   "Appa, Steadfast Guardian",
+   "Appa, Aang's Companion"
+  ],
+  "boar": [
+   "Yasharn, Implacable Earth",
+   "Ilharg, the Raze-Boar",
+   "Bebop, Skull & Crossbones"
+  ],
+  "book": [
+   "Codie, Vociferous Codex",
+   "Codie, Ravenous Codex"
+  ],
+  "borg": [
+   "Locutus of Borg",
+   "Seven of Nine, Tertiary Adjunct",
+   "Hugh, First of Many"
+  ],
+  "brikar": [
+   "Rok-Tahk, Budding Scientist"
+  ],
+  "caitian": [
+   "M'Ress, Crew Coordinator"
+  ],
+  "cardassian": [
+   "Gul Dukat, Colonial Prefect",
+   "Elim Garak, Simple Tailor"
+  ],
+  "cat": [
+   "Arahbo, Roar of the World",
+   "Jetmir, Nexus of Revels",
+   "Rin and Seri, Inseparable"
+  ],
+  "centaur": [
+   "Karador, Ghost Chieftain",
+   "Nikya of the Old Ways",
+   "Seton, Krosan Protector"
+  ],
+  "chimera": [
+   "Gnostro, Voice of the Crags"
+  ],
+  "citizen": [
+   "Ms. Bumbleflower",
+   "Bess, Soul Nourisher",
+   "Miles Morales"
+  ],
+  "cleric": [
+   "Tymna the Weaver",
+   "Kaalia of the Vast",
+   "Vito, Thorn of the Dusk Rose"
+  ],
+  "clown": [
+   "The Jolly Balloon Man",
+   "The Madcap Jester"
+  ],
+  "construct": [
+   "Sundial, Dawn Tyrant",
+   "Traxos, Scourge of Kroog",
+   "Codie, Vociferous Codex"
+  ],
+  "coward": [
+   "Norin, Swift Survivalist",
+   "Bob, Reluctant HYDRA Agent"
+  ],
+  "crab": [
+   "Charix, the Raging Isle",
+   "Homer, the Hermit",
+   "Red Death, Shipwrecker"
+  ],
+  "crocodile": [
+   "Leatherhead, Swamp Stalker",
+   "Kalakscion, Hunger Tyrant",
+   "The Pride of Hull Clade"
+  ],
+  "cyberman": [
+   "Ashad, the Lone Cyberman",
+   "The Cyber-Controller"
+  ],
+  "cyclops": [
+   "Borborygmos Enraged",
+   "Okaun, Eye of Chaos",
+   "Borborygmos and Fblthp"
+  ],
+  "dalek": [
+   "The Dalek Emperor",
+   "Cult of Skaro"
+  ],
+  "demigod": [
+   "Anikthea, Hand of Erebos",
+   "Tymaret, Chosen from Death",
+   "Renata, Called to the Hunt"
+  ],
+  "demon": [
+   "Rakdos, Lord of Riots",
+   "Be'lakor, the Dark Master",
+   "Kardur, Doomscourge"
+  ],
+  "denobulan": [
+   "Phlox, Unorthodox Doctor"
+  ],
+  "detective": [
+   "Alquist Proft, Master Sleuth",
+   "Sarah Jane Smith",
+   "Kellan, Inquisitive Prodigy"
+  ],
+  "devil": [
+   "Henzie \"Toolbox\" Torre",
+   "Zurzoth, Chaos Rider",
+   "Mahadi, Emporium Master"
+  ],
+  "dinosaur": [
+   "Gishath, Sun's Avatar",
+   "Pantlaza, Sun-Favored",
+   "Zacama, Primal Calamity"
+  ],
+  "djinn": [
+   "Elsha of the Infinite",
+   "Zahid, Djinn of the Lamp",
+   "Inniaz, the Gale Force"
+  ],
+  "doctor": [
+   "The Fourteenth Doctor",
+   "The Eleventh Doctor",
+   "The Tenth Doctor"
+  ],
+  "dog": [
+   "Isamaru, Hound of Konda",
+   "Rin and Seri, Inseparable",
+   "Pako, Arcane Retriever"
+  ],
+  "dragon": [
+   "Miirym, Sentinel Wyrm",
+   "The Ur-Dragon",
+   "Lathliss, Dragon Queen"
+  ],
+  "druid": [
+   "Tatyova, Benthic Druid",
+   "Kinnan, Bonder Prodigy",
+   "Kamahl, Fist of Krosa"
+  ],
+  "dryad": [
+   "Dina, Soul Steeper",
+   "Trostani, Selesnya's Voice",
+   "Chorus of the Conclave"
+  ],
+  "dwarf": [
+   "Magda, Brazen Outlaw",
+   "Torbran, Thane of Red Fell",
+   "Bruenor Battlehammer"
+  ],
+  "echidna": [
+   "Knuckles the Echidna"
+  ],
+  "edosian": [
+   "Lt. Arex, Ever-Adapting"
+  ],
+  "efreet": [
+   "Yusri, Fortune's Flame",
+   "Najal, the Storm Runner",
+   "Veyran, Voice of Duality"
+  ],
+  "el-aurian": [
+   "Guinan, Ancient Advisor"
+  ],
+  "elder": [
+   "Zacama, Primal Calamity",
+   "Arcades Sabboth",
+   "Dragonlord Ojutai"
+  ],
+  "eldrazi": [
+   "Emrakul, the Promised End",
+   "Ulamog, the Ceaseless Hunger",
+   "Zhulodok, Void Gorger"
+  ],
+  "elemental": [
+   "Omnath, Locus of Rage",
+   "Horde of Notions",
+   "Animar, Soul of Elements"
+  ],
+  "elephant": [
+   "Hamza, Guardian of Arashin",
+   "Quintorius, Field Historian",
+   "Losheel, Clockwork Scholar"
+  ],
+  "elf": [
+   "Lathril, Blade of the Elves",
+   "Marwyn, the Nurturer",
+   "Rhys the Redeemed"
+  ],
+  "elk": [
+   "Jegantha, the Wellspring",
+   "Beza, the Bounding Spring",
+   "The Pride of Hull Clade"
+  ],
+  "employee": [
+   "Monoxa, Midway Manager",
+   "Captain Rex Nebula",
+   "Roxi, Publicist to the Stars"
+  ],
+  "equipment": [
+   "The Reality Chip"
+  ],
+  "eternal": [
+   "Thanos, the Mad Titan",
+   "Hyperion, Supreme Hero",
+   "Thanos, Death's Consort"
+  ],
+  "faerie": [
+   "Alela, Cunning Conqueror",
+   "Oona, Queen of the Fae",
+   "Tegwyll, Duke of Splendor"
+  ],
+  "ferengi": [
+   "Quark, Humble Proprietor",
+   "Grand Nagus Zek",
+   "Nog, Ambitious Cadet"
+  ],
+  "fish": [
+   "Eluge, the Shoreless Sea",
+   "Morska, Undersea Sleuth",
+   "Ray Fillet, Man Ray"
+  ],
+  "food": [
+   "Syr Ginger, the Meal Ender",
+   "Ginger, Queen of Sweets",
+   "Pizza Face, Gastromancer"
+  ],
+  "fox": [
+   "Light-Paws, Emperor's Voice",
+   "Zirda, the Dawnwaker",
+   "Eight-and-a-Half-Tails"
+  ],
+  "fractal": [
+   "Esix, Fractal Bloom",
+   "Primo, the Unbounded"
+  ],
+  "frog": [
+   "The Gitrog Monster",
+   "Grolnok, the Omnivore",
+   "Clement, the Worrywort"
+  ],
+  "fungus": [
+   "Slimefoot, the Stowaway",
+   "Ghave, Guru of Spores",
+   "The Mycotyrant"
+  ],
+  "gamer": [
+   "The Most Dangerous Gamer"
+  ],
+  "gamma": [
+   "Hulk, Strongest There Is",
+   "She-Hulk, Wallbreaker",
+   "Abomination, Irradiated Brute"
+  ],
+  "giant": [
+   "Bonny Pall, Clearcutter",
+   "Beluna Grandsquall",
+   "Osgir, the Reconstructor"
+  ],
+  "gith": [
+   "Lae'zel, Vlaakith's Champion"
+  ],
+  "gnoll": [
+   "Targ Nar, Demon-Fang Gnoll"
+  ],
+  "gnome": [
+   "Jan Jansen, Chaos Crafter",
+   "Tetzin, Gnome Champion",
+   "Minn, Wily Illusionist"
+  ],
+  "goat": [
+   "Flopsie, Bumi's Buddy"
+  ],
+  "goblin": [
+   "Krenko, Mob Boss",
+   "Muxus, Goblin Grandee",
+   "Wort, Boggart Auntie"
+  ],
+  "god": [
+   "Heliod, Sun-Crowned",
+   "Purphoros, God of the Forge",
+   "Thassa, Deep-Dwelling"
+  ],
+  "golem": [
+   "Karn, Silver Golem",
+   "Alibou, Ancient Witness",
+   "Bosh, Iron Golem"
+  ],
+  "gorgon": [
+   "Damia, Sage of Stone",
+   "Sisters of Stone Death",
+   "Vraska, the Silencer"
+  ],
+  "gremlin": [
+   "Gimbal, Gremlin Prodigy"
+  ],
+  "griffin": [
+   "Zeriam, Golden Wind",
+   "Zuberi, Golden Feather"
+  ],
+  "guest": [
+   "The Space Family Goblinson",
+   "Ambassador Blorpityblorpboop",
+   "The Most Dangerous Gamer"
+  ],
+  "halfling": [
+   "Frodo, Adventurous Hobbit",
+   "Sam, Loyal Attendant",
+   "Bilbo, Birthday Celebrant"
+  ],
+  "harpy": [
+   "Aphemia, the Cacophony"
+  ],
+  "hedgehog": [
+   "Sonic the Hedgehog",
+   "Shadow the Hedgehog",
+   "Amy Rose"
+  ],
+  "hellion": [
+   "Obosh, the Preypiercer",
+   "Ulasht, the Hate Seed",
+   "Thromok the Insatiable"
+  ],
+  "hero": [
+   "Captain America, First Avenger",
+   "Iron Man, Titan of Innovation",
+   "Cosmic Spider-Man"
+  ],
+  "hippo": [
+   "Keruga, the Macrosage"
+  ],
+  "homunculus": [
+   "Fblthp, the Lost",
+   "Zndrsplt, Eye of Wisdom",
+   "Borborygmos and Fblthp"
+  ],
+  "horror": [
+   "Yarok, the Desecrated",
+   "K'rrik, Son of Yawgmoth",
+   "Kraum, Ludevic's Opus"
+  ],
+  "horse": [
+   "Shadowfax, Lord of Horses",
+   "Bill the Pony",
+   "Calamity, Galloping Inferno"
+  ],
+  "human": [
+   "Sisay, Weatherlight Captain",
+   "Kenrith, the Returned King",
+   "Breya, Etherium Shaper"
+  ],
+  "hydra": [
+   "Zaxara, the Exemplary",
+   "Polukranos, World Eater",
+   "Gargos, Vicious Watcher"
+  ],
+  "hyena": [
+   "Yannik, Scavenging Sentinel"
+  ],
+  "illusion": [
+   "Toothy, Imaginary Friend",
+   "Mistform Ultimus",
+   "Cromat"
+  ],
+  "illyrian": [
+   "Una Chin-Riley, Number One"
+  ],
+  "imp": [
+   "Blim, Comedic Genius"
+  ],
+  "incarnation": [
+   "Idris, Soul of the TARDIS"
+  ],
+  "inhuman": [
+   "Black Bolt, Inhuman King",
+   "Ms. Marvel, Kamala Khan",
+   "Medusa, Inhuman Queen"
+  ],
+  "inkling": [
+   "Scriv, the Obligator"
+  ],
+  "inquisitor": [
+   "Inquisitor Greyfax",
+   "Inquisitor Eisenhorn"
+  ],
+  "insect": [
+   "Mazirek, Kraul Death Priest",
+   "Zask, Skittering Swarmlord",
+   "The Wise Mothman"
+  ],
+  "jackal": [
+   "Anep, Vizier of Hazoret"
+  ],
+  "jellyfish": [
+   "Gluntch, the Bestower",
+   "Mm'menon, the Right Hand",
+   "The Reality Chip"
+  ],
+  "juggernaut": [
+   "Graaz, Unstoppable Juggernaut"
+  ],
+  "kavu": [
+   "Tannuk, Steadfast Second",
+   "Tannuk, Memorial Ensign"
+  ],
+  "kelpien": [
+   "Saru, Unthreatened"
+  ],
+  "kirin": [
+   "Hinata, Dawn-Crowned",
+   "Infernal Kirin",
+   "Celestial Kirin"
+  ],
+  "kithkin": [
+   "Gaddock Teeg",
+   "Brigid, Hero of Kinsbaile",
+   "Brigid, Clachan's Heart"
+  ],
+  "klingon": [
+   "Worf, Son of Mogh",
+   "Gowron, Eager for Battle",
+   "Martok, Hero of the Empire"
+  ],
+  "knight": [
+   "Syr Gwyn, Hero of Ashvale",
+   "Éowyn, Shieldmaiden",
+   "Elenda, the Dusk Rose"
+  ],
+  "kobold": [
+   "Rograkh, Son of Rohgahh",
+   "Rohgahh of Kher Keep",
+   "Nogi, Draco-Zealot"
+  ],
+  "kor": [
+   "Ayli, Eternal Pilgrim",
+   "Akiri, Line-Slinger",
+   "Nahiri, Forged in Fury"
+  ],
+  "kraken": [
+   "Arixmethes, Slumbering Isle",
+   "Tromokratis",
+   "Gyruda, Doom of Depths"
+  ],
+  "kree": [
+   "Captain Marvel, Apex Avenger",
+   "Marvel Boy, Noh-Varr",
+   "Captain Mar-Vell, Space-Born"
+  ],
+  "kwejian": [
+   "Cleveland Booker, Empath"
+  ],
+  "lanthanite": [
+   "Pelia, Immortal Innovator"
+  ],
+  "lemur": [
+   "Momo, Friendly Flier",
+   "Momo, Playful Pet",
+   "Momo, Rambunctious Rascal"
+  ],
+  "leviathan": [
+   "Slinn Voda, the Rising Deep",
+   "Charix, the Raging Isle",
+   "Sin, Spira's Punishment"
+  ],
+  "lizard": [
+   "Gev, Scaled Scorch",
+   "Zirilan of the Claw",
+   "Rivaz of the Claw"
+  ],
+  "lobster": [
+   "Ragost, Deft Gastronaut",
+   "Rikala, Homarid King"
+  ],
+  "medusan": [
+   "Zero, Incorporeal Sensate"
+  ],
+  "mercenary": [
+   "Cloud, Ex-SOLDIER",
+   "Deadpool, Trading Card",
+   "Rakdos, the Muscle"
+  ],
+  "merfolk": [
+   "Kumena, Tyrant of Orazca",
+   "Hakbal of the Surging Soul",
+   "Tatyova, Benthic Druid"
+  ],
+  "minion": [
+   "K'rrik, Son of Yawgmoth",
+   "Chainer, Dementia Master",
+   "Xantcha, Sleeper Agent"
+  ],
+  "minotaur": [
+   "Neheb, Dreadhorde Champion",
+   "Moraug, Fury of Akoum",
+   "Neheb, the Eternal"
+  ],
+  "mite": [
+   "Skrelv, Defector Mite"
+  ],
+  "mole": [
+   "Anzrag, the Quake-Mole",
+   "Nyla, Shirshu Sleuth",
+   "Groundchuck & Dirtbag"
+  ],
+  "monk": [
+   "Azusa, Lost but Seeking",
+   "Narset, Enlightened Master",
+   "Shu Yun, the Silent Tempest"
+  ],
+  "monkey": [
+   "Kibo, Uktabi Prince",
+   "Ragavan, Nimble Pilferer",
+   "Hit-Monkey"
+  ],
+  "moogle": [
+   "Mog, Moogle Warrior",
+   "Cait Sith, Fortune Teller",
+   "Stiltzkin, Moogle Merchant"
+  ],
+  "moonfolk": [
+   "Meloku the Clouded Mirror",
+   "Kotori, Pilot Prodigy",
+   "Tamiyo, Inquisitive Student"
+  ],
+  "mount": [
+   "Calamity, Galloping Inferno",
+   "Fortune, Loyal Steed",
+   "Lagorin, Soul of Alacria"
+  ],
+  "mouse": [
+   "Mabel, Heir to Cragflame",
+   "Arthur, Marigold Knight",
+   "Tusk and Whiskers"
+  ],
+  "mutant": [
+   "Storm, Force of Nature",
+   "Wolverine, Best There Is",
+   "Leonardo, Leader in Blue"
+  ],
+  "myr": [
+   "Urtet, Remnant of Memnarch"
+  ],
+  "necron": [
+   "Szarekh, the Silent King",
+   "Imotekh the Stormlord",
+   "Trazyn the Infinite"
+  ],
+  "nephilim": [
+   "Nephilim Epochal"
+  ],
+  "nightmare": [
+   "Braids, Arisen Nightmare",
+   "Silvar, Devourer of the Free",
+   "Kathril, Aspect Warper"
+  ],
+  "ninja": [
+   "Satoru Umezawa",
+   "Yuriko, the Tiger's Shadow",
+   "Higure, the Still Wind"
+  ],
+  "noble": [
+   "Aragorn, the Uniter",
+   "Brago, King Eternal",
+   "Korvold, Fae-Cursed King"
+  ],
+  "nomad": [
+   "Pianna, Nomad Captain"
+  ],
+  "nymph": [
+   "Goldberry, River-Daughter",
+   "Sythis, Harvest's Hand",
+   "Kestia, the Cultivator"
+  ],
+  "ocampa": [
+   "Kes, Evolving Telepath"
+  ],
+  "octopus": [
+   "Lorthos, the Tidemaker",
+   "Octavia, Living Thesis",
+   "Ultros, Obnoxious Octopus"
+  ],
+  "officer": [
+   "Captain Kirk, Boldly Going",
+   "Picard, Leading by Example",
+   "Benjamin Sisko, Besieged"
+  ],
+  "ogre": [
+   "Ruric Thar, the Unbowed",
+   "Yidris, Maelstrom Wielder",
+   "Obeka, Splitter of Seconds"
+  ],
+  "ooze": [
+   "Slogurk, the Overslime",
+   "Experiment Kraj",
+   "Mimeoplasm, Revered One"
+  ],
+  "orc": [
+   "Burakos, Party Leader",
+   "Zurgo Helmsmasher",
+   "Gorbag of Minas Morgul"
+  ],
+  "orion": [
+   "D'Vana Tendi, Optimistic Ensign"
+  ],
+  "otter": [
+   "Bria, Riptide Rogue",
+   "Alania, Divergent Storm",
+   "Kitsa, Otterball Elite"
+  ],
+  "ox": [
+   "Groundchuck & Dirtbag"
+  ],
+  "peasant": [
+   "Rosie Cotton of South Lane",
+   "Sam, Loyal Attendant",
+   "Gran-Gran"
+  ],
+  "pegasus": [
+   "Thurid, Mare of Destiny"
+  ],
+  "performer": [
+   "Mary Jane Watson",
+   "Magar of the Magic Strings",
+   "Myra the Magnificent"
+  ],
+  "pest": [
+   "Blex, Vexing Pest",
+   "Blech, Loafing Pest",
+   "Gorma, the Gullet"
+  ],
+  "phelddagrif": [
+   "Phelddagrif"
+  ],
+  "phoenix": [
+   "Otharri, Suns' Glory",
+   "Syrix, Carrier of the Flame"
+  ],
+  "phyrexian": [
+   "Atraxa, Grand Unifier",
+   "Brudiclad, Telchor Engineer",
+   "Ixhel, Scion of Atraxa"
+  ],
+  "pilot": [
+   "Depala, Pilot Exemplar",
+   "Kotori, Pilot Prodigy",
+   "Greasefang, Okiba Boss"
+  ],
+  "pirate": [
+   "Admiral Beckett Brass",
+   "Malcolm, Keen-Eyed Navigator",
+   "Ragavan, Nimble Pilferer"
+  ],
+  "plant": [
+   "Bristly Bill, Spine Sower",
+   "The Necrobloom",
+   "Kirri, Talented Sprout"
+  ],
+  "praetor": [
+   "Elesh Norn, Mother of Machines",
+   "Sheoldred, the Apocalypse",
+   "Vorinclex, Voice of Hunger"
+  ],
+  "primarch": [
+   "Magnus the Red",
+   "Mortarion, Daemon Primarch"
+  ],
+  "q": [
+   "Q, Stacking the Deck",
+   "Trelane, Squire of Gothos",
+   "Q, Your Illustrious Host"
+  ],
+  "qu": [
+   "Quina, Qu Gourmet"
+  ],
+  "rabbit": [
+   "Baylen, the Haymaker",
+   "Kwain, Itinerant Meddler",
+   "Finneas, Ace Archer"
+  ],
+  "raccoon": [
+   "Bello, Bard of the Brambles",
+   "Muerra, Trash Tactician"
+  ],
+  "ranger": [
+   "Halana and Alena, Partners",
+   "Drizzt Do'Urden",
+   "Lara Croft, Tomb Raider"
+  ],
+  "rat": [
+   "Marrow-Gnawer",
+   "Karumonix, the Rat King",
+   "Splinter, Hamato Yoshi"
+  ],
+  "rebel": [
+   "Lin Sivvi, Defiant Hero",
+   "Cho-Manno, Revolutionary",
+   "Barret Wallace"
+  ],
+  "rhino": [
+   "Roon of the Hidden Realm",
+   "Rocksteady, Mutant Marauder",
+   "Perrie, the Pulverizer"
+  ],
+  "robot": [
+   "Slicer, Hired Muscle",
+   "Liberty Prime, Recharged",
+   "Optimus Prime, Hero"
+  ],
+  "rogue": [
+   "Anowon, the Ruin Thief",
+   "Tinybones, Trinket Thief",
+   "Marrow-Gnawer"
+  ],
+  "romulan": [
+   "Sela, Tal Shiar Paradox"
+  ],
+  "salamander": [
+   "Xolatoyac, the Smiling Flood"
+  ],
+  "samurai": [
+   "Isshin, Two Heavens as One",
+   "Chishiro, the Shattered Blade",
+   "Fumiko the Lowblood"
+  ],
+  "sand": [
+   "Sandman, Shifting Scoundrel"
+  ],
+  "saproling": [
+   "Shroofus Sproutsire"
+  ],
+  "satyr": [
+   "Gallia of the Endless Dance",
+   "Gallia, the Merrymaker",
+   "Gallia, Tragic Host"
+  ],
+  "scarecrow": [
+   "Reaper King",
+   "Rendmaw, Creaking Nest",
+   "The Swarmweaver"
+  ],
+  "scientist": [
+   "Dr. Madison Li",
+   "Davros, Dalek Creator",
+   "Dr. Eggman"
+  ],
+  "scorpion": [
+   "Akul the Unrepentant",
+   "Scorpion, Seething Striker"
+  ],
+  "scout": [
+   "Selvala, Heart of the Wilds",
+   "Frodo, Adventurous Hobbit",
+   "Hakbal of the Surging Soul"
+  ],
+  "serpent": [
+   "Koma, Cosmos Serpent",
+   "Aesi, Tyrant of Gyre Strait",
+   "Yorion, Sky Nomad"
+  ],
+  "shade": [
+   "Ihsan's Shade"
+  ],
+  "shaman": [
+   "Atla Palani, Nest Tender",
+   "Meren of Clan Nel Toth",
+   "Wort, Boggart Auntie"
+  ],
+  "shapeshifter": [
+   "Lazav, Dimir Mastermind",
+   "Orvar, the All-Form",
+   "Morophon, the Boundless"
+  ],
+  "shark": [
+   "Shabraz, the Skyshark",
+   "Captain Howler, Sea Scourge",
+   "Jaws, Relentless Predator"
+  ],
+  "shrine": [
+   "Go-Shintai of Life's Origin",
+   "Go-Shintai of Ancient Wars",
+   "Go-Shintai of Lost Wisdom"
+  ],
+  "siren": [
+   "Malcolm, Keen-Eyed Navigator",
+   "Maeve, Insidious Singer",
+   "Malcolm, Alluring Scoundrel"
+  ],
+  "skeleton": [
+   "Tinybones, Trinket Thief",
+   "Skithiryx, the Blight Dragon",
+   "Ozox, the Clattering King"
+  ],
+  "skrull": [
+   "Super-Skrull",
+   "Hulkling, Burgeoning Bruiser",
+   "Hulkling, Young Avenger"
+  ],
+  "skunk": [
+   "Olinda the Oblivious"
+  ],
+  "slug": [
+   "Toxrill, the Corrosive"
+  ],
+  "sliver": [
+   "Sliver Overlord",
+   "Sliver Hivelord",
+   "The First Sliver"
+  ],
+  "snake": [
+   "Seshiro the Anointed",
+   "Xyris, the Writhing Storm",
+   "Sidisi, Brood Tyrant"
+  ],
+  "soldier": [
+   "Odric, Master Tactician",
+   "Thalia, Guardian of Thraben",
+   "Darien, King of Kjeldor"
+  ],
+  "soltari": [
+   "Lyna, Veil of Vengeance"
+  ],
+  "sorcerer": [
+   "Kadena, Slinking Sorcerer",
+   "Ashling, the Limitless",
+   "Aziza, Mage Tower Captain"
+  ],
+  "specter": [
+   "Urgoros, the Empty One"
+  ],
+  "spellshaper": [
+   "Jaya Ballard, Task Mage",
+   "Mageta the Lion",
+   "Jolrael, Empress of Beasts"
+  ],
+  "sphinx": [
+   "Sharuum the Hegemon",
+   "Raffine, Scheming Seer",
+   "Tivit, Seller of Secrets"
+  ],
+  "spider": [
+   "Shelob, Child of Ungoliant",
+   "Arasta of the Endless Web",
+   "Ishkanah, Grafwidow"
+  ],
+  "spirit": [
+   "Millicent, Restless Revenant",
+   "Karador, Ghost Chieftain",
+   "Brago, King Eternal"
+  ],
+  "spy": [
+   "Black Widow, Super Spy",
+   "Agent Phil Coulson",
+   "Director Nick Fury"
+  ],
+  "squirrel": [
+   "Toski, Bearer of Secrets",
+   "Chatterfang, Squirrel General",
+   "Camellia, the Seedmiser"
+  ],
+  "starfish": [
+   "Plagon, Lord of the Beach"
+  ],
+  "survivor": [
+   "Joel, Resolute Survivor",
+   "Ellie, Brick Master",
+   "Abby, Merciless Soldier"
+  ],
+  "symbiote": [
+   "Venom, Evil Unleashed",
+   "Carnage, Crimson Chaos",
+   "Agent Venom"
+  ],
+  "synth": [
+   "Nick Valentine, Private Eye",
+   "Paladin Danse, Steel Maverick"
+  ],
+  "talaxian": [
+   "Neelix, Moral Support"
+  ],
+  "tamarian": [
+   "Dathon, His Heart Open"
+  ],
+  "thopter": [
+   "Hope of Ghirapur",
+   "Liberator, Urza's Battlethopter"
+  ],
+  "tiefling": [
+   "Farideh, Devil's Chosen",
+   "Karlach, Fury of Avernus",
+   "Prosper, Tome-Bound"
+  ],
+  "time-lord": [
+   "The Fourth Doctor",
+   "The Tenth Doctor",
+   "Missy"
+  ],
+  "toy": [
+   "Arabella, Abandoned Doll",
+   "Marvin, Murderous Mimic"
+  ],
+  "treefolk": [
+   "Doran, the Siege Tower",
+   "Treebeard, Gracious Host",
+   "Sapling of Colfenor"
+  ],
+  "trill": [
+   "Jadzia Dax, Living Legacy",
+   "Ezri Dax, Newly Joined",
+   "Curzon Dax, Bound by Blood"
+  ],
+  "troll": [
+   "Thrun, the Last Troll",
+   "Varolz, the Scar-Striped",
+   "Svella, Ice Shaper"
+  ],
+  "turtle": [
+   "Donatello, Gadget Master",
+   "Leonardo, Leader in Blue",
+   "Archelos, Lagoon Mystic"
+  ],
+  "tyranid": [
+   "The Swarmlord",
+   "Magus Lucea Kane",
+   "Old One Eye"
+  ],
+  "unicorn": [
+   "Lathiel, the Bounteous Dawn",
+   "Emiel the Blessed"
+  ],
+  "utrom": [
+   "Krang, Master Mind",
+   "Krang & Shredder",
+   "Krang, Utrom Warlord"
+  ],
+  "vampire": [
+   "Olivia Voldaren",
+   "Edgar Markov",
+   "Elenda, the Dusk Rose"
+  ],
+  "vau-n'akat": [
+   "Gwyndala, the Progeny"
+  ],
+  "vedalken": [
+   "Padeem, Consul of Innovation",
+   "Nin, the Pain Artist",
+   "Unctus, Grand Metatect"
+  ],
+  "villain": [
+   "Doctor Doom, King of Latveria",
+   "Thanos, the Mad Titan",
+   "Venom, Evil Unleashed"
+  ],
+  "vulcan": [
+   "Mr. Spock, Science Officer",
+   "Subcommander T'Pol",
+   "Sarek, Federation Ambassador"
+  ],
+  "wall": [
+   "The Walls of Ba Sing Se",
+   "Pramikon, Sky Rampart"
+  ],
+  "warlock": [
+   "Y'shtola, Night's Blessed",
+   "Prosper, Tome-Bound",
+   "Farideh, Devil's Chosen"
+  ],
+  "warrior": [
+   "Winota, Joiner of Forces",
+   "Najeela, the Blade-Blossom",
+   "Krenko, Mob Boss"
+  ],
+  "weasel": [
+   "The Infamous Cruelclaw"
+  ],
+  "weird": [
+   "Melek, Izzet Paragon",
+   "Melek, Reforged Researcher"
+  ],
+  "werewolf": [
+   "Ulrich of the Krallenhorde",
+   "Tovolar, Dire Overlord",
+   "Edgar, Moonlit Sovereign"
+  ],
+  "whale": [
+   "Ukkima, Stalking Shadow"
+  ],
+  "wizard": [
+   "Azami, Lady of Scrolls",
+   "Inalla, Archmage Ritualist",
+   "Kess, Dissident Mage"
+  ],
+  "wolf": [
+   "Voja, Jaws of the Conclave",
+   "Sarulf, Realm Eater",
+   "Torgal, A Fine Hound"
+  ],
+  "wraith": [
+   "Lord of the Nazgûl",
+   "Witch-king of Angmar",
+   "Witch-king, Bringer of Ruin"
+  ],
+  "wurm": [
+   "Grothama, All-Devouring"
+  ],
+  "yeti": [
+   "Isu the Abominable",
+   "Umaro, Raging Yeti"
+  ],
+  "zombie": [
+   "Wilhelt, the Rotcleaver",
+   "Varina, Lich Queen",
+   "Grimgrin, Corpse-Born"
+  ]
+ },
+ "pareja": {
+  "partner": [
+   "Thrasios, Triton Hero",
+   "Tymna the Weaver",
+   "Kraum, Ludevic's Opus"
+  ],
+  "partner_con": [
+   "Pir, Imaginative Rascal",
+   "Zndrsplt, Eye of Wisdom",
+   "Brallin, Skyshark Rider"
+  ],
+  "partner_grupo": [
+   "Wernog, Rider's Chaplain",
+   "Leonardo, the Balance",
+   "Ellie, Brick Master"
+  ],
+  "trasfondo": [
+   "Wilson, Refined Grizzly",
+   "Karlach, Fury of Avernus",
+   "Burakos, Party Leader"
+  ],
+  "doctor": [
+   "Rose Tyler",
+   "Clara Oswald",
+   "Sarah Jane Smith"
+  ]
+ }
+}

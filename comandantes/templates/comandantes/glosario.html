@@ -35,7 +35,7 @@
         <article class="entrada">
           <div class="ejemplos">
             {% for ejemplo in termino.ejemplos %}
-            <a class="ejemplo" href="{{ ejemplo.url }}" target="_blank" rel="noopener"{% if not forloop.first %} hidden{% endif %}>
+            <a class="ejemplo" href="{{ raiz }}{{ ejemplo.url }}"{% if not forloop.first %} hidden{% endif %}>
               <img src="{{ ejemplo.imagen }}" alt="{% t "Carta de ejemplo: {carta}" carta=ejemplo.nombre %}" loading="lazy" width="488" height="680">
               <small>{{ ejemplo.nombre }}</small>
             </a>

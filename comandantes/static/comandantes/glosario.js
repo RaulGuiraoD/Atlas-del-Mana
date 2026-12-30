@@ -116,7 +116,11 @@ if (capitulos.length) {
     capitulo.querySelector(".hojas").before(indice);
   }
 
+  // Se apunta el término abierto para que siga ahí al volver de una carta.
+  const seña = (t) => `${t.capitulo.dataset.clave}/${t.nombre}`;
+
   function ver(termino, desdeIndice) {
+    history.replaceState({ ...history.state, termino: seña(termino) }, "");
     for (const capitulo of capitulos) {
       capitulo.open = true;
       capitulo.hidden = capitulo !== termino.capitulo;
@@ -140,5 +144,6 @@ if (capitulos.length) {
 
   tomo.classList.add("libreta");
   tomo.prepend(marcas);
-  ver(terminos.find((t) => t.capitulo.open) || terminos[0]);
+  const anterior = history.state?.termino;
+  ver(terminos.find((t) => seña(t) === anterior) || terminos.find((t) => t.capitulo.open) || terminos[0]);
 }

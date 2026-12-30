@@ -76,6 +76,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `comandantes/orden.py`: primero lo que más encaja y sin repetir carta hasta que hayan salido las demás. `motivos.py`: por qué sale cada carta. `colores.py`: Izzet, Jeskai...
 - `comandantes/glosario.py` y `glosario.json`: descripciones de habilidades, mecánicas, razas y parejas (las de estilos están en `estilos.py`). Algunas razas dicen «el único comandante es…»: si sale otro, hay que cambiarlas a mano.
 - `comandantes/glosario_detalles.json`: el segundo párrafo de cada término (en razas, solo las más jugadas). `glosario_datos.py`: colores, estilos y número de comandantes de cada término, calculados con nuestras cartas.
+- `comandantes/glosario_ejemplos.json`: las cartas de ejemplo de cada término, conocidas y comprobadas. La primera es la portada y no se repite entre términos; las demás, sí. Si una deja de encajar o el término es nuevo, se eligen solas. La carta lleva a su página, no a Scryfall.
 
 ## API
 `GET /api/comandantes?colores=BG&mv=3,4&cantidad=1`
