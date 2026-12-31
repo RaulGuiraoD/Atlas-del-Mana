@@ -3,10 +3,10 @@ from html import unescape
 from urllib.parse import parse_qs, urlparse
 
 from django.contrib.staticfiles import finders
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import cuestionario, importacion
+from comandantes.memoria import cache
 
 from .cartas import carta
 

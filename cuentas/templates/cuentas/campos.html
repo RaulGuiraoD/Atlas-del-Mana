@@ -1,0 +1,6 @@
+{% csrf_token %}{{ redirect_field }}
+{% for error in form.non_field_errors %}<p class="aviso" role="alert">{{ error }}</p>{% endfor %}
+{% for campo in form %}{% if campo.is_hidden %}{{ campo }}{% else %}<div class="campo">
+  <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}
+  {% for error in campo.errors %}<p class="falta-campo" role="alert">{{ error }}</p>{% endfor %}
+</div>{% endif %}{% endfor %}

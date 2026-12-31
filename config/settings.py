@@ -12,6 +12,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get("DEBUG") == "1"
 EN_PRUEBAS = "test" in sys.argv
 
+# Las cuentas (docs/diseno-cuentas.md). Se encienden cuando la base de datos tiene sus tablas.
+CUENTAS = os.environ.get("CUENTAS") == "1"
+CUENTAS_REGISTRO = os.environ.get("CUENTAS_REGISTRO", "1") == "1"
+CORREOS_AL_DIA = 100
+CORREOS_RESERVADOS = 30  # para recuperar contraseñas y avisos
+
 SECRET_KEY = os.environ.get("SECRET_KEY", "")
 if not SECRET_KEY:
     if not (DEBUG or EN_PRUEBAS):
@@ -23,7 +29,7 @@ if os.environ.get("VERCEL"):
     ALLOWED_HOSTS.append(".vercel.app")
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    "cuentas.apps.AdminSeguro",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -31,6 +37,10 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "comandantes",
+    "cuentas",  # antes que allauth: sus plantillas mandan
+    "allauth",
+    "allauth.account",
+    "allauth.mfa",
 ]
 
 MIDDLEWARE = [
@@ -43,6 +53,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -82,6 +93,46 @@ def base_de_datos(url):
 
 DATABASES = {"default": base_de_datos(os.environ.get("DATABASE_URL"))}
 
+# La principal es común a todos los servidores: los límites de intentos no valen si cada uno cuenta lo suyo.
+CACHES = {
+    "default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "cuentas_cache", "OPTIONS": {"MAX_ENTRIES": 10000}},
+    "memoria": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "memoria"},
+}
+
+AUTHENTICATION_BACKENDS = ["cuentas.adaptador.Entrada"]
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",  # las anteriores, que se pasan a Argon2 al entrar
+]
+_VALIDACION = "django.contrib.auth.password_validation."
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": f"{_VALIDACION}MinimumLengthValidator", "OPTIONS": {"min_length": 10}},
+    {"NAME": f"{_VALIDACION}UserAttributeSimilarityValidator", "OPTIONS": {"user_attributes": ["email"]}},
+    {"NAME": f"{_VALIDACION}CommonPasswordValidator"},
+    {"NAME": f"{_VALIDACION}NumericPasswordValidator"},
+]
+LOGIN_URL = "account_login"
+LOGIN_REDIRECT_URL = "/"
+ACCOUNT_ADAPTER = "cuentas.adaptador.Adaptador"
+ACCOUNT_LOGIN_METHODS = {"email"}
+ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*"]
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_PREVENT_ENUMERATION = True
+ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = False
+ACCOUNT_REAUTHENTICATION_REQUIRED = True
+ACCOUNT_REAUTHENTICATION_METHODS = {"password", "mfa"}
+ACCOUNT_SESSION_REMEMBER = None  # lo elige cada uno con su casilla
+ACCOUNT_LOGOUT_REDIRECT_URL = "/"
+ACCOUNT_RATE_LIMITS = {
+    "signup": "5/h/ip",
+    "login_failed": "10/m/ip,5/5m/key",
+    "reset_password": "5/h/ip,3/h/key",
+}
+MFA_ADAPTER = "cuentas.adaptador.AdaptadorDosPasos"
+MFA_TOTP_ISSUER = "El Atlas del Maná"
+MFA_TOTP_TOLERANCE = 1  # 30 segundos de margen, por si el reloj del móvil no va fino
+
 # El idioma va en la dirección: /en en inglés, sin nada en español.
 LANGUAGE_CODE = "es"
 LANGUAGES = [("es", "Español"), ("en", "English")]
@@ -106,7 +157,7 @@ REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [],
     "UNAUTHENTICATED_USER": None,
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
-    "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
+    "DEFAULT_THROTTLE_CLASSES": ["comandantes.memoria.Limite"],
     "DEFAULT_THROTTLE_RATES": {"anon": "60/min"},
 }
 

@@ -1,10 +1,10 @@
 import re
 from xml.etree import ElementTree
 
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
+from comandantes.memoria import cache
 from comandantes.models import Carta, Popularidad
 
 from .cartas import carta

@@ -1,9 +1,9 @@
 from unittest import mock
 
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
+from comandantes.memoria import cache
 
 from .cartas import carta
 

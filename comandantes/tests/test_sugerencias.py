@@ -2,13 +2,13 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
-from django.core.cache import cache
 from django.core.management import call_command
 from django.test import Client, TestCase
 from django.utils import timezone
 
 from comandantes import importacion, sugerencias
 from comandantes.documento import documento
+from comandantes.memoria import cache
 from comandantes.models import Carta, Envio, Rasgo, Sugerencia
 from comandantes.temas import basura, clasificar, limpiar
 

@@ -1,8 +1,8 @@
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
 from comandantes.colores import nombre_colores
+from comandantes.memoria import cache
 
 from .cartas import carta
 

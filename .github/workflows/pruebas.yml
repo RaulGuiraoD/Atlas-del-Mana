@@ -11,4 +11,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
+      - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test
+      - name: Buscar fallos de seguridad conocidos en las librerías
+        run: pipx run pip-audit -r requirements.txt --no-deps --disable-pip

@@ -2,9 +2,9 @@
 
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
-from rest_framework.throttling import AnonRateThrottle
 
 from .idioma import actual
+from .memoria import Limite
 from .paginas import _demasiadas
 
 # El correo público del proyecto. Mientras esté vacío, se escribe por GitHub.
@@ -19,7 +19,7 @@ APARTADOS = {
 
 @require_GET
 def pagina(request, apartado):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     titulo, descripcion = APARTADOS[apartado]
     contexto = {

@@ -4,10 +4,10 @@ import re
 from pathlib import Path
 from unittest.mock import patch
 
-from django.core.cache import cache
 from django.test import SimpleTestCase, TestCase
 
 from comandantes import legal
+from comandantes.memoria import cache
 
 APP = Path(__file__).parent.parent
 SCRIPTS = APP / "static" / "comandantes"

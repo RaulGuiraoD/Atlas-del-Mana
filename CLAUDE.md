@@ -27,7 +27,7 @@ export DEBUG=1
 En Windows (PowerShell): `.venv\Scripts\python` en lugar de `.venv/bin/python` y `$env:DEBUG="1"`.
 Despliegue: `vercel.json` (región fra1) y `.python-version`; las migraciones y cartas las pone GitHub Actions.
 
-Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local), `TOPDECK_API_KEY` (solo para `actualizar_torneos`; secreto de GitHub, nunca en la web).
+Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local), `CUENTAS` (`1` las enciende; sin ella no existen), `CUENTAS_REGISTRO` (`0` cierra las altas), `TOPDECK_API_KEY` (solo para `actualizar_torneos`; secreto de GitHub, nunca en la web).
 
 ## Mapa
 - `comandantes/reglas.py`: quién puede ser comandante y con quién se empareja.
@@ -65,6 +65,9 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/pase.js`: la transición propia de cada grimorio (tinta, fuego, agua, tallos, noche, zarpazo): tapa, cambia y destapa en 1,3 s. Usa el ruido de `fondo.js`. Sin WebGL se pasa la página; con movimiento reducido, cambia al momento.
 - `static/comandantes/avisos.js`, `css/avisos.css`: lo que el navegador pintaría a su manera: `Avisos.confirmar()`, avisos de campos, ayudas (`data-pista`, nunca `title`), desplegables y casillas.
 - `comandantes/buscadores.py`, `templates/comandantes/metadatos.html`: robots, mapa del sitio y descripción de cada página. Las búsquedas y lo personal no se indexan (`oculta`).
+- `cuentas/`: las cuentas (django-allauth), apagadas hasta tenerlas enteras. `urls.py`: solo las páginas que se usan, todas 404 si `CUENTAS` está apagado. `models.py`: lo que se guarda. `adaptador.py`: lo que se cambia de allauth (entrar por correo, huella en vez de IP, claves de los dos pasos cifradas con `SECRET_KEY`: si cambia, hay que ponerlos otra vez). `limites.py`: topes de correos.
+- `cuentas/administracion.py`: `/admin` pide los dos pasos siempre que haya cuentas. Órdenes: `preparar_admin` (da por bueno el correo del superusuario; `--sin-dos-pasos USUARIO` si se pierde el móvil) y `limpiar_cuentas` (cada noche). Ninguna escribe correos: los registros de GitHub son públicos. `.github/workflows/migrar.yml` crea las tablas al llegar a `main`.
+- `comandantes/memoria.py`: la caché de la web, en cada servidor. La `default` está en la base de datos y es solo para los límites de las cuentas: no usarla en las páginas de siempre. `Limite`: peticiones por minuto.
 - `comandantes/legal.py`, `templates/comandantes/legal/`: `/privacidad`, `/cookies` y `/condiciones`, un archivo por idioma. `CONTACTO` es el correo público; vacío, se contacta por GitHub. Si cambia lo que se guarda o cuánto dura, cambia ahí en el mismo commit.
 - `static/comandantes/permisos.js`: qué puede recordar el navegador (`atlas-cookies`), por grupos: aspecto y partida. Lo que se puede apagar se guarda con `Permisos.guardar()`, nunca directamente. Sin respuesta, todo activo; se vuelve a preguntar a los 6 meses.
 - `static/comandantes/cookies.js`, `css/legal.css`: el aviso y la ventana de Cookies y Privacidad, que enseña el texto de sus páginas. «Rechazar» y «Aceptar todo», siempre iguales.
@@ -162,7 +165,7 @@ Dorso oficial de Magic en la partida al azar (decisión de Raúl).
 Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
 
 ## Ideas para más adelante
-- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hecho el paso 1 (cookies y textos legales).
+- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hechos los pasos 1 (cookies y textos legales) y 2 (base), con las cuentas apagadas.
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,

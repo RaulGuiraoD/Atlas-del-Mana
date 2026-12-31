@@ -2,13 +2,13 @@ from django.db.models import prefetch_related_objects
 from rest_framework.decorators import api_view, throttle_classes
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
-from rest_framework.throttling import AnonRateThrottle
 
 from .artes import contexto as con_artes
 from .artes import de as artes_de
 from .busqueda import buscar
 from .catalogo import filtros as catalogo
 from .filtros import Filtros
+from .memoria import Limite
 from .models import Carta
 from .motivos import motivos
 from .nombres import por_nombre
@@ -46,7 +46,7 @@ def filtros(request):
     return Response({"filtros": catalogo(lang)})
 
 
-class LimiteNombres(AnonRateThrottle):
+class LimiteNombres(Limite):
     # El autocompletado pide más a menudo que una búsqueda.
     scope = "nombres"
     rate = "120/min"

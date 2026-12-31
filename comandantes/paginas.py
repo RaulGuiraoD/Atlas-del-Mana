@@ -9,7 +9,6 @@ from django.http import Http404, QueryDict
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods
-from rest_framework.throttling import AnonRateThrottle
 
 from . import cartas_es, precios
 from .artes import contexto as con_artes
@@ -28,6 +27,7 @@ from .filtros import Filtros
 from .glosario import secciones
 from .idioma import actual, lista, raiz, t
 from .marcados import marcados, separados
+from .memoria import Limite
 from .models import Importacion, Popularidad, Sugerencia
 from .motivos import afinidad, distintivos, motivos
 from .nombres import por_nombre, quiza
@@ -69,7 +69,7 @@ def _demasiadas(request):
 
 @require_GET
 def inicio(request):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
 
     filtros = catalogo(actual(), web=True)
@@ -144,21 +144,21 @@ def _por_nombre(texto, contexto):
 
 @require_GET
 def partida(request):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     return render(request, "comandantes/partida.html")
 
 
 @require_GET
 def favoritos(request):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     return render(request, "comandantes/favoritos.html")
 
 
 @require_GET
 def parecidos(request):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     try:
         cartas, estado = leer(request.GET.get("carta", "")), 404
@@ -191,7 +191,7 @@ def ir_a_comandante(request):
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def un_comandante(request, trozo):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     carta = por_direccion(trozo)
     if not carta:
@@ -226,7 +226,7 @@ def un_comandante(request, trozo):
 @require_GET
 def cedh(request):
     """Lo más jugado en torneos, del primero al último: en solitario o en pareja."""
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     if not hay_popularidad():
         return render(request, "comandantes/cedh.html")
@@ -250,7 +250,7 @@ def cedh(request):
 
 @require_GET
 def cuestionario(request):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     respuestas = elegidas(request.GET) if request.GET else None
     if respuestas:
@@ -262,7 +262,7 @@ def cuestionario(request):
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def sugerencias(request):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     error, estado = None, 200
     if request.method == "POST":
@@ -293,7 +293,7 @@ def caducada(request, reason=""):
 
 @require_GET
 def glosario(request):
-    if not AnonRateThrottle().allow_request(request, None):
+    if not Limite().allow_request(request, None):
         return _demasiadas(request)
     buscado = request.GET.get("q", "")[:50]
     contexto = {"buscado": buscado, "secciones": secciones(buscado, request.GET.get("tipo", ""))}

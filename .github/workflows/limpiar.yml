@@ -1,4 +1,4 @@
-name: Limpiar sugerencias
+name: Limpiar sugerencias y cuentas
 on:
   schedule:
     - cron: "23 3 * * *" # cada noche
@@ -16,11 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Borrar huellas y dudosas antiguas
+      - name: Borrar lo que ya ha caducado
         run: |
           if [ -z "$DATABASE_URL" ]; then
             echo "::notice::Falta el secreto DATABASE_URL; no se limpia."
             exit 0
           fi
           pip install -r requirements.txt
+          python manage.py migrate
           python manage.py limpiar_sugerencias
+          python manage.py limpiar_cuentas

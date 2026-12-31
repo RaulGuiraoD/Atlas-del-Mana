@@ -4,8 +4,9 @@ import re
 from pathlib import Path
 from unittest.mock import patch
 
-from django.core.cache import cache
 from django.test import TestCase, override_settings
+
+from comandantes.memoria import cache
 
 APP = Path(__file__).parent.parent
 PAGINAS = ["/", "/glosario", "/partida", "/cuestionario", "/favoritos", "/parecidos", "/sugerencias", "/privacidad", "/cookies", "/condiciones"]
@@ -52,7 +53,7 @@ class Avisos(TestCase):
         self.assertContains(respuesta, "Algo ha fallado", status_code=500)
 
     def test_demasiadas_peticiones(self):
-        with patch("comandantes.paginas.AnonRateThrottle.allow_request", return_value=False):
+        with patch("comandantes.paginas.Limite.allow_request", return_value=False):
             for ruta in PAGINAS:
                 self.assertContains(self.client.get(ruta), "Demasiadas peticiones", status_code=429)
                 self.assertContains(self.client.get(ruta), "css/base.css", status_code=429)

@@ -2,11 +2,11 @@ import io
 import json
 from unittest import mock
 
-from django.core.cache import cache
 from django.core.management import CommandError, call_command
 from django.test import TestCase
 
 from comandantes import importacion, popularidad, topdeck
+from comandantes.memoria import cache
 from comandantes.models import Popularidad
 
 from .cartas import carta

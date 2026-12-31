@@ -4,11 +4,11 @@ import re
 from collections import Counter
 from math import log
 
-from django.core.cache import cache
 from django.db.models import Q
 
 from .estilos import ESTILOS
 from .idioma import traducir
+from .memoria import cache
 from .models import Carta, Pareja, Rasgo
 
 PESOS = {"estilo": 3, "mecanica": 2, "habilidad": 1}

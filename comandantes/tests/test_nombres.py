@@ -1,9 +1,9 @@
 """Búsqueda por nombre cuando no sale nada o salen demasiados."""
 
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
+from comandantes.memoria import cache
 from comandantes.nombres import quiza
 from comandantes.paginas import POR_PAGINA
 

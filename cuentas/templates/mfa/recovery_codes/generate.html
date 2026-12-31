@@ -1,0 +1,10 @@
+{% extends "cuentas/hoja.html" %}
+{% block titulo %}Códigos nuevos{% endblock %}
+{% block contenido %}
+<h2>Hacer códigos nuevos</h2>
+<p>Los {{ unused_code_count }} que te quedan dejarán de valer.</p>
+<form method="post" action="{% url "mfa_generate_recovery_codes" %}">
+  {% include "cuentas/campos.html" %}
+  <button class="boton">Hacer otros</button>
+</form>
+{% endblock %}

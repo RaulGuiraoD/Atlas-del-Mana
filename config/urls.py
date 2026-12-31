@@ -21,6 +21,7 @@ urlpatterns = [
         path("favoritos", paginas.favoritos),
         path("cedh", paginas.cedh),
         path("sugerencias", paginas.sugerencias),
+        path("cuenta/", include("cuentas.urls")),
         *(path(apartado, legal.pagina, {"apartado": apartado}) for apartado in legal.APARTADOS),
         prefix_default_language=False,
     ),

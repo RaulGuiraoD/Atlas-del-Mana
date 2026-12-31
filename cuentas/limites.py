@@ -1,0 +1,27 @@
+"""Topes de correos: los que caben al día en total y los que puede recibir cada persona."""
+
+from django.conf import settings
+from django.core.cache import cache
+from django.db.models import F
+from django.utils import timezone
+from django.utils.crypto import salted_hmac
+
+from .models import CorreosDelDia
+
+POR_PERSONA = 5
+
+
+def cabe_correo(correo, reserva=False):
+    """Apunta un correo y dice si puede salir. La reserva es para recuperar contraseñas y avisos."""
+    dia = timezone.localdate()
+    clave = f"correos:{salted_hmac('correos', f'{dia}|{correo.strip().lower()}', algorithm='sha256').hexdigest()}"
+    suyos = cache.get(clave, 0)
+    if suyos >= POR_PERSONA:
+        return False
+    tope = settings.CORREOS_AL_DIA - (0 if reserva else settings.CORREOS_RESERVADOS)
+    CorreosDelDia.objects.get_or_create(dia=dia)
+    # Sumar y comprobar a la vez: dos peticiones juntas no se cuelan.
+    if not CorreosDelDia.objects.filter(dia=dia, cantidad__lt=tope).update(cantidad=F("cantidad") + 1):
+        return False
+    cache.set(clave, suyos + 1, 24 * 60 * 60)
+    return True

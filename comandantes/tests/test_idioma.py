@@ -4,11 +4,11 @@ import json
 import re
 from pathlib import Path
 
-from django.core.cache import cache
 from django.test import SimpleTestCase, TestCase
 
 from comandantes import importacion
 from comandantes.idioma import textos
+from comandantes.memoria import cache
 from comandantes.models import Carta
 
 from .cartas import carta

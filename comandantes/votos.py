@@ -4,12 +4,12 @@ import re
 from collections import Counter
 from difflib import get_close_matches
 
-from django.core.cache import cache
 from django.db import DatabaseError
 from django.utils import timezone
 
 from .estilos import ESTILOS
 from .idioma import t, traducir
+from .memoria import cache
 from .models import Rasgo, Voto
 from .nombres import sin_acentos
 from .sugerencias import Demasiadas, Rechazada, huella_de

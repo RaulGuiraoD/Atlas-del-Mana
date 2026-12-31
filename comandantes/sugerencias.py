@@ -5,10 +5,10 @@ from ipaddress import ip_address, ip_network
 
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
-from rest_framework.throttling import AnonRateThrottle
 
 from .estilos import ESTILOS
 from .idioma import t
+from .memoria import Limite
 from .models import Carta, Envio, Sugerencia
 from .nombres import por_nombre, sin_acentos
 from .temas import basura, clasificar, limpiar
@@ -85,16 +85,21 @@ def _de_carta(datos):
     return {"carta": carta, "motivo": motivo, "estilo": estilo}
 
 
-def huella_de(request, dia):
-    """Distinta cada día y cifrada con la clave de la web: no permite saber la IP."""
+def conexion(request):
+    """La IP de quien visita; en IPv6, la de su casa."""
     # Vercel escribe la IP real; la primera es la del visitante.
-    ip = (AnonRateThrottle().get_ident(request) or "").split(",")[0].strip()
+    ip = (Limite().get_ident(request) or "").split(",")[0].strip()
     try:
         if ip_address(ip).version == 6:  # una casa tiene muchas direcciones con el mismo principio
             ip = str(ip_network(f"{ip}/64", strict=False))
     except ValueError:
         pass
-    return salted_hmac("sugerencias", f"{dia}|{ip}", algorithm="sha256").hexdigest()
+    return ip
+
+
+def huella_de(request, dia):
+    """Distinta cada día y cifrada con la clave de la web: no permite saber la IP."""
+    return salted_hmac("sugerencias", f"{dia}|{conexion(request)}", algorithm="sha256").hexdigest()
 
 
 def recibir(request):

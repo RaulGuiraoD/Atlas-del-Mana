@@ -1,7 +1,6 @@
 from datetime import timedelta
 from io import StringIO
 
-from django.core.cache import cache
 from django.core.management import call_command
 from django.test import Client, TestCase
 from django.utils import timezone
@@ -10,6 +9,7 @@ from comandantes import explicaciones, importacion, votos
 from comandantes.curiosidades import curiosidades, del_color
 from comandantes.documento import documento
 from comandantes.estilos import ESTILOS
+from comandantes.memoria import cache
 from comandantes.models import Carta, Popularidad, Rasgo, Voto
 
 from .cartas import carta

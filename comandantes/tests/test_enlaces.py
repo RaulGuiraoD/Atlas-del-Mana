@@ -1,10 +1,10 @@
 from types import SimpleNamespace
 
-from django.core.cache import cache
 from django.test import SimpleTestCase, TestCase
 
 from comandantes import estilos, importacion
 from comandantes.enlaces import edhrec
+from comandantes.memoria import cache
 from comandantes.models import Carta
 
 from .cartas import carta

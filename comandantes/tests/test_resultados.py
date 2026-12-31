@@ -1,10 +1,10 @@
 from pathlib import Path
 
 from django.conf import settings
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
+from comandantes.memoria import cache
 from comandantes.motivos import distintivos
 
 from .cartas import carta

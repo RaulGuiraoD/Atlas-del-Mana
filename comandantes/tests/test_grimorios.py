@@ -1,8 +1,9 @@
 import re
 from pathlib import Path
 
-from django.core.cache import cache
 from django.test import TestCase
+
+from comandantes.memoria import cache
 
 ESTATICOS = Path(__file__).parent.parent / "static" / "comandantes"
 PAGINAS = ["/", "/glosario", "/partida", "/cuestionario", "/favoritos", "/parecidos", "/sugerencias"]

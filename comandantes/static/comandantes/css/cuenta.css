@@ -1,0 +1,17 @@
+/* Páginas de la cuenta. */
+.legal.cuenta { padding-bottom: 1.75rem; }
+.cuenta form { display: grid; gap: 1rem; justify-items: start; margin-top: 1rem; }
+.campo { display: grid; gap: .3rem; width: min(100%, 24rem); }
+.campo label { font-weight: 700; }
+.campo input:not([type=checkbox]) { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 1px solid var(--sepia); border-radius: 3px; background: transparent; color: var(--tinta); font: inherit; }
+.campo input[type=checkbox] { width: 1.35rem; height: 1.35rem; margin: 0; border: 1px solid var(--sepia); border-radius: 3px; appearance: none; background: transparent; cursor: pointer; }
+.campo input[type=checkbox]:checked { border-color: var(--sello); background: var(--sello); }
+.campo input[type=checkbox]:checked::before { content: "✓"; display: block; color: var(--sobre); font: 700 1.1rem/1.25rem sans-serif; text-align: center; }
+.campo:has(input[type=checkbox]) { grid-template-columns: auto 1fr; align-items: center; gap: .6rem; }
+.campo:has(input[type=checkbox]) label { order: 1; }
+.cuenta .falta-campo { margin: 0; color: var(--error); font-weight: 700; }
+.qr { width: 13rem; margin: 0 0 1rem; padding: .75rem; background: #fff; }
+.qr svg { display: block; width: 100%; height: auto; }
+.codigos { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.codigos code { font-size: 1.1rem; color: var(--tinta); }
+.legal.cuenta a.boton:not(.suave) { color: var(--sobre); }

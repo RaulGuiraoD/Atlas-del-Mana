@@ -1,0 +1,12 @@
+{% extends "cuentas/hoja.html" %}
+{% block titulo %}Pon los dos pasos{% endblock %}
+{% block contenido %}
+<h2>Pon los dos pasos</h2>
+<p>Para administrar la web hacen falta. Escanea este dibujo con una aplicación de códigos (Google Authenticator, Aegis, 1Password...) y escribe el que te dé.</p>
+<div class="qr">{{ totp_svg|safe }}</div>
+<p>¿No puedes escanearlo? Escribe esta clave en la aplicación:<br><code>{{ form.secret }}</code></p>
+<form method="post" action="{% url "mfa_activate_totp" %}">
+  {% include "cuentas/campos.html" %}
+  <button class="boton">Activar</button>
+</form>
+{% endblock %}
