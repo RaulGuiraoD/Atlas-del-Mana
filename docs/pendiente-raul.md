@@ -27,12 +27,15 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
 6. - [ ] En Google Cloud, crear el acceso y poner `GOOGLE_ID` y `GOOGLE_CLAVE` en Vercel, como en el paso 2. La guía se escribe al llegar a ese paso.
 
 ## D. Encender (al final, paso 7)
+Antes de encender falta programar (no te toca a ti): el aviso y el borrado de las cuentas sin usar en 24 meses, que promete la privacidad. Cuando esté, habrá que poner `CORREO_USUARIO` y `CORREO_CLAVE` también como secretos de GitHub, porque se envía desde allí cada noche.
+
 7. - [ ] En Vercel, `CUENTAS` = `1` en Production, y volver a desplegar.
    - [ ] Entrar en `/admin` enseguida: desde entonces se entra **con el correo**, no con el usuario. Pide poner los dos pasos con una aplicación del móvil.
    - [ ] Guardar los códigos de recuperación fuera del móvil.
 8. Probar en móviles de verdad (iPhone y Android):
    - [ ] Crear una cuenta con un correo de Gmail y otra con uno de Outlook. Mirar si el código llega y si cae en spam.
    - [ ] Pedir una contraseña nueva y abrir el enlace desde el móvil.
+   - [ ] En «Mi cuenta»: cambiar el correo y la contraseña, cerrar la sesión de otro dispositivo, descargar los datos y borrar una cuenta de prueba.
    - [ ] Probar un correo en español y otro desde `/en`.
 
 ## A tener en cuenta

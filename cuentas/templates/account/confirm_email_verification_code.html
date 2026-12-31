@@ -2,7 +2,7 @@
 {% load atlas %}
 {% block titulo %}{% t "Escribe el código" %}{% endblock %}
 {% block pagina %}<main class="libro">
-  {% include "cuentas/marcas.html" with clave="habilidad" %}
+  {% if user.is_authenticated %}{% include "cuentas/marcas_mias.html" with parte="acceso" %}{% else %}{% include "cuentas/marcas.html" with clave="habilidad" %}{% endif %}
   <div class="tomo cuenta" data-clave="habilidad">
   <section class="pagina-placa">
     {% include "cuentas/placa.html" with lema="Ya casi está" titulo="Falta un paso" texto="Así sabemos que el correo es tuyo y que podrás recuperar la cuenta." %}
@@ -18,7 +18,7 @@
     </form>
     <form class="enlaces" method="post" action="{% url "account_email_verification_sent" %}">{% csrf_token %}
       {% if can_resend %}<button class="de-texto" name="action" value="resend">{% t "Enviar otro código" %}</button>{% endif %}
-      <a href="{% url "account_signup" %}?empezar=1">{% t "Cambiar el correo" %}</a>
+      {% if user.is_authenticated %}<a href="{% url "cuenta_acceso" %}">{% t "Cancelar" %}</a>{% else %}<a href="{% url "account_signup" %}?empezar=1">{% t "Cambiar el correo" %}</a>{% endif %}
     </form>
   </section>
   </div>

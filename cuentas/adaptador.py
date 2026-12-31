@@ -20,6 +20,7 @@ from django.contrib import messages
 from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.hashers import make_password
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 
@@ -47,6 +48,10 @@ class Adaptador(DefaultAccountAdapter):
         **DefaultAccountAdapter.error_messages,
         "email_password_mismatch": t_luego("El correo o la contraseña no coinciden."),
         "incorrect_password": t_luego("La contraseña no es correcta."),
+        "enter_current_password": t_luego("La contraseña no es correcta."),
+        # Solo con el código bueno: quien lo tiene es el dueño de ese correo.
+        "email_taken": t_luego("No se ha cambiado: ese correo ya es de otra cuenta."),
+        "duplicate_email": t_luego("Ya es el correo de tu cuenta."),
         "incorrect_code": t_luego("El código no es correcto."),
         "too_many_login_attempts": t_luego("Demasiados intentos. Espera unos minutos y prueba otra vez."),
         "rate_limited": t_luego("Espera un minuto antes de pedir otro código."),
@@ -69,6 +74,13 @@ class Adaptador(DefaultAccountAdapter):
     def get_logout_redirect_url(self, request):
         return f"{raiz()}/"
 
+    def get_password_change_redirect_url(self, request):
+        return reverse("cuenta_acceso") + "#acceso"
+
+    def get_email_verification_redirect_url(self, email_address):
+        """Solo al cambiar el correo: al crear la cuenta se sigue entrando."""
+        return self.get_password_change_redirect_url(peticion.request)
+
     def get_reset_password_from_key_url(self, key):
         return direccion("account_reset_password_from_key", uidb36="UID", key="KEY").replace("UID-KEY", quote(key))
 
@@ -76,7 +88,7 @@ class Adaptador(DefaultAccountAdapter):
         """Solo los fallos: lo que sale bien ya se ve en la página."""
         if level >= messages.ERROR:
             if message_template == CADUCADO:
-                message = t("El código ha caducado. Entra con tu correo y te enviaremos otro.")
+                message = t("El código ha caducado. Pide otro.") if request.user.is_authenticated else t("El código ha caducado. Entra con tu correo y te enviaremos otro.")
             messages.add_message(request, level, message or t("No se ha podido hacer. Inténtalo otra vez."))
 
     # Correos
@@ -93,7 +105,7 @@ class Adaptador(DefaultAccountAdapter):
                 montar(template_prefix, email, {**context, "request": request}).send()
             except (SMTPException, OSError) as error:
                 registro.error("Correo sin enviar: %s", type(error).__name__)
-                fallo = t("Espera un minuto y entra con tu correo y tu contraseña: te enviaremos otro código.")
+                fallo = t("Espera un minuto y prueba otra vez. Tu correo no ha cambiado.") if request.user.is_authenticated else t("Espera un minuto y entra con tu correo y tu contraseña: te enviaremos otro código.")
         if fallo and normal:
             clear_login(request)
             aviso = {"titulo": t("No hemos podido enviar el correo"), "texto": fallo}
@@ -104,9 +116,12 @@ class Adaptador(DefaultAccountAdapter):
         self.send_mail("account/email/account_already_exists", email, {})
 
     def send_notification_mail(self, template_prefix, user, context=None, email=None):
-        email = email or EmailAddress.objects.get_primary_email(user)
-        if email and template_prefix in AVISOS:
-            self.send_mail(template_prefix, email, context or {})
+        if template_prefix not in AVISOS:
+            return
+        context = context or {}
+        # Si cambia el correo, se avisa al de antes y al nuevo.
+        for uno in {email or EmailAddress.objects.get_primary_email(user), context.get("to_email")} - {None}:
+            self.send_mail(template_prefix, uno, context)
 
 
 class AdaptadorDosPasos(DefaultMFAAdapter):

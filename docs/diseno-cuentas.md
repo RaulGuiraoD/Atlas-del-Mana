@@ -26,7 +26,8 @@ Como en los bocetos. Lo que conviene no olvidar:
 | `/cuenta/entrar`, `/cuenta/crear`, `/cuenta/verificar` | Entrar y registrarse |
 | `/cuenta/recuperar`, `/cuenta/nueva/<clave>` | Contraseña olvidada |
 | `/cuenta`, `/cuenta/acceso`, `/cuenta/sesiones`, `/cuenta/datos` | Mi cuenta |
-| `/cuenta/salir`, `/cuenta/borrar`, `/cuenta/descargar` | Solo por POST |
+| `/cuenta/correo`, `/cuenta/contrasena`, `/cuenta/borrar` | Cambiar y borrar. Antes de tocar nada piden la contraseña |
+| `/cuenta/salir`, `/cuenta/descargar`, `/cuenta/sesiones/cerrar`, `/cuenta/artes/quitar` | Solo por POST |
 | `/privacidad`, `/cookies`, `/condiciones` | Textos legales |
 
 En inglés, las mismas bajo `/en`.
@@ -44,7 +45,7 @@ Aplicación nueva, `cuentas/`, separada de `comandantes/`. Se usa el usuario de 
 | Usuario (Django) | correo, contraseña cifrada, alta, última entrada | Nombre de usuario interno al azar. Nombre y apellidos, vacíos |
 | `Favorito` | usuario, carta, segunda carta (si es pareja), fecha | Único por usuario. Máximo 200 |
 | `ArteElegido` | usuario, carta, id de la ilustración | El id y no la fila: `Arte` se rehace. Máximo 500 |
-| `Preferencias` | usuario, grimorio, fondo quieto, último uso | |
+| `Preferencias` | usuario, grimorio, fondo quieto, último uso, cuándo cambió la contraseña | |
 | `Aceptacion` | usuario, versión de las condiciones, fecha | Prueba de que aceptó |
 | `Sesion` | usuario, sesión, navegador («Chrome en Windows»), fechas | Sin IP. La de allauth (`usersessions`) la guarda, por eso no se usa |
 | `CorreosDelDia` | día, tipo, cantidad | Solo el número, para el tope |

@@ -20,6 +20,7 @@
 :root:not([data-grimorio]) .libro [data-clave="estilo"] { --capitulo: #792D35; }
 :root:not([data-grimorio]) .libro [data-clave="habilidad"] { --capitulo: #2f4a5c; }
 :root:not([data-grimorio]) .libro [data-clave="mecanica"] { --capitulo: #4c5634; }
+:root:not([data-grimorio]) .libro [data-clave="raza"] { --capitulo: #62442F; }
 .marcas-cuenta .marca { text-decoration: none; }
 .marcas-cuenta .marca[data-clave="estilo"] { --dibujo: url(../fondo/llave.svg); }
 .marcas-cuenta .marca[data-clave="habilidad"] { --dibujo: url(../fondo/pluma.svg); }
@@ -59,10 +60,32 @@
 .cuenta .letra-pequena { margin: 1.25rem 0 0; font-size: .98rem; color: var(--cuero); }
 .cuenta .boton { min-height: 2.75rem; }
 .trampa { position: absolute; left: -200vw; margin: 0; }
+/* Mi cuenta: en el ordenador, la parte elegida; en el móvil, las cuatro seguidas. */
+.marcas-mias .marca[data-clave="estilo"] { --dibujo: url(../fondo/corazon.svg); }
+.marcas-mias .marca[data-clave="habilidad"] { --dibujo: url(../fondo/llave.svg); }
+.marcas-mias .marca[data-clave="mecanica"] { --dibujo: url(../fondo/aparatos.svg); }
+.marcas-mias .marca[data-clave="raza"] { --dibujo: url(../fondo/bajar.svg); }
+.mia .pagina-placa .rotulo { overflow-wrap: anywhere; font: 700 1.1rem/1.3 Alegreya, Georgia, serif; }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.fila p { min-width: 0; margin: 0; color: var(--cuero); }
+.fila p > b { display: block; color: var(--tinta); font-size: 1.1rem; }
+.fila form { margin: 0; }
+.fila .boton { flex: none; min-width: 8rem; }
+.cuenta .parte > form { display: block; max-width: none; margin: 0; }
+.listo { display: block; color: var(--tinta); }
+.ventana.borrar form { justify-items: stretch; margin: 0; text-align: left; }
+.ventana.borrar .campo { width: 100%; }
+@media (min-width: 900px) { .parte:not(.esta) { display: none; } .parte { scroll-margin-top: 30rem; } }
 @media (max-width: 899px) {
   .marcas-cuenta, .pagina-placa { display: none; }
   .libro { max-width: 34rem; padding: 1.25rem 1rem; }
   .tomo { display: block; min-height: 0; margin-top: 0; padding: 1.25rem 1.1rem 1.5rem; }
   .tomo::after { display: none; }
   .tomo form > .boton { width: 100%; }
+  .mia .pagina-placa { display: block; }
+  .mia .ex-libris { display: none; }
+  .parte { margin-top: 1.75rem; scroll-margin-top: 1rem; }
+  .fila { flex-wrap: wrap; }
+  .fila p { flex: 1 1 11rem; }
 }

@@ -1,7 +1,7 @@
 {% load atlas %}{% csrf_token %}{{ redirect_field }}
 {% for error in form.non_field_errors %}<p class="aviso" role="alert">{{ error }}</p>{% endfor %}
 {% for campo in form %}{% if campo.is_hidden %}{{ campo }}{% elif campo.name == "web" %}<p class="trampa" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></p>
-{% else %}<div class="campo">
+{% else %}<div class="campo"{% if campo.name == "copia" %} data-copia hidden{% endif %}>
   <label for="{{ campo.id_for_label }}">{% if campo.name == "acepto" %}{% include "cuentas/acepto.html" %}{% else %}{{ campo.label }}{% endif %}</label>
   {% if campo.field.widget.input_type == "password" %}<span class="con-ver">{{ campo }}<button type="button" class="ver" aria-controls="{{ campo.id_for_label }}" data-ocultar="{% t "Ocultar" %}" hidden><b>{% t "Ver" %}</b> <span class="solo-lector">{% t "la contraseña" %}</span></button></span>{% else %}{{ campo }}{% endif %}
   {% if campo.help_text %}<p class="nota-campo" id="{{ campo.id_for_label }}_helptext">{{ campo.help_text }}</p>{% endif %}

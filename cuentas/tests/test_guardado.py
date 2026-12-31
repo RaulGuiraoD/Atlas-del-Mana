@@ -239,7 +239,7 @@ class Seguridad(Base):
     def test_no_hace_una_consulta_por_favorito(self):
         self.cambiar({"tipo": "arte", "carta": uid(1), "arte": uid(102)}, anade(1, 2))
         self.llenar(30)
-        with self.assertNumQueries(6):
+        with self.assertNumQueries(7):
             self.leer()
 
 

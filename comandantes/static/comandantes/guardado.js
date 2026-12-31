@@ -80,6 +80,7 @@ window.Guardado = (() => {
 
   // Verdadero si no queda nada por enviar.
   async function enviar(cuenta) {
+    const habia = pendientes(cuenta).length > 0;
     for (let cola = pendientes(cuenta); cola.length; cola = pendientes(cuenta)) {
       const tanda = cola.slice(0, POR_ENVIO);
       const { estado, datos } = await pedir({ cuenta, cambios: tanda });
@@ -92,6 +93,7 @@ window.Guardado = (() => {
       ponerPendientes(cuenta, pendientes(cuenta).slice(tanda.length));
       if (estado === 400 || datos.leer) leerYa = true;
     }
+    if (habia) document.dispatchEvent(new Event("enviado"));
     return true;
   }
 
@@ -191,18 +193,43 @@ window.Guardado = (() => {
     reloj = setTimeout(sincronizar, 300);
   }
 
-  document.addEventListener("submit", (e) => {
-    if (!e.target.matches("[data-salir]")) return;
-    // Se envía lo pendiente y se borra la copia antes de irse.
-    e.preventDefault();
+  // La cuenta ya no existe: aquí queda lo de este navegador y, si se ha pedido, una copia de sus favoritos.
+  function olvidar(conCopia) {
+    const aparte = leer(APARTE) ?? {};
+    const suyos = conCopia ? Favoritos.lista() : [];
+    const ya = new Set(suyos.map((f) => Favoritos.clave(f.cartas)));
+    const deAntes = (aparte.favoritos ?? []).filter((f) => !ya.has(Favoritos.clave(f.cartas)));
+    ponerPendientes(dueno(), []);
+    escribir(COPIA, null);
+    escribir(APARTE, null);
+    ponerAqui({ ...aparte, favoritos: [...suyos, ...deAntes].slice(0, 200) });
+  }
+
+  // Antes de salir, borrar la cuenta o quitar los artes se envía lo pendiente.
+  document.addEventListener("submit", async (e) => {
     const formulario = e.target;
-    const tope = new Promise((seguir) => setTimeout(seguir, 2000));
-    Promise.race([sincronizar(), tope]).then(() => { salir(); formulario.submit(); });
+    if (!formulario.matches("[data-salir], [data-artes], [data-borrar]")) return;
+    e.preventDefault();
+    if (formulario.matches("[data-artes]")) {
+      const seguro = await Avisos.confirmar({
+        titulo: Idioma.t("¿Volver a los artes de siempre?"), texto: Idioma.t("Se quitan los que has elegido, en todos tus dispositivos."), si: Idioma.t("Quitar"),
+      });
+      if (!seguro) return;
+    }
+    if (formulario.matches("[data-borrar]")) leerYa = true; // la copia, al día
+    await Promise.race([sincronizar(), new Promise((seguir) => setTimeout(seguir, 2000))]);
+    if (formulario.matches("[data-salir]")) salir();
+    if (formulario.matches("[data-artes]") && dueno()) escribir(COPIA, { cuenta: dueno(), leido: 0 });
+    formulario.submit();
   });
   document.addEventListener("permisos", () => { leerYa = true; sincronizar(); });
   addEventListener("online", sincronizar);
   addEventListener("pageshow", (e) => e.persisted && sincronizar());
-  document.addEventListener("DOMContentLoaded", sincronizar);
+  document.addEventListener("DOMContentLoaded", () => {
+    const borrada = document.querySelector("[data-borrada]");
+    if (borrada && !dePagina && dueno()) olvidar(borrada.dataset.borrada === "copia");
+    sincronizar();
+  });
 
   return { apuntar, haSalido: () => Boolean(leer(COPIA)?.salio) && !dueno() };
 })();

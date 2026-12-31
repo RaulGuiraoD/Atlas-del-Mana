@@ -1,0 +1,16 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Borrar la cuenta" %}{% endblock %}
+{% block pagina %}<main class="libro">
+  {% include "cuentas/marcas_mias.html" with parte="datos" %}
+  <div class="tomo cuenta" data-clave="raza">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with titulo="Sin vuelta atrás" texto="Si quieres guardar algo, descarga antes tus datos." %}
+  </section>
+  <section class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <h2>{% t "¿Borrar tu cuenta?" %}</h2>
+    {% include "cuentas/borrar_campos.html" %}
+  </section>
+  </div>
+</main>{% endblock %}

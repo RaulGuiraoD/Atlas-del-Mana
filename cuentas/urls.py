@@ -49,6 +49,16 @@ def _entrada(vista):
 
 urlpatterns = [
     path("cuenta", _pagina(paginas.mi_cuenta), name="account_email"),
+    path("cuenta/acceso", _pagina(paginas.acceso), name="cuenta_acceso"),
+    path("cuenta/sesiones", _pagina(paginas.sesiones_abiertas), name="cuenta_sesiones"),
+    path("cuenta/datos", _pagina(paginas.tus_datos), name="cuenta_datos"),
+    path("cuenta/contrasena", _pagina(cuenta.password_change), name="account_change_password"),
+    path("cuenta/correo", _pagina(paginas.correo), name="cuenta_correo"),
+    path("cuenta/sesiones/cerrar", _pagina(paginas.cerrar_sesiones), name="cuenta_cerrar_sesiones"),
+    path("cuenta/artes/quitar", _pagina(paginas.quitar_artes), name="cuenta_quitar_artes"),
+    path("cuenta/descargar", _pagina(paginas.descargar), name="cuenta_descargar"),
+    path("cuenta/borrar", _pagina(paginas.borrar), name="cuenta_borrar"),
+    path("cuenta/borrada", _pagina(paginas.borrada), name="cuenta_borrada"),
     path("cuenta/guardado", _pagina(paginas.lo_guardado)),
     path("cuenta/entrar", _entrada(cuenta.login), name="account_login"),
     path("cuenta/crear", _entrada(cuenta.signup), name="account_signup"),

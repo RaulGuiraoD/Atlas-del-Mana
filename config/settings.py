@@ -126,6 +126,7 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
 ACCOUNT_EMAIL_VERIFICATION_SUPPORTS_RESEND = 4
 ACCOUNT_PREVENT_ENUMERATION = True
+ACCOUNT_CHANGE_EMAIL = True  # uno por cuenta: el nuevo sustituye al de antes
 ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = False
 ACCOUNT_REAUTHENTICATION_REQUIRED = True
 ACCOUNT_REAUTHENTICATION_METHODS = {"password", "mfa"}
@@ -138,6 +139,7 @@ ACCOUNT_FORMS = {
     "reset_password": "cuentas.formularios.Recuperar",
     "reset_password_from_key": "cuentas.formularios.Nueva",
     "reauthenticate": "cuentas.formularios.Confirmar",
+    "change_password": "cuentas.formularios.Cambiar",
 }
 ACCOUNT_RATE_LIMITS = {
     "signup": "5/h/ip",
@@ -145,6 +147,7 @@ ACCOUNT_RATE_LIMITS = {
     "reset_password": "5/h/ip,3/h/key",
     "confirm_email": "1/m/key,5/d/key",
     "guardar": "60/m/user",
+    "descargar": "10/h/user",
 }
 # El correo del proyecto. En local, sin configurar, los correos salen en la consola.
 CORREO_USUARIO = os.environ.get("CORREO_USUARIO", "")

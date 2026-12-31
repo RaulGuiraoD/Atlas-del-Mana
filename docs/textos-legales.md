@@ -27,7 +27,7 @@ Si envías una sugerencia o un voto, se guarda sin tu nombre ni tu correo.
 | Tu correo | Entrar, comprobar que es tuyo y recuperar la cuenta |
 | Tu contraseña, transformada de forma que ni nosotros podemos leerla | Entrar |
 | Favoritos, artes y grimorio | Tenerlos en todos tus dispositivos |
-| Fechas de alta y de último uso, y qué condiciones aceptaste | Cuidar la cuenta y borrar las abandonadas |
+| Fechas de alta, de último uso y de cambio de contraseña, y qué condiciones aceptaste | Cuidar la cuenta y borrar las abandonadas |
 | Sesiones abiertas: navegador, sistema y fecha | Que puedas verlas y cerrarlas |
 | Si entras con Google: tu número de cuenta en Google y tu correo | Reconocerte. No recibimos tu contraseña, y no guardamos tu nombre ni tu foto |
 

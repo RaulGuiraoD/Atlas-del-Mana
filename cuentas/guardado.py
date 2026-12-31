@@ -17,7 +17,8 @@ from .models import ArteElegido, Favorito, Preferencias
 FAVORITOS = 200
 ARTES = 500
 CAMBIOS = 1000
-GRIMORIOS = ("atlas", "maldito", "abisal", "feerico", "estelar", "draconico")
+NOMBRES = {"atlas": "Atlas", "maldito": "Maldito", "abisal": "Abisal", "feerico": "Feérico", "estelar": "Estelar", "draconico": "Dracónico"}
+GRIMORIOS = tuple(NOMBRES)
 ID = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
 
 

@@ -1,4 +1,4 @@
-"""Los formularios de entrar, crear la cuenta y recuperar la contraseña."""
+"""Los formularios de las cuentas: los de allauth, con nuestros textos."""
 
 from time import monotonic, sleep
 
@@ -108,3 +108,26 @@ class Confirmar(base.ReauthenticateForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         _clave(self.fields["password"], t("Contraseña"))
+
+
+class Cambiar(base.ChangePasswordForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        del self.fields["password2"]
+        _clave(self.fields["oldpassword"], t("Contraseña de ahora"))
+        _clave(self.fields["password1"], t("Contraseña nueva"), t("Al menos 10 caracteres. Una frase corta vale y se recuerda mejor."), CLAVE_MAXIMA)
+
+
+class OtroCorreo(base.AddEmailForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _correo(self.fields["email"])
+        self.fields["email"].label = t("Correo nuevo")
+
+
+class Borrar(Confirmar):
+    copia = forms.BooleanField(label=t_luego("Dejar una copia de mis favoritos en este dispositivo"), required=False)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password"].label = t("Tu contraseña, para confirmar")

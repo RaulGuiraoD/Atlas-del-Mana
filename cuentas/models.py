@@ -37,6 +37,7 @@ class Preferencias(models.Model):
     grimorio = models.CharField(max_length=20, blank=True)
     fondo_quieto = models.BooleanField(default=False)
     ultimo_uso = models.DateField(auto_now_add=True, db_index=True)
+    contrasena_cambiada = models.DateField(null=True, blank=True)
 
 
 class Aceptacion(models.Model):

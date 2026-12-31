@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.formats import date_format
 
-from comandantes.idioma import t, t_luego
+from comandantes.idioma import raiz, t, t_luego
 
 from .navegador import leer
 
@@ -15,8 +15,16 @@ from .navegador import leer
 NORMALES = ("account/email/email_confirmation_signup", "account/email/email_confirmation", "account/email/account_already_exists")
 AVISOS = {
     "account/email/password_reset": (t_luego("Has cambiado tu contraseña"), t_luego("Tu contraseña ha cambiado")),
+    "account/email/password_changed": (t_luego("Has cambiado tu contraseña"), t_luego("Tu contraseña ha cambiado")),
+    "account/email/email_changed": (t_luego("Has cambiado el correo de tu cuenta"), t_luego("El correo de tu cuenta ha cambiado")),
+    "cuentas/borrada": (t_luego("Has borrado tu cuenta"), t_luego("Tu cuenta y sus datos se han borrado")),
     "mfa/email/totp_activated": (t_luego("Dos pasos activados"), t_luego("Ahora hacen falta dos pasos para entrar")),
     "mfa/email/recovery_codes_generated": (t_luego("Códigos de recuperación nuevos"), t_luego("Tienes códigos de recuperación nuevos")),
+}
+
+SIN_VUELTA = {
+    "account/email/email_changed": t_luego("Si no has sido tú, escríbenos: en Privacidad está el contacto. Cambia también la contraseña de tu correo."),
+    "cuentas/borrada": t_luego("No se puede recuperar. Si no has sido tú, cambia la contraseña de tu correo y escríbenos: en Privacidad está el contacto."),
 }
 
 
@@ -26,11 +34,15 @@ def direccion(nombre, *args, **kwargs):
 
 def _codigo(datos):
     numero = datos["code"]
+    if datos["request"].user.is_authenticated:  # cambia el correo de su cuenta
+        fin = t("¿No lo has pedido tú? No hagas nada: sin el código no cambia nada. Nunca te pediremos este código por correo ni por teléfono.")
+    else:
+        fin = t("¿No has creado una cuenta? No hagas nada: sin el código no se activa y se borra a los 7 días. Nunca te pediremos este código por correo ni por teléfono.")
     return {
         "asunto": t("Tu código para el Atlas del Maná"), "titulo": t("Confirma que este correo es tuyo"),
         "parrafos": [t("Escribe este código en la web:")], "codigo": f"{numero[:3]} {numero[3:]}",
         "despues": [t("Caduca en 15 minutos y sirve una sola vez.")],
-        "fin": t("¿No has creado una cuenta? No hagas nada: sin el código no se activa y se borra a los 7 días. Nunca te pediremos este código por correo ni por teléfono."),
+        "fin": fin,
     }
 
 
@@ -62,11 +74,16 @@ def _aviso(plantilla, datos):
         texto = t("Fue el {dia} a las {hora} (hora de España), desde {navegador} en {sistema}.", **cuando, navegador=navegador, sistema=sistema)
     else:
         texto = t("Fue el {dia} a las {hora} (hora de España).", **cuando)
-    return {
+    partes = {
         "asunto": str(asunto), "titulo": str(titulo), "parrafos": [texto, t("Si has sido tú, ya está todo.")],
         "boton": (t("No he sido yo"), direccion("account_reset_password")),
         "despues": [t("Si no has sido tú, cambia la contraseña cuanto antes: se cerrarán todas las sesiones.")], "fin": "",
     }
+    # Con estos ya no se puede recuperar la cuenta desde aquí: hay que escribirnos.
+    if plantilla in SIN_VUELTA:
+        partes["boton"] = (t("No he sido yo"), f"{settings.WEB}{raiz()}/privacidad")
+        partes["despues"] = [str(SIN_VUELTA[plantilla])]
+    return partes
 
 
 CORREOS = {NORMALES[0]: _codigo, NORMALES[1]: _codigo, NORMALES[2]: _ya_tienes, "account/email/password_reset_key": _recuperar}

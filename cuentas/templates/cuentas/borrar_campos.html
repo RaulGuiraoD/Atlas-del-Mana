@@ -1,0 +1,5 @@
+{% load atlas %}<p>{% t "Se borran tu correo, tus favoritos y tus artes de nuestros servidores. No se puede deshacer." %}</p>
+<form data-borrar method="post" action="{% url "cuenta_borrar" %}">
+  {% include "cuentas/campos.html" %}
+  <div class="mandos-ventana"><a class="boton suave" href="{% url "cuenta_datos" %}" data-cancelar>{% t "Cancelar" %}</a><button class="boton">{% t "Borrar la cuenta" %}</button></div>
+</form>
