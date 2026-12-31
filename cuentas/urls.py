@@ -49,6 +49,7 @@ def _entrada(vista):
 
 urlpatterns = [
     path("cuenta", _pagina(paginas.mi_cuenta), name="account_email"),
+    path("cuenta/guardado", _pagina(paginas.lo_guardado)),
     path("cuenta/entrar", _entrada(cuenta.login), name="account_login"),
     path("cuenta/crear", _entrada(cuenta.signup), name="account_signup"),
     path("cuenta/verificar", _pagina(cuenta.email_verification_sent), name="account_email_verification_sent"),

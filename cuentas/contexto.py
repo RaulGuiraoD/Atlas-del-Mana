@@ -1,5 +1,10 @@
 from django.conf import settings
 
+from .guardado import huella
+
 
 def cuentas(request):
-    return {"cuentas": settings.CUENTAS}
+    if not settings.CUENTAS:
+        return {"cuentas": False}
+    usuario = getattr(request, "user", None)
+    return {"cuentas": True, "de_quien": huella(usuario) if usuario and usuario.is_authenticated else ""}

@@ -4,5 +4,5 @@
 {% block contenido %}
 <h2>{% t "Tu cuenta" %}</h2>
 <p>{% t "Has entrado con" %} <b class="correo">{{ user.email }}</b></p>
-<form method="post" action="{% url "account_logout" %}">{% csrf_token %}<button class="boton suave">{% t "Cerrar sesión" %}</button></form>
+<form data-salir method="post" action="{% url "account_logout" %}">{% csrf_token %}<button class="boton suave">{% t "Cerrar sesión" %}</button></form>
 {% endblock %}

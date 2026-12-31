@@ -1,4 +1,4 @@
-// Artes alternativos: flechas sobre la ilustración. El elegido se recuerda solo en este dispositivo.
+// Artes alternativos: flechas sobre la ilustración. El elegido se recuerda en este dispositivo y, con cuenta, también en ella (guardado.js).
 (() => {
   const CLAVE = "atlas-artes";
   const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -26,6 +26,7 @@
     try {
       Permisos.guardar(CLAVE, JSON.stringify({ version: 1, cartas: todos }));
     } catch { /* se ve igual, pero no se recuerda */ }
+    if (Permisos.deja("aspecto")) window.Guardado?.apuntar({ tipo: "arte", carta, arte: esElDeSiempre ? null : arte.id });
   }
 
   const lista = (nodo) => (nodo.dataset.artes ? JSON.parse(nodo.dataset.artes) : []);

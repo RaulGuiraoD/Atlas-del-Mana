@@ -1,4 +1,4 @@
-// Favoritos: se guardan solo en este dispositivo.
+// Favoritos: se guardan en este dispositivo y, con cuenta, también en ella (guardado.js).
 const Favoritos = (() => {
   const CLAVE = "atlas-favoritos";
   const MAXIMO = 200;
@@ -54,6 +54,8 @@ const Favoritos = (() => {
   const nombre = (cartas) => cartas.map((c) => c.nombre).join(` ${Idioma.t("y")} `);
   const esta = (cartas) => lista().some((f) => clave(f.cartas) === clave(cartas));
 
+  const apuntar = (tipo, cartas, fecha) => window.Guardado?.apuntar({ tipo, cartas: cartas.map((c) => c.id), fecha });
+
   function poner(cartas) {
     const actuales = lista();
     if (esta(cartas)) return true;
@@ -61,17 +63,23 @@ const Favoritos = (() => {
       avisar(Idioma.t("Has llegado al máximo de {n} favoritos. Quita alguno para guardar otro.", { n: MAXIMO }));
       return false;
     }
-    escribir([{ cartas, fecha: Date.now() }, ...actuales]);
+    const fecha = Date.now();
+    escribir([{ cartas, fecha }, ...actuales]);
+    apuntar("anade", cartas, fecha);
     return true;
   }
 
   function quitar(cartas) {
     const antes = lista();
     escribir(antes.filter((f) => clave(f.cartas) !== clave(cartas)));
+    apuntar("quita", cartas);
     avisar(Idioma.t("{carta}: fuera de favoritos.", { carta: nombre(cartas) }), () => {
       // Vuelve a su sitio, sin perder lo que se haya guardado entretanto.
       const quitado = antes.find((f) => clave(f.cartas) === clave(cartas));
-      if (quitado && !esta(cartas)) escribir([...lista(), quitado].sort((a, b) => b.fecha - a.fecha));
+      if (quitado && !esta(cartas)) {
+        escribir([...lista(), quitado].sort((a, b) => b.fecha - a.fecha));
+        apuntar("anade", cartas, quitado.fecha);
+      }
       // El teclado vuelve al corazón de donde salió.
       [...document.querySelectorAll(".corazon")]
         .find((c) => clave(deArticulo(c.closest("article"))) === clave(cartas))?.focus();
@@ -139,7 +147,8 @@ const Favoritos = (() => {
   window.addEventListener("storage", (e) => { if (e.key === CLAVE || e.key === null) pintar(); });
   window.addEventListener("pageshow", (e) => { if (e.persisted) pintar(); });
   document.addEventListener("resultados", pintar);
+  document.addEventListener("guardado", pintar);
   document.addEventListener("DOMContentLoaded", pintar);
 
-  return { lista, clave, nombre, pintar, disponible };
+  return { lista, clave, nombre, pintar, avisar, disponible };
 })();

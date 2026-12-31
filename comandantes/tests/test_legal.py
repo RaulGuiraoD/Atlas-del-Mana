@@ -83,7 +83,7 @@ class LoQueSeGuarda(SimpleTestCase):
         for idioma in ("es", "en"):
             texto = (APP / f"templates/comandantes/legal/cookies.{idioma}.html").read_text(encoding="utf-8")
             contadas = set(re.findall(r"<code>([\w-]+)</code>", texto))
-            self.assertEqual(usadas | {"csrftoken"}, contadas)
+            self.assertEqual(usadas | {"csrftoken", "sessionid"}, contadas)
 
     def test_lo_que_se_puede_apagar_pide_permiso(self):
         for nombre in ("grimorio.js", "artes.js", "partida.js"):

@@ -8,6 +8,10 @@
     <div><dt>Favorites <code>atlas-favoritos</code></dt><dd>The ones you mark. Until you remove them.</dd></div>
     <div><dt>Votes <code>atlas-votos</code></dt><dd>To show you what you voted. Until you clear your browser data.</dd></div>
     <div><dt>This choice <code>atlas-cookies</code></dt><dd>So we do not ask again. After 6 months we ask you once more.</dd></div>
+    {% if cuentas %}<div><dt>Session <code>sessionid</code></dt><dd>Knowing you are signed in. Until you close the browser, or 14 days if you ask to stay signed in.</dd></div>
+    <div><dt>Your copy <code>atlas-cuenta</code></dt><dd>Knowing that what is in this browser belongs to an account, without saying whose, and reminding you to sign in. Until you clear your browser data.</dd></div>
+    <div><dt>Not sent <code>atlas-pendiente</code></dt><dd>Changes that have not reached your account yet. Until they are sent.</dd></div>
+    <div><dt>Set aside <code>atlas-aparte</code></dt><dd>What was in this browser and did not move to the account. It comes back when you sign out.</dd></div>{% endif %}
     <div><dt>Test <code>atlas-prueba</code></dt><dd>Checks whether the browser allows storage. Deleted at once.</dd></div>
   </dl></details>
 </section>

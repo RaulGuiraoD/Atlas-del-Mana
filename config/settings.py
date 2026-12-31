@@ -144,6 +144,7 @@ ACCOUNT_RATE_LIMITS = {
     "login_failed": "10/m/ip,5/5m/key",
     "reset_password": "5/h/ip,3/h/key",
     "confirm_email": "1/m/key,5/d/key",
+    "guardar": "60/m/user",
 }
 # El correo del proyecto. En local, sin configurar, los correos salen en la consola.
 CORREO_USUARIO = os.environ.get("CORREO_USUARIO", "")

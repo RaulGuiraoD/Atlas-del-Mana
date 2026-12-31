@@ -84,7 +84,8 @@ Una cookie es un dato pequeño que la web guarda en tu navegador. También usamo
 | `csrftoken` | Que nadie envíe formularios en tu nombre | Un año |
 | `atlas-favoritos` | Los favoritos que marcas | Hasta que los quites |
 | `atlas-votos` | Los votos que has dado, para enseñártelos | Hasta que borres los datos del navegador |
-| `atlas-cuenta` | Saber que la copia de este navegador es de una cuenta | Hasta cerrar la sesión |
+| `atlas-cuenta` | Saber que la copia de este navegador es de una cuenta y, al salir, recordarte que entres. No dice de quién es | Hasta que borres los datos del navegador |
+| `atlas-aparte` | Favoritos de este navegador que no han pasado a la cuenta. Vuelven al salir | Hasta cerrar la sesión |
 | `atlas-pendiente` | Cambios hechos sin conexión. Solo si tienes cuenta | Hasta que se envían |
 | `atlas-cookies` | Recordar lo que elegiste aquí | 6 meses |
 

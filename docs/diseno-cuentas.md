@@ -54,7 +54,7 @@ Aplicación nueva, `cuentas/`, separada de `comandantes/`. Se usa el usuario de 
 
 ## Pasar datos entre el navegador y la cuenta
 - **Al entrar:** los favoritos del navegador se suman a los de la cuenta, sin repetir. En artes y grimorio manda la cuenta; si no tiene, se usan los del navegador. Si se pasa de 200, entran los más recientes, se avisa y los demás no se borran del navegador.
-- **La primera vez** se enseña cuánto se ha sumado, con «No son míos», por si el ordenador es compartido: lo deshace.
+- **La primera vez** se enseña cuánto se ha sumado, con «No son míos», por si el ordenador es compartido: lo deshace. Lo que no entra en la cuenta espera en `atlas-aparte` y vuelve a ese navegador al cerrar la sesión.
 - **Con la sesión abierta:** cada cambio se envía al momento («añade» o «quita», no la lista entera), así dos dispositivos no se pisan. Al abrir una página se leen los datos si han pasado más de 5 minutos.
 - **Sin conexión:** el cambio se ve y espera en `atlas-pendiente`, ligado a esa cuenta. Se envía al volver.
 - **Al cerrar sesión, o si caduca:** se borra la copia de ese navegador y Favoritos dice «Entra para ver tus favoritos», para que nadie crea que los ha perdido. `atlas-cuenta` recuerda que esa copia era de una cuenta. Lo pendiente de enviar espera a que vuelva a entrar la misma cuenta.
@@ -126,7 +126,7 @@ La guía de la AEPD (mayo de 2024, apartado 2.1.2 b) libra del permiso a las pre
 
 | Grupo | Qué | Se puede apagar |
 |---|---|---|
-| Necesarias | `sessionid`, `csrftoken`, `atlas-favoritos`, `atlas-votos`, `atlas-cuenta`, `atlas-pendiente`, `atlas-cookies` | No |
+| Necesarias | `sessionid`, `csrftoken`, `atlas-favoritos`, `atlas-votos`, `atlas-cuenta`, `atlas-pendiente`, `atlas-aparte`, `atlas-cookies` | No |
 | Aspecto | `atlas-grimorio`, `atlas-fondo-quieto`, `atlas-artes` | Sí |
 | Partida al azar | `atlas-mesa` | Sí |
 
@@ -175,7 +175,7 @@ Quien encuentre un fallo tiene las instrucciones en `SECURITY.md`.
 
 ## Cómo se construye
 - `cuentas/`: `models.py`, `adaptador.py` (lo que se ajusta de allauth: IP, código, avisos, Google), `guardado.py` (sumar y cambiar), `limites.py`, `correos.py`, `datos.py` (descargar y borrar), `paginas.py`, `urls.py`, `admin.py`, `templates/cuentas/`, `tests/`.
-- `static/comandantes/`: `permisos.js`, `cuenta.js`, `css/cuenta.css`. `favoritos.js`, `artes.js` y `grimorio.js` avisan de cada cambio y `cuenta.js` lo envía.
+- `static/comandantes/`: `permisos.js`, `cuenta.js`, `css/cuenta.css`. `favoritos.js`, `artes.js` y `grimorio.js` avisan de cada cambio y `guardado.js` lo envía.
 - Solo se publican las direcciones de la tabla de arriba, no todas las de allauth.
 - `limpiar_cuentas`, cada noche: sin verificar, sesiones caducadas, contadores y cuentas sin uso.
 - **Migraciones:** `actualizar.yml` solo mira `comandantes/migrations` y además reimporta todas las cartas. Uno nuevo, `migrar.yml`, para `cuentas/migrations`, que también crea la tabla de la caché.

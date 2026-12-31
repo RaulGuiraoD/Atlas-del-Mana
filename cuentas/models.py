@@ -3,6 +3,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils import timezone
 
 from comandantes.models import Carta
 
@@ -11,7 +12,7 @@ class Favorito(models.Model):
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, models.CASCADE, related_name="favoritos")
     carta = models.ForeignKey(Carta, models.CASCADE, related_name="+")
     segunda = models.ForeignKey(Carta, models.CASCADE, related_name="+", null=True, blank=True)
-    fecha = models.DateTimeField(auto_now_add=True)
+    fecha = models.DateTimeField(default=timezone.now)
 
     class Meta:
         ordering = ["-fecha", "-pk"]

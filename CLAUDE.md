@@ -69,6 +69,7 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `cuentas/formularios.py`, `templates/account/`, `css/cuenta.css`, `cuenta.js`: entrar, crear, verificar con código y recuperar, como un tomo abierto con marcapáginas. Los campos obligatorios llevan `data-falta`.
 - **Nunca debe notarse si un correo tiene cuenta**: ni en la página, ni en los avisos, ni en el tiempo (`NadieSabeQuienTieneCuenta` en `test_entrar.py`). Por eso `urls.py` trata igual los códigos a medias y «recuperar» falla en silencio.
 - `cuentas/correos.py`: qué dice cada correo; se monta en `cuentas/correo.html` y `.txt`. Sin IP ni nada escrito por visitantes. `limites.py` cuenta los del día.
+- `cuentas/guardado.py`, `static/comandantes/guardado.js` (`/cuenta/guardado`): favoritos, artes y aspecto en la cuenta. Los demás scripts siguen leyendo del navegador, que hace de copia, y avisan de cada cambio con `Guardado.apuntar()`; al llegar algo de la cuenta salta el evento `guardado`. Un cambio se apunta en `atlas-pendiente` antes de enviarse. Al salir se borra la copia (`atlas-cuenta`) y vuelve lo que no era de la cuenta (`atlas-aparte`). Solo se carga con `CUENTAS` encendido.
 - `cuentas/administracion.py`: `/admin` pide los dos pasos siempre que haya cuentas. Órdenes: `preparar_admin` (da por bueno el correo del superusuario; `--sin-dos-pasos USUARIO` si se pierde el móvil) y `limpiar_cuentas` (cada noche). Ninguna escribe correos: los registros de GitHub son públicos. `.github/workflows/migrar.yml` crea las tablas al llegar a `main`.
 - `comandantes/memoria.py`: la caché de la web, en cada servidor. La `default` está en la base de datos y es solo para los límites de las cuentas: no usarla en las páginas de siempre. `Limite`: peticiones por minuto.
 - `comandantes/legal.py`, `templates/comandantes/legal/`: `/privacidad`, `/cookies` y `/condiciones`, un archivo por idioma. `CONTACTO` es el correo público; vacío, se contacta por GitHub. Si cambia lo que se guarda o cuánto dura, cambia ahí en el mismo commit.
@@ -169,7 +170,7 @@ Dorso oficial de Magic en la partida al azar (decisión de Raúl).
 Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
 
 ## Ideas para más adelante
-- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hechos los pasos 1 (cookies y textos legales), 2 (base) y 3 (correo y contraseña), con las cuentas apagadas. Lo que le toca a Raúl, en `docs/pendiente-raul.md`.
+- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hechos los pasos 1 (cookies y textos legales), 2 (base), 3 (correo y contraseña) y 4 (guardado), con las cuentas apagadas. Lo que le toca a Raúl, en `docs/pendiente-raul.md`.
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,

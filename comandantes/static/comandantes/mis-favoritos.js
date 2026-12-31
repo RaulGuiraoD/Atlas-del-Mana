@@ -1,4 +1,4 @@
-// Página de favoritos: la lista sale del dispositivo.
+// Página de favoritos: la lista sale del dispositivo, que con cuenta es una copia de ella.
 (() => {
   const rejilla = document.querySelector(".guardados");
   const vacio = document.querySelector(".sin-favoritos");
@@ -53,7 +53,11 @@
   function listar() {
     const favoritos = Favoritos.lista();
     const claves = favoritos.map((f) => Favoritos.clave(f.cartas));
-    vacio.hidden = favoritos.length > 0;
+    // Tras cerrar la sesión, que nadie crea que los ha perdido.
+    const alSalir = document.querySelector(".al-salir");
+    const salio = Boolean(alSalir && !favoritos.length && window.Guardado?.haSalido());
+    if (alSalir) alSalir.hidden = !salio;
+    vacio.hidden = favoritos.length > 0 || salio;
     cuenta.textContent = favoritos.length ? `(${favoritos.length})` : "";
     const puestos = [...rejilla.children].map((a) => a.dataset.clave);
     if (puestos.join(" ") === claves.join(" ")) return;
