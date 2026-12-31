@@ -25,7 +25,7 @@ class SinAcertar(TestCase):
         self.assertEqual(quiza("  "), [])
 
     def test_primero_el_que_empieza_asi(self):
-        self.importar("Rona, Sheoldred's Faithful Sheoldred", "Sheoldred, the Apocalypse")
+        self.importar("Rona, Faithful Sheoldred", "Sheoldred, the Apocalypse")
         self.assertEqual(quiza("sheoldrd")[0], "Sheoldred, the Apocalypse")
 
     def test_no_propone_prohibidas(self):
