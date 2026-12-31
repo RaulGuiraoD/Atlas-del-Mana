@@ -1,7 +1,9 @@
 {% load atlas %}<footer class="pie">
   <p class="sugiere">{% t "¿Falta algo o está mal?" %} <a href="{{ raiz }}/sugerencias">{% t "Envía una sugerencia" %}</a></p>
+  <nav class="legales" aria-label="{% t "Textos legales" %}"><a href="{{ raiz }}/privacidad" data-legal="privacidad">{% t "Privacidad" %}</a> <a href="{{ raiz }}/cookies" data-legal="cookies">{% t "Cookies" %}</a> <a href="{{ raiz }}/condiciones">{% t "Condiciones" %}</a></nav>
   <p>{% t "El Atlas del Maná es contenido de fans no oficial, permitido por la Fan Content Policy. No está aprobado ni respaldado por Wizards. Parte del material es propiedad de Wizards of the Coast. ©Wizards of the Coast LLC." %}</p>
   <p>{% t 'Magic: The Gathering y sus símbolos son marcas de Wizards of the Coast; las marcas y personajes de otras licencias pertenecen a sus titulares. Datos e imágenes de Scryfall. Datos de torneos de <a href="https://topdeck.gg" target="_blank" rel="noopener">TopDeck.gg</a> y de combos de <a href="https://commanderspellbook.com" target="_blank" rel="noopener">Commander Spellbook</a>. Sin relación con ellos ni con EDHREC.' %}</p>
   <p>{% t "Web gratuita, sin registro, publicidad ni cookies de seguimiento. Los favoritos, los artes y el grimorio que elijas y la mesa de la partida al azar se guardan solo en tu dispositivo." %}</p>
   <p>{% t "© 2026 El Atlas del Maná. Código, textos y diseño propios: todos los derechos reservados." %}</p>
 </footer>
+{% include "comandantes/legal/aviso.html" %}

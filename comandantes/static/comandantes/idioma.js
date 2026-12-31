@@ -10,6 +10,7 @@ const Idioma = (() => {
     "Escribe el nombre de un comandante.": "Type a commander's name.",
     "Revisa este campo.": "Check this field.",
     "Cancelar": "Cancel",
+    "Guardado.": "Saved.",
     "Escribe al menos {n} letras.": "Type at least {n} letters.",
     "Elige tus colores": "Choose your colors",
     "Me da igual": "Any",

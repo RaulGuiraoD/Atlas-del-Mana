@@ -33,9 +33,18 @@
   addEventListener("pageshow", (e) => e.persisted && poner(guardado()));
   addEventListener("storage", (e) => (e.key === CLAVE || e.key === null) && poner(guardado()));
 
+  // Al apagar «Aspecto» se olvida lo elegido, y se ve.
+  document.addEventListener("permisos", () => {
+    if (Permisos.deja("aspecto")) return;
+    poner("atlas");
+    parar(false);
+    const vivo = document.querySelector(".fondo-vivo");
+    if (vivo) vivo.checked = true;
+  });
+
   // Cada grimorio llega a su manera (pase.js). Sin WebGL, la página se pasa como una hoja (grimorios.css).
   function cambiar(libro) {
-    try { localStorage.setItem(CLAVE, libro); } catch { /* sin permiso, dura lo que la página */ }
+    try { Permisos.guardar(CLAVE, libro); } catch { /* sin permiso, dura lo que la página */ }
     if (quieto.matches) return poner(libro);
     if (window.Pase?.pasar(libro, () => poner(libro))) return;
     if (!document.startViewTransition) return poner(libro);
@@ -55,6 +64,7 @@
     abrir.hidden = false;
     abrir.addEventListener("click", () => {
       contar(elegido());
+      estanteria.querySelector(".sin-recordar").hidden = Permisos.deja("aspecto");
       estanteria.showModal();
       elegido().focus();
     });
@@ -74,7 +84,7 @@
     vivo.checked = !("quieto" in raiz.dataset);
     vivo.addEventListener("change", () => {
       parar(!vivo.checked);
-      try { localStorage.setItem(QUIETO, vivo.checked ? "0" : "1"); } catch { /* dura lo que la página */ }
+      try { Permisos.guardar(QUIETO, vivo.checked ? "0" : "1"); } catch { /* dura lo que la página */ }
     });
   });
 })();

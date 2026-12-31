@@ -15,6 +15,12 @@ Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) r
 - Lo más jugado en torneos competitivos (cEDH).
 - API de solo lectura: `/api/comandantes`, `/api/filtros`, `/api/nombres` y `/api/parecidos`.
 
+## Privacidad y seguridad
+
+No hay cuentas, publicidad ni seguimiento. Los favoritos y las preferencias se quedan en el navegador, y se puede elegir qué recuerda. Los textos completos: [privacidad](https://el-atlas-del-mana.vercel.app/privacidad), [cookies](https://el-atlas-del-mana.vercel.app/cookies) y [condiciones](https://el-atlas-del-mana.vercel.app/condiciones).
+
+Para avisar de un fallo de seguridad, [SECURITY.md](SECURITY.md).
+
 ## Tecnología
 
 Python, Django, Django REST framework y PostgreSQL. Datos e imágenes de [Scryfall](https://scryfall.com). Datos de torneos de [TopDeck.gg](https://topdeck.gg) y de combos de [Commander Spellbook](https://commanderspellbook.com).

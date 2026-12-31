@@ -24,7 +24,7 @@
     else todos[carta] = { id: arte.id, imagen: arte.imagen, dorso: arte.dorso };
     sinGuardar = todos;
     try {
-      localStorage.setItem(CLAVE, JSON.stringify({ version: 1, cartas: todos }));
+      Permisos.guardar(CLAVE, JSON.stringify({ version: 1, cartas: todos }));
     } catch { /* se ve igual, pero no se recuerda */ }
   }
 

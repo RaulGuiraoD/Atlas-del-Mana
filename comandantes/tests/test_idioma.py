@@ -15,7 +15,7 @@ from .cartas import carta
 from .textos import IGUALES, huecos, todos
 
 CARPETA = Path(__file__).resolve().parent.parent
-PAGINAS = ["/", "/glosario", "/cuestionario", "/partida", "/favoritos", "/sugerencias", "/cedh", "/parecidos"]
+PAGINAS = ["/", "/glosario", "/cuestionario", "/partida", "/favoritos", "/sugerencias", "/cedh", "/parecidos", "/privacidad", "/cookies", "/condiciones"]
 
 
 def leer(nombre):
@@ -115,7 +115,7 @@ class Paginas(TestCase):
     def test_en_ingles_no_queda_espanol(self):
         for ruta in [*PAGINAS, "/comandante/aminatou-the-fateshifter", "/?nombre=aminatou", "/?nombre=zzzz", "/?colores=G", "/no-existe"]:
             html = self.client.get("/en" + ruta).content.decode()
-            html = html.replace("El Atlas del Maná", "").replace("Ver en español", "")
+            html = html.replace("El Atlas del Maná", "").replace("Raúl Guirao Díaz", "").replace("Ver en español", "")
             html = re.sub(r"<script.*?</script>|<svg.*?</svg>", "", html, flags=re.S)
             visible = re.sub(r"<[^>]*>", " ", html)
             visible += " ".join(re.findall(r'(?:aria-label|placeholder|content|data-pista|data-frase|data-falta|alt)="([^"]*)"', html))

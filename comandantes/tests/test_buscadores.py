@@ -9,7 +9,7 @@ from comandantes.models import Carta, Popularidad
 
 from .cartas import carta
 
-PAGINAS = ("/", "/glosario", "/cedh", "/cuestionario", "/partida", "/sugerencias")
+PAGINAS = ("/", "/glosario", "/cedh", "/cuestionario", "/partida", "/sugerencias", "/privacidad", "/cookies", "/condiciones")
 
 
 class Buscadores(TestCase):

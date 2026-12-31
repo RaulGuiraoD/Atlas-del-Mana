@@ -8,7 +8,7 @@ from django.core.cache import cache
 from django.test import TestCase, override_settings
 
 APP = Path(__file__).parent.parent
-PAGINAS = ["/", "/glosario", "/partida", "/cuestionario", "/favoritos", "/parecidos", "/sugerencias"]
+PAGINAS = ["/", "/glosario", "/partida", "/cuestionario", "/favoritos", "/parecidos", "/sugerencias", "/privacidad", "/cookies", "/condiciones"]
 
 
 class Avisos(TestCase):

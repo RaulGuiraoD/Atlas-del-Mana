@@ -65,6 +65,9 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/pase.js`: la transición propia de cada grimorio (tinta, fuego, agua, tallos, noche, zarpazo): tapa, cambia y destapa en 1,3 s. Usa el ruido de `fondo.js`. Sin WebGL se pasa la página; con movimiento reducido, cambia al momento.
 - `static/comandantes/avisos.js`, `css/avisos.css`: lo que el navegador pintaría a su manera: `Avisos.confirmar()`, avisos de campos, ayudas (`data-pista`, nunca `title`), desplegables y casillas.
 - `comandantes/buscadores.py`, `templates/comandantes/metadatos.html`: robots, mapa del sitio y descripción de cada página. Las búsquedas y lo personal no se indexan (`oculta`).
+- `comandantes/legal.py`, `templates/comandantes/legal/`: `/privacidad`, `/cookies` y `/condiciones`, un archivo por idioma. `CONTACTO` es el correo público; vacío, se contacta por GitHub. Si cambia lo que se guarda o cuánto dura, cambia ahí en el mismo commit.
+- `static/comandantes/permisos.js`: qué puede recordar el navegador (`atlas-cookies`), por grupos: aspecto y partida. Lo que se puede apagar se guarda con `Permisos.guardar()`, nunca directamente. Sin respuesta, todo activo; se vuelve a preguntar a los 6 meses.
+- `static/comandantes/cookies.js`, `css/legal.css`: el aviso y la ventana de Cookies y Privacidad, que enseña el texto de sus páginas. «Rechazar» y «Aceptar todo», siempre iguales.
 - `templates/comandantes/aviso.html`: página para 400, 404, 429 y 500.
 - `static/comandantes/latido.js`: el ritmo único (30 por segundo) de todo lo que se mueve sin parar: el fondo, sus figuras y el pentágono. Las animaciones se escriben en CSS, como siempre; si son infinitas y están en `.magia` o `.pentagono`, él las para y las adelanta. A su aire irían a la frecuencia de la pantalla y rehacer la página entera cada vez cuesta el triple de CPU. Va antes de `fondo.js`, que no tiene bucle propio: `cada` dice en cuántos latidos pinta cada escena.
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
@@ -159,7 +162,7 @@ Dorso oficial de Magic en la partida al azar (decisión de Raúl).
 Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
 
 ## Ideas para más adelante
-- Inicio de sesión para llevar los favoritos (hoy, solo en el dispositivo) a otros aparatos.
+- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hecho el paso 1 (cookies y textos legales).
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,
