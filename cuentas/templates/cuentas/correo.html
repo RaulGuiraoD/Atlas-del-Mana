@@ -1,0 +1,20 @@
+{% load atlas %}<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:24px 12px;background:#e8d5ad;color:#39291f;font:17px/1.5 Georgia,serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#f3e6c9;border:1px solid #98764f;border-top:4px solid #792d35">
+<tr><td style="padding:28px 28px 24px">
+<p style="margin:0 0 18px;color:#62442f;font-size:15px;letter-spacing:.06em">El Atlas del Maná</p>
+<h1 style="margin:0 0 16px;color:#792d35;font-size:24px;line-height:1.25">{{ titulo }}</h1>
+{% for p in parrafos %}<p style="margin:0 0 16px">{{ p }}</p>{% endfor %}
+{% if codigo %}<p style="margin:0 0 16px;padding:14px;background:#e8d5ad;text-align:center;font-size:34px;font-weight:700;letter-spacing:.2em">{{ codigo }}</p>{% endif %}
+{% if boton %}<p style="margin:0 0 16px"><a href="{{ boton.1 }}" style="display:inline-block;padding:13px 24px;background:#792d35;color:#f3e6c9;font-weight:700;text-decoration:none">{{ boton.0 }}</a></p>{% endif %}
+{% for p in despues %}<p style="margin:0 0 16px">{{ p }}</p>{% endfor %}
+{% if fin %}<p style="margin:0 0 16px;font-size:15px;color:#62442f">{{ fin }}</p>{% endif %}
+{% if boton %}<p style="margin:0;font-size:14px;color:#62442f;word-break:break-all">{% t "Si el botón no funciona, copia esta dirección:" %} {{ boton.1 }}</p>{% endif %}
+</td></tr></table>
+<p style="max-width:520px;margin:14px auto 0;font-size:13px;color:#62442f">{% t "Correo automático de una web de fans gratuita, no oficial de Wizards of the Coast. No enviamos publicidad." %}</p>
+</td></tr></table>
+</body>
+</html>

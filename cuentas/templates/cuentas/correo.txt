@@ -1,0 +1,17 @@
+{% load atlas %}{% autoescape off %}{{ titulo }}
+
+{% for p in parrafos %}{{ p }}
+
+{% endfor %}{% if codigo %}    {{ codigo }}
+
+{% endif %}{% if boton %}{{ boton.0 }}:
+{{ boton.1 }}
+
+{% endif %}{% for p in despues %}{{ p }}
+
+{% endfor %}{% if fin %}{{ fin }}
+
+{% endif %}--
+El Atlas del Maná
+{% t "Correo automático de una web de fans gratuita, no oficial de Wizards of the Coast. No enviamos publicidad." %}
+{% endautoescape %}

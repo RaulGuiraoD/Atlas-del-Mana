@@ -2,11 +2,10 @@
 
 import re
 
-from django.core.cache import cache
-
 from .colores import COMBINACIONES
 from .estilos import ESTILOS
 from .idioma import actual, lista, t
+from .memoria import cache
 from .models import Arte, Carta
 from .parecidos import indice
 from .reglas import ORDEN_COLORES, identidad

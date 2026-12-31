@@ -1,0 +1,22 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Cambiar el correo" %}{% endblock %}
+{% block pagina %}<main class="libro">
+  {% include "cuentas/marcas_mias.html" with parte="acceso" %}
+  <div class="tomo cuenta" data-clave="habilidad">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with lema="Dos pasos" titulo="Un correo por otro" texto="Tus favoritos y todo lo demás siguen donde estaban. Avisaremos también al correo de ahora." %}
+  </section>
+  <section class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <h2>{% t "Cambiar el correo" %}</h2>
+    <p>{% t "Ahora entras con" %} <b class="correo">{{ user.email }}</b></p>
+    <p>{% t "Te enviamos un código al nuevo. Hasta que lo escribas no cambia nada." %}</p>
+    <form method="post" action="{% url "cuenta_correo" %}">
+      {% include "cuentas/campos.html" %}
+      <button class="boton">{% t "Enviar código" %}</button>
+    </form>
+    <p class="enlaces"><a href="{% url "cuenta_acceso" %}">{% t "Cancelar" %}</a></p>
+  </section>
+  </div>
+</main>{% endblock %}

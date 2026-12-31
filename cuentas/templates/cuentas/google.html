@@ -1,0 +1,4 @@
+{% load static atlas %}{% if con_google %}<form data-google method="post" action="{% url "google_login" %}">{% csrf_token %}{{ redirect_field }}
+      <button class="con-google"><img src="{% static 'comandantes/logo/google.svg' %}" alt="" width="20" height="20">{% t "Continuar con Google" %}</button>
+    </form>
+    <p class="o-tu-correo">{% t "o con tu correo" %}</p>{% endif %}

@@ -3,10 +3,10 @@
 from datetime import date
 from unittest import mock
 
-from django.core.cache import cache
 from django.test import SimpleTestCase, TestCase
 
 from comandantes import importacion
+from comandantes.memoria import cache
 from comandantes.variados import MUESTRA, variar
 
 from .cartas import carta

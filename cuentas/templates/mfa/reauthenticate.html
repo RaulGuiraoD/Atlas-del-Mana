@@ -1,0 +1,10 @@
+{% extends "cuentas/hoja.html" %}
+{% block titulo %}Confirma que eres tú{% endblock %}
+{% block contenido %}
+<h2>Confirma que eres tú</h2>
+<p>Escribe un código nuevo de tu aplicación. Cada uno sirve una sola vez: si acabas de usarlo, espera al siguiente.</p>
+<form method="post" action="{% url "mfa_reauthenticate" %}">
+  {% include "cuentas/campos.html" %}
+  <button class="boton">Seguir</button>
+</form>
+{% endblock %}

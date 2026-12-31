@@ -2,11 +2,11 @@
 
 from unittest import mock
 
-from django.core.cache import cache
 from django.http import QueryDict
 from django.test import SimpleTestCase, TestCase
 
 from comandantes import importacion
+from comandantes.memoria import cache
 from comandantes.models import Carta, Importacion, Popularidad
 from comandantes.paginacion import leida, paginacion
 

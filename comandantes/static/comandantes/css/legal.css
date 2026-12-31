@@ -1,0 +1,77 @@
+/* Aviso de cookies, ventana de Cookies y Privacidad, y sus páginas. */
+.aviso-cookies { position: fixed; z-index: 7; left: 50%; bottom: 1.25rem; translate: -50% 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1.75rem; align-items: center; width: min(64rem, calc(100% - 2.5rem)); padding: 1rem 1.25rem; border: 1px solid var(--sepia); border-radius: 6px; background: var(--papel); color: var(--tinta); box-shadow: 0 10px 30px var(--sombra); animation: asoma-aviso .35s ease-out; }
+@keyframes asoma-aviso { from { opacity: 0; transform: translateY(1rem); } }
+.aviso-cookies h2 { margin: 0; color: var(--granate); }
+.aviso-cookies p { margin: 0; line-height: 1.35; }
+.aviso-cookies .mandos-cookies { grid-column: 2; grid-row: 1 / span 2; }
+.mandos-cookies { display: flex; flex-wrap: wrap; gap: .6rem; }
+.mandos-cookies .boton { min-height: 2.75rem; }
+/* Sitio para el aviso: no tapa ni los botones ni el pie. */
+body:has(.aviso-cookies:not([hidden])) { padding-bottom: 8.5rem; }
+@media (min-width: 900px) { body.fija:has(.aviso-cookies:not([hidden])) { padding-bottom: 3.6rem; } }
+@media (max-width: 899px) { body:has(.aviso-cookies:not([hidden])) { padding-bottom: 17rem; } }
+/* El aviso de favoritos sube para no quedar debajo. */
+body:has(.aviso-cookies:not([hidden])) .aviso-favoritos { bottom: auto; top: 1.25rem; }
+
+.ventana-legal { --capitulo: var(--cuero); width: min(42rem, calc(100vw - 1.5rem)); max-width: none; max-height: none; padding: 0; border: 0; background: none; color: var(--tinta); overflow: visible; }
+.ventana-legal::backdrop { background: #0009; }
+.ventana-legal[open] { animation: asoma-aviso .28s ease-out; }
+:root:not([data-grimorio]) :is(.ventana-legal, .ventana-legal .marca)[data-clave="habilidad"] { --capitulo: #2f4a5c; }
+:root:not([data-grimorio]) :is(.ventana-legal, .ventana-legal .marca)[data-clave="raza"] { --capitulo: #62442F; }
+.ventana-legal .marca { text-decoration: none; }
+.ventana-legal .marca[data-legal="cookies"] { --dibujo: url(../fondo/galleta.svg); }
+.ventana-legal .marca[data-legal="privacidad"] { --dibujo: url(../fondo/escudo.svg); }
+.cuerpo-legal { max-height: min(46rem, calc(100dvh - 7rem)); overflow-y: auto; overscroll-behavior: contain; padding: 1.4rem 1.75rem 0; border: 1px solid var(--sepia); border-top: 4px solid var(--capitulo); border-radius: 0 0 6px 6px; background: var(--papel); box-shadow: 0 18px 50px #000a; }
+.cuerpo-legal:focus { outline: none; }
+.cierra-legal { position: absolute; z-index: 1; right: .8rem; top: 4.3rem; width: 2.75rem; height: 2.75rem; border: 0; background: none; cursor: pointer; }
+.cierra-legal::before { content: ""; display: block; width: 1.1rem; height: 1.1rem; margin: auto; background: var(--capitulo); mask: url(../fondo/aspa.svg) center / contain no-repeat; }
+
+.hoja-legal { box-sizing: border-box; width: 100%; max-width: 46rem; margin: 0 auto; padding: 1.25rem 1rem 1rem; --capitulo: var(--granate); }
+.hoja-legal .legal { padding: 1.5rem 1.75rem .5rem; border: 1px solid var(--sepia); border-top: 4px solid var(--capitulo); border-radius: 0 0 6px 6px; background: var(--papel); }
+.legal { line-height: 1.45; overflow-wrap: anywhere; }
+.legal h2 { margin: 0 0 .6rem; padding-right: 3rem; font-size: 1.5rem; color: var(--capitulo); }
+.legal h3 { margin: 1.3rem 0 .3rem; font: 700 1.05rem Cinzel, Georgia, serif; }
+.legal p { margin: 0 0 .8rem; }
+.legal a { color: var(--granate); text-underline-offset: .2em; }
+.legal dl { margin: 0 0 .8rem; }
+.legal dl div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 0 1.25rem; padding: .45rem 0; border-top: 1px solid var(--linea); }
+.legal dt { font-weight: 700; }
+.legal dd { margin: 0; }
+.legal code { display: block; font: 400 .85rem ui-monospace, Consolas, monospace; color: var(--cuero); }
+.nota-legal { font-style: italic; color: var(--cuero); }
+.grupo-cookies { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: center; padding: .8rem 0; border-top: 1px solid var(--linea); }
+.grupo-cookies h3 { margin: 0; }
+.grupo-cookies p, .grupo-cookies details { grid-column: 1 / -1; margin: 0; }
+.grupo-cookies + .nota-legal { padding-top: .8rem; border-top: 1px solid var(--linea); }
+.siempre { font-size: .95rem; color: var(--cuero); }
+.legal summary { width: max-content; padding: .4rem 0; font: 700 1rem Alegreya, Georgia, serif; color: var(--capitulo); cursor: pointer; list-style: none; }
+.legal summary::-webkit-details-marker { display: none; }
+.legal summary::before { content: "✦"; display: inline-block; margin-right: .45rem; font-size: .8rem; color: var(--sepia); transition: rotate .2s; }
+.legal details[open] summary::before { rotate: 45deg; }
+.interruptor { appearance: none; position: relative; width: 3rem; height: 1.65rem; margin: 0; border: 1px solid var(--cuero); border-radius: 1rem; background: transparent; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.interruptor::after { content: ""; position: absolute; inset: -.55rem 0; } /* más fácil de tocar */
+.interruptor::before { content: ""; position: absolute; top: .22rem; left: .25rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--cuero); transition: translate .2s, background-color .2s; }
+.interruptor:checked { background: var(--sello); border-color: var(--sello); }
+.interruptor:checked::before { translate: 1.3rem 0; background: var(--sobre); }
+.elegir { position: sticky; bottom: 0; margin: 0 -.25rem; padding: .8rem .25rem 1rem; background: var(--papel); border-top: 1px solid var(--linea); }
+.elegir .hecho { align-self: center; margin: 0; font-weight: 700; }
+
+.pie .legales { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1.25rem; margin: 0 auto .3rem; font-size: 1rem; }
+.pie .legales a { padding: .2rem 0; color: var(--granate); text-underline-offset: .2em; }
+@media (min-width: 900px) { body.fija .pie .legales { display: inline-flex; gap: .75rem; margin: 0 .75rem 0 0; font-size: .85rem; } body.fija .pie .legales a { padding: 0; } }
+
+@media (max-width: 899px) {
+  .aviso-cookies { grid-template-columns: minmax(0, 1fr); bottom: max(.75rem, env(safe-area-inset-bottom)); width: calc(100% - 1.5rem); padding: 1rem; }
+  .aviso-cookies .mandos-cookies { grid-column: 1; grid-row: auto; margin-top: .4rem; }
+}
+@media (max-width: 599px) {
+  .mandos-cookies { display: grid; grid-template-columns: 1fr 1fr; }
+  .mandos-cookies > :nth-child(3), .mandos-cookies .hecho { grid-column: 1 / -1; }
+  .mandos-cookies .hecho:empty { display: none; }
+  .mandos-cookies .boton { padding-inline: .5rem; }
+  .cuerpo-legal { padding: 1.1rem 1.1rem 0; }
+  .hoja-legal .legal { padding: 1.1rem 1.1rem .25rem; }
+  .legal dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .aviso-cookies, .ventana-legal[open] { animation: none; } .interruptor, .interruptor::before { transition: none; } }
+@media (forced-colors: active) { .interruptor { appearance: auto; } .interruptor::before { display: none; } }

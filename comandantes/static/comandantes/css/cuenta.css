@@ -1,0 +1,97 @@
+/* Páginas de la cuenta. */
+.legal.cuenta { padding-bottom: 1.75rem; }
+.cuenta form { display: grid; gap: 1rem; justify-items: start; margin-top: 1rem; }
+.campo { display: grid; gap: .3rem; width: min(100%, 24rem); }
+.campo label { font-weight: 700; }
+.campo input:not([type=checkbox]) { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 1px solid var(--sepia); border-radius: 3px; background: transparent; color: var(--tinta); font: inherit; }
+.campo input[type=checkbox] { width: 1.35rem; height: 1.35rem; margin: 0; border: 1px solid var(--sepia); border-radius: 3px; appearance: none; background: transparent; cursor: pointer; }
+.campo input[type=checkbox]:checked { border-color: var(--sello); background: var(--sello); }
+.campo input[type=checkbox]:checked::before { content: "✓"; display: block; color: var(--sobre); font: 700 1.1rem/1.25rem sans-serif; text-align: center; }
+.campo:has(input[type=checkbox]) { grid-template-columns: auto 1fr; align-items: center; gap: .6rem; }
+.campo:has(input[type=checkbox]) label { order: 1; }
+.cuenta .falta-campo { margin: 0; color: var(--error); font-weight: 700; }
+.qr { width: 13rem; margin: 0 0 1rem; padding: .75rem; background: #fff; }
+.qr svg { display: block; width: 100%; height: auto; }
+.codigos { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.codigos code { font-size: 1.1rem; color: var(--tinta); }
+.legal.cuenta a.boton:not(.suave) { color: var(--sobre); }
+
+/* Entrar, crear y recuperar: un tomo abierto, como el glosario. */
+:root:not([data-grimorio]) .libro [data-clave="estilo"] { --capitulo: #792D35; }
+:root:not([data-grimorio]) .libro [data-clave="habilidad"] { --capitulo: #2f4a5c; }
+:root:not([data-grimorio]) .libro [data-clave="mecanica"] { --capitulo: #4c5634; }
+:root:not([data-grimorio]) .libro [data-clave="raza"] { --capitulo: #62442F; }
+.marcas-cuenta .marca { text-decoration: none; }
+.marcas-cuenta .marca[data-clave="estilo"] { --dibujo: url(../fondo/llave.svg); }
+.marcas-cuenta .marca[data-clave="habilidad"] { --dibujo: url(../fondo/pluma.svg); }
+.marcas-cuenta .marca[data-clave="mecanica"] { --dibujo: url(../fondo/vuelta.svg); }
+.libro { box-sizing: border-box; width: 100%; max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.5rem 2rem; }
+.tomo { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 4rem; min-height: 28rem; margin-top: 6px; padding: 1.5rem 2rem 1.75rem; border: 1px solid var(--sepia); border-top: 4px solid var(--capitulo); background: var(--papel); box-shadow: 0 0 0 5px var(--pergamino), 0 0 0 6px var(--sepia), 0 16px 34px var(--sombra); }
+.tomo::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(4 / 11 * (100% - 8rem) + 2rem); width: 4rem; pointer-events: none; background: linear-gradient(90deg, transparent, var(--pliegue-suave) 45%, var(--pliegue) 50%, var(--pliegue-suave) 55%, transparent); }
+.tomo p { margin: 0 0 .8rem; }
+.tomo h2 { margin: 0 0 .5rem; font-size: 1.5rem; color: var(--capitulo); }
+.tomo a:not(.boton) { color: var(--granate); text-underline-offset: .2em; }
+.pagina-placa .lema { font-style: italic; color: var(--capitulo); }
+.ex-libris { display: grid; justify-items: center; gap: .5rem; width: min(100%, 12rem); margin: 0 auto 1.25rem; padding: .8rem 1rem 1rem; border: 1px solid var(--sepia); outline: 1px solid var(--linea); outline-offset: 4px; }
+.ex-libris span { font: 700 1rem Cinzel, Georgia, serif; color: var(--cuero); }
+.ex-libris img { width: auto; height: 6.5rem; }
+.tomo .rotulo { padding-bottom: .5rem; border-bottom: 1px solid var(--sepia); font: 700 1.1rem/1.3 Cinzel, Georgia, serif; }
+.pagina-placa :is(ul, ol) { display: grid; gap: .45rem; margin: 1rem 0 0; padding-left: 1.4rem; }
+.pagina-placa li::marker { color: var(--capitulo); font-weight: 700; }
+.pagina-placa ul li::marker { content: "✦  "; font-size: .8em; }
+.pagina-datos { min-width: 0; }
+.pagina-datos .campo { width: min(100%, 28rem); }
+.pagina-datos .campo input:is([type=email], [type=password], [type=text]) { padding-inline: .1rem; border-width: 0 0 1px; border-radius: 0; }
+.campo input[aria-invalid="true"]:not([type=checkbox]) { border-color: var(--error); }
+.con-ver { position: relative; display: block; }
+.con-ver:has(.ver:not([hidden])) input { padding-right: 5rem !important; }
+.ver, .de-texto { border: 0; background: none; color: var(--granate); font: 700 1rem Alegreya, Georgia, serif; cursor: pointer; }
+.ver { position: absolute; right: 0; top: 0; min-width: 2.75rem; height: 2.75rem; padding: 0 .3rem; }
+.de-texto { min-height: 2.75rem; padding: 0; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; }
+.cuenta .nota-campo { margin: 0; font-size: .98rem; color: var(--cuero); }
+.campo:has(input[type=checkbox]) { align-items: start; }
+.campo:has(input[type=checkbox]) label { font-weight: 400; }
+.campo:has(input[type=checkbox]) [role=alert] { order: 2; grid-column: 1 / -1; }
+.campo input.codigo.codigo { height: 4rem; font: 700 2.1rem Alegreya, Georgia, serif; letter-spacing: .25em; text-align: center; font-variant-numeric: lining-nums tabular-nums; }
+.campo input::placeholder { color: var(--cuero); opacity: .65; }
+.cuenta .correo { overflow-wrap: anywhere; }
+.cuenta .enlaces { display: flex; flex-wrap: wrap; align-items: center; justify-content: start; gap: .25rem 1.75rem; margin: 1rem 0 0; }
+.enlaces a { padding: .55rem 0; }
+.cuenta .letra-pequena { margin: 1.25rem 0 0; font-size: .98rem; color: var(--cuero); }
+.cuenta .boton { min-height: 2.75rem; }
+/* El botón, como lo pide Google: sus colores no cambian con el grimorio. */
+.con-google { display: flex; align-items: center; justify-content: center; gap: .75rem; box-sizing: border-box; width: min(28rem, 100%); min-height: 2.9rem; padding: .5rem 1rem; border: 1px solid #747775; border-radius: 4px; background: #fff; color: #1f1f1f; font: 500 1rem Roboto, Arial, sans-serif; cursor: pointer; }
+.con-google:hover { background: #f3f4f6; }
+.cuenta [data-google] { justify-items: stretch; }
+.cuenta .o-tu-correo { display: flex; align-items: center; gap: .9rem; width: min(28rem, 100%); margin: 1rem 0 0; color: var(--cuero); }
+.o-tu-correo::before, .o-tu-correo::after { content: ""; flex: 1; border-top: 1px solid var(--linea); }
+.trampa { position: absolute; left: -200vw; margin: 0; }
+/* Mi cuenta: en el ordenador, la parte elegida; en el móvil, las cuatro seguidas. */
+.marcas-mias .marca[data-clave="estilo"] { --dibujo: url(../fondo/corazon.svg); }
+.marcas-mias .marca[data-clave="habilidad"] { --dibujo: url(../fondo/llave.svg); }
+.marcas-mias .marca[data-clave="mecanica"] { --dibujo: url(../fondo/aparatos.svg); }
+.marcas-mias .marca[data-clave="raza"] { --dibujo: url(../fondo/bajar.svg); }
+.mia .pagina-placa .rotulo { overflow-wrap: anywhere; font: 700 1.1rem/1.3 Alegreya, Georgia, serif; }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--linea); }
+.fila:last-child { border-bottom: 0; }
+.fila p { min-width: 0; margin: 0; color: var(--cuero); }
+.fila p > b { display: block; color: var(--tinta); font-size: 1.1rem; }
+.fila form { margin: 0; }
+.fila .boton { flex: none; min-width: 8rem; }
+.cuenta .parte > form { display: block; max-width: none; margin: 0; }
+.listo { display: block; color: var(--tinta); }
+.ventana.borrar form { justify-items: stretch; margin: 0; text-align: left; }
+.ventana.borrar .campo { width: 100%; }
+@media (min-width: 900px) { .parte:not(.esta) { display: none; } .parte { scroll-margin-top: 30rem; } }
+@media (max-width: 899px) {
+  .marcas-cuenta, .pagina-placa { display: none; }
+  .libro { max-width: 34rem; padding: 1.25rem 1rem; }
+  .tomo { display: block; min-height: 0; margin-top: 0; padding: 1.25rem 1.1rem 1.5rem; }
+  .tomo::after { display: none; }
+  .tomo form > .boton { width: 100%; }
+  .mia .pagina-placa { display: block; }
+  .mia .ex-libris { display: none; }
+  .parte { margin-top: 1.75rem; scroll-margin-top: 1rem; }
+  .fila { flex-wrap: wrap; }
+  .fila p { flex: 1 1 11rem; }
+}

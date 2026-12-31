@@ -1,0 +1,45 @@
+<h2>Privacy</h2>
+<p>We store as little as possible, we do not sell it and there is no advertising. You can use the site without an account and without giving us any data.</p>
+<h3>Who is responsible</h3>
+<p>Raúl Guirao Díaz, as an individual. El Atlas del Maná is a non-profit fan project. Contact: {% include "comandantes/legal/contacto.html" %}.</p>
+<h3>What stays on your device</h3>
+<p>{% if cuentas %}Without an account, favorites{% else %}Favorites{% endif %}, art, the grimoire, the game table and your votes are stored in your browser. When you open Favorites we ask the server for the data of those cards, but we do not keep which ones they are. More in <a href="{{ raiz }}/cookies" data-legal="cookies">Cookies</a>.</p>
+<h3>What we receive and why</h3>
+<dl>
+  <div><dt>Suggestions</dt><dd>What you write, to improve the site. No name or email: please do not include personal data.</dd></div>
+  <div><dt>Votes</dt><dd>The commander, the style and the day, to count how it is played. Nothing that says who you are.</dd></div>
+  <div><dt>Your IP address</dt><dd>To stop spam and attacks. We use it for one minute to count visits and do not store it. For suggestions and votes we only store an encrypted fingerprint, which changes every day and is deleted at night.</dd></div>
+</dl>
+{% if cuentas %}<h3>If you create an account</h3>
+<p>It is optional. You need an email address to have one, but not to use the site.</p>
+<dl>
+  <div><dt>Your email</dt><dd>To sign in, check that it is yours, recover the account and tell you about changes to it. No advertising.</dd></div>
+  <div><dt>Your password</dt><dd>To sign in. It is stored transformed: not even we can read it.</dd></div>
+  <div><dt>Favorites, art and grimoire</dt><dd>To have them on all your devices.</dd></div>
+  <div><dt>Dates</dt><dd>When you signed up, last used it, changed your password and which terms you accepted. To look after the account and delete abandoned ones.</dd></div>
+  <div><dt>Open sessions</dt><dd>Browser, system and dates, so you can see and close them. Without your IP.</dd></div>
+  <div><dt>Sign-in attempts</dt><dd>To stop attacks. We count them with an encrypted fingerprint of your connection and your email, which expires within one day at most and is deleted the following night.</dd></div>
+  {% if con_google %}<div><dt>If you sign in with Google</dt><dd>Your Google account number and your email, to recognise you. We do not receive your password or store your name or photo.</dd></div>{% endif %}
+</dl>
+{% endif %}<h3>Why we are allowed to</h3>
+<p>{% if cuentas %}Account data, to give you the service you ask for (GDPR, art. 6.1.b). The rest, our{% else %}Our{% endif %} legitimate interest in protecting and improving the site (GDPR, art. 6.1.f). You can object by writing to us. We do not build profiles or make automated decisions about you.</p>
+<h3>For how long</h3>
+<p>Fingerprints, until that night. Suggestions we cannot make sense of, 30 days. Other suggestions and votes, as long as they help improve the site: by then nobody can tell who sent them.</p>
+{% if cuentas %}<p>Your account, until you delete it. If you do not use it for 24 months, we email you and delete it 30 days later. If you do not verify your email, it is deleted after 7 days. When you delete it, it disappears from the site at once; the database history is kept for up to 6 more hours. The emails we send you, one month at most in our mailbox.</p>
+{% endif %}<h3>Who else is involved</h3>
+<dl>
+  <div><dt>Vercel</dt><dd>Hosts the site. Your connection goes through its servers, which log visits for a short time.</dd></div>
+  <div><dt>Neon</dt><dd>Stores the database, in Frankfurt (Germany).</dd></div>
+  {% if cuentas %}<div><dt>Google</dt><dd>Sends our emails with Gmail{% if con_google %} and, if you choose it, identifies you. When you disconnect it or delete the account we forget it here; the permission you gave is removed in <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">your Google account</a>{% endif %}.</dd></div>{% endif %}
+  <div><dt>GitHub</dt><dd>Runs maintenance, such as deleting the fingerprints{% if cuentas %} and abandoned accounts{% endif %} every night.</dd></div>
+  <div><dt>Scryfall</dt><dd>Serves the card images. Your browser requests them directly and, in doing so, it sees your IP address.</dd></div>
+</dl>
+<p>They are companies based in the United States, so some data may be processed outside the European Union. This is how they explain it: <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener">Vercel</a>, <a href="https://www.databricks.com/legal/privacynotice" target="_blank" rel="noopener">Neon (Databricks)</a>, {% if cuentas %}<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>, {% endif %}<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a> and <a href="https://scryfall.com/docs/privacy" target="_blank" rel="noopener">Scryfall</a>. We give data to nobody else, unless a law requires it.</p>
+<h3>Your rights</h3>
+{% if cuentas %}<p>In <a href="{{ raiz }}/cuenta">“My account”</a> you can see, correct, download and delete your data.</p>
+{% endif %}<p>You can ask to see, correct or delete your data, object to its use or limit it. We reply within one month. As we do not know who {% if cuentas %}sends each suggestion or vote{% else %}writes what{% endif %}, tell us what you sent and when so we can find it. If you think we are doing it wrong, you can complain to the <a href="https://www.aepd.es" target="_blank" rel="noopener">Spanish Data Protection Agency</a>.</p>
+{% if cuentas %}<h3>Children</h3>
+<p>You must be 14 to create an account. If we learn that someone is not, we delete theirs. Without an account, the site can be used at any age.</p>
+<h3>Changes</h3>
+<p>If something important changes, we will email everyone with an account before it applies.</p>
+{% endif %}<p class="nota-legal">Last updated: January 2027. If the two versions differ, the Spanish one prevails.</p>

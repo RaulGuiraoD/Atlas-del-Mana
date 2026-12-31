@@ -1,0 +1,7 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Cuenta cerrada" %}{% endblock %}
+{% block contenido %}
+<h2>{% t "Esta cuenta está cerrada" %}</h2>
+<p>{% t "No se puede entrar con ella." %}</p>
+{% endblock %}

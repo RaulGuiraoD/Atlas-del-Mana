@@ -1,0 +1,11 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Cuenta borrada" %}{% endblock %}
+{% block contenido %}
+<div data-borrada="{% if copia %}copia{% endif %}">
+<h2>{% t "Cuenta borrada" %}</h2>
+<p>{% t "Ya no guardamos nada tuyo. El Atlas funciona igual sin cuenta, y puedes crear otra cuando quieras." %}</p>
+{% if copia %}<p>{% t "Tus favoritos se quedan en este dispositivo." %}</p>{% endif %}
+<p><a class="boton" href="{{ raiz }}/">{% t "Ir al buscador" %}</a></p>
+</div>
+{% endblock %}

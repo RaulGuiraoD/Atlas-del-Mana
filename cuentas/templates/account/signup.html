@@ -1,0 +1,23 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Crear cuenta" %}{% endblock %}
+{% block pagina %}<main class="libro">
+  {% include "cuentas/marcas.html" with clave="habilidad" %}
+  <div class="tomo cuenta" data-clave="habilidad">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with lema="Tres pasos" titulo="Tu correo, y nada más" texto="Ni nombre, ni apodo, ni perfil público. Lo que ya tienes guardado en este dispositivo se suma a tu cuenta." %}
+    <ol><li>{% if con_google %}{% t "Correo y contraseña, o Google" %}{% else %}{% t "Correo y contraseña" %}{% endif %}</li><li>{% t "Código de seis cifras en tu correo" %}</li><li>{% t "Lo que tenías guardado se suma" %}</li></ol>
+  </section>
+  <section class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <h2>{% t "Crea tu cuenta" %}</h2>
+    {% include "cuentas/google.html" %}
+    <form method="post" action="{% url "account_signup" %}">
+      {% include "cuentas/campos.html" %}
+      <button class="boton">{% t "Crear cuenta" %}</button>
+    </form>
+    <p class="enlaces"><a href="{{ login_url }}">{% t "¿Ya tienes una? Entra" %}</a></p>
+    <p class="letra-pequena">{% t "Raúl Guirao usa tu correo solo para tu cuenta. Puedes descargar o borrar tus datos cuando quieras." %} <a href="{{ raiz }}/privacidad">{% t "Más en Privacidad" %}</a></p>
+  </section>
+  </div>
+</main>{% endblock %}

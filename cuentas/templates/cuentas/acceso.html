@@ -1,0 +1,4 @@
+{% load static atlas %}<a class="boton-glosario a-cuenta" data-cuenta="{{ de_quien }}" href="{{ raiz }}/cuenta{% if not user.is_authenticated %}/entrar{% endif %}"{% if aqui == "cuenta" %} aria-current="page"{% endif %} data-pista="{% if user.is_authenticated %}{% t "Tu cuenta" %}{% else %}{% t "Entrar o crear una cuenta" %}{% endif %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c.6-4.300 3.700-6.500 8-6.500s7.400 2.200 8 6.500"/></svg>
+      <span>{% if user.is_authenticated %}{% t "Cuenta" %}{% else %}{% t "Entrar" %}{% endif %}</span>
+    </a><script src="{% static 'comandantes/guardado.js' %}" defer></script>

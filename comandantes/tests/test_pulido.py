@@ -1,10 +1,10 @@
 import re
 
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
 from comandantes.busqueda import POR_PAGINA
+from comandantes.memoria import cache
 
 from .cartas import carta
 

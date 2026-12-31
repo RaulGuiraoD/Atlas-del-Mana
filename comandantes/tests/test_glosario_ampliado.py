@@ -1,12 +1,12 @@
 from collections import defaultdict
 from unittest.mock import patch
 
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import importacion
 from comandantes.estilos import ESTILOS
 from comandantes.glosario import descripciones, detalles, ejemplos_a_mano
+from comandantes.memoria import cache
 from comandantes.models import Carta, Rasgo
 
 from .cartas import carta

@@ -1,0 +1,17 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Crear cuenta" %}{% endblock %}
+{% block pagina %}<main class="libro">
+  {% include "cuentas/marcas.html" with clave="habilidad" %}
+  <div class="tomo cuenta" data-clave="habilidad">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with lema="Altas cerradas" titulo="Vuelve otro día" texto="Las cuentas que ya existen siguen funcionando como siempre." %}
+  </section>
+  <section class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <h2>{% t "Ahora no se pueden crear cuentas" %}</h2>
+    <p>{% t "Hemos cerrado las altas por un tiempo. Sin cuenta, el Atlas funciona igual." %}</p>
+    <p class="enlaces"><a href="{% url "account_login" %}">{% t "¿Ya tienes una? Entra" %}</a></p>
+  </section>
+  </div>
+</main>{% endblock %}

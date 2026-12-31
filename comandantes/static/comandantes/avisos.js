@@ -8,13 +8,13 @@ const Avisos = (() => {
   }
 
   // Pregunta en una ventana propia. Escape o pulsar fuera es que no.
-  function confirmar({ titulo, texto, si, no = Idioma.t("Cancelar") }) {
+  function confirmar({ titulo, texto, si, no = Idioma.t("Cancelar"), manda = "si" }) {
     const ventana = crear("dialog", "ventana");
     const cabecera = crear("h2", "", titulo);
     const detalle = crear("p", "", texto);
     const mandos = crear("div", "mandos-ventana");
-    const negar = crear("button", "boton suave", no);
-    const aceptar = crear("button", "boton", si);
+    const negar = crear("button", manda === "no" ? "boton" : "boton suave", no);
+    const aceptar = crear("button", manda === "no" ? "boton suave" : "boton", si);
     cabecera.id = "titulo-ventana";
     detalle.id = "texto-ventana";
     ventana.setAttribute("aria-labelledby", cabecera.id);

@@ -27,7 +27,7 @@ export DEBUG=1
 En Windows (PowerShell): `.venv\Scripts\python` en lugar de `.venv/bin/python` y `$env:DEBUG="1"`.
 Despliegue: `vercel.json` (región fra1) y `.python-version`; las migraciones y cartas las pone GitHub Actions.
 
-Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local), `TOPDECK_API_KEY` (solo para `actualizar_torneos`; secreto de GitHub, nunca en la web).
+Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local), `CUENTAS` (`1` las enciende; sin ella no existen), `CUENTAS_REGISTRO` (`0` cierra las altas), `CORREO_USUARIO` y `CORREO_CLAVE` (el Gmail que envía; en local, sin ellas, los correos salen en la consola), `WEB` (la dirección que va en los correos y a la que vuelve Google), `GOOGLE_ID` y `GOOGLE_CLAVE` (entrar con Google; sin las dos, el botón no sale), `TOPDECK_API_KEY` (solo para `actualizar_torneos`; secreto de GitHub, nunca en la web).
 
 ## Mapa
 - `comandantes/reglas.py`: quién puede ser comandante y con quién se empareja.
@@ -65,6 +65,18 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/pase.js`: la transición propia de cada grimorio (tinta, fuego, agua, tallos, noche, zarpazo): tapa, cambia y destapa en 1,3 s. Usa el ruido de `fondo.js`. Sin WebGL se pasa la página; con movimiento reducido, cambia al momento.
 - `static/comandantes/avisos.js`, `css/avisos.css`: lo que el navegador pintaría a su manera: `Avisos.confirmar()`, avisos de campos, ayudas (`data-pista`, nunca `title`), desplegables y casillas.
 - `comandantes/buscadores.py`, `templates/comandantes/metadatos.html`: robots, mapa del sitio y descripción de cada página. Las búsquedas y lo personal no se indexan (`oculta`).
+- `cuentas/`: las cuentas (django-allauth), apagadas hasta tenerlas enteras. `urls.py`: solo las páginas que se usan, todas 404 si `CUENTAS` está apagado. `models.py`: lo que se guarda. `adaptador.py`: lo que se cambia de allauth (entrar por correo, huella en vez de IP, claves de los dos pasos cifradas con `SECRET_KEY`: si cambia, hay que ponerlos otra vez). `limites.py`: topes de correos.
+- `cuentas/formularios.py`, `templates/account/`, `css/cuenta.css`, `cuenta.js`: entrar, crear, verificar con código y recuperar, como un tomo abierto con marcapáginas. Los campos obligatorios llevan `data-falta`.
+- **Nunca debe notarse si un correo tiene cuenta**: ni en la página, ni en los avisos, ni en el tiempo (`NadieSabeQuienTieneCuenta` en `test_entrar.py`). Por eso `urls.py` trata igual los códigos a medias y «recuperar» falla en silencio.
+- `cuentas/google.py`: entrar con Google. De lo que manda solo pasan su número y el correo. Se une a una cuenta que ya hay solo si el correo está comprobado aquí y lo lleva Google; si no, código. La política de contenido se abre a `accounts.google.com` solo en las páginas con botón (`_con_boton` en `urls.py`). Quien no tiene contraseña confirma con un código y no puede desconectarlo hasta poner una.
+- `cuentas/correos.py`: qué dice cada correo; se monta en `cuentas/correo.html` y `.txt`. Sin IP ni nada escrito por visitantes. `limites.py` cuenta los del día.
+- `cuentas/guardado.py`, `static/comandantes/guardado.js` (`/cuenta/guardado`): favoritos, artes y aspecto en la cuenta. Los demás scripts siguen leyendo del navegador, que hace de copia, y avisan de cada cambio con `Guardado.apuntar()`; al llegar algo de la cuenta salta el evento `guardado`. Un cambio se apunta en `atlas-pendiente` antes de enviarse. Al salir se borra la copia (`atlas-cuenta`) y vuelve lo que no era de la cuenta (`atlas-aparte`). Solo se carga con `CUENTAS` encendido.
+- «Mi cuenta»: `cuentas/paginas.py`, `mi_cuenta.html` (las cuatro partes van siempre: en el ordenador se ve la elegida, en el móvil todas), `cuenta.js`. `sesiones.py`: la lista de sesiones, sin IP; al cambiar la contraseña se cierran las demás. `datos.py`: descargar (sin nada que sirva para entrar) y borrar. Una tabla nueva con datos de alguien se añade ahí y cuelga del usuario con `CASCADE`. La cuenta de administración no se borra desde la web.
+- `cuentas/administracion.py`: `/admin` pide los dos pasos siempre que haya cuentas. Órdenes: `preparar_admin` (da por bueno el correo del superusuario; `--sin-dos-pasos USUARIO` si se pierde el móvil) y `limpiar_cuentas` (cada noche; `abandonadas.py`: sin verificar en 7 días, o sin usar en 24 meses, con aviso 30 días antes en los dos idiomas y nunca sin él). Ninguna escribe correos: los registros de GitHub son públicos. `.github/workflows/migrar.yml` crea las tablas al llegar a `main`.
+- `comandantes/memoria.py`: la caché de la web, en cada servidor. La `default` está en la base de datos y es solo para los límites de las cuentas: no usarla en las páginas de siempre. `Limite`: peticiones por minuto.
+- `comandantes/legal.py`, `templates/comandantes/legal/`: `/privacidad`, `/cookies` y `/condiciones`, un archivo por idioma. `CONTACTO` es el correo público; vacío, se contacta por GitHub. Si cambia lo que se guarda o cuánto dura, cambia ahí en el mismo commit.
+- `static/comandantes/permisos.js`: qué puede recordar el navegador (`atlas-cookies`), por grupos: aspecto y partida. Lo que se puede apagar se guarda con `Permisos.guardar()`, nunca directamente. Sin respuesta, todo activo; se vuelve a preguntar a los 6 meses.
+- `static/comandantes/cookies.js`, `css/legal.css`: el aviso y la ventana de Cookies y Privacidad, que enseña el texto de sus páginas. «Rechazar» y «Aceptar todo», siempre iguales.
 - `templates/comandantes/aviso.html`: página para 400, 404, 429 y 500.
 - `static/comandantes/latido.js`: el ritmo único (30 por segundo) de todo lo que se mueve sin parar: el fondo, sus figuras y el pentágono. Las animaciones se escriben en CSS, como siempre; si son infinitas y están en `.magia` o `.pentagono`, él las para y las adelanta. A su aire irían a la frecuencia de la pantalla y rehacer la página entera cada vez cuesta el triple de CPU. Va antes de `fondo.js`, que no tiene bucle propio: `cada` dice en cuántos latidos pinta cada escena.
 - `static/comandantes/fondo.js`: el fondo de cada grimorio, un sombreador WebGL por escena. Sin WebGL, con movimiento reducido o en equipos lentos se queda quieto o solo con el color.
@@ -111,7 +123,7 @@ Habilidades y mecánicas salen de los catálogos oficiales de Scryfall; las mec�
 - La jerga que se usa en inglés (estilos, habilidades) no se traduce. El idioma lo manda la dirección, no el navegador.
 - En la API, el español es el texto impreso, nunca una traducción propia.
 - Todos los derechos reservados (`LICENSE`, README y pie): el código se puede leer, no copiar ni monetizar.
-- Scryfall prohíbe cobrar por sus datos: la web es gratuita y sin registro.
+- Scryfall prohíbe cobrar por sus datos: la web es gratuita y la cuenta, opcional.
 - Símbolos de maná (decisión de Raúl): se usan los de `static/comandantes/mana` sabiendo que la política de fans de Wizards
   restringe sus logotipos. Si Wizards lo pide, se cambian ahí. Sin logotipos ni símbolos de gremio.
 - Popularidad: solo la de torneos cEDH. Las condiciones de EDHREC prohíben consultas automáticas y las de EDHTop16, redistribuir
@@ -146,7 +158,8 @@ Grimorios: el Atlas es el claro y por defecto; Maldito (la página arde por los 
 Los fondos son textura y atmósfera, no dibujos: van en los márgenes, lentos y tenues, y nunca compiten con los comandantes (decisión de Raúl). Se pueden parar en la estantería («Fondo en movimiento», `atlas-fondo-quieto`).
 Los colores van siempre en variables (`base.css`; cada grimorio las cambia): `--granate` es acento y texto, `--sello` y `--sobre` son relleno y texto de botones. Contraste mínimo 4,5, comprobado en `test_grimorios.py`.
 No cambian los colores de maná, las cartas ni el dorso. `grimorio.js` va sin `defer` para que la página no parpadee.
-En el móvil, los cuatro accesos van a la par con icono y nombre en todas las páginas; las interiores, sin logo. En la página del comandante, el nombre va sobre la carta.
+Con las cuentas encendidas hay un acceso más, «Entrar» o «Cuenta»; en el ordenador, solo el icono.
+En el móvil, los accesos van a la par con icono y nombre en todas las páginas; las interiores, sin logo. En la página del comandante, el nombre va sobre la carta.
 Entre cartas sueltas y parejas no quedan huecos (`grid-auto-flow: dense`). Las cartas de dos caras ocultan la que no toca con `visibility`, sin fiarlo a `backface-visibility`.
 En cada resultado, lo primero es «Ver comandante», junto al corazón; «Parecidos» y EDHREC van debajo, más discretos (decisión de Raúl).
 Los buscadores son una línea sobre el pergamino, sin caja.
@@ -159,7 +172,7 @@ Dorso oficial de Magic en la partida al azar (decisión de Raúl).
 Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
 
 ## Ideas para más adelante
-- Inicio de sesión para llevar los favoritos (hoy, solo en el dispositivo) a otros aparatos.
+- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hechos los pasos 1 (cookies y textos legales), 2 (base), 3 (correo y contraseña), 4 (guardado), 5 («Mi cuenta») y 6 (Google), con las cuentas apagadas. Del 7, hecho el código (cuentas sin uso y textos legales, que cambian solos al encender); falta encender y probar en móviles. Lo que le toca a Raúl, en `docs/pendiente-raul.md`.
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,

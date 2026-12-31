@@ -1,0 +1,68 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Tu cuenta" %}{% endblock %}
+{% block pagina %}<main class="libro mia">
+  {% include "cuentas/marcas_mias.html" %}
+  <div class="tomo cuenta" data-clave="{% if parte == "guardado" %}estilo{% elif parte == "acceso" %}habilidad{% elif parte == "sesiones" %}mecanica{% else %}raza{% endif %}">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with titulo=user.email texto="Este grimorio ya tiene dueño." %}
+    <form data-salir method="post" action="{% url "account_logout" %}">{% csrf_token %}<button class="boton suave">{% t "Cerrar sesión" %}</button></form>
+  </section>
+  <div class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <section class="parte{% if parte == "guardado" %} esta{% endif %}" id="guardado">
+      <h2>{% t "Lo que guardas" %}</h2>
+      <div class="filas">
+        <div class="fila"><p><b>{% if favoritos %}{% cuantos favoritos "{n} favorito" "{n} favoritos" %}{% else %}{% t "Ningún favorito" %}{% endif %}</b> {% t "Los mismos en todos tus dispositivos" %}</p>
+          <a class="boton suave" href="{{ raiz }}/favoritos">{% t "Ver favoritos" %}</a></div>
+        <div class="fila"><p><b>{% if artes %}{% cuantos artes "{n} arte elegido" "{n} artes elegidos" %}{% else %}{% t "Ningún arte elegido" %}{% endif %}</b> {% t "La ilustración que prefieres en cada carta" %}</p>
+          {% if artes %}<form data-artes method="post" action="{% url "cuenta_quitar_artes" %}">{% csrf_token %}<button class="boton suave">{% t "Volver a los de siempre" %}</button></form>{% endif %}</div>
+        <div class="fila"><p><b>{% t "Grimorio:" %} {{ grimorio|traducido }}</b> {% t "Se abre así donde entres" %}</p>
+          <button type="button" class="boton suave" data-grimorio-abrir aria-haspopup="dialog" hidden>{% t "Cambiar" %}</button></div>
+        <div class="fila"><p><b>{% t "Fondo en movimiento" %}</b> {% if quieto %}{% t "Parado" %}{% else %}{% t "Encendido" %}{% endif %}</p></div>
+      </div>
+    </section>
+    <section class="parte{% if parte == "acceso" %} esta{% endif %}" id="acceso">
+      <h2>{% t "Cómo entras" %}</h2>
+      <div class="filas">
+        <div class="fila"><p><b>{% t "Correo" %}</b> <span class="correo">{{ user.email }}</span></p>
+          <a class="boton suave" href="{% url "cuenta_correo" %}" aria-label="{% t "Cambiar el correo" %}">{% t "Cambiar" %}</a></div>
+        <div class="fila"><p><b>{% t "Contraseña" %}</b> {{ contrasena }}</p>
+          <a class="boton suave" href="{% url "account_change_password" %}" aria-label="{% if user.has_usable_password %}{% t "Cambiar la contraseña" %}{% else %}{% t "Poner una contraseña" %}{% endif %}">{% if user.has_usable_password %}{% t "Cambiar" %}{% else %}{% t "Poner" %}{% endif %}</a></div>
+        {% if google %}<div class="fila"><p><b>Google</b> {% t "Conectado:" %} <span class="correo">{{ google.extra_data.email }}</span>{% if not user.has_usable_password %}. {% t "Para desconectarlo, pon antes una contraseña." %}{% endif %}</p>
+          {% if user.has_usable_password %}<form method="post" action="{% url "cuenta_quitar_google" %}">{% csrf_token %}<button class="boton suave" aria-label="{% t "Desconectar Google" %}">{% t "Desconectar" %}</button></form>{% endif %}</div>
+        {% elif con_google %}<div class="fila"><p><b>Google</b> {% t "Sin conectar" %}{% if confirmado and parte == "acceso" %} <strong class="listo" role="status">{% t "Confirmado. Ya puedes conectar Google." %}</strong>{% endif %}</p>
+          <form method="post" action="{% url "google_login" %}">{% csrf_token %}<button class="boton{% if not confirmado %} suave{% endif %}" aria-label="{% t "Conectar Google" %}">{% t "Conectar" %}</button></form></div>{% endif %}
+      </div>
+    </section>
+    <section class="parte{% if parte == "sesiones" %} esta{% endif %}" id="sesiones">
+      <h2>{% t "Sesiones abiertas" %}</h2>
+      <form method="post" action="{% url "cuenta_cerrar_sesiones" %}">{% csrf_token %}
+      <div class="filas">
+        {% for sesion in sesiones %}<div class="fila"><p><b>{% if sesion.esta %}{% t "Este dispositivo" %}{% else %}{% t "Otro dispositivo" %}{% endif %}</b> {{ sesion.nombre }}, {% if sesion.esta %}{% t "ahora" %}{% else %}{{ sesion.cuando }}{% endif %}</p>
+          {% if not sesion.esta %}<button class="boton suave" name="sesion" value="{{ sesion.id }}" aria-label="{% t "Cerrar la sesión de" %} {{ sesion.nombre }}">{% t "Cerrar" %}</button>{% endif %}</div>
+        {% endfor %}
+        {% if hay_otras %}<div class="fila"><p><b>{% t "¿Ves algo raro?" %}</b> {% t "Cierra las demás y cambia la contraseña" %}</p>
+          <button class="boton" name="sesion" value="otras">{% t "Cerrar las demás" %}</button></div>{% endif %}
+      </div>
+      </form>
+      <p class="nota-campo">{% t "Si cerraste el navegador sin salir, puede verse aquí hasta 14 días." %}</p>
+    </section>
+    <section class="parte{% if parte == "datos" %} esta{% endif %}" id="datos">
+      <h2>{% t "Tus datos" %}</h2>
+      <div class="filas">
+        <div class="fila"><p><b>{% t "Descargar" %}</b> {% t "Un archivo con todo lo que guardamos de ti" %}{% if confirmado and parte == "datos" %} <strong class="listo" role="status">{% t "Confirmado. Ya puedes descargarlo." %}</strong>{% endif %}</p>
+          <form method="post" action="{% url "cuenta_descargar" %}">{% csrf_token %}<button class="boton{% if not confirmado %} suave{% endif %}">{% t "Descargar" %}</button></form></div>
+        <div class="fila"><p><b>{% t "Cookies y privacidad" %}</b> {% t "Cambia lo que aceptaste" %}</p>
+          <a class="boton suave" href="{{ raiz }}/cookies" data-legal="cookies">{% t "Abrir" %}</a></div>
+        <div class="fila"><p><b>{% t "Borrar la cuenta" %}</b> {% if user.is_staff %}{% t "Es la de administración: aquí no se puede borrar" %}{% else %}{% t "Se borra de verdad y no se puede deshacer" %}{% endif %}</p>
+          {% if not user.is_staff %}<a class="boton suave" href="{% url "cuenta_borrar" %}" data-abre-borrar aria-label="{% t "Borrar la cuenta" %}">{% t "Borrar" %}</a>{% endif %}</div>
+      </div>
+    </section>
+  </div>
+  </div>
+</main>
+{% if user.has_usable_password and not user.is_staff %}<dialog class="ventana borrar cuenta" aria-labelledby="titulo-borrar">
+  <h2 id="titulo-borrar">{% t "¿Borrar tu cuenta?" %}</h2>
+  {% include "cuentas/borrar_campos.html" %}
+</dialog>{% endif %}{% endblock %}

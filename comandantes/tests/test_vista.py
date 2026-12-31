@@ -1,9 +1,9 @@
 import json
 
-from django.core.cache import cache
 from django.test import TestCase
 
 from comandantes import estilos, importacion
+from comandantes.memoria import cache
 
 from .cartas import carta
 

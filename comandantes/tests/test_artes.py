@@ -5,12 +5,12 @@ import re
 from html import unescape
 from unittest import mock
 
-from django.core.cache import cache
 from django.db import DatabaseError
 from django.test import TestCase
 
 from comandantes import importacion
 from comandantes.artes import contexto
+from comandantes.memoria import cache
 from comandantes.models import Arte, Carta
 
 from .cartas import carta

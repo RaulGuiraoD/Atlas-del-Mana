@@ -22,7 +22,7 @@ function leer() {
 }
 
 function recordar() {
-  try { localStorage.setItem(CLAVE, JSON.stringify(mesa)); } catch {}
+  try { Permisos.guardar(CLAVE, JSON.stringify(mesa)); } catch {}
 }
 
 function guardar() {

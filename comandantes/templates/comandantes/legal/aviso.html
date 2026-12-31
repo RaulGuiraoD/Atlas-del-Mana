@@ -1,0 +1,17 @@
+{% load atlas %}<section class="aviso-cookies" aria-labelledby="titulo-cookies" hidden>
+  <h2 id="titulo-cookies">{% t "¿Guardamos tus preferencias?" %}</h2>
+  <p>{% t "Usamos lo necesario para que la web funcione y, si quieres, recordamos tu grimorio, tus artes y tu mesa. Nada es de publicidad." %} <a href="{{ raiz }}/privacidad" data-legal="privacidad">{% t "Privacidad" %}</a></p>
+  <div class="mandos-cookies">
+    <button type="button" class="boton" data-cookies="rechazar">{% t "Rechazar" %}</button>
+    <button type="button" class="boton" data-cookies="aceptar">{% t "Aceptar todo" %}</button>
+    <a class="boton suave" href="{{ raiz }}/cookies" data-legal="cookies">{% t "Ver más y elegir" %}</a>
+  </div>
+</section>
+<dialog class="ventana-legal" aria-label="{% t "Cookies y privacidad" %}">
+  <nav class="marcapaginas" aria-label="{% t "Apartados" %}">
+    <a class="marca" data-clave="raza" data-legal="cookies" href="{{ raiz }}/cookies"><i></i>{% t "Cookies" %}</a>
+    <a class="marca" data-clave="habilidad" data-legal="privacidad" href="{{ raiz }}/privacidad"><i></i>{% t "Privacidad" %}</a>
+  </nav>
+  <button type="button" class="cierra-legal" aria-label="{% t "Cerrar" %}"></button>
+  <div class="cuerpo-legal" tabindex="-1"></div>
+</dialog>

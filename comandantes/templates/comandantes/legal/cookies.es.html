@@ -1,0 +1,38 @@
+<h2>Cookies</h2>
+<p>Una cookie es un dato pequeño que la web guarda en tu navegador. También usamos su memoria local, que funciona parecido. Todas son nuestras: ninguna es de publicidad ni te sigue por otras webs.</p>
+<section class="grupo-cookies">
+  <h3>Necesarias</h3><b class="siempre">Siempre activas</b>
+  <p>La seguridad y lo que marcas tú. Sin ellas la web no funciona.</p>
+  <details><summary>Qué guardan</summary><dl>
+    <div><dt>Seguridad <code>csrftoken</code></dt><dd>Que nadie envíe formularios en tu nombre. Un año. Solo si abres una página con formulario.</dd></div>
+    <div><dt>Favoritos <code>atlas-favoritos</code></dt><dd>Los que marcas. Hasta que los quites.</dd></div>
+    <div><dt>Votos <code>atlas-votos</code></dt><dd>Enseñarte lo que has votado. Hasta que borres los datos del navegador.</dd></div>
+    <div><dt>Esta elección <code>atlas-cookies</code></dt><dd>No volver a preguntarte. A los 6 meses te preguntamos otra vez.</dd></div>
+    {% if cuentas %}<div><dt>Sesión <code>sessionid</code></dt><dd>Saber que has entrado. Hasta cerrar el navegador, o 14 días si pides mantener la sesión.</dd></div>
+    <div><dt>Tu copia <code>atlas-cuenta</code></dt><dd>Saber que lo de este navegador es de una cuenta, sin decir de quién, y recordarte que entres. Hasta que borres los datos del navegador.</dd></div>
+    <div><dt>Sin enviar <code>atlas-pendiente</code></dt><dd>Cambios que aún no han llegado a tu cuenta. Hasta que se envían.</dd></div>
+    <div><dt>Aparte <code>atlas-aparte</code></dt><dd>Lo de este navegador que no ha pasado a la cuenta. Vuelve al cerrar la sesión.</dd></div>{% endif %}
+    <div><dt>Prueba <code>atlas-prueba</code></dt><dd>Comprobar si el navegador deja guardar. Se borra al instante.</dd></div>
+  </dl></details>
+</section>
+<section class="grupo-cookies">
+  <h3 id="g-aspecto">Aspecto</h3>{% include "comandantes/legal/interruptor.html" with grupo="aspecto" %}
+  <p>Tu grimorio, los artes elegidos y si el fondo se mueve. Sin ellas, cada página se abre con el grimorio Atlas y los artes de siempre.</p>
+  <details><summary>Qué guardan</summary><dl>
+    <div><dt>Grimorio <code>atlas-grimorio</code></dt><dd>Hasta que lo cambies.</dd></div>
+    <div><dt>Fondo <code>atlas-fondo-quieto</code></dt><dd>Si lo has parado. Hasta que lo cambies.</dd></div>
+    <div><dt>Artes <code>atlas-artes</code></dt><dd>Hasta que vuelvas al de siempre.</dd></div>
+  </dl></details>
+</section>
+<section class="grupo-cookies">
+  <h3 id="g-partida">Partida al azar</h3>{% include "comandantes/legal/interruptor.html" with grupo="partida" %}
+  <p>Los jugadores y mazos de tu última mesa. Sin ella, la mesa empieza vacía cada vez.</p>
+  <details><summary>Qué guarda</summary><dl>
+    <div><dt>Mesa <code>atlas-mesa</code></dt><dd>Hasta que la borres.</dd></div>
+  </dl></details>
+</section>
+<section class="grupo-cookies">
+  <h3>Publicidad y seguimiento</h3><b class="siempre">No hay</b>
+  <p>No usamos ninguna.</p>
+</section>
+<p class="nota-legal">Si no eliges nada, todo sigue activo: son preferencias que marcas tú y no salen de tu navegador. Si rechazas, borramos de este navegador lo que ya hubieran guardado. Puedes cambiar de idea aquí cuando quieras.</p>

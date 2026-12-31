@@ -2,7 +2,6 @@
 
 from urllib.parse import urlencode
 
-from django.core.cache import cache
 from django.db import DatabaseError
 
 from .curiosidades import del_color, grupo_de_color
@@ -10,6 +9,7 @@ from .enlaces import pagina
 from .estilos import ESTILOS
 from .explicaciones import a_mano, explicar, principal
 from .idioma import actual, lista, raiz, t
+from .memoria import cache
 from .models import Carta, Popularidad
 from .parecidos import indice
 

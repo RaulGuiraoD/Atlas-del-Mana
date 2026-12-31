@@ -3,13 +3,14 @@
 import re
 from pathlib import Path
 
-from comandantes import catalogo, cuestionario, curiosidades, estilos, explicaciones, ficha, glosario, motivos, paginas
+from comandantes import catalogo, cuestionario, curiosidades, estilos, explicaciones, ficha, glosario, legal, motivos, paginas
 from comandantes.models import Sugerencia
 
 CARPETA = Path(__file__).resolve().parent.parent
+CUENTAS = CARPETA.parent / "cuentas"
 COMILLAS = r'"((?:[^"\\]|\\.)*)"' + r"|'((?:[^'\\]|\\.)*)'"
 # Ya están en inglés o son nombres propios.
-IGUALES = {"Atlas", "General", "Game Changer"}
+IGUALES = {"Atlas", "General", "Game Changer", "Cookies"}
 
 
 def _entre_comillas(trozo):
@@ -18,7 +19,7 @@ def _entre_comillas(trozo):
 
 def de_plantillas():
     hallados = set()
-    for archivo in (CARPETA / "templates").rglob("*.html"):
+    for archivo in [*(CARPETA / "templates").rglob("*.html"), *(CUENTAS / "templates").rglob("*.*")]:
         if "admin" in archivo.parts:
             continue
         texto = archivo.read_text(encoding="utf-8")
@@ -31,8 +32,8 @@ def de_plantillas():
 
 def de_python():
     hallados = set()
-    for archivo in CARPETA.glob("*.py"):
-        for a, si, no in re.findall(r'\bt\(\s*"([^"]+)"(?: if [^"\n]*(?:"[^"]*")?[^"\n]* else "([^"]+)")?()', archivo.read_text(encoding="utf-8")):
+    for archivo in [*CARPETA.glob("*.py"), *CUENTAS.glob("*.py")]:
+        for a, si, no in re.findall(r'\bt(?:_luego)?\(\s*"([^"]+)"(?: if [^"\n]*(?:"[^"]*")?[^"\n]* else "([^"]+)")?()', archivo.read_text(encoding="utf-8")):
             hallados |= {x for x in (a, si, no) if x}
     return hallados
 
@@ -43,6 +44,7 @@ def de_listas():
     hallados |= {p.texto for p in cuestionario.PREGUNTAS} | {o.texto for p in cuestionario.PREGUNTAS for o in p.opciones}
     hallados |= {*glosario.SECCIONES.values(), *glosario.PAREJAS.values(), glosario.SIN_DESCRIPCION, *motivos.PAREJAS.values()}
     hallados |= {*curiosidades.RAREZAS.values(), *curiosidades.SUELTOS.values(), *ficha.RAREZAS.values(), *Sugerencia.MOTIVOS.values()}
+    hallados |= {texto for par in legal.APARTADOS.values() for texto in par}
     basura = (CARPETA / "temas.py").read_text(encoding="utf-8")
     hallados |= set(re.findall(r'return "(No [^"]+)"', basura))
     hallados |= {"menos que", "más que", "más o menos como", "y", "e", "o", paginas.DESCRIPCION}

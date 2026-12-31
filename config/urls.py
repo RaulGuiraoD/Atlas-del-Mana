@@ -2,7 +2,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path
 
-from comandantes import buscadores, paginas
+from comandantes import buscadores, legal, paginas
 
 urlpatterns = [
     path("robots.txt", buscadores.robots),
@@ -21,6 +21,10 @@ urlpatterns = [
         path("favoritos", paginas.favoritos),
         path("cedh", paginas.cedh),
         path("sugerencias", paginas.sugerencias),
+        path("", include("cuentas.urls")),
+        *(path(apartado, legal.pagina, {"apartado": apartado}) for apartado in legal.APARTADOS),
         prefix_default_language=False,
     ),
 ]
+
+handler429 = "comandantes.paginas.demasiadas"  # lo usa allauth

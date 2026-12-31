@@ -9,7 +9,6 @@ from django.http import Http404, QueryDict
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods
-from rest_framework.throttling import AnonRateThrottle
 
 from . import cartas_es, precios
 from .artes import contexto as con_artes
@@ -28,6 +27,7 @@ from .filtros import Filtros
 from .glosario import secciones
 from .idioma import actual, lista, raiz, t
 from .marcados import marcados, separados
+from .memoria import Limite
 from .models import Importacion, Popularidad, Sugerencia
 from .motivos import afinidad, distintivos, motivos
 from .nombres import por_nombre, quiza
@@ -62,15 +62,15 @@ def _parametros(consulta):
     return datos
 
 
-def _demasiadas(request):
+def demasiadas(request):
     aviso = {"titulo": t("Demasiadas peticiones"), "texto": t("Espera un minuto y vuelve a intentarlo.")}
     return render(request, "comandantes/aviso.html", aviso, status=429)
 
 
 @require_GET
 def inicio(request):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
 
     filtros = catalogo(actual(), web=True)
     consulta = separados(request.GET, filtros)
@@ -144,22 +144,22 @@ def _por_nombre(texto, contexto):
 
 @require_GET
 def partida(request):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     return render(request, "comandantes/partida.html")
 
 
 @require_GET
 def favoritos(request):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     return render(request, "comandantes/favoritos.html")
 
 
 @require_GET
 def parecidos(request):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     try:
         cartas, estado = leer(request.GET.get("carta", "")), 404
     except NoValida:
@@ -191,8 +191,8 @@ def ir_a_comandante(request):
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def un_comandante(request, trozo):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     carta = por_direccion(trozo)
     if not carta:
         raise Http404
@@ -226,8 +226,8 @@ def un_comandante(request, trozo):
 @require_GET
 def cedh(request):
     """Lo más jugado en torneos, del primero al último: en solitario o en pareja."""
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     if not hay_popularidad():
         return render(request, "comandantes/cedh.html")
     ver = "parejas" if request.GET.get("ver") == "parejas" else "solos"
@@ -250,8 +250,8 @@ def cedh(request):
 
 @require_GET
 def cuestionario(request):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     respuestas = elegidas(request.GET) if request.GET else None
     if respuestas:
         return redirect(f"{raiz()}/?" + urlencode(proponer(respuestas), doseq=True))
@@ -262,8 +262,8 @@ def cuestionario(request):
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def sugerencias(request):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     error, estado = None, 200
     if request.method == "POST":
         try:
@@ -293,8 +293,8 @@ def caducada(request, reason=""):
 
 @require_GET
 def glosario(request):
-    if not AnonRateThrottle().allow_request(request, None):
-        return _demasiadas(request)
+    if not Limite().allow_request(request, None):
+        return demasiadas(request)
     buscado = request.GET.get("q", "")[:50]
     contexto = {"buscado": buscado, "secciones": secciones(buscado, request.GET.get("tipo", ""))}
     return render(request, "comandantes/glosario.html", contexto)

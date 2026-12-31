@@ -3,12 +3,12 @@
 from datetime import timedelta
 from unittest import mock
 
-from django.core.cache import cache
 from django.core.management import CommandError, call_command
 from django.test import TestCase
 from django.utils import timezone
 
 from comandantes import importacion, precios
+from comandantes.memoria import cache
 from comandantes.models import Importacion, Precio
 
 from .cartas import carta

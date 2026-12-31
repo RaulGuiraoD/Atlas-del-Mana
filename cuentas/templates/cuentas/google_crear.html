@@ -1,0 +1,22 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Crear cuenta" %}{% endblock %}
+{% block pagina %}<main class="libro">
+  {% include "cuentas/marcas.html" with clave="habilidad" %}
+  <div class="tomo cuenta" data-clave="habilidad">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with lema="Ya casi está" titulo="Tu correo, y nada más" texto="De Google solo recibimos tu correo y un número que te identifica. Ni tu contraseña, ni tu nombre, ni tu foto." %}
+  </section>
+  <section class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <h2>{% t "Crea tu cuenta" %}</h2>
+    <p>{% t "Con Google, como" %} <b class="correo">{{ form.initial.email }}</b></p>
+    <form method="post" action="{% url "socialaccount_signup" %}">
+      {% include "cuentas/campos.html" %}
+      <button class="boton">{% t "Crear cuenta" %}</button>
+    </form>
+    <p class="enlaces"><a href="{% url "account_login" %}?empezar=1">{% t "Cancelar" %}</a></p>
+    <p class="letra-pequena">{% t "Raúl Guirao usa tu correo solo para tu cuenta. Puedes descargar o borrar tus datos cuando quieras." %} <a href="{{ raiz }}/privacidad">{% t "Más en Privacidad" %}</a></p>
+  </section>
+  </div>
+</main>{% endblock %}
