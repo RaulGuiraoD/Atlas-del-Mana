@@ -47,7 +47,7 @@ Aplicación nueva, `cuentas/`, separada de `comandantes/`. Se usa el usuario de 
 | Usuario (Django) | correo, contraseña cifrada, alta, última entrada | Nombre de usuario interno al azar. Nombre y apellidos, vacíos |
 | `Favorito` | usuario, carta, segunda carta (si es pareja), fecha | Único por usuario. Máximo 200 |
 | `ArteElegido` | usuario, carta, id de la ilustración | El id y no la fila: `Arte` se rehace. Máximo 500 |
-| `Preferencias` | usuario, grimorio, fondo quieto, último uso, cuándo cambió la contraseña | |
+| `Preferencias` | usuario, grimorio, fondo quieto, último uso, cuándo cambió la contraseña, cuándo se avisó del borrado | |
 | `Aceptacion` | usuario, versión de las condiciones, fecha | Prueba de que aceptó |
 | `Sesion` | usuario, sesión, navegador («Chrome en Windows»), fechas | Sin IP. La de allauth (`usersessions`) la guarda, por eso no se usa |
 | `CorreosDelDia` | día, tipo, cantidad | Solo el número, para el tope |

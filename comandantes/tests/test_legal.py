@@ -4,10 +4,11 @@ import re
 from pathlib import Path
 from unittest.mock import patch
 
-from django.test import SimpleTestCase, TestCase
+from django.test import SimpleTestCase, TestCase, override_settings
 
 from comandantes import legal
 from comandantes.memoria import cache
+from cuentas.abandonadas import DIAS_DE_AVISO, DIAS_SIN_VERIFICAR, MESES_SIN_USO
 
 APP = Path(__file__).parent.parent
 SCRIPTS = APP / "static" / "comandantes"
@@ -70,6 +71,31 @@ class Paginas(TestCase):
     def test_no_quedan_huecos_por_rellenar(self):
         for ruta in LEGALES:
             self.assertNotRegex(re.search(r"<article.*?</article>", self.html(ruta), re.S)[0], r"\[[A-ZÁÉÍÓÚÑ ]{4,}\]")
+
+
+@override_settings(CUENTAS=True)
+class ConCuentas(Paginas):
+    """Con las cuentas encendidas, los mismos exámenes y lo que se añade."""
+
+    def test_lo_de_las_cuentas_solo_sale_con_ellas(self):
+        for ruta, texto in (("/privacidad", "Si creas una cuenta"), ("/en/privacidad", "If you create an account"), ("/condiciones", "Tu cuenta"), ("/en/condiciones", "Your account"), ("/", "La cuenta es opcional"), ("/en/", "Accounts are optional")):
+            with self.subTest(ruta):
+                self.assertIn(texto, self.html(ruta))
+                with self.settings(CUENTAS=False):
+                    self.assertNotIn(texto, self.html(ruta))
+        self.assertNotIn("sin registro", self.html("/"))
+
+    def test_los_plazos_son_los_del_codigo(self):
+        texto = self.html("/privacidad")
+        for plazo in (f"{MESES_SIN_USO} meses", f"{DIAS_DE_AVISO} días", f"{DIAS_SIN_VERIFICAR} días"):
+            self.assertIn(plazo, texto)
+
+    def test_google_solo_si_se_puede_entrar_con_el(self):
+        with self.settings(GOOGLE=False):
+            self.assertNotIn("Si entras con Google", self.html("/privacidad"))
+        with self.settings(GOOGLE=True):
+            self.assertIn("Si entras con Google", self.html("/privacidad"))
+            self.assertIn("If you sign in with Google", self.html("/en/privacidad"))
 
 
 class LoQueSeGuarda(SimpleTestCase):

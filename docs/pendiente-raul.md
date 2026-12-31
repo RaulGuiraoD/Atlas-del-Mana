@@ -37,9 +37,9 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
    - El botón de Google sale solo cuando están las dos claves y `CUENTAS` encendido.
 
 ## D. Encender (al final, paso 7)
-Antes de encender falta programar (no te toca a ti): el aviso y el borrado de las cuentas sin usar en 24 meses, que promete la privacidad. Cuando esté, habrá que poner `CORREO_USUARIO` y `CORREO_CLAVE` también como secretos de GitHub, porque se envía desde allí cada noche.
-
-7. - [ ] En Vercel, `CUENTAS` = `1` en Production, y volver a desplegar.
+7. - [ ] En GitHub › Settings › Secrets and variables › Actions, `CORREO_USUARIO` y `CORREO_CLAVE`, con lo mismo que en Vercel. Cada noche se avisa desde allí a quien lleve 24 meses sin usar su cuenta. Sin ellos no se borra a nadie, y la tarea «Limpiar» sale en rojo cuando haya alguien a quien avisar.
+   - [ ] **No encender sin la dirección pública del punto 3**: sin ella, quien quiera ejercer sus derechos tendría que escribir en GitHub, a la vista de todos.
+   - [ ] En Vercel, `CUENTAS` = `1` en Production, y volver a desplegar.
    - [ ] Entrar en `/admin` enseguida: desde entonces se entra **con el correo**, no con el usuario. Pide poner los dos pasos con una aplicación del móvil.
    - [ ] Guardar los códigos de recuperación fuera del móvil.
 8. Probar en móviles de verdad (iPhone y Android):
@@ -56,4 +56,5 @@ Antes de encender falta programar (no te toca a ti): el aviso y el borrado de la
 - Se envían como mucho 100 correos al día; 30 quedan guardados para recuperar contraseñas y avisar.
 - **Cada mes**, vaciar «Enviados» y la papelera de ese Gmail: es lo que promete la privacidad.
 - Los enlaces de los correos van a `https://el-atlas-del-mana.vercel.app`. Si cambia el dominio, se pone en la variable `WEB`.
+- Si cambian las condiciones, hay que avisar por correo 15 días antes a quienes tengan cuenta. Ese envío no está programado: se hace cuando haga falta.
 - Los textos legales no los ha revisado un abogado.

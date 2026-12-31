@@ -2,16 +2,19 @@
 
 from datetime import timedelta
 from io import StringIO
+from smtplib import SMTPRecipientsRefused, SMTPServerDisconnected
+from unittest.mock import patch
 
 from allauth.account.models import EmailAddress
 from django.conf import settings
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import User
 from django.contrib.sessions.models import Session
+from django.core import mail
 from django.core.cache import cache, caches
 from django.core.exceptions import ValidationError
 from django.contrib.auth.password_validation import validate_password
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.db import IntegrityError, transaction
 from django.test import RequestFactory, TestCase, override_settings
 from django.utils import timezone
@@ -191,3 +194,84 @@ class Limpiar(ConCuentas):
         self.assertEqual(Sesion.objects.get().clave, "viva")
         self.assertEqual(Contador.objects.count(), 1)
         self.assertFalse(CorreosDelDia.objects.exists())
+
+
+@override_settings(CORREO_USUARIO="atlas@ejemplo.com")
+class SinUso(ConCuentas):
+    """24 meses sin usarla: se avisa, y a los 30 días se borra. Nunca sin haber avisado."""
+
+    limpiar = Limpiar.limpiar
+
+    def abandonada(self, correo="ana@ejemplo.com", dias=740, avisada=None, **campos):
+        usuario, hoy = self.crear(correo, **campos), timezone.localdate()
+        Preferencias.objects.create(usuario=usuario, aviso_borrado=avisada and hoy - timedelta(days=avisada))
+        Preferencias.objects.filter(usuario=usuario).update(ultimo_uso=hoy - timedelta(days=dias))
+        return usuario
+
+    def quedan(self):
+        return set(User.objects.values_list("email", flat=True))
+
+    def test_primero_se_avisa_una_sola_vez(self):
+        self.abandonada()
+        self.abandonada("berta@ejemplo.com", dias=729)
+        for _ in range(2):
+            salida = self.limpiar()
+        self.assertEqual([c.to for c in mail.outbox], [["ana@ejemplo.com"]])
+        self.assertEqual(self.quedan(), {"ana@ejemplo.com", "berta@ejemplo.com"})
+        self.assertNotIn("@", salida)
+
+    def test_el_aviso_se_entiende_en_los_dos_idiomas(self):
+        """No se guarda en qué idioma usa la web cada persona."""
+        self.abandonada()
+        self.limpiar()
+        correo = mail.outbox[0]
+        for trozo in ("24 meses", "24 months", "http://localhost:8000/cuenta/entrar", "http://localhost:8000/en/cuenta/entrar", str((timezone.localdate() + timedelta(days=30)).year)):
+            self.assertIn(trozo, correo.body)
+        self.assertIn("/", correo.subject)
+
+    def test_se_borra_a_los_30_dias_del_aviso(self):
+        self.abandonada("ana@ejemplo.com", dias=770, avisada=30)
+        self.abandonada("berta@ejemplo.com", dias=770, avisada=29)
+        self.limpiar()
+        self.assertEqual(self.quedan(), {"berta@ejemplo.com"})
+        self.assertFalse(mail.outbox)
+
+    def test_quien_vuelve_se_queda(self):
+        usuario = self.abandonada(dias=770, avisada=40)
+        self.entrar()
+        self.assertEqual(Preferencias.objects.get().ultimo_uso, timezone.localdate())
+        self.limpiar()
+        self.assertTrue(User.objects.filter(pk=usuario.pk).exists())
+
+    def test_un_aviso_de_hace_anos_no_vale(self):
+        self.abandonada(dias=740, avisada=1500)
+        self.limpiar()
+        self.assertEqual((len(mail.outbox), self.quedan()), (1, {"ana@ejemplo.com"}))
+
+    def test_la_de_administracion_nunca(self):
+        self.abandonada(dias=2000, avisada=100, is_staff=True)
+        self.limpiar()
+        self.assertTrue(self.quedan())
+        self.assertFalse(mail.outbox)
+
+    def test_sin_aviso_no_se_borra(self):
+        self.abandonada(dias=2000)
+        with self.settings(CORREO_USUARIO=""), self.assertRaises(CommandError):
+            self.limpiar()
+        with patch("django.core.mail.EmailMultiAlternatives.send", side_effect=SMTPServerDisconnected), self.assertRaises(CommandError) as fallo:
+            self.limpiar()
+        self.assertNotIn("@", str(fallo.exception))
+        self.assertIsNone(Preferencias.objects.get().aviso_borrado)
+        self.assertTrue(self.quedan())
+
+    def test_un_correo_que_ya_no_existe_no_frena_a_los_demas(self):
+        self.abandonada()
+        with patch("django.core.mail.EmailMultiAlternatives.send", side_effect=SMTPRecipientsRefused({})):
+            self.limpiar()
+        self.assertEqual(Preferencias.objects.get().aviso_borrado, timezone.localdate())
+
+    def test_deja_correos_para_quien_se_registre(self):
+        for n in range(25):
+            self.abandonada(f"{n}@ejemplo.com")
+        self.limpiar()
+        self.assertEqual(len(mail.outbox), 20)

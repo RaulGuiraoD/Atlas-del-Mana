@@ -38,6 +38,7 @@ class Preferencias(models.Model):
     fondo_quieto = models.BooleanField(default=False)
     ultimo_uso = models.DateField(auto_now_add=True, db_index=True)
     contrasena_cambiada = models.DateField(null=True, blank=True)
+    aviso_borrado = models.DateField(null=True, blank=True)  # cuándo se avisó de que se borraría por no usarla
 
 
 class Aceptacion(models.Model):

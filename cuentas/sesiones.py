@@ -65,6 +65,7 @@ def cerrar_otras(request):
 @receiver(signals.user_logged_in)
 def al_entrar(request, user, **resto):
     apuntar(request)
+    Preferencias.objects.update_or_create(usuario=user, defaults={"ultimo_uso": timezone.localdate()})
 
 
 @receiver(signals.password_changed)

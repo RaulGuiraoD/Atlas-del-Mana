@@ -31,6 +31,7 @@ def todo(usuario):
         "ultima_entrada": _fecha(usuario.last_login),
         "ultimo_uso": preferencias.ultimo_uso and str(preferencias.ultimo_uso),
         "contrasena_cambiada": preferencias.contrasena_cambiada and str(preferencias.contrasena_cambiada),
+        "aviso_de_borrado": preferencias.aviso_borrado and str(preferencias.aviso_borrado),
         "condiciones_aceptadas": [{"version": a.version, "fecha": _fecha(a.fecha)} for a in usuario.aceptaciones.order_by("fecha")],
         "google": [
             {"numero": g.uid, "correo": g.extra_data.get("email"), "conectada": _fecha(g.date_joined), "ultima_entrada": _fecha(g.last_login)}

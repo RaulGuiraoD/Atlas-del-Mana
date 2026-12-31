@@ -804,5 +804,9 @@
  "Has desconectado Google de tu cuenta": "You disconnected Google from your account",
  "Ya no se puede entrar con Google en tu cuenta": "Your account can no longer be accessed with Google",
  "¿No lo has pedido tú? Alguien tiene tu sesión abierta: entra y cierra las demás en «Sesiones». Nunca te pediremos este código por correo ni por teléfono.": "Didn’t request this? Someone has your session open: sign in and sign out the others under “Sessions”. We will never ask you for this code by email or phone.",
- "Si no has sido tú, entra, desconecta Google en «Cómo entras» y cambia la contraseña cuanto antes.": "If this wasn’t you, sign in, disconnect Google under “How you sign in” and change your password as soon as possible."
+ "Si no has sido tú, entra, desconecta Google en «Cómo entras» y cambia la contraseña cuanto antes.": "If this wasn’t you, sign in, disconnect Google under “How you sign in” and change your password as soon as possible.",
+ "Web gratuita, sin publicidad ni cookies de seguimiento. La cuenta es opcional: sin ella, tus favoritos, artes, grimorio y mesa se quedan en tu dispositivo.": "Free site, with no ads or tracking cookies. Accounts are optional: without one, your favorites, art, grimoire and table stay on your device.",
+ "Borraremos tu cuenta del Atlas si no la usas": "We will delete your Atlas account if you do not use it",
+ "Llevas 24 meses sin usar tu cuenta del Atlas del Maná. Para no guardar datos de más, la borraremos a partir del {dia}, con sus favoritos.": "You have not used your Atlas del Maná account for 24 months. So as not to keep more data than we need, we will delete it from {dia}, along with its favorites.",
+ "Para conservarla, basta con entrar una vez antes de ese día. Si ya no la quieres, no hagas nada.": "To keep it, just sign in once before that day. If you no longer want it, do nothing."
 }

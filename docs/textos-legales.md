@@ -2,7 +2,7 @@
 
 Borrador del 31-12-2026, para que Raúl lo revise. Cuenta lo que hará la web cuando existan las cuentas ([diseño](diseno-cuentas.md)).
 No lo ha revisado un abogado. Entre corchetes, lo que falta por saber.
-Lo que ya vale sin cuentas está publicado aparte, en `comandantes/templates/comandantes/legal`: manda ese texto. Lo de cuentas se añade allí cuando existan.
+El texto que manda está en `comandantes/templates/comandantes/legal`, en los dos idiomas: lo de cuentas sale solo con `CUENTAS` encendido, y lo de entrar con Google, solo con sus claves.
 Si cambia un plazo o un dato en el código, cambia aquí en el mismo PR.
 
 ---
@@ -199,6 +199,6 @@ Se aplica la ley española, sin quitarte la protección que te dé la de tu paí
 ## 6. Antes de publicar
 - [ ] Rellenar los corchetes.
 - [ ] Repasar los contratos y garantías de Vercel, Neon, Google y GitHub, y enlazarlos.
-- [ ] Traducir al inglés; si no coinciden, manda el español.
-- [ ] Comprobar que cada plazo coincide con el código.
-- [ ] Publicar por partes: lo de cuentas, solo cuando existan.
+- [x] Traducir al inglés; si no coinciden, manda el español.
+- [x] Comprobar que cada plazo coincide con el código.
+- [x] Publicar por partes: lo de cuentas, solo cuando existan.

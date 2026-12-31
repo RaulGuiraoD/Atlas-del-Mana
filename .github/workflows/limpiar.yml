@@ -11,6 +11,8 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       SECRET_KEY: solo-para-actualizar
+      CORREO_USUARIO: ${{ secrets.CORREO_USUARIO }} # para avisar antes de borrar una cuenta sin uso
+      CORREO_CLAVE: ${{ secrets.CORREO_CLAVE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

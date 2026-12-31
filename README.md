@@ -2,7 +2,7 @@
 
 Compendio de Commander.
 
-Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) respondiendo a unos filtros: colores, coste, uno o dos comandantes, estilo de juego y más. En español e inglés, gratis y sin registro.
+Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) respondiendo a unos filtros: colores, coste, uno o dos comandantes, estilo de juego y más. En español e inglés, gratis y sin necesidad de registrarse.
 
 **Web:** https://el-atlas-del-mana.vercel.app
 
@@ -11,13 +11,13 @@ Web para encontrar comandantes de **Magic: The Gathering** (formato Commander) r
 - Buscar comandantes por filtros o por nombre, con «Ayúdame a elegir» si no sabes por dónde empezar.
 - Glosario de estilos, habilidades, mecánicas y razas.
 - Partida al azar: el azar decide con qué comandante juega cada uno.
-- Favoritos guardados en el dispositivo, sin registro, y comandantes parecidos a cada uno.
+- Favoritos guardados en el dispositivo, sin necesidad de cuenta, y comandantes parecidos a cada uno.
 - Lo más jugado en torneos competitivos (cEDH).
 - API de solo lectura: `/api/comandantes`, `/api/filtros`, `/api/nombres` y `/api/parecidos`.
 
 ## Privacidad y seguridad
 
-No hay cuentas, publicidad ni seguimiento. Los favoritos y las preferencias se quedan en el navegador, y se puede elegir qué recuerda. Los textos completos: [privacidad](https://el-atlas-del-mana.vercel.app/privacidad), [cookies](https://el-atlas-del-mana.vercel.app/cookies) y [condiciones](https://el-atlas-del-mana.vercel.app/condiciones).
+No hace falta cuenta, y no hay publicidad ni seguimiento. Sin cuenta, los favoritos y las preferencias se quedan en el navegador, y se puede elegir qué recuerda. Los textos completos: [privacidad](https://el-atlas-del-mana.vercel.app/privacidad), [cookies](https://el-atlas-del-mana.vercel.app/cookies) y [condiciones](https://el-atlas-del-mana.vercel.app/condiciones).
 
 Para avisar de un fallo de seguridad, [SECURITY.md](SECURITY.md).
 

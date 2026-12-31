@@ -3,14 +3,17 @@
 <p>El Atlas del Maná is a free fan site to find commanders for Magic: The Gathering. It is run by Raúl Guirao Díaz as an individual. Contact: {% include "comandantes/legal/contacto.html" %}.</p>
 <h3>Using it</h3>
 <p>It is free and you do not need to sign up. Do not use it to attack or overload it, send spam or harm other people. The API has a request limit: please respect it.</p>
-<h3>What you send us</h3>
+{% if cuentas %}<h3>Your account</h3>
+<p>It is optional and free. You must be 14 and use your own email address. Look after your password: if you think someone has got in, change it and close the other sessions.</p>
+<p>You can delete it whenever you want, without giving a reason. We may close an account used to attack the site or cause harm; we will email you the reason, unless telling you creates a risk.</p>
+{% endif %}<h3>What you send us</h3>
 <p>We may use your suggestions to improve the site without owing you anything. Do not send personal data or anything that is not yours.</p>
 <h3>Who owns what</h3>
 <p>The original code, texts and design belong to Raúl Guirao Díaz, all rights reserved.</p>
 <p>El Atlas del Maná is unofficial Fan Content permitted under the <a href="https://company.wizards.com/fancontentpolicy" target="_blank" rel="noopener">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p>
 <p>Card data and images come from Scryfall; tournament data, from TopDeck.gg; combo data, from Commander Spellbook. We are not affiliated with them.</p>
 <h3>Our limits</h3>
-<p>We take care, but this is a personal project: there may be mistakes, approximate prices or times without service. None of this limits the rights the law gives you.</p>
+<p>We take care, but this is a personal project: there may be mistakes, approximate prices or times without service. {% if cuentas %}Download your data if it matters to you. {% endif %}None of this limits the rights the law gives you.</p>
 <h3>Changes and law</h3>
-<p>If these terms change, the date below will say so. Spanish law applies, without taking away the protection of your own country's law if you are a consumer.</p>
+<p>If these terms change, the date below will say so{% if cuentas %} and we will email everyone with an account 15 days ahead. If the site closes, we will give 30 days’ notice whenever possible, so you can download your favorites{% endif %}. Spanish law applies, without taking away the protection of your own country's law if you are a consumer.</p>
 <p class="nota-legal">Last updated: January 2027. If the two versions differ, the Spanish one prevails.</p>

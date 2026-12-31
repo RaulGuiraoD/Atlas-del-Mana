@@ -4,7 +4,7 @@ from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.formats import date_format
 
 from comandantes.idioma import raiz, t, t_luego
@@ -60,6 +60,23 @@ def _confirmar(datos):
     }
 
 
+def _sin_uso(datos):
+    """En los dos idiomas: no guardamos cuál usa cada persona."""
+    def en(idioma):
+        with translation.override(idioma):
+            dia, entrar = date_format(datos["dia"], "j M Y"), direccion("account_login")
+            return t("Borraremos tu cuenta del Atlas si no la usas"), entrar, [
+                t("Llevas 24 meses sin usar tu cuenta del Atlas del Maná. Para no guardar datos de más, la borraremos a partir del {dia}, con sus favoritos.", dia=dia),
+                t("Para conservarla, basta con entrar una vez antes de ese día. Si ya no la quieres, no hagas nada."),
+            ]
+    asunto, entrar, parrafos = en("es")
+    asunto_en, entrar_en, parrafos_en = en("en")
+    return {
+        "asunto": f"{asunto} / {asunto_en}", "titulo": asunto, "parrafos": parrafos, "boton": ("Entrar / Sign in", entrar),
+        "despues": [asunto_en, *parrafos_en, entrar_en], "fin": "",
+    }
+
+
 def _ya_tienes(datos):
     return {
         "asunto": t("Ya tienes cuenta en el Atlas del Maná"), "titulo": t("Ya tenías una cuenta"),
@@ -104,7 +121,7 @@ def _aviso(plantilla, datos):
     return partes
 
 
-CORREOS = {NORMALES[0]: _codigo, NORMALES[1]: _codigo, NORMALES[2]: _ya_tienes, "account/email/password_reset_key": _recuperar, CONFIRMAR: _confirmar}
+CORREOS = {NORMALES[0]: _codigo, NORMALES[1]: _codigo, NORMALES[2]: _ya_tienes, "account/email/password_reset_key": _recuperar, CONFIRMAR: _confirmar, "cuentas/sin_uso": _sin_uso}
 
 
 def montar(plantilla, correo, datos):

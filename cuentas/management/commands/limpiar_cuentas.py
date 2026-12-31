@@ -1,28 +1,24 @@
-from datetime import timedelta
-
-from allauth.account.models import EmailAddress
-from django.contrib.auth.models import User
 from django.contrib.sessions.models import Session
-from django.core.management.base import BaseCommand
-from django.db.models import Exists, OuterRef
+from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
+from cuentas import abandonadas
 from cuentas.models import Contador, CorreosDelDia, Sesion
-
-DIAS_SIN_VERIFICAR = 7
 
 
 class Command(BaseCommand):
-    help = "Borra las cuentas sin verificar de más de 7 días, las sesiones caducadas y los contadores que ya no cuentan."
+    help = "Borra las cuentas sin verificar o sin uso (a estas las avisa antes), las sesiones caducadas y los contadores viejos."
 
     def handle(self, **opciones):
         ahora = timezone.now()
-        verificado = EmailAddress.objects.filter(user=OuterRef("pk"), verified=True)
-        _, borradas = User.objects.filter(
-            ~Exists(verificado), is_staff=False, is_superuser=False, date_joined__lt=ahora - timedelta(days=DIAS_SIN_VERIFICAR),
-        ).delete()
+        # Solo cifras: los registros de GitHub son públicos.
+        self.stdout.write(f"Cuentas sin verificar borradas: {abandonadas.borrar_sin_verificar()}")
+        self.stdout.write(f"Cuentas sin uso borradas: {abandonadas.borrar_avisadas()}")
         Session.objects.filter(expire_date__lt=ahora).delete()
         Sesion.objects.exclude(clave__in=Session.objects.values("session_key")).delete()
         Contador.objects.filter(expires__lt=ahora).delete()
         CorreosDelDia.objects.filter(dia__lt=timezone.localdate()).delete()
-        self.stdout.write(f"Cuentas sin verificar borradas: {borradas.get('auth.User', 0)}")
+        try:
+            self.stdout.write(f"Avisos de borrado enviados: {abandonadas.avisar()}")
+        except abandonadas.SinAvisar as error:
+            raise CommandError(f"No se ha podido avisar de un borrado: {error}. No se borra nada sin avisar.") from None
