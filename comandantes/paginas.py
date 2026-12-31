@@ -62,7 +62,7 @@ def _parametros(consulta):
     return datos
 
 
-def _demasiadas(request):
+def demasiadas(request):
     aviso = {"titulo": t("Demasiadas peticiones"), "texto": t("Espera un minuto y vuelve a intentarlo.")}
     return render(request, "comandantes/aviso.html", aviso, status=429)
 
@@ -70,7 +70,7 @@ def _demasiadas(request):
 @require_GET
 def inicio(request):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
 
     filtros = catalogo(actual(), web=True)
     consulta = separados(request.GET, filtros)
@@ -145,21 +145,21 @@ def _por_nombre(texto, contexto):
 @require_GET
 def partida(request):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     return render(request, "comandantes/partida.html")
 
 
 @require_GET
 def favoritos(request):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     return render(request, "comandantes/favoritos.html")
 
 
 @require_GET
 def parecidos(request):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     try:
         cartas, estado = leer(request.GET.get("carta", "")), 404
     except NoValida:
@@ -192,7 +192,7 @@ def ir_a_comandante(request):
 @require_http_methods(["GET", "HEAD", "POST"])
 def un_comandante(request, trozo):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     carta = por_direccion(trozo)
     if not carta:
         raise Http404
@@ -227,7 +227,7 @@ def un_comandante(request, trozo):
 def cedh(request):
     """Lo más jugado en torneos, del primero al último: en solitario o en pareja."""
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     if not hay_popularidad():
         return render(request, "comandantes/cedh.html")
     ver = "parejas" if request.GET.get("ver") == "parejas" else "solos"
@@ -251,7 +251,7 @@ def cedh(request):
 @require_GET
 def cuestionario(request):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     respuestas = elegidas(request.GET) if request.GET else None
     if respuestas:
         return redirect(f"{raiz()}/?" + urlencode(proponer(respuestas), doseq=True))
@@ -263,7 +263,7 @@ def cuestionario(request):
 @require_http_methods(["GET", "HEAD", "POST"])
 def sugerencias(request):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     error, estado = None, 200
     if request.method == "POST":
         try:
@@ -294,7 +294,7 @@ def caducada(request, reason=""):
 @require_GET
 def glosario(request):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     buscado = request.GET.get("q", "")[:50]
     contexto = {"buscado": buscado, "secciones": secciones(buscado, request.GET.get("tipo", ""))}
     return render(request, "comandantes/glosario.html", contexto)

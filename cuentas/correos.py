@@ -13,9 +13,13 @@ from .navegador import leer
 
 # Los que pide alguien que aún no ha entrado. Los demás son para recuperar o avisar, y tienen correos reservados.
 NORMALES = ("account/email/email_confirmation_signup", "account/email/email_confirmation", "account/email/account_already_exists")
+CONFIRMAR = "account/email/login_code"
 AVISOS = {
     "account/email/password_reset": (t_luego("Has cambiado tu contraseña"), t_luego("Tu contraseña ha cambiado")),
     "account/email/password_changed": (t_luego("Has cambiado tu contraseña"), t_luego("Tu contraseña ha cambiado")),
+    "account/email/password_set": (t_luego("Has puesto una contraseña"), t_luego("Tu cuenta ya tiene contraseña")),
+    "socialaccount/email/account_connected": (t_luego("Has conectado Google a tu cuenta"), t_luego("Ya se puede entrar con Google en tu cuenta")),
+    "socialaccount/email/account_disconnected": (t_luego("Has desconectado Google de tu cuenta"), t_luego("Ya no se puede entrar con Google en tu cuenta")),
     "account/email/email_changed": (t_luego("Has cambiado el correo de tu cuenta"), t_luego("El correo de tu cuenta ha cambiado")),
     "cuentas/borrada": (t_luego("Has borrado tu cuenta"), t_luego("Tu cuenta y sus datos se han borrado")),
     "mfa/email/totp_activated": (t_luego("Dos pasos activados"), t_luego("Ahora hacen falta dos pasos para entrar")),
@@ -43,6 +47,16 @@ def _codigo(datos):
         "parrafos": [t("Escribe este código en la web:")], "codigo": f"{numero[:3]} {numero[3:]}",
         "despues": [t("Caduca en 15 minutos y sirve una sola vez.")],
         "fin": fin,
+    }
+
+
+def _confirmar(datos):
+    numero = datos["code"]
+    return {
+        "asunto": t("Tu código para el Atlas del Maná"), "titulo": t("Confirma que eres tú"),
+        "parrafos": [t("Escribe este código en la web:")], "codigo": f"{numero[:3]} {numero[3:]}",
+        "despues": [t("Caduca en 15 minutos y sirve una sola vez.")],
+        "fin": t("¿No lo has pedido tú? Alguien tiene tu sesión abierta: entra y cierra las demás en «Sesiones». Nunca te pediremos este código por correo ni por teléfono."),
     }
 
 
@@ -83,10 +97,14 @@ def _aviso(plantilla, datos):
     if plantilla in SIN_VUELTA:
         partes["boton"] = (t("No he sido yo"), f"{settings.WEB}{raiz()}/privacidad")
         partes["despues"] = [str(SIN_VUELTA[plantilla])]
+    # Cambiar la contraseña no echaría a quien haya conectado su Google.
+    if plantilla == "socialaccount/email/account_connected":
+        partes["boton"] = (t("No he sido yo"), direccion("cuenta_acceso"))
+        partes["despues"] = [t("Si no has sido tú, entra, desconecta Google en «Cómo entras» y cambia la contraseña cuanto antes.")]
     return partes
 
 
-CORREOS = {NORMALES[0]: _codigo, NORMALES[1]: _codigo, NORMALES[2]: _ya_tienes, "account/email/password_reset_key": _recuperar}
+CORREOS = {NORMALES[0]: _codigo, NORMALES[1]: _codigo, NORMALES[2]: _ya_tienes, "account/email/password_reset_key": _recuperar, CONFIRMAR: _confirmar}
 
 
 def montar(plantilla, correo, datos):

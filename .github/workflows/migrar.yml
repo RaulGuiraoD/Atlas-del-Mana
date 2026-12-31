@@ -2,7 +2,7 @@ name: Preparar las tablas de las cuentas
 on:
   push:
     branches: [main]
-    paths: ["cuentas/migrations/**"]
+    paths: ["cuentas/migrations/**", "requirements.txt"]
   workflow_dispatch:
 permissions:
   contents: read

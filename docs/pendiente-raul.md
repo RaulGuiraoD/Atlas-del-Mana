@@ -24,7 +24,17 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
    - [ ] Si dice «Hay un administrador sin correo», ponérselo en `/admin` (con las cuentas aún apagadas) y volver a lanzarlo con «Run workflow».
 
 ## C. Paso 6: Google
-6. - [ ] En Google Cloud, crear el acceso y poner `GOOGLE_ID` y `GOOGLE_CLAVE` en Vercel, como en el paso 2. La guía se escribe al llegar a ese paso.
+6. **Google Cloud** (unos 15 minutos, gratis y sin tarjeta), en `console.cloud.google.com`, con el Gmail del proyecto. Los nombres de los menús pueden cambiar un poco.
+   - [ ] Crear un proyecto llamado «Atlas del Maná». Si ofrece activar la facturación o la prueba gratuita, no hace falta.
+   - [ ] Buscar **Google Auth Platform** y empezar: nombre «El Atlas del Maná», el correo del proyecto para asistencia y contacto, y público **Externo**.
+   - [ ] En **Información de la marca**: página principal `https://el-atlas-del-mana.vercel.app`, privacidad `https://el-atlas-del-mana.vercel.app/privacidad` y condiciones `https://el-atlas-del-mana.vercel.app/condiciones`. **Sin subir logo**: con logo pide una verificación que necesita dominio propio.
+   - [ ] En **Acceso a los datos**, solo `openid` y `.../auth/userinfo.email`. Nada más.
+   - [ ] En **Clientes** › crear cliente › **Aplicación web**. En «URI de redireccionamiento autorizados», estas dos, tal cual:
+     - `https://el-atlas-del-mana.vercel.app/cuenta/google/vuelta`
+     - `https://el-atlas-del-mana.vercel.app/en/cuenta/google/vuelta`
+   - [ ] Copiar el ID y el secreto **directamente en Vercel**: `GOOGLE_ID` y `GOOGLE_CLAVE`, solo en Production y Sensitive. El secreto solo se enseña una vez.
+   - [ ] En **Público**, pulsar «Publicar aplicación». En «Prueba» solo entran las personas que apuntes a mano.
+   - El botón de Google sale solo cuando están las dos claves y `CUENTAS` encendido.
 
 ## D. Encender (al final, paso 7)
 Antes de encender falta programar (no te toca a ti): el aviso y el borrado de las cuentas sin usar en 24 meses, que promete la privacidad. Cuando esté, habrá que poner `CORREO_USUARIO` y `CORREO_CLAVE` también como secretos de GitHub, porque se envía desde allí cada noche.
@@ -34,6 +44,7 @@ Antes de encender falta programar (no te toca a ti): el aviso y el borrado de la
    - [ ] Guardar los códigos de recuperación fuera del móvil.
 8. Probar en móviles de verdad (iPhone y Android):
    - [ ] Crear una cuenta con un correo de Gmail y otra con uno de Outlook. Mirar si el código llega y si cae en spam.
+   - [ ] Entrar con Google con una cuenta nueva, y con el correo de una que ya exista: debe unirse y avisar por correo.
    - [ ] Pedir una contraseña nueva y abrir el enlace desde el móvil.
    - [ ] En «Mi cuenta»: cambiar el correo y la contraseña, cerrar la sesión de otro dispositivo, descargar los datos y borrar una cuenta de prueba.
    - [ ] Probar un correo en español y otro desde `/en`.

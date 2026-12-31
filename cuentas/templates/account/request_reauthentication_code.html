@@ -1,0 +1,11 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Confirma que eres tú" %}{% endblock %}
+{% block contenido %}
+<h2>{% t "Confirma que eres tú" %}</h2>
+<p>{% t "Te enviamos un código a" %} <b class="correo">{{ user.email }}</b></p>
+{% for error in form.recipient.errors %}<p class="aviso" role="alert">{{ error }}</p>{% endfor %}
+<form method="post" action="{% url "account_request_reauthentication_code" %}">{% csrf_token %}{{ redirect_field }}
+  <button class="boton">{% t "Enviar código" %}</button>
+</form>
+{% endblock %}

@@ -41,9 +41,29 @@ class Entrar(base.LoginForm):
         self.fields["remember"].label = RECORDAR
 
 
-class Alta(base.SignupForm):
-    remember = forms.BooleanField(label=RECORDAR, required=False)
+def recordar(request, si):
+    request.session.set_expiry(settings.SESSION_COOKIE_AGE if si else 0)
+
+
+class Condiciones(forms.Form):
+    """Lo que tienen en común las dos formas de crear la cuenta."""
+
     acepto = forms.BooleanField(error_messages={"required": t_luego("Marca la casilla para crear la cuenta.")})
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["acepto"].widget.attrs["data-falta"] = t("Marca la casilla para crear la cuenta.")
+
+    def try_save(self, request):
+        recordar(request, self.cleaned_data["remember"])
+        return super().try_save(request)
+
+    def custom_signup(self, request, user):
+        Aceptacion.objects.create(usuario=user, version=VERSION_CONDICIONES)
+
+
+class Alta(Condiciones, base.SignupForm):
+    remember = forms.BooleanField(label=RECORDAR, required=False)
     web = forms.CharField(required=False)  # trampa: una persona no la ve
     field_order = ["email", "password1", "remember", "acepto", "web"]
 
@@ -51,30 +71,45 @@ class Alta(base.SignupForm):
         super().__init__(*args, **kwargs)
         _correo(self.fields["email"])
         _clave(self.fields["password1"], t("Contraseña"), t("Al menos 10 caracteres. Una frase corta vale y se recuerda mejor."), CLAVE_MAXIMA)
-        self.fields["acepto"].widget.attrs["data-falta"] = t("Marca la casilla para crear la cuenta.")
 
     def try_save(self, request):
         if self.cleaned_data["web"]:
             return None, get_adapter().respond_email_verification_sent(request, None)
-        if self.cleaned_data["remember"]:
-            request.session.set_expiry(settings.SESSION_COOKIE_AGE)
-        else:
-            request.session.set_expiry(0)
         return super().try_save(request)
 
     @transaction.atomic
     def save(self, request):
         return super().save(request)
 
-    def custom_signup(self, request, user):
-        Aceptacion.objects.create(usuario=user, version=VERSION_CONDICIONES)
+
+def _cifras(campo):
+    campo.label = t("Código")
+    campo.widget.attrs.update({"placeholder": "000000", "inputmode": "numeric", "maxlength": "9", "class": "codigo", "data-falta": t("Escribe las seis cifras.")})
 
 
 class Codigo(base.ConfirmEmailVerificationCodeForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["code"].label = t("Código")
-        self.fields["code"].widget.attrs.update({"placeholder": "000000", "inputmode": "numeric", "maxlength": "9", "class": "codigo", "data-falta": t("Escribe las seis cifras.")})
+        _cifras(self.fields["code"])
+
+
+class PedirCodigo(base.RequestReauthenticationCodeForm):
+    """Solo hay un correo al que enviarlo: no se elige."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["recipient"].required = False
+        self.fields["recipient"].widget = forms.HiddenInput()
+
+    def clean(self):
+        self.cleaned_data["recipient"] = self.fields["recipient"].choices[0][0]
+        return super().clean()
+
+
+class CodigoConfirmar(base.ConfirmReauthenticationCodeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _cifras(self.fields["code"])
 
 
 class Recuperar(base.ResetPasswordForm):
@@ -118,6 +153,15 @@ class Cambiar(base.ChangePasswordForm):
         _clave(self.fields["password1"], t("Contraseña nueva"), t("Al menos 10 caracteres. Una frase corta vale y se recuerda mejor."), CLAVE_MAXIMA)
 
 
+class Poner(base.SetPasswordForm):
+    """La primera, para quien entraba solo con Google."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        del self.fields["password2"]
+        _clave(self.fields["password1"], t("Contraseña"), t("Al menos 10 caracteres. Una frase corta vale y se recuerda mejor."), CLAVE_MAXIMA)
+
+
 class OtroCorreo(base.AddEmailForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -130,4 +174,7 @@ class Borrar(Confirmar):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["password"].label = t("Tu contraseña, para confirmar")
+        if self.user.has_usable_password():
+            self.fields["password"].label = t("Tu contraseña, para confirmar")
+        else:
+            del self.fields["password"]  # ha confirmado antes con un código

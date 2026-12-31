@@ -3,12 +3,15 @@
 from allauth.account.internal.flows.login import get_authentication_records
 from allauth.mfa.models import Authenticator
 from allauth.mfa.utils import is_mfa_enabled
+from allauth.socialaccount.models import SocialAccount, SocialApp, SocialToken
 from django.conf import settings
 from django.contrib.admin import AdminSite
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme, urlencode
+
+OCULTOS = {Authenticator, SocialAccount, SocialApp, SocialToken}  # sus claves no se enseñan
 
 
 def paso_los_dos(request):
@@ -18,7 +21,7 @@ def paso_los_dos(request):
 
 class Administracion(AdminSite):
     def register(self, modelos, admin_class=None, **opciones):
-        if Authenticator not in (modelos if isinstance(modelos, (list, tuple)) else [modelos]):  # sus claves no se enseñan
+        if OCULTOS.isdisjoint(modelos if isinstance(modelos, (list, tuple)) else [modelos]):
             super().register(modelos, admin_class, **opciones)
 
     def has_permission(self, request):

@@ -13,6 +13,13 @@ document.querySelectorAll(".ver").forEach((boton) => {
   campo.form.addEventListener("submit", () => poner(false));
 });
 
+// «Mantener la sesión abierta» vale también para Google, que va en otro formulario.
+document.querySelector("[data-google]")?.addEventListener("submit", (e) => {
+  e.target.querySelector("[name=remember]")?.remove();
+  if (!document.querySelector(".tomo form:not([data-google]) [name=remember]")?.checked) return;
+  e.target.append(Object.assign(document.createElement("input"), { type: "hidden", name: "remember", value: "on" }));
+});
+
 // Mi cuenta. Sin JavaScript, el grimorio se cambia arriba y borrar tiene su página.
 (() => {
   for (const copia of document.querySelectorAll("[data-copia]")) copia.hidden = false;

@@ -26,3 +26,5 @@ urlpatterns = [
         prefix_default_language=False,
     ),
 ]
+
+handler429 = "comandantes.paginas.demasiadas"  # lo usa allauth

@@ -1,0 +1,15 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Escribe el código" %}{% endblock %}
+{% block contenido %}
+<h2>{% t "Escribe el código" %}</h2>
+<p>{% t "Te hemos enviado seis cifras a" %} <b class="correo">{{ user.email }}</b></p>
+<p class="nota-campo">{% t "Caduca en 15 minutos. Mira también en spam." %}</p>
+<form method="post" action="{% url "account_confirm_reauthentication_code" %}">
+  {% include "cuentas/campos.html" %}
+  <button class="boton">{% t "Seguir" %}</button>
+</form>
+<form class="enlaces" method="post" action="{% url "account_request_reauthentication_code" %}">{% csrf_token %}{{ redirect_field }}
+  <button class="de-texto">{% t "Enviar otro código" %}</button> <a href="{% url "cuenta_acceso" %}">{% t "Cancelar" %}</a>
+</form>
+{% endblock %}

@@ -26,6 +26,8 @@ Como en los bocetos. Lo que conviene no olvidar:
 | `/cuenta/entrar`, `/cuenta/crear`, `/cuenta/verificar` | Entrar y registrarse |
 | `/cuenta/recuperar`, `/cuenta/nueva/<clave>` | Contraseña olvidada |
 | `/cuenta`, `/cuenta/acceso`, `/cuenta/sesiones`, `/cuenta/datos` | Mi cuenta |
+| `/cuenta/google`, `/cuenta/google/vuelta`, `/cuenta/google/crear`, `/cuenta/google/quitar` | Entrar o conectar, volver, aceptar las condiciones la primera vez y desconectar |
+| `/cuenta/confirmar/codigo`, `/cuenta/contrasena/poner` | Para quien entra solo con Google |
 | `/cuenta/correo`, `/cuenta/contrasena`, `/cuenta/borrar` | Cambiar y borrar. Antes de tocar nada piden la contraseña |
 | `/cuenta/salir`, `/cuenta/descargar`, `/cuenta/sesiones/cerrar`, `/cuenta/artes/quitar` | Solo por POST |
 | `/privacidad`, `/cookies`, `/condiciones` | Textos legales |
@@ -79,7 +81,9 @@ Peticiones: `GET /cuenta/guardado` y `POST /cuenta/guardado` (un cambio o la sum
 
 ### Google
 - Por redirección, sin cargar nada suyo en nuestras páginas, y con PKCE.
-- Se une a una cuenta que ya existe solo si el correo está verificado en Google y aquí.
+- Se une a una cuenta que ya existe solo si el correo está verificado en Google y aquí, y además lo lleva Google (Gmail o una empresa en Google Workspace). Google avisa de que un correo de otro servicio pudo cambiar de dueño después de comprobarlo: en ese caso, la cuenta nueva pide código, y una que ya existe se conecta desde «Mi cuenta».
+- Una cuenta sin verificar con ese correo se borra al crear la de Google: si la hizo otra persona, su contraseña no puede servir después. La de administración, nunca.
+- La dirección de vuelta sale de `WEB`, no de la petición. Hay dos, en español y en inglés, y las dos se apuntan en Google.
 - No se puede quitar Google si no hay contraseña puesta.
 
 ### Límites

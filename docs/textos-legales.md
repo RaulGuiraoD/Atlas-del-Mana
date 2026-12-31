@@ -51,7 +51,7 @@ No tomamos decisiones automáticas sobre ti ni hacemos perfiles.
 ### Quién más interviene
 - **Vercel** aloja la web. Tu conexión pasa por sus servidores.
 - **Neon** (Databricks) guarda la base de datos, en Fráncfort (Alemania).
-- **Google** envía nuestros correos con Gmail y, si lo eliges, te identifica.
+- **Google** envía nuestros correos con Gmail y, si lo eliges, te identifica. Al desconectarlo o borrar la cuenta lo olvidamos aquí; el permiso en Google se quita en `myaccount.google.com/connections`.
 - **GitHub** ejecuta las tareas de mantenimiento, como borrar las cuentas sin verificar.
 - **Scryfall** sirve las imágenes de las cartas: tu navegador se las pide directamente y, al hacerlo, ve tu dirección IP.
 

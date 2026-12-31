@@ -59,6 +59,12 @@
 .enlaces a { padding: .55rem 0; }
 .cuenta .letra-pequena { margin: 1.25rem 0 0; font-size: .98rem; color: var(--cuero); }
 .cuenta .boton { min-height: 2.75rem; }
+/* El botón, como lo pide Google: sus colores no cambian con el grimorio. */
+.con-google { display: flex; align-items: center; justify-content: center; gap: .75rem; box-sizing: border-box; width: min(28rem, 100%); min-height: 2.9rem; padding: .5rem 1rem; border: 1px solid #747775; border-radius: 4px; background: #fff; color: #1f1f1f; font: 500 1rem Roboto, Arial, sans-serif; cursor: pointer; }
+.con-google:hover { background: #f3f4f6; }
+.cuenta [data-google] { justify-items: stretch; }
+.cuenta .o-tu-correo { display: flex; align-items: center; gap: .9rem; width: min(28rem, 100%); margin: 1rem 0 0; color: var(--cuero); }
+.o-tu-correo::before, .o-tu-correo::after { content: ""; flex: 1; border-top: 1px solid var(--linea); }
 .trampa { position: absolute; left: -200vw; margin: 0; }
 /* Mi cuenta: en el ordenador, la parte elegida; en el móvil, las cuatro seguidas. */
 .marcas-mias .marca[data-clave="estilo"] { --dibujo: url(../fondo/corazon.svg); }

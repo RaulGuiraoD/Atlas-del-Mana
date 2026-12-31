@@ -68,6 +68,7 @@ def al_entrar(request, user, **resto):
 
 
 @receiver(signals.password_changed)
+@receiver(signals.password_set)
 def al_cambiar_la_contrasena(request, user, **resto):
     _apuntar_cambio(user)
     cerrar_otras(request)

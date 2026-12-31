@@ -19,6 +19,9 @@ CORREOS_AL_DIA = 100
 CORREOS_RESERVADOS = 30  # para recuperar contraseñas y avisos
 CUENTAS_ESPERA = 0 if EN_PRUEBAS else 3  # segundos que tarda en responder «recuperar», haya cuenta o no
 # La dirección que va en los correos: nunca la que diga la petición, que se puede falsear.
+# Entrar con Google: solo si están sus dos claves.
+GOOGLE_ID, GOOGLE_CLAVE = os.environ.get("GOOGLE_ID", ""), os.environ.get("GOOGLE_CLAVE", "")
+GOOGLE = bool(GOOGLE_ID and GOOGLE_CLAVE)
 WEB = os.environ.get("WEB") or ("http://localhost:8000" if DEBUG or EN_PRUEBAS else "https://el-atlas-del-mana.vercel.app")
 
 SECRET_KEY = os.environ.get("SECRET_KEY", "")
@@ -44,6 +47,8 @@ INSTALLED_APPS = [
     "allauth",
     "allauth.account",
     "allauth.mfa",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
 ]
 
 MIDDLEWARE = [
@@ -129,7 +134,8 @@ ACCOUNT_PREVENT_ENUMERATION = True
 ACCOUNT_CHANGE_EMAIL = True  # uno por cuenta: el nuevo sustituye al de antes
 ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = False
 ACCOUNT_REAUTHENTICATION_REQUIRED = True
-ACCOUNT_REAUTHENTICATION_METHODS = {"password", "mfa"}
+ACCOUNT_REAUTHENTICATION_METHODS = {"password", "code", "mfa"}  # el código, solo para quien no tiene contraseña
+ACCOUNT_LOGIN_BY_CODE_TIMEOUT = 15 * 60  # el de confirmar quién eres: entrar con código no está encendido
 ACCOUNT_SESSION_REMEMBER = None  # lo elige cada uno con su casilla
 ACCOUNT_LOGIN_ON_PASSWORD_RESET = True
 ACCOUNT_FORMS = {
@@ -140,6 +146,7 @@ ACCOUNT_FORMS = {
     "reset_password_from_key": "cuentas.formularios.Nueva",
     "reauthenticate": "cuentas.formularios.Confirmar",
     "change_password": "cuentas.formularios.Cambiar",
+    "set_password": "cuentas.formularios.Poner",
 }
 ACCOUNT_RATE_LIMITS = {
     "signup": "5/h/ip",
@@ -148,7 +155,18 @@ ACCOUNT_RATE_LIMITS = {
     "confirm_email": "1/m/key,5/d/key",
     "guardar": "60/m/user",
     "descargar": "10/h/user",
+    "google": "20/m/ip",
 }
+SOCIALACCOUNT_ADAPTER = "cuentas.google.AdaptadorGoogle"
+SOCIALACCOUNT_AUTO_SIGNUP = False  # antes hay que aceptar las condiciones
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True  # se une a la cuenta con ese correo; cuándo, en cuentas/google.py
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_PROVIDERS = {"google": {
+    "APP": {"client_id": GOOGLE_ID, "secret": GOOGLE_CLAVE},
+    "SCOPE": ["openid", "email"],  # ni nombre ni foto
+    "AUTH_PARAMS": {"prompt": "select_account"},
+    "OAUTH_PKCE_ENABLED": True,
+}}
 # El correo del proyecto. En local, sin configurar, los correos salen en la consola.
 CORREO_USUARIO = os.environ.get("CORREO_USUARIO", "")
 if DEBUG and not CORREO_USUARIO:

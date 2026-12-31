@@ -27,11 +27,12 @@ from django.utils.crypto import salted_hmac
 from comandantes.idioma import raiz, t, t_luego
 from comandantes.sugerencias import conexion
 
-from .correos import AVISOS, NORMALES, direccion, montar
+from .correos import AVISOS, CONFIRMAR, NORMALES, direccion, montar
 from .limites import cabe_correo
 
 registro = logging.getLogger(__name__)
 CADUCADO = "account/messages/process_expired.txt"
+DE_OTRA = "socialaccount/messages/account_connected_other.txt"
 
 
 class Entrada(AuthenticationBackend):
@@ -57,6 +58,11 @@ class Adaptador(DefaultAccountAdapter):
         "rate_limited": t_luego("Espera un minuto antes de pedir otro código."),
     }
 
+    def get_reauthentication_methods(self, user):
+        """El código por correo es solo para quien no tiene contraseña."""
+        metodos = super().get_reauthentication_methods(user)
+        return [m for m in metodos if m["id"] != "reauthenticate_by_code" or not user.has_usable_password()]
+
     def get_client_ip(self, request):
         """Una huella y no la IP: así los límites funcionan sin guardarla."""
         return salted_hmac("limites", f"{timezone.localdate()}|{conexion(request)}", algorithm="sha256").hexdigest()
@@ -70,6 +76,8 @@ class Adaptador(DefaultAccountAdapter):
 
     def generate_email_verification_code(self):
         return f"{randbelow(10 ** 6):06d}"
+
+    generate_login_code = generate_email_verification_code
 
     def get_logout_redirect_url(self, request):
         return f"{raiz()}/"
@@ -89,6 +97,8 @@ class Adaptador(DefaultAccountAdapter):
         if level >= messages.ERROR:
             if message_template == CADUCADO:
                 message = t("El código ha caducado. Pide otro.") if request.user.is_authenticated else t("El código ha caducado. Entra con tu correo y te enviaremos otro.")
+            elif message_template == DE_OTRA:
+                message = t("Esa cuenta de Google ya se usa en otra cuenta del Atlas.")
             messages.add_message(request, level, message or t("No se ha podido hacer. Inténtalo otra vez."))
 
     # Correos
@@ -105,8 +115,8 @@ class Adaptador(DefaultAccountAdapter):
                 montar(template_prefix, email, {**context, "request": request}).send()
             except (SMTPException, OSError) as error:
                 registro.error("Correo sin enviar: %s", type(error).__name__)
-                fallo = t("Espera un minuto y prueba otra vez. Tu correo no ha cambiado.") if request.user.is_authenticated else t("Espera un minuto y entra con tu correo y tu contraseña: te enviaremos otro código.")
-        if fallo and normal:
+                fallo = t("Espera un minuto y prueba otra vez. No ha cambiado nada.") if request.user.is_authenticated else t("Espera un minuto y entra con tu correo y tu contraseña: te enviaremos otro código.")
+        if fallo and (normal or template_prefix == CONFIRMAR):
             clear_login(request)
             aviso = {"titulo": t("No hemos podido enviar el correo"), "texto": fallo}
             raise ImmediateHttpResponse(render(request, "comandantes/aviso.html", aviso, status=503))

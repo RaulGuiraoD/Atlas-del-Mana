@@ -5,7 +5,7 @@ from django.views.decorators.http import require_GET
 
 from .idioma import actual
 from .memoria import Limite
-from .paginas import _demasiadas
+from .paginas import demasiadas
 
 # El correo público del proyecto. Mientras esté vacío, se escribe por GitHub.
 CONTACTO = ""
@@ -20,7 +20,7 @@ APARTADOS = {
 @require_GET
 def pagina(request, apartado):
     if not Limite().allow_request(request, None):
-        return _demasiadas(request)
+        return demasiadas(request)
     titulo, descripcion = APARTADOS[apartado]
     contexto = {
         "apartado": apartado, "titulo": titulo, "descripcion": descripcion, "contacto": CONTACTO, "repositorio": REPOSITORIO,

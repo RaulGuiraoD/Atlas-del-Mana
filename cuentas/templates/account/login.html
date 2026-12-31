@@ -12,6 +12,7 @@
     {% include "cuentas/mensajes.html" %}
     <h2>{% t "Entra en tu cuenta" %}</h2>
     <p>{% t "Es opcional: sin cuenta, el Atlas funciona igual." %}</p>
+    {% include "cuentas/google.html" %}
     <form method="post" action="{% url "account_login" %}">
       {% include "cuentas/campos.html" %}
       <button class="boton">{% t "Entrar" %}</button>
