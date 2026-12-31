@@ -1,0 +1,25 @@
+{% extends "cuentas/hoja.html" %}
+{% load atlas %}
+{% block titulo %}{% t "Escribe el código" %}{% endblock %}
+{% block pagina %}<main class="libro">
+  {% include "cuentas/marcas.html" with clave="habilidad" %}
+  <div class="tomo cuenta" data-clave="habilidad">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with lema="Ya casi está" titulo="Falta un paso" texto="Así sabemos que el correo es tuyo y que podrás recuperar la cuenta." %}
+  </section>
+  <section class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <h2>{% t "Escribe el código" %}</h2>
+    <p>{% t "Si el correo es correcto, te ha llegado un código de seis cifras a" %} <b class="correo">{{ email }}</b></p>
+    <p class="nota-campo">{% t "Caduca en 15 minutos. Mira también en spam." %}</p>
+    <form method="post" action="{% url "account_email_verification_sent" %}">
+      {% include "cuentas/campos.html" with form=verify_form %}
+      <button class="boton" name="action" value="verify">{% t "Verificar" %}</button>
+    </form>
+    <form class="enlaces" method="post" action="{% url "account_email_verification_sent" %}">{% csrf_token %}
+      {% if can_resend %}<button class="de-texto" name="action" value="resend">{% t "Enviar otro código" %}</button>{% endif %}
+      <a href="{% url "account_signup" %}?empezar=1">{% t "Cambiar el correo" %}</a>
+    </form>
+  </section>
+  </div>
+</main>{% endblock %}

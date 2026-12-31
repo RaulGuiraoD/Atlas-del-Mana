@@ -23,15 +23,17 @@
   <script src="{% static 'comandantes/cookies.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'comandantes/css/cuenta.css' %}">
   <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
+  <script src="{% static 'comandantes/cuenta.js' %}" defer></script>
 </head>
 <body class="suelta">
 {% include "comandantes/fondo.html" %}
-{% include "comandantes/cabecera.html" with lema="Compendio de Commander" %}
-<main class="hoja-legal">
+{% include "comandantes/cabecera.html" with lema="Compendio de Commander" aqui="cuenta" %}
+{% block pagina %}<main class="hoja-legal">
   <article class="legal cuenta">
+{% include "cuentas/mensajes.html" %}
 {% block contenido %}{% endblock %}
   </article>
-</main>
+</main>{% endblock %}
 {% include "comandantes/pie.html" %}
 </body>
 </html>

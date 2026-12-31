@@ -17,6 +17,9 @@ CUENTAS = os.environ.get("CUENTAS") == "1"
 CUENTAS_REGISTRO = os.environ.get("CUENTAS_REGISTRO", "1") == "1"
 CORREOS_AL_DIA = 100
 CORREOS_RESERVADOS = 30  # para recuperar contraseñas y avisos
+CUENTAS_ESPERA = 0 if EN_PRUEBAS else 3  # segundos que tarda en responder «recuperar», haya cuenta o no
+# La dirección que va en los correos: nunca la que diga la petición, que se puede falsear.
+WEB = os.environ.get("WEB") or ("http://localhost:8000" if DEBUG or EN_PRUEBAS else "https://el-atlas-del-mana.vercel.app")
 
 SECRET_KEY = os.environ.get("SECRET_KEY", "")
 if not SECRET_KEY:
@@ -70,6 +73,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "comandantes.idioma.contexto",
+                "cuentas.contexto.cuentas",
             ]
         },
     }
@@ -112,23 +116,46 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": f"{_VALIDACION}NumericPasswordValidator"},
 ]
 LOGIN_URL = "account_login"
-LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL = "account_email"
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True  # 14 días solo si se pide con la casilla
+PASSWORD_RESET_TIMEOUT = 60 * 60
 ACCOUNT_ADAPTER = "cuentas.adaptador.Adaptador"
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*"]
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_EMAIL_VERIFICATION_SUPPORTS_RESEND = 4
 ACCOUNT_PREVENT_ENUMERATION = True
 ACCOUNT_EMAIL_UNKNOWN_ACCOUNTS = False
 ACCOUNT_REAUTHENTICATION_REQUIRED = True
 ACCOUNT_REAUTHENTICATION_METHODS = {"password", "mfa"}
 ACCOUNT_SESSION_REMEMBER = None  # lo elige cada uno con su casilla
-ACCOUNT_LOGOUT_REDIRECT_URL = "/"
+ACCOUNT_LOGIN_ON_PASSWORD_RESET = True
+ACCOUNT_FORMS = {
+    "login": "cuentas.formularios.Entrar",
+    "signup": "cuentas.formularios.Alta",
+    "confirm_email_verification_code": "cuentas.formularios.Codigo",
+    "reset_password": "cuentas.formularios.Recuperar",
+    "reset_password_from_key": "cuentas.formularios.Nueva",
+    "reauthenticate": "cuentas.formularios.Confirmar",
+}
 ACCOUNT_RATE_LIMITS = {
     "signup": "5/h/ip",
     "login_failed": "10/m/ip,5/5m/key",
     "reset_password": "5/h/ip,3/h/key",
+    "confirm_email": "1/m/key,5/d/key",
 }
+# El correo del proyecto. En local, sin configurar, los correos salen en la consola.
+CORREO_USUARIO = os.environ.get("CORREO_USUARIO", "")
+if DEBUG and not CORREO_USUARIO:
+    MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+else:
+    MAILERS = {"default": {"BACKEND": "django.core.mail.backends.smtp.EmailBackend", "OPTIONS": {
+        "host": os.environ.get("CORREO_SERVIDOR", "smtp.gmail.com"), "port": int(os.environ.get("CORREO_PUERTO", "587")), "use_tls": True,
+        "username": CORREO_USUARIO, "password": os.environ.get("CORREO_CLAVE", ""), "timeout": 10,
+    }}}
+DEFAULT_FROM_EMAIL = f"El Atlas del Maná <{CORREO_USUARIO or 'atlas@localhost'}>"
+
 MFA_ADAPTER = "cuentas.adaptador.AdaptadorDosPasos"
 MFA_TOTP_ISSUER = "El Atlas del Maná"
 MFA_TOTP_TOLERANCE = 1  # 30 segundos de margen, por si el reloj del móvil no va fino

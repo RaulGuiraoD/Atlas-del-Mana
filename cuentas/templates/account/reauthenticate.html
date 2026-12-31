@@ -1,10 +1,11 @@
 {% extends "cuentas/hoja.html" %}
-{% block titulo %}Confirma que eres tú{% endblock %}
+{% load atlas %}
+{% block titulo %}{% t "Confirma que eres tú" %}{% endblock %}
 {% block contenido %}
-<h2>Confirma que eres tú</h2>
-<p>Escribe tu contraseña para seguir.</p>
+<h2>{% t "Confirma que eres tú" %}</h2>
+<p>{% t "Escribe tu contraseña para seguir." %}</p>
 <form method="post" action="{% url "account_reauthenticate" %}">
   {% include "cuentas/campos.html" %}
-  <button class="boton">Seguir</button>
+  <button class="boton">{% t "Seguir" %}</button>
 </form>
 {% endblock %}

@@ -27,7 +27,7 @@ export DEBUG=1
 En Windows (PowerShell): `.venv\Scripts\python` en lugar de `.venv/bin/python` y `$env:DEBUG="1"`.
 Despliegue: `vercel.json` (región fra1) y `.python-version`; las migraciones y cartas las pone GitHub Actions.
 
-Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local), `CUENTAS` (`1` las enciende; sin ella no existen), `CUENTAS_REGISTRO` (`0` cierra las altas), `TOPDECK_API_KEY` (solo para `actualizar_torneos`; secreto de GitHub, nunca en la web).
+Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local), `CUENTAS` (`1` las enciende; sin ella no existen), `CUENTAS_REGISTRO` (`0` cierra las altas), `CORREO_USUARIO` y `CORREO_CLAVE` (el Gmail que envía; en local, sin ellas, los correos salen en la consola), `WEB` (la dirección que va en los correos), `TOPDECK_API_KEY` (solo para `actualizar_torneos`; secreto de GitHub, nunca en la web).
 
 ## Mapa
 - `comandantes/reglas.py`: quién puede ser comandante y con quién se empareja.
@@ -66,6 +66,9 @@ Variables: `SECRET_KEY`, `DATABASE_URL`, `ALLOWED_HOSTS`, `DEBUG` (solo en local
 - `static/comandantes/avisos.js`, `css/avisos.css`: lo que el navegador pintaría a su manera: `Avisos.confirmar()`, avisos de campos, ayudas (`data-pista`, nunca `title`), desplegables y casillas.
 - `comandantes/buscadores.py`, `templates/comandantes/metadatos.html`: robots, mapa del sitio y descripción de cada página. Las búsquedas y lo personal no se indexan (`oculta`).
 - `cuentas/`: las cuentas (django-allauth), apagadas hasta tenerlas enteras. `urls.py`: solo las páginas que se usan, todas 404 si `CUENTAS` está apagado. `models.py`: lo que se guarda. `adaptador.py`: lo que se cambia de allauth (entrar por correo, huella en vez de IP, claves de los dos pasos cifradas con `SECRET_KEY`: si cambia, hay que ponerlos otra vez). `limites.py`: topes de correos.
+- `cuentas/formularios.py`, `templates/account/`, `css/cuenta.css`, `cuenta.js`: entrar, crear, verificar con código y recuperar, como un tomo abierto con marcapáginas. Los campos obligatorios llevan `data-falta`.
+- **Nunca debe notarse si un correo tiene cuenta**: ni en la página, ni en los avisos, ni en el tiempo (`NadieSabeQuienTieneCuenta` en `test_entrar.py`). Por eso `urls.py` trata igual los códigos a medias y «recuperar» falla en silencio.
+- `cuentas/correos.py`: qué dice cada correo; se monta en `cuentas/correo.html` y `.txt`. Sin IP ni nada escrito por visitantes. `limites.py` cuenta los del día.
 - `cuentas/administracion.py`: `/admin` pide los dos pasos siempre que haya cuentas. Órdenes: `preparar_admin` (da por bueno el correo del superusuario; `--sin-dos-pasos USUARIO` si se pierde el móvil) y `limpiar_cuentas` (cada noche). Ninguna escribe correos: los registros de GitHub son públicos. `.github/workflows/migrar.yml` crea las tablas al llegar a `main`.
 - `comandantes/memoria.py`: la caché de la web, en cada servidor. La `default` está en la base de datos y es solo para los límites de las cuentas: no usarla en las páginas de siempre. `Limite`: peticiones por minuto.
 - `comandantes/legal.py`, `templates/comandantes/legal/`: `/privacidad`, `/cookies` y `/condiciones`, un archivo por idioma. `CONTACTO` es el correo público; vacío, se contacta por GitHub. Si cambia lo que se guarda o cuánto dura, cambia ahí en el mismo commit.
@@ -152,7 +155,8 @@ Grimorios: el Atlas es el claro y por defecto; Maldito (la página arde por los 
 Los fondos son textura y atmósfera, no dibujos: van en los márgenes, lentos y tenues, y nunca compiten con los comandantes (decisión de Raúl). Se pueden parar en la estantería («Fondo en movimiento», `atlas-fondo-quieto`).
 Los colores van siempre en variables (`base.css`; cada grimorio las cambia): `--granate` es acento y texto, `--sello` y `--sobre` son relleno y texto de botones. Contraste mínimo 4,5, comprobado en `test_grimorios.py`.
 No cambian los colores de maná, las cartas ni el dorso. `grimorio.js` va sin `defer` para que la página no parpadee.
-En el móvil, los cuatro accesos van a la par con icono y nombre en todas las páginas; las interiores, sin logo. En la página del comandante, el nombre va sobre la carta.
+Con las cuentas encendidas hay un acceso más, «Entrar» o «Cuenta»; en el ordenador, solo el icono.
+En el móvil, los accesos van a la par con icono y nombre en todas las páginas; las interiores, sin logo. En la página del comandante, el nombre va sobre la carta.
 Entre cartas sueltas y parejas no quedan huecos (`grid-auto-flow: dense`). Las cartas de dos caras ocultan la que no toca con `visibility`, sin fiarlo a `backface-visibility`.
 En cada resultado, lo primero es «Ver comandante», junto al corazón; «Parecidos» y EDHREC van debajo, más discretos (decisión de Raúl).
 Los buscadores son una línea sobre el pergamino, sin caja.
@@ -165,7 +169,7 @@ Dorso oficial de Magic en la partida al azar (decisión de Raúl).
 Logo: loto en un anillo con los cinco colores y puntas de brújula (`static/comandantes/logo`); el icono de la pestaña es el loto solo.
 
 ## Ideas para más adelante
-- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hechos los pasos 1 (cookies y textos legales) y 2 (base), con las cuentas apagadas.
+- Cuentas para llevar los favoritos a otros aparatos: diseño aprobado en `docs/diseno-cuentas.md` y `docs/textos-legales.md`. Hechos los pasos 1 (cookies y textos legales), 2 (base) y 3 (correo y contraseña), con las cuentas apagadas. Lo que le toca a Raúl, en `docs/pendiente-raul.md`.
 
 ## Estado
 Hecho: publicado en https://el-atlas-del-mana.vercel.app, diseño de grimorio, sorpresa, filtros marcados,

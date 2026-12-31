@@ -27,6 +27,7 @@
     </a>
     {% if portada %}<button type="button" class="que-es" aria-label="{% t "Qué es el glosario" %}" aria-describedby="pista-glosario">?</button>{% endif %}
     </span>
+    {% if cuentas %}{% include "cuentas/acceso.html" %}{% endif %}
     {% if portada %}<span class="pista-boton" role="tooltip" id="pista-glosario">{% t "Qué significa cada estilo, habilidad, mecánica y raza, con una carta de ejemplo." %}</span>{% endif %}
   </div>
 </header>

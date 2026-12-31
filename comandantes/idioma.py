@@ -7,6 +7,7 @@ import json
 from functools import cache
 from pathlib import Path
 
+from django.utils.functional import lazy
 from django.utils.translation import get_language
 
 TEXTOS = Path(__file__).with_name("textos_en.json")
@@ -35,6 +36,9 @@ def t(texto, **datos):
     """El texto en el idioma de la página, con sus huecos {nombre} rellenos."""
     texto = traducir(texto, actual())
     return texto.format(**datos) if datos else texto
+
+
+t_luego = lazy(t, str)  # para lo que se escribe antes de saber el idioma
 
 
 def lista(cosas, enlace="y"):

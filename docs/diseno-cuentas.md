@@ -202,13 +202,7 @@ Un PR por paso, cada uno publicable:
 7. Encender `CUENTAS`, cambiar «sin registro» en la web y en el README, y mirar todo en móviles reales.
 
 ## Lo que hace Raúl
-Las claves se ponen en Vercel, nunca en el chat.
-- [ ] Preparar la cuenta de Gmail: nombre, contraseña nueva, verificación en dos pasos y una contraseña de aplicación por proyecto.
-- [ ] Decir la dirección de contacto que saldrá en la privacidad.
-- [ ] En Vercel, desactivar el uso de datos para entrenar IA.
-- [x] Región de la base en Neon: Fráncfort (`aws-eu-central-1`).
-- [ ] En Google Cloud, crear el acceso (guía en el paso 6).
-- [ ] Vaciar «Enviados» cada mes.
+Paso a paso en [pendiente-raul.md](pendiente-raul.md). Las claves se ponen en Vercel, nunca en el chat.
 
 ## Fuentes
 - allauth: [opciones](https://github.com/pennersr/django-allauth/blob/main/docs/account/configuration.rst), [límites](https://github.com/pennersr/django-allauth/blob/main/docs/common/rate_limits.rst), [`/admin`](https://github.com/pennersr/django-allauth/blob/main/docs/common/admin.rst).

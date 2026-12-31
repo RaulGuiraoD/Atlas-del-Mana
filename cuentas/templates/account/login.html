@@ -1,9 +1,22 @@
 {% extends "cuentas/hoja.html" %}
-{% block titulo %}Entrar{% endblock %}
-{% block contenido %}
-<h2>Entra en tu cuenta</h2>
-<form method="post" action="{% url "account_login" %}">
-  {% include "cuentas/campos.html" %}
-  <button class="boton">Entrar</button>
-</form>
-{% endblock %}
+{% load atlas %}
+{% block titulo %}{% t "Entrar" %}{% endblock %}
+{% block pagina %}<main class="libro">
+  {% include "cuentas/marcas.html" with clave="estilo" %}
+  <div class="tomo cuenta" data-clave="estilo">
+  <section class="pagina-placa">
+    {% include "cuentas/placa.html" with lema="Con cuenta" titulo="¿De quién es este grimorio?" texto="Entra y tus favoritos, los artes que elegiste y tu grimorio te siguen a cualquier dispositivo." %}
+    <ul><li>{% t "Favoritos en todos tus dispositivos" %}</li><li>{% t "Los artes que elegiste para cada carta" %}</li><li>{% t "Tu grimorio, tal como lo dejaste" %}</li></ul>
+  </section>
+  <section class="pagina-datos">
+    {% include "cuentas/mensajes.html" %}
+    <h2>{% t "Entra en tu cuenta" %}</h2>
+    <p>{% t "Es opcional: sin cuenta, el Atlas funciona igual." %}</p>
+    <form method="post" action="{% url "account_login" %}">
+      {% include "cuentas/campos.html" %}
+      <button class="boton">{% t "Entrar" %}</button>
+    </form>
+    <p class="enlaces"><a href="{% url "account_reset_password" %}">{% t "He olvidado la contraseña" %}</a> <a href="{{ signup_url }}">{% t "Crear cuenta" %}</a></p>
+  </section>
+  </div>
+</main>{% endblock %}

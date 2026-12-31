@@ -1,0 +1,5 @@
+{% load atlas %}<nav class="marcapaginas marcas-cuenta" aria-label="{% t "Tu cuenta" %}">
+    <a class="marca" data-clave="estilo" href="{{ raiz }}/cuenta/entrar?empezar=1"{% if clave == "estilo" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Entrar" %}</a>
+    <a class="marca" data-clave="habilidad" href="{{ raiz }}/cuenta/crear?empezar=1"{% if clave == "habilidad" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Crear cuenta" %}</a>
+    <a class="marca" data-clave="mecanica" href="{{ raiz }}/cuenta/recuperar"{% if clave == "mecanica" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Recuperar contraseña" %}</a>
+  </nav>
