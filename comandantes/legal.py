@@ -8,7 +8,7 @@ from .memoria import Limite
 from .paginas import demasiadas
 
 # El correo público del proyecto. Mientras esté vacío, se escribe por GitHub.
-CONTACTO = ""
+CONTACTO = "contacto.rgapps@gmail.com"
 REPOSITORIO = "https://github.com/RaulGuiraoD/Atlas-del-Mana"
 APARTADOS = {
     "privacidad": ("Privacidad", "Qué datos guarda El Atlas del Maná, para qué, cuánto tiempo y cómo pedir que se borren."),

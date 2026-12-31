@@ -4,20 +4,21 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
 
 ## A. Antes del PR
 1. **Cuenta de Gmail del proyecto** (unos 10 minutos)
-   - [ ] Contraseña nueva **lo primero**: cambiarla después anula las contraseñas de aplicación.
-   - [ ] Verificación en dos pasos, en `myaccount.google.com` › Seguridad. Guardar sus códigos de reserva fuera del móvil.
-   - [ ] Revisar el correo y el teléfono de recuperación de esa cuenta, y quitar accesos de aplicaciones que ya no se usen.
-   - [ ] Crear una contraseña de aplicación en `myaccount.google.com/apppasswords`, llamada «Atlas del Maná». Una distinta por proyecto: así se anula una sin tocar las demás. Google la enseña una sola vez: se pega directamente en Vercel (paso 2).
+   - [x] Contraseña nueva **lo primero**: cambiarla después anula las contraseñas de aplicación.
+   - [x] Nombre «Proyectos Raúl» y dirección neutra, `contacto.rgapps@gmail.com`. La de Stokka sigue valiendo como alternativa.
+   - [x] Verificación en dos pasos, en `myaccount.google.com` › Seguridad. Guardar sus códigos de reserva fuera del móvil.
+   - [x] Revisar el correo y el teléfono de recuperación de esa cuenta, y quitar accesos de aplicaciones que ya no se usen.
+   - [x] Crear una contraseña de aplicación en `myaccount.google.com/apppasswords`, llamada «Atlas del Maná». Una distinta por proyecto: así se anula una sin tocar las demás. Google la enseña una sola vez: se pega directamente en Vercel (paso 2).
 2. **Vercel** › proyecto › Settings › Environment Variables
-   - [ ] `CORREO_USUARIO`: la dirección de Gmail entera.
-   - [ ] `CORREO_CLAVE`: la contraseña de aplicación, sin espacios.
-   - [ ] Las dos solo en **Production** (ni Preview ni Development) y marcadas como **Sensitive**.
+   - [x] `CORREO_USUARIO`: la dirección de Gmail entera.
+   - [x] `CORREO_CLAVE`: la contraseña de aplicación, sin espacios.
+   - [x] Las dos solo en **Production** (ni Preview ni Development) y marcadas como **Sensitive**.
    - [ ] **No** poner `CUENTAS` todavía.
-   - [ ] Desactivar el uso de datos para entrenar IA, en los ajustes del equipo.
+   - [x] Desactivar el uso de datos para entrenar IA, en los ajustes del equipo.
 3. **Contacto público**
-   - [ ] Decidir qué dirección sale en Privacidad y Condiciones, y decirla. La verá todo el mundo. Va en `CONTACTO` (`comandantes/legal.py`).
+   - [x] Decidir qué dirección sale en Privacidad y Condiciones, y decirla. La verá todo el mundo. Va en `CONTACTO` (`comandantes/legal.py`).
 4. **GitHub** › repositorio › Settings › Advanced Security
-   - [ ] Activar «Private vulnerability reporting»: es lo que dice `SECURITY.md`.
+   - [x] Activar «Private vulnerability reporting»: es lo que dice `SECURITY.md`.
 
 ## B. Después de fusionar el PR
 5. - [ ] En GitHub › Actions, comprobar que «Preparar las tablas de las cuentas» ha acabado en verde.
@@ -25,19 +26,19 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
 
 ## C. Paso 6: Google
 6. **Google Cloud** (unos 15 minutos, gratis y sin tarjeta), en `console.cloud.google.com`, con el Gmail del proyecto. Los nombres de los menús pueden cambiar un poco.
-   - [ ] Crear un proyecto llamado «Atlas del Maná». Si ofrece activar la facturación o la prueba gratuita, no hace falta.
-   - [ ] Buscar **Google Auth Platform** y empezar: nombre «El Atlas del Maná», el correo del proyecto para asistencia y contacto, y público **Externo**.
-   - [ ] En **Información de la marca**: página principal `https://el-atlas-del-mana.vercel.app`, privacidad `https://el-atlas-del-mana.vercel.app/privacidad` y condiciones `https://el-atlas-del-mana.vercel.app/condiciones`. **Sin subir logo**: con logo pide una verificación que necesita dominio propio.
-   - [ ] En **Acceso a los datos**, solo `openid` y `.../auth/userinfo.email`. Nada más.
-   - [ ] En **Clientes** › crear cliente › **Aplicación web**. En «URI de redireccionamiento autorizados», estas dos, tal cual:
+   - [x] Crear un proyecto llamado «Atlas del Maná». Si ofrece activar la facturación o la prueba gratuita, no hace falta.
+   - [x] Buscar **Google Auth Platform** y empezar: nombre «El Atlas del Maná», el correo del proyecto para asistencia y contacto, y público **Externo**.
+   - [x] En **Información de la marca**: página principal `https://el-atlas-del-mana.vercel.app`, privacidad `https://el-atlas-del-mana.vercel.app/privacidad` y condiciones `https://el-atlas-del-mana.vercel.app/condiciones`. **Sin subir logo**: con logo pide una verificación que necesita dominio propio.
+   - [x] En **Acceso a los datos**, solo `openid` y `.../auth/userinfo.email`. Nada más.
+   - [x] En **Clientes** › crear cliente › **Aplicación web**. En «URI de redireccionamiento autorizados», estas dos, tal cual:
      - `https://el-atlas-del-mana.vercel.app/cuenta/google/vuelta`
      - `https://el-atlas-del-mana.vercel.app/en/cuenta/google/vuelta`
-   - [ ] Copiar el ID y el secreto **directamente en Vercel**: `GOOGLE_ID` y `GOOGLE_CLAVE`, solo en Production y Sensitive. El secreto solo se enseña una vez.
-   - [ ] En **Público**, pulsar «Publicar aplicación». En «Prueba» solo entran las personas que apuntes a mano.
+   - [x] Copiar el ID y el secreto **directamente en Vercel**: `GOOGLE_ID` y `GOOGLE_CLAVE`, solo en Production y Sensitive. El secreto solo se enseña una vez.
+   - [x] En **Público**, pulsar «Publicar aplicación». En «Prueba» solo entran las personas que apuntes a mano.
    - El botón de Google sale solo cuando están las dos claves y `CUENTAS` encendido.
 
 ## D. Encender (al final, paso 7)
-7. - [ ] En GitHub › Settings › Secrets and variables › Actions, `CORREO_USUARIO` y `CORREO_CLAVE`, con lo mismo que en Vercel. Cada noche se avisa desde allí a quien lleve 24 meses sin usar su cuenta. Sin ellos no se borra a nadie, y la tarea «Limpiar» sale en rojo cuando haya alguien a quien avisar.
+7. - [x] En GitHub › Settings › Secrets and variables › Actions, `CORREO_USUARIO` y `CORREO_CLAVE`, con lo mismo que en Vercel. Cada noche se avisa desde allí a quien lleve 24 meses sin usar su cuenta. Sin ellos no se borra a nadie, y la tarea «Limpiar» sale en rojo cuando haya alguien a quien avisar.
    - [ ] **No encender sin la dirección pública del punto 3**: sin ella, quien quiera ejercer sus derechos tendría que escribir en GitHub, a la vista de todos.
    - [ ] En Vercel, `CUENTAS` = `1` en Production, y volver a desplegar.
    - [ ] Entrar en `/admin` enseguida: desde entonces se entra **con el correo**, no con el usuario. Pide poner los dos pasos con una aplicación del móvil.
