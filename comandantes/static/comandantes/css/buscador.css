@@ -168,7 +168,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 /* Pantallas anchas: la web no se mueve, solo la página de filtros. */
 @media (min-width: 900px) {
   body.fija { height: 100dvh; overflow: hidden; }
-  .fija .libro { height: 100%; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .fija .libro { height: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pagina-izquierda { overflow-y: auto; box-shadow: inset -36px 0 36px -32px var(--pliegue); border-right: 1px solid var(--linea); }
   .pagina-derecha { box-shadow: inset 36px 0 36px -32px var(--pliegue); }
   .fija .filtros { overflow-y: auto; }
@@ -256,8 +256,12 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
 @keyframes gira { to { transform: rotate(360deg); } }
 
 @media (max-width: 899px) {
-  .acciones { gap: .5rem; padding: .5rem; }
-  .acciones .boton { font-size: .82rem; padding: .45rem .7rem; }
+  /* Sueltos sobre la página, sin una franja de otro color detrás. */
+  .acciones { gap: .6rem; padding: .5rem .5rem .8rem; border: 0; background: none; pointer-events: none; }
+  .acciones > * { pointer-events: auto; }
+  .acciones > .boton { font-size: .9rem; padding: .6rem 1rem; box-shadow: 0 4px 14px var(--sombra); }
+  .acciones > .boton.otro, .acciones > .boton.suave { background: var(--papel); }
+  .acciones .pendiente:not([hidden]) { padding: .5rem .75rem; border: 1px solid var(--error); border-radius: 4px; background: var(--papel); }
   .pentagono { margin-bottom: 3.6rem; }
 }
 
@@ -279,6 +283,7 @@ details[open] > :not(summary) { animation: despliega .35s ease-out; }
   .numero { flex: 1 0 100%; margin: 0; }
   .paginas .numero .ir { display: inline-flex; flex: none; padding: .45rem .9rem; }
   .acciones .suave { display: none; }
+  .acciones > .boton { font-size: .82rem; padding: .65rem .75rem; } /* los dos, a la par */
   .filtros .de-cero { display: flex; width: fit-content; margin: 1.5rem auto 0; font-size: .85rem; }
   .barra { gap: .6rem; }
   .barra .por-nombre, .mandos-barra { flex: 1 0 100%; }
@@ -369,3 +374,4 @@ img.llegando { opacity: .55; }
 
 /* Lo más jugado en torneos: las pestañas, centradas. */
 .cedh .pestanas { max-width: 38rem; margin-inline: auto; }
+@media (max-width: 360px) { .acciones > .boton { font-size: .74rem; padding: .65rem .5rem; } }

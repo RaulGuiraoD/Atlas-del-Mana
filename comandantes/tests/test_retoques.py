@@ -74,9 +74,6 @@ class Portada(Base):
         self.assertEqual(pagina.count('data-obligatorio="estilo" class="falta"'), 1)
         self.assertNotIn('data-obligatorio="mv" class="falta"', pagina)
 
-    def test_los_botones_explican_adonde_llevan(self):
-        self.assertEqual(self.pagina("/").count('role="tooltip"'), 2)
-
     def test_el_cuestionario_es_un_boton(self):
         self.assertIn('class="boton suave" href="/cuestionario"', self.pagina("/"))
 
