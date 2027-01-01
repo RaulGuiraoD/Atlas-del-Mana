@@ -9,6 +9,7 @@ from .estilos import ESTILOS
 from .models import Sugerencia, Voto
 from .nombres import sin_acentos
 from .sugerencias import estilos_de
+from .votos import encajar
 
 VOTOS_PARA_AVISAR = 3
 
@@ -40,7 +41,7 @@ def _votos():
     """Lo que los votos cambiarían: estilos que faltan, más votados que los nuestros, y lo que no se entendió."""
     partes, por_carta = [], defaultdict(Counter)
     for voto in Voto.objects.exclude(estilo="").select_related("carta"):
-        por_carta[voto.carta][voto.estilo] += 1
+        por_carta[voto.carta].update(voto.estilos)
     lineas = []
     for carta, votos in sorted(por_carta.items(), key=lambda par: (-par[1].total(), par[0].nombre_en)):
         tiene = estilos_de(carta)
@@ -49,7 +50,7 @@ def _votos():
             lineas.append(f"- **{carta.nombre_en}**: {cuenta}")
     if lineas:
         partes += ["## Votos: estilos que podrían faltar", "\n".join(lineas)]
-    raros = _agrupados(Voto.objects.filter(estilo="").values_list("texto", flat=True))
+    raros = _agrupados(texto for texto in Voto.objects.exclude(texto="").values_list("texto", flat=True) if not encajar(texto))
     if raros:
         partes += ["## Votos escritos que no se reconocen", "Para que cuenten, añadir el sinónimo en `votos.py`.", *raros]
     return partes

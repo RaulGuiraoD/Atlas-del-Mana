@@ -150,10 +150,10 @@ class Envio(models.Model):
 
 
 class Voto(models.Model):
-    """En qué estilo juega alguien a un comandante. La huella solo dura el día."""
+    """Cómo juega alguien a un comandante. La huella solo dura el día."""
 
     carta = models.ForeignKey(Carta, models.CASCADE, related_name="votos")
-    # Vacío si lo escribió a mano y todavía no se reconoce.
+    # Hasta cuatro, separados por comas: una fila es una persona. Vacío si lo escribió a mano y no se reconoce.
     estilo = models.CharField(max_length=60, blank=True)
     texto = models.CharField(max_length=60, blank=True)
     huella = models.CharField(max_length=64, blank=True, db_index=True)
@@ -165,3 +165,7 @@ class Voto(models.Model):
 
     def __str__(self):
         return f"{self.carta} · {self.estilo or self.texto}"
+
+    @property
+    def estilos(self):
+        return self.estilo.split(",") if self.estilo else []

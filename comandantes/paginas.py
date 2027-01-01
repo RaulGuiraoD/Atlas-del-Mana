@@ -220,6 +220,8 @@ def un_comandante(request, trozo):
         "votos": votos, "error": error, "escrito": request.POST.get("texto", "")[:60],
         "popularidad": popularidad(carta), "curiosidades": curiosidades(carta), "precio": precios.ficha(carta, actual()),
     }
+    contexto["marcados"] = request.POST.getlist("estilo") if error else votos["mios"] if votos else []
+    contexto["abierto"] = error or not estilos or any(c in contexto["marcados"] for c, _ in contexto["otros"])
     return render(request, "comandantes/comandante.html", contexto, status=estado)
 
 

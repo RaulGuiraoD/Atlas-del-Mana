@@ -60,13 +60,13 @@
     {% endif %}
 
     {% if votos %}
-    <section id="votos" data-quien="{{ de_quien|default:"" }}" data-nombre="{{ nombre }}" data-carta="{{ grupo.cartas.0.oracle_id }}" data-mio="{{ votos.mio|default:'' }}">
+    <section id="votos" data-tope="{{ votos.tope }}" data-quien="{{ de_quien|default:"" }}" data-nombre="{{ nombre }}" data-carta="{{ grupo.cartas.0.oracle_id }}" data-mio="{{ votos.mio|default:'' }}">
       <h3>{% t "Cómo lo juega la gente" %}</h3>
       {% if votos.filas %}
       <dl class="recuento">
         {% for f in votos.filas %}<dt>{{ f.nombre }}</dt><dd><meter min="0" max="100" value="{{ f.por_ciento }}" aria-label="{{ f.nombre }}"></meter><b>{{ f.por_ciento }} %</b></dd>{% endfor %}
       </dl>
-      <p class="iguales">{% t "{n} votos de quienes visitan el Atlas." n=votos.total %}</p>
+      <p class="iguales">{% t "{n} votos de quienes visitan el Atlas." n=votos.total %} {% t "Cada uno puede llevar varios estilos." %}</p>
       {% elif votos.total %}
       <p>{% cuantos votos.total "{n} voto por ahora." "{n} votos por ahora." %} {% t "Con {n} enseñaremos los porcentajes." n=votos.minimo %}</p>
       {% elif not estilos %}
@@ -78,23 +78,19 @@
       <p class="mi-voto" role="status"{% if not votos.mio %} hidden{% endif %}>{% t "Tu voto:" %} <b>{{ votos.mio|default:"" }}</b>. {% t "¡Gracias!" %}</p>
       <form method="post" action="{{ raiz }}{{ grupo.cartas.0.pagina }}#votos" class="votar">
         {% csrf_token %}
-        <button class="solo-lector" tabindex="-1" aria-hidden="true">{% t "Votar" %}</button>{# el de la tecla Intro: lo escrito #}
         <p class="trampa" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></p>
-        <h4>{% if votos.mio %}{% t "¿Cambias de idea?" %}{% else %}{% t "¿Y tú, cómo lo juegas?" %}{% endif %}</h4>
-        {% if votos.mio %}<button class="enlace-voto" name="quitar" value="1">{% t "Quitar mi voto" %}</button>{% endif %}
-        {% if estilos %}<div class="opciones-voto">
-          {% for e in estilos %}<button class="boton suave" name="estilo" value="{{ e.clave }}">{{ e.nombre }}</button>{% endfor %}
+        <h4>{% if votos.mio %}{% t "¿Cambias de idea?" %}{% else %}{% t "¿Y tú, cómo lo juegas?" %}{% endif %} <small>{% t "Elige hasta {n}" n=votos.tope %}</small></h4>
+        {% if estilos %}<div class="opciones opciones-voto">
+          {% for e in estilos %}<label><input type="checkbox" name="estilo" value="{{ e.clave }}"{% if e.clave in marcados %} checked{% endif %}><span>{{ e.nombre }}</span></label>{% endfor %}
         </div>{% endif %}
-        <details{% if error or not estilos %} open{% endif %}>
+        <details{% if abierto %} open{% endif %}>
           <summary>{% if estilos %}{% t "De otra forma" %}{% else %}{% t "Elige un estilo" %}{% endif %}</summary>
-          <div class="a-mano">
-            <input class="linea nombre" name="texto" maxlength="60" value="{{ escrito }}" autocomplete="off" aria-label="{% t "Escribe cómo lo juegas" %}" placeholder="{% t "Escríbelo: veneno, sacrificios, dragones..." %}">
-            <button class="boton otro">{% t "Votar" %}</button>
-          </div>
-          <div class="opciones-voto todos">
-            {% for clave, nombre in otros %}<button class="boton suave" name="estilo" value="{{ clave }}">{{ nombre }}</button>{% endfor %}
+          <input class="linea nombre" name="texto" maxlength="60" value="{{ escrito }}" autocomplete="off" aria-label="{% t "Escribe cómo lo juegas" %}" placeholder="{% t "Escríbelo: veneno, sacrificios, dragones..." %}">
+          <div class="opciones opciones-voto">
+            {% for clave, nombre in otros %}<label><input type="checkbox" name="estilo" value="{{ clave }}"{% if clave in marcados %} checked{% endif %}><span>{{ nombre }}</span></label>{% endfor %}
           </div>
         </details>
+        <p class="enviar-voto"><button class="boton">{% t "Votar" %}</button>{% if votos.mio %} <button class="enlace-voto" name="quitar" value="1">{% t "Quitar mi voto" %}</button>{% endif %}</p>
       </form>
       <p class="iguales">{% t "Sin registro y anónimo. Para no contar dos veces guardamos una huella cifrada, que se borra cada noche." %}</p>
     </section>

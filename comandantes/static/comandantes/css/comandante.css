@@ -45,9 +45,11 @@
 .votar summary::before { content: none; }
 .votar summary::after { content: ""; width: .45rem; height: .45rem; margin-top: -.25rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
 .votar details[open] summary::after { margin-top: .2rem; transform: rotate(-135deg); }
-.a-mano { display: flex; gap: .75rem; align-items: end; margin: .2rem 0 .4rem; }
-.a-mano .linea { flex: 1; min-width: 0; }
-.todos .boton { padding-inline: .75rem; font: 1rem Alegreya, Georgia, serif; }
+.votar h4 small { font: italic 1rem Alegreya, Georgia, serif; color: var(--cuero); }
+.votar .linea { width: 100%; margin: .2rem 0 .4rem; }
+.opciones-voto label > span { display: grid; place-items: center; min-height: 2.6rem; }
+.opciones-voto :disabled + span { opacity: .45; cursor: default; transform: none; border-color: var(--linea); }
+.votar .enviar-voto { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-items: center; margin: 1rem 0 0 !important; }
 .enlace-voto { min-height: 2.4rem; padding: 0; border: 0; background: none; color: var(--granate); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .mi-voto { margin-top: .6rem !important; }
 .votar + .iguales { margin-top: .9rem; }

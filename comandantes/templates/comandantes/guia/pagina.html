@@ -2,7 +2,6 @@
   <strong>{% t "Por qué se juega así" %}</strong>
   <div class="g-linea"><u class="g-enlace" data-paso="1" data-mano="1">Tokens</u><span class="g-pila izquierda"><i class="g-raya"></i><i class="g-raya corta"></i></span></div>
   <strong>{% t "¿Y tú, cómo lo juegas?" %}</strong>
-  <div class="g-linea"><i class="g-chip" data-paso="2" data-mano="2">Tokens</i><i class="g-chip">Tribal</i><i class="g-chip">Aggro</i></div>
-  <span class="aparece" data-paso="3">{% t "Tu voto:" %} <b>Tokens</b>. {% t "¡Gracias!" %}</span>
+  <div class="g-linea"><i class="g-chip" data-paso="2" data-mano="2">Tokens</i><i class="g-chip" data-paso="2">Tribal</i><i class="g-chip">Aggro</i><i class="g-boton" data-mano="3">{% t "Votar" %}</i></div>
+  <span class="aparece" data-paso="3">{% t "Tu voto:" %} <b>Tokens, Tribal</b>. {% t "¡Gracias!" %}</span>
 </div></div>
-<div class="g-ventana aparece" data-paso="2-2"><strong>{% if ingles %}Vote “Tokens”?{% else %}¿Votar «Tokens»?{% endif %}</strong><div class="g-linea"><i class="g-chip">{% t "Cancelar" %}</i><i class="g-boton" data-mano="3">{% t "Votar" %}</i></div></div>

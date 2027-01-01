@@ -10,7 +10,7 @@ from django.utils import timezone
 from django.utils.crypto import salted_hmac
 
 from .estilos import ESTILOS
-from .idioma import t, traducir
+from .idioma import lista, t, traducir
 from .memoria import cache
 from .models import Rasgo, Voto
 from .nombres import sin_acentos
@@ -19,6 +19,7 @@ from .temas import basura, limpiar
 
 MAXIMO_TEXTO = 60
 MINIMO_VOTOS = 10  # con menos, los porcentajes engañan
+MAXIMO_ESTILOS = 4  # por voto
 POR_PERSONA = 30
 # Sin cuenta, desde una misma conexión: a un comandante y en total. Caben una familia o una tienda, no quien borra cookies.
 POR_CONEXION = 10
@@ -92,16 +93,19 @@ def encajar(texto):
 
 
 def _leer(datos):
-    if (estilo := datos.get("estilo")) in ESTILOS:
-        return {"estilo": estilo, "texto": ""}
+    elegidos = list(dict.fromkeys(e for e in datos.getlist("estilo") if e in ESTILOS))
     texto = limpiar(datos.get("texto", ""))
-    if len(texto) < 3:
+    if len(texto) < 3 and (texto or not elegidos):
         raise Rechazada(t("Elige un estilo o escribe cómo lo juegas."))
     if len(texto) > MAXIMO_TEXTO:
         raise Rechazada(t("Dilo en menos de {n} letras.", n=MAXIMO_TEXTO))
-    if motivo := basura(texto):
+    if texto and (motivo := basura(texto)):
         raise Rechazada(t(motivo))
-    return {"estilo": encajar(texto), "texto": texto}
+    if texto and (escrito := encajar(texto)) and escrito not in elegidos:
+        elegidos.append(escrito)
+    if len(elegidos) > MAXIMO_ESTILOS:
+        raise Rechazada(t("Elige {n} estilos como mucho, contando el que escribas.", n=MAXIMO_ESTILOS))
+    return {"estilo": ",".join(elegidos), "texto": texto}
 
 
 def _cifrar(dia, *que):
@@ -156,9 +160,10 @@ def repasar():
     """Vuelve a leer los que no se entendieron, por si hay sinónimos nuevos."""
     cache.delete("votos-terminos")
     cuantos = 0
-    for voto in Voto.objects.filter(estilo=""):
-        if clave := encajar(voto.texto):
-            voto.estilo = clave
+    for voto in Voto.objects.exclude(texto=""):
+        clave = encajar(voto.texto)
+        if clave and clave not in voto.estilos and len(voto.estilos) < MAXIMO_ESTILOS:
+            voto.estilo = ",".join([*voto.estilos, clave])
             voto.save(update_fields=["estilo"])
             cuantos += 1
     return cuantos
@@ -167,14 +172,17 @@ def repasar():
 def recuento(request, carta):
     """Lo que enseña la página. Lo escrito a mano y sin reconocer nunca se publica."""
     try:
-        votos = Counter(Voto.objects.filter(carta=carta).exclude(estilo="").values_list("estilo", flat=True))
+        entendidos = [v.estilos for v in Voto.objects.filter(carta=carta).exclude(estilo="").only("estilo")]
         mio = Voto.objects.filter(carta=carta, huella=huella_de(request, timezone.localdate())).first()
     except DatabaseError:  # la web se publica antes de crear la tabla
         return None
-    total = sum(votos.values())
+    # De cada cien personas, cuántas lo juegan así: como se eligen varios, suman más de 100.
+    total, votos = len(entendidos), Counter(e for suyos in entendidos for e in suyos)
+    suyos = [e for e in mio.estilos if e in ESTILOS] if mio else []
     filas = [{"clave": c, "nombre": ESTILOS[c].titulo, "por_ciento": round(n * 100 / total)}
              for c, n in sorted(votos.items(), key=lambda par: (-par[1], par[0])) if c in ESTILOS]
     return {
         "total": total, "minimo": MINIMO_VOTOS, "filas": filas[:6] if total >= MINIMO_VOTOS else [],
-        "mio": mio and (ESTILOS[mio.estilo].titulo if mio.estilo in ESTILOS else mio.texto),
+        "mio": lista([ESTILOS[e].titulo for e in suyos]) if suyos else mio and mio.texto,
+        "mios": suyos, "tope": MAXIMO_ESTILOS,
     }

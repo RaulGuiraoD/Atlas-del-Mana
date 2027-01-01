@@ -78,8 +78,8 @@ APARTADOS = {
         )),
         Bloque("pagina", "La página de un comandante", "Para saber cómo se juega antes de montar el mazo.", (
             "Lee por qué va con cada estilo. Su nombre lleva al glosario.",
-            "Vota cómo lo juegas tú: elige un estilo o escríbelo.",
-            "Confirma el voto. Ese mismo día puedes cambiarlo o quitarlo.",
+            "Elige cómo lo juegas tú, hasta cuatro estilos, o escríbelo.",
+            "Pulsa «Votar» y confirma. Ese mismo día puedes cambiarlo o quitarlo.",
         ), ("Ver todos los comandantes", TODOS), (
             "Con diez votos empiezan a verse los porcentajes.",
             "Los votos son anónimos, tengas cuenta o no.",

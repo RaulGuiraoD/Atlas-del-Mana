@@ -17,6 +17,16 @@
     formulario.hidden = true;
   }
 
+  // Al llegar al tope, los demás esperan a que se quite alguno.
+  const casillas = [...formulario.querySelectorAll("[name=estilo]")];
+  const marcadas = () => casillas.filter((c) => c.checked);
+  const topar = () => {
+    const lleno = marcadas().length >= Number(votos.dataset.tope);
+    for (const casilla of casillas) casilla.disabled = lleno && !casilla.checked;
+  };
+  formulario.addEventListener("change", topar);
+  topar();
+
   // Un toque sin querer no vota: antes se pregunta.
   let seguro = false;
   formulario.addEventListener("submit", async (e) => {
@@ -28,7 +38,7 @@
     }
     if (seguro) return;
     const escrito = formulario.elements.texto.value.trim();
-    const como = boton?.name === "estilo" ? boton.textContent.trim() : escrito;
+    const como = [...marcadas().map((c) => c.nextElementSibling.textContent), escrito].filter(Boolean).join(", ");
     if (!como) return; // el servidor pide que se elija algo
     e.preventDefault();
     seguro = await Avisos.confirmar({
@@ -39,7 +49,7 @@
     if (seguro) formulario.requestSubmit(boton);
   });
   // Al volver atrás, se pregunta otra vez.
-  addEventListener("pageshow", () => { seguro = false; });
+  addEventListener("pageshow", () => { seguro = false; topar(); });
 })();
 
 // Buscar otro comandante: al elegirlo, a su página. Sin elegir, los resultados de siempre.

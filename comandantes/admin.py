@@ -4,6 +4,7 @@ from django.urls import path
 from django.utils import timezone
 
 from .documento import documento
+from .estilos import ESTILOS
 from .models import Carta, Sugerencia, Voto
 
 
@@ -14,10 +15,22 @@ class CartaAdmin(admin.ModelAdmin):
     search_fields = ["nombre_en", "nombre_es"]
 
 
+class PorEstilo(admin.SimpleListFilter):
+    """Cada voto puede llevar varios, separados por comas."""
+
+    title = parameter_name = "estilo"
+
+    def lookups(self, request, model_admin):
+        return [(clave, e.nombre) for clave, e in ESTILOS.items()]
+
+    def queryset(self, request, votos):
+        return votos.filter(estilo__regex=rf"(^|,){self.value()}(,|$)") if self.value() in ESTILOS else votos
+
+
 @admin.register(Voto)
 class VotoAdmin(admin.ModelAdmin):
     list_display = ["carta", "estilo", "texto", "dia"]
-    list_filter = ["estilo", "dia"]
+    list_filter = [PorEstilo, "dia"]
     list_select_related = ["carta"]
     search_fields = ["texto", "carta__nombre_en", "carta__nombre_es"]
     readonly_fields = ["carta", "texto", "dia"]
