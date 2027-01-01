@@ -3,7 +3,7 @@
 import re
 from pathlib import Path
 
-from comandantes import catalogo, cuestionario, curiosidades, estilos, explicaciones, ficha, glosario, legal, motivos, paginas
+from comandantes import catalogo, cuestionario, curiosidades, estilos, explicaciones, ficha, glosario, guia, legal, motivos, paginas
 from comandantes.models import Sugerencia
 
 CARPETA = Path(__file__).resolve().parent.parent
@@ -45,6 +45,7 @@ def de_listas():
     hallados |= {*glosario.SECCIONES.values(), *glosario.PAREJAS.values(), glosario.SIN_DESCRIPCION, *motivos.PAREJAS.values()}
     hallados |= {*curiosidades.RAREZAS.values(), *curiosidades.SUELTOS.values(), *ficha.RAREZAS.values(), *Sugerencia.MOTIVOS.values()}
     hallados |= {texto for par in legal.APARTADOS.values() for texto in par}
+    hallados |= set(guia.textos())
     basura = (CARPETA / "temas.py").read_text(encoding="utf-8")
     hallados |= set(re.findall(r'return "(No [^"]+)"', basura))
     hallados |= {"menos que", "más que", "más o menos como", "y", "e", "o", paginas.DESCRIPCION}
