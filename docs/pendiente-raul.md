@@ -13,7 +13,6 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
    - [x] `CORREO_USUARIO`: la dirección de Gmail entera.
    - [x] `CORREO_CLAVE`: la contraseña de aplicación, sin espacios.
    - [x] Las dos solo en **Production** (ni Preview ni Development) y marcadas como **Sensitive**.
-   - [ ] **No** poner `CUENTAS` todavía.
    - [x] Desactivar el uso de datos para entrenar IA, en los ajustes del equipo.
 3. **Contacto público**
    - [x] Decidir qué dirección sale en Privacidad y Condiciones, y decirla. La verá todo el mundo. Va en `CONTACTO` (`comandantes/legal.py`).
@@ -21,8 +20,8 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
    - [x] Activar «Private vulnerability reporting»: es lo que dice `SECURITY.md`.
 
 ## B. Después de fusionar el PR
-5. - [ ] En GitHub › Actions, comprobar que «Preparar las tablas de las cuentas» ha acabado en verde.
-   - [ ] Si dice «Hay un administrador sin correo», ponérselo en `/admin` (con las cuentas aún apagadas) y volver a lanzarlo con «Run workflow».
+5. - [x] En GitHub › Actions, comprobar que «Preparar las tablas de las cuentas» ha acabado en verde.
+   - [x] Si dice «Hay un administrador sin correo», ponérselo en `/admin` (con las cuentas aún apagadas) y volver a lanzarlo con «Run workflow».
 
 ## C. Paso 6: Google
 6. **Google Cloud** (unos 15 minutos, gratis y sin tarjeta), en `console.cloud.google.com`, con el Gmail del proyecto. Los nombres de los menús pueden cambiar un poco.
@@ -39,16 +38,23 @@ Pasos para cuando esté en el ordenador, en este orden. Las claves se escriben s
 
 ## D. Encender (al final, paso 7)
 7. - [x] En GitHub › Settings › Secrets and variables › Actions, `CORREO_USUARIO` y `CORREO_CLAVE`, con lo mismo que en Vercel. Cada noche se avisa desde allí a quien lleve 24 meses sin usar su cuenta. Sin ellos no se borra a nadie, y la tarea «Limpiar» sale en rojo cuando haya alguien a quien avisar.
-   - [ ] **No encender sin la dirección pública del punto 3**: sin ella, quien quiera ejercer sus derechos tendría que escribir en GitHub, a la vista de todos.
-   - [ ] En Vercel, `CUENTAS` = `1` en Production, y volver a desplegar.
-   - [ ] Entrar en `/admin` enseguida: desde entonces se entra **con el correo**, no con el usuario. Pide poner los dos pasos con una aplicación del móvil.
-   - [ ] Guardar los códigos de recuperación fuera del móvil.
-8. Probar en móviles de verdad (iPhone y Android):
-   - [ ] Crear una cuenta con un correo de Gmail y otra con uno de Outlook. Mirar si el código llega y si cae en spam.
-   - [ ] Entrar con Google con una cuenta nueva, y con el correo de una que ya exista: debe unirse y avisar por correo.
-   - [ ] Pedir una contraseña nueva y abrir el enlace desde el móvil.
-   - [ ] En «Mi cuenta»: cambiar el correo y la contraseña, cerrar la sesión de otro dispositivo, descargar los datos y borrar una cuenta de prueba.
-   - [ ] Probar un correo en español y otro desde `/en`.
+   - [x] **No encender sin la dirección pública del punto 3**: sin ella, quien quiera ejercer sus derechos tendría que escribir en GitHub, a la vista de todos.
+   - [x] En Vercel, `CUENTAS` = `1` en Production, y volver a desplegar.
+   - [x] Entrar en `/admin` enseguida: desde entonces se entra **con el correo**, no con el usuario. Pide poner los dos pasos con una aplicación del móvil.
+   - [x] Guardar los códigos de recuperación fuera del móvil.
+   - [ ] Borrar la cuenta de prueba de `contacto.rgapps@gmail.com` desde «Mi cuenta» (pide un código).
+8. Probado en el ordenador:
+   - [x] Crear una cuenta con un correo de Gmail: el código llega y no cae en spam.
+   - [x] Entrar con Google con una cuenta nueva.
+   - [ ] Entrar con Google con el correo de una cuenta que ya exista: debe unirse y avisar por correo.
+   - [x] Pedir una contraseña nueva y abrir el enlace.
+   - [x] En «Mi cuenta»: descargar los datos y borrar una cuenta de prueba.
+   - [ ] En «Mi cuenta»: cambiar el correo y la contraseña, y cerrar la sesión de otro dispositivo.
+   - [x] Probar un correo en español y otro desde `/en`.
+   - [ ] Repetirlo en un iPhone y un Android de verdad, y con un correo de Outlook si alguien tiene.
+
+## E. Cuando se publique el perfil y la guía
+9. - [ ] En `/admin` › Votos, elegir todos y eliminarlos, para empezar de cero con la confirmación ya puesta.
 
 ## A tener en cuenta
 - Cambiar `SECRET_KEY` cierra todas las sesiones y obliga a poner otra vez los dos pasos.
