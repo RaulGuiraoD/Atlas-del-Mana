@@ -41,6 +41,14 @@ class Preferencias(models.Model):
     aviso_borrado = models.DateField(null=True, blank=True)  # cuándo se avisó de que se borraría por no usarla
 
 
+class Perfil(models.Model):
+    """Lo que alguien quiera poner: nada es obligatorio y solo lo ve su dueño."""
+
+    usuario = models.OneToOneField(settings.AUTH_USER_MODEL, models.CASCADE, related_name="perfil")
+    apodo = models.CharField(max_length=20, blank=True)
+    avatar = models.CharField(max_length=20, blank=True)
+
+
 class Aceptacion(models.Model):
     """Qué condiciones aceptó y cuándo."""
 

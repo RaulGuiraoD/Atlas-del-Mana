@@ -31,7 +31,7 @@
 {% include "comandantes/cabecera.html" with lema="Partida al azar" aqui="partida" %}
 <main class="partida">
   <noscript><p class="aviso">{% t "Esta página necesita JavaScript." %}</p></noscript>
-  <section class="preparar">
+  <section class="preparar"{% if apodo %} data-apodo="{{ apodo }}"{% endif %}>
     <div class="cuantos" role="group" aria-label="{% t "Número de jugadores" %}">
       <h2>{% t "¿Cuántos vais a jugar?" %}</h2>
       <p>{% t "Apuntad los comandantes que habéis traído y el azar decide con cuál juega cada uno." %}</p>

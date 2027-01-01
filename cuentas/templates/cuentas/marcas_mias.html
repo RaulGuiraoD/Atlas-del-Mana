@@ -1,5 +1,6 @@
 {% load atlas %}<nav class="marcapaginas marcas-cuenta marcas-mias" aria-label="{% t "Tu cuenta" %}">
-    <a class="marca" data-clave="estilo" href="{{ raiz }}/cuenta"{% if parte == "guardado" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Guardado" %}</a>
+    <a class="marca" data-clave="pareja" href="{{ raiz }}/cuenta"{% if parte == "perfil" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Perfil" %}</a>
+    <a class="marca" data-clave="estilo" href="{{ raiz }}/cuenta/tuyo"{% if parte == "guardado" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Guardado" %}</a>
     <a class="marca" data-clave="habilidad" href="{{ raiz }}/cuenta/acceso"{% if parte == "acceso" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Cómo entras" %}</a>
     <a class="marca" data-clave="mecanica" href="{{ raiz }}/cuenta/sesiones"{% if parte == "sesiones" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Sesiones" %}</a>
     <a class="marca" data-clave="raza" href="{{ raiz }}/cuenta/datos"{% if parte == "datos" %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{% t "Tus datos" %}</a>
