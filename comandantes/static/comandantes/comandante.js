@@ -2,16 +2,17 @@
 (() => {
   const votos = document.querySelector("#votos");
   if (!votos) return;
-  const { carta, mio } = votos.dataset;
+  const { carta, mio, quien } = votos.dataset;
+  const cual = quien ? `${quien}:${carta}` : carta; // cada cuenta, los suyos
   const formulario = votos.querySelector(".votar");
   let guardados = {};
   try { guardados = JSON.parse(localStorage.getItem("atlas-votos")) || {}; } catch { /* sin memoria, se vota igual */ }
   if (mio) {
-    guardados[carta] = mio;
+    guardados[cual] = mio;
     try { localStorage.setItem("atlas-votos", JSON.stringify(guardados)); } catch { /* idem */ }
-  } else if (typeof guardados[carta] === "string") {
+  } else if (typeof guardados[cual] === "string") {
     const aviso = votos.querySelector(".mi-voto");
-    aviso.querySelector("b").textContent = guardados[carta];
+    aviso.querySelector("b").textContent = guardados[cual];
     aviso.hidden = false;
     formulario.hidden = true;
   }
@@ -21,7 +22,7 @@
   formulario.addEventListener("submit", async (e) => {
     const boton = e.submitter;
     if (boton?.name === "quitar") {
-      delete guardados[carta];
+      delete guardados[cual];
       try { localStorage.setItem("atlas-votos", JSON.stringify(guardados)); } catch { /* idem */ }
       return;
     }

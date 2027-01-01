@@ -4,20 +4,25 @@ import re
 from collections import Counter
 from difflib import get_close_matches
 
+from django.conf import settings
 from django.db import DatabaseError
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 
 from .estilos import ESTILOS
 from .idioma import t, traducir
 from .memoria import cache
 from .models import Rasgo, Voto
 from .nombres import sin_acentos
-from .sugerencias import Demasiadas, Rechazada, huella_de
+from .sugerencias import Demasiadas, Rechazada, conexion
 from .temas import basura, limpiar
 
 MAXIMO_TEXTO = 60
 MINIMO_VOTOS = 10  # con menos, los porcentajes engañan
 POR_PERSONA = 30
+# Sin cuenta, desde una misma conexión: a un comandante y en total. Caben una familia o una tienda, no quien borra cookies.
+POR_CONEXION = 10
+TOPE_CONEXION = 100
 MAXIMO_DIA = 2000
 
 # Cómo se dicen en la mesa, sin acentos. Para que se reconozcan más, basta con añadirlas aquí.
@@ -99,6 +104,34 @@ def _leer(datos):
     return {"estilo": encajar(texto), "texto": texto}
 
 
+def _cifrar(dia, *que):
+    return salted_hmac("votos", "|".join(map(str, (dia, *que))), algorithm="sha256").hexdigest()
+
+
+def huella_de(request, dia):
+    """Quién vota, sin poder saberlo: distinta cada día y borrada cada noche.
+
+    Con cuenta, la cuenta, entre desde donde entre. Sin ella, la conexión (la primera mitad, para los topes)
+    y el navegador: los de una misma wifi tienen la misma IP.
+    """
+    usuario = getattr(request, "user", None)
+    if usuario and usuario.is_authenticated:
+        return _cifrar(dia, "cuenta", usuario.pk)
+    ip, navegador = conexion(request), request.COOKIES.get(settings.CSRF_COOKIE_NAME, "")
+    return _cifrar(dia, "conexion", ip)[:32] + _cifrar(dia, "navegador", ip, navegador)[:32]
+
+
+def _comprobar_topes(request, carta, huella, dia):
+    if Voto.objects.filter(huella=huella).count() >= POR_PERSONA:
+        raise Demasiadas(t("Ya has votado mucho hoy. ¡Gracias! Vuelve mañana."))
+    if Voto.objects.filter(dia=dia).count() >= MAXIMO_DIA:
+        raise Demasiadas(t("Hoy ya no caben más votos. Prueba mañana."))
+    if not request.user.is_authenticated:
+        vecinos = Voto.objects.filter(huella__startswith=huella[:32])
+        if vecinos.filter(carta=carta).count() >= POR_CONEXION or vecinos.count() >= TOPE_CONEXION:
+            raise Demasiadas(t("Ya se ha votado mucho hoy desde esta conexión. Prueba mañana."))
+
+
 def votar(request, carta):
     """Un voto por persona, comandante y día; votar otra vez lo cambia y, ese día, se puede quitar."""
     if request.POST.get("web"):  # campo oculto: solo lo rellenan los bots
@@ -110,12 +143,8 @@ def votar(request, carta):
     olvidar_huellas()
     dia = timezone.localdate()
     huella = huella_de(request, dia)
-    suyos = Voto.objects.filter(huella=huella)
-    if not suyos.filter(carta=carta).exists():
-        if suyos.count() >= POR_PERSONA:
-            raise Demasiadas(t("Ya has votado mucho hoy. ¡Gracias! Vuelve mañana."))
-        if Voto.objects.filter(dia=dia).count() >= MAXIMO_DIA:
-            raise Demasiadas(t("Hoy ya no caben más votos. Prueba mañana."))
+    if not Voto.objects.filter(huella=huella, carta=carta).exists():
+        _comprobar_topes(request, carta, huella, dia)
     Voto.objects.update_or_create(carta=carta, huella=huella, defaults=campos | {"dia": dia})
 
 

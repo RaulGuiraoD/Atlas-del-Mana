@@ -86,6 +86,7 @@ class ConfirmarElVoto(TestCase):
         self.assertIn("requestSubmit", codigo)
 
     def test_se_puede_quitar_el_propio(self):
+        self.client.get(self.RUTA)  # como cualquiera, antes abre la página
         self.client.post(self.RUTA, {"estilo": "mill"}, REMOTE_ADDR="1.1.1.1")
         self.client.post(self.RUTA, {"estilo": "mill"}, REMOTE_ADDR="2.2.2.2")
         self.assertContains(self.client.get(self.RUTA, REMOTE_ADDR="1.1.1.1"), 'name="quitar"')
