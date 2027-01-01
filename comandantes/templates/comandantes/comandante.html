@@ -60,7 +60,7 @@
     {% endif %}
 
     {% if votos %}
-    <section id="votos" data-nombre="{{ nombre }}" data-carta="{{ grupo.cartas.0.oracle_id }}" data-mio="{{ votos.mio|default:'' }}">
+    <section id="votos" data-quien="{{ de_quien|default:"" }}" data-nombre="{{ nombre }}" data-carta="{{ grupo.cartas.0.oracle_id }}" data-mio="{{ votos.mio|default:'' }}">
       <h3>{% t "Cómo lo juega la gente" %}</h3>
       {% if votos.filas %}
       <dl class="recuento">
@@ -96,7 +96,7 @@
           </div>
         </details>
       </form>
-      <p class="iguales">{% t "Sin registro. Para no contar dos veces guardamos una huella cifrada de tu conexión, que se borra cada noche." %}</p>
+      <p class="iguales">{% t "Sin registro y anónimo. Para no contar dos veces guardamos una huella cifrada, que se borra cada noche." %}</p>
     </section>
     {% endif %}
 

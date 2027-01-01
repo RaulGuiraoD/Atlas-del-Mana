@@ -34,7 +34,7 @@ Si envías una sugerencia o un voto, se guarda sin tu nombre ni tu correo.
 El correo es necesario para tener cuenta. La cuenta nunca es necesaria para usar la web.
 
 ### Para todos: seguridad
-Para frenar el spam y los ataques contamos los intentos de cada conexión. Para eso usamos tu dirección IP, como mucho durante un día. En sugerencias y votos guardamos solo una huella cifrada, que cambia cada día y se borra por la noche.
+Para frenar el spam y los ataques contamos los intentos de cada conexión. Para eso usamos tu dirección IP, como mucho durante un día. En sugerencias y votos guardamos solo una huella cifrada, que cambia cada día y se borra por la noche. La de los votos sale también de tu cuenta o, sin ella, de tu navegador, para no contar a todos los de una misma wifi como una sola persona.
 
 ### Por qué podemos hacerlo
 - **Los datos de la cuenta:** para darte el servicio que pides (RGPD, art. 6.1.b).
@@ -81,7 +81,7 @@ Una cookie es un dato pequeño que la web guarda en tu navegador. También usamo
 | Nombre | Para qué | Cuánto dura |
 |---|---|---|
 | `sessionid` | Saber que has entrado. Solo si tienes cuenta | Hasta cerrar el navegador, o 14 días si pides mantener la sesión |
-| `csrftoken` | Que nadie envíe formularios en tu nombre | Un año |
+| `csrftoken` | Que nadie envíe formularios en tu nombre y que tu voto cuente una sola vez | Un año |
 | `atlas-favoritos` | Los favoritos que marcas | Hasta que los quites |
 | `atlas-votos` | Los votos que has dado, para enseñártelos | Hasta que borres los datos del navegador |
 | `atlas-cuenta` | Saber que la copia de este navegador es de una cuenta y, al salir, recordarte que entres. No dice de quién es | Hasta que borres los datos del navegador |
