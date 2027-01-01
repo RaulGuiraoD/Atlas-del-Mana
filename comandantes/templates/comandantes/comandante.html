@@ -60,7 +60,7 @@
     {% endif %}
 
     {% if votos %}
-    <section id="votos" data-carta="{{ grupo.cartas.0.oracle_id }}" data-mio="{{ votos.mio|default:'' }}">
+    <section id="votos" data-nombre="{{ nombre }}" data-carta="{{ grupo.cartas.0.oracle_id }}" data-mio="{{ votos.mio|default:'' }}">
       <h3>{% t "Cómo lo juega la gente" %}</h3>
       {% if votos.filas %}
       <dl class="recuento">
@@ -78,8 +78,10 @@
       <p class="mi-voto" role="status"{% if not votos.mio %} hidden{% endif %}>{% t "Tu voto:" %} <b>{{ votos.mio|default:"" }}</b>. {% t "¡Gracias!" %}</p>
       <form method="post" action="{{ raiz }}{{ grupo.cartas.0.pagina }}#votos" class="votar">
         {% csrf_token %}
+        <button class="solo-lector" tabindex="-1" aria-hidden="true">{% t "Votar" %}</button>{# el de la tecla Intro: lo escrito #}
         <p class="trampa" aria-hidden="true"><label>Web <input name="web" tabindex="-1" autocomplete="off"></label></p>
         <h4>{% if votos.mio %}{% t "¿Cambias de idea?" %}{% else %}{% t "¿Y tú, cómo lo juegas?" %}{% endif %}</h4>
+        {% if votos.mio %}<button class="enlace-voto" name="quitar" value="1">{% t "Quitar mi voto" %}</button>{% endif %}
         {% if estilos %}<div class="opciones-voto">
           {% for e in estilos %}<button class="boton suave" name="estilo" value="{{ e.clave }}">{{ e.nombre }}</button>{% endfor %}
         </div>{% endif %}

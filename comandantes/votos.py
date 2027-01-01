@@ -100,8 +100,11 @@ def _leer(datos):
 
 
 def votar(request, carta):
-    """Un voto por persona, comandante y día; votar otra vez lo cambia."""
+    """Un voto por persona, comandante y día; votar otra vez lo cambia y, ese día, se puede quitar."""
     if request.POST.get("web"):  # campo oculto: solo lo rellenan los bots
+        return
+    if request.POST.get("quitar"):
+        Voto.objects.filter(carta=carta, huella=huella_de(request, timezone.localdate())).delete()
         return
     campos = _leer(request.POST)
     olvidar_huellas()

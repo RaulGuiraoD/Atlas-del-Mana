@@ -48,6 +48,7 @@
 .a-mano { display: flex; gap: .75rem; align-items: end; margin: .2rem 0 .4rem; }
 .a-mano .linea { flex: 1; min-width: 0; }
 .todos .boton { padding-inline: .75rem; font: 1rem Alegreya, Georgia, serif; }
+.enlace-voto { min-height: 2.4rem; padding: 0; border: 0; background: none; color: var(--granate); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .mi-voto { margin-top: .6rem !important; }
 .votar + .iguales { margin-top: .9rem; }
 .cuenta-carta .aviso { color: var(--granate); font-weight: 700; }

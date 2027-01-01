@@ -3,6 +3,7 @@
   const votos = document.querySelector("#votos");
   if (!votos) return;
   const { carta, mio } = votos.dataset;
+  const formulario = votos.querySelector(".votar");
   let guardados = {};
   try { guardados = JSON.parse(localStorage.getItem("atlas-votos")) || {}; } catch { /* sin memoria, se vota igual */ }
   if (mio) {
@@ -12,8 +13,32 @@
     const aviso = votos.querySelector(".mi-voto");
     aviso.querySelector("b").textContent = guardados[carta];
     aviso.hidden = false;
-    votos.querySelector(".votar").hidden = true;
+    formulario.hidden = true;
   }
+
+  // Un toque sin querer no vota: antes se pregunta.
+  let seguro = false;
+  formulario.addEventListener("submit", async (e) => {
+    const boton = e.submitter;
+    if (boton?.name === "quitar") {
+      delete guardados[carta];
+      try { localStorage.setItem("atlas-votos", JSON.stringify(guardados)); } catch { /* idem */ }
+      return;
+    }
+    if (seguro) return;
+    const escrito = formulario.elements.texto.value.trim();
+    const como = boton?.name === "estilo" ? boton.textContent.trim() : escrito;
+    if (!como) return; // el servidor pide que se elija algo
+    e.preventDefault();
+    seguro = await Avisos.confirmar({
+      titulo: Idioma.t("¿Votar «{estilo}»?", { estilo: como }),
+      texto: Idioma.t("Contará como tu forma de jugar {carta}. Hoy aún podrás cambiarlo o quitarlo.", { carta: votos.dataset.nombre }),
+      si: Idioma.t("Votar"),
+    });
+    if (seguro) formulario.requestSubmit(boton);
+  });
+  // Al volver atrás, se pregunta otra vez.
+  addEventListener("pageshow", () => { seguro = false; });
 })();
 
 // Buscar otro comandante: al elegirlo, a su página. Sin elegir, los resultados de siempre.
