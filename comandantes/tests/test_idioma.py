@@ -15,7 +15,7 @@ from .cartas import carta
 from .textos import IGUALES, huecos, todos
 
 CARPETA = Path(__file__).resolve().parent.parent
-PAGINAS = ["/", "/glosario", "/cuestionario", "/partida", "/favoritos", "/sugerencias", "/cedh", "/parecidos", "/privacidad", "/cookies", "/condiciones"]
+PAGINAS = ["/", "/glosario", "/cuestionario", "/partida", "/favoritos", "/sugerencias", "/cedh", "/parecidos", "/privacidad", "/cookies", "/condiciones", "/guia", "/guia/comandantes", "/guia/jugar", "/guia/glosario", "/guia/tuyo"]
 
 
 def leer(nombre):

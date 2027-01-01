@@ -18,7 +18,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from comandantes.idioma import t
 
-from . import datos, guardado, sesiones
+from . import datos, guardado, perfil, sesiones
 from .fechas import dia, hace
 from .formularios import Borrar, OtroCorreo
 from .google import conectada
@@ -27,8 +27,8 @@ from .models import ArteElegido, Favorito, Preferencias
 TAMANO = 200_000  # lo más que ocupa de verdad son unos 70.000
 
 
-def _mia(request, parte):
-    """Las cuatro partes van siempre: en el móvil se ven seguidas y en el ordenador, la elegida."""
+def _mia(request, parte, form_perfil=None):
+    """Las cinco partes van siempre: en el móvil se ven seguidas y en el ordenador, la elegida."""
     usuario = request.user
     preferencias = Preferencias.objects.filter(usuario=usuario).first() or Preferencias()
     cambiada = preferencias.contrasena_cambiada
@@ -36,9 +36,11 @@ def _mia(request, parte):
         contrasena = t("Sin poner: entras con Google")
     else:
         contrasena = t("Cambiada {cuando}", cuando=hace(cambiada)) if cambiada else t("Puesta el {dia}", dia=dia(usuario.date_joined))
-    abiertas = sesiones.abiertas(request)
+    abiertas, suyo = sesiones.abiertas(request), perfil.de(usuario)
     return render(request, "cuentas/mi_cuenta.html", {
         "parte": parte,
+        "form_perfil": form_perfil or perfil.Formulario(initial={"apodo": suyo.apodo, "avatar": suyo.avatar}),
+        "avatares": perfil.AVATARES, "largo_apodo": perfil.LARGO, "listo": "listo" in request.GET,
         "favoritos": Favorito.objects.filter(usuario=usuario).count(),
         "artes": ArteElegido.objects.filter(usuario=usuario).count(),
         "grimorio": guardado.NOMBRES.get(preferencias.grimorio, "Atlas"),
@@ -53,6 +55,12 @@ def _mia(request, parte):
 @require_GET
 @login_required
 def mi_cuenta(request):
+    return _mia(request, "perfil")
+
+
+@require_GET
+@login_required
+def tuyo(request):
     return _mia(request, "guardado")
 
 
@@ -72,6 +80,18 @@ def sesiones_abiertas(request):
 @login_required
 def tus_datos(request):
     return _mia(request, "datos")
+
+
+@require_POST
+@login_required
+def guardar_perfil(request):
+    if espera := ratelimit.consume_or_429(request, action="guardar", user=request.user):
+        return espera
+    form = perfil.Formulario(request.POST)
+    if not form.is_valid():
+        return _mia(request, "perfil", form)
+    perfil.guardar(request.user, form.cleaned_data)
+    return redirect(f"{reverse('account_email')}?listo=1#perfil")
 
 
 def _volver(parte):
@@ -139,7 +159,7 @@ def cerrar_sesiones(request):
 @login_required
 def quitar_artes(request):
     ArteElegido.objects.filter(usuario=request.user).delete()
-    return redirect("account_email")
+    return _volver("guardado")
 
 
 @require_POST

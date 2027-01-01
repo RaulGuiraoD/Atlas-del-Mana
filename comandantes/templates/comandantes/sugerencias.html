@@ -32,7 +32,7 @@
 <main class="sugerir">
   {% if gracias %}
   <div class="gracias" role="status">
-    <h2>{% t "¡Gracias!" %}</h2>
+    <h2>{% if apodo %}{% t "¡Gracias, {apodo}!" apodo=apodo %}{% else %}{% t "¡Gracias!" %}{% endif %}</h2>
     <p>{% t "Tu sugerencia ya está guardada. Las leemos todas." %}</p>
     <p class="mandos"><a class="boton" href="{{ raiz }}/">{% t "Ir al buscador" %}</a> <a class="boton suave" href="{{ raiz }}/sugerencias">{% t "Enviar otra" %}</a></p>
   </div>

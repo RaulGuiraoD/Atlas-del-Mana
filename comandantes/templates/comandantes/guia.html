@@ -1,0 +1,58 @@
+{% load static atlas %}<!doctype html>
+<html lang="{{ idioma }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% t "Guía de uso" %}: {{ apartado.titulo|traducido }} · El Atlas del Maná</title>
+  {% include "comandantes/metadatos.html" with titulo="Guía de uso" descripcion=apartado.descripcion %}
+  <link rel="icon" type="image/png" href="{% static 'comandantes/logo/icono.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'comandantes/logo/icono-grande.png' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/fondo.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/grimorios.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/avisos.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/marcadores.css' %}">
+  <link rel="stylesheet" href="{% static 'comandantes/css/legal.css' %}">
+  <script src="{% static 'comandantes/permisos.js' %}"></script>
+  <script src="{% static 'comandantes/grimorio.js' %}"></script>
+  <script src="{% static 'comandantes/idioma.js' %}" defer></script>
+  <script src="{% static 'comandantes/latido.js' %}" defer></script>
+  <script src="{% static 'comandantes/fondo.js' %}" defer></script>
+  <script src="{% static 'comandantes/pase.js' %}" defer></script>
+  <script src="{% static 'comandantes/avisos.js' %}" defer></script>
+  <script src="{% static 'comandantes/cookies.js' %}" defer></script>
+  <link rel="stylesheet" href="{% static 'comandantes/css/guia.css' %}">
+  <script src="{% static 'comandantes/favoritos.js' %}" defer></script>
+  <script src="{% static 'comandantes/guia.js' %}" defer></script>
+</head>
+<body class="suelta">
+{% include "comandantes/fondo.html" %}
+{% include "comandantes/cabecera.html" with lema="Guía de uso" aqui="guia" %}
+<main class="guia">
+  <nav class="marcapaginas" aria-label="{% t "Apartados de la guía" %}">
+    {% for otra, suyo in apartados.items %}<a class="marca" data-clave="{{ suyo.tinta }}" href="{{ raiz }}/guia{% if otra != "buscar" %}/{{ otra }}{% endif %}"{% if otra == clave %} aria-current="true"{% endif %}><i aria-hidden="true"></i>{{ suyo.titulo|traducido }}</a>
+    {% endfor %}
+  </nav>
+  <div class="hoja" data-clave="{{ apartado.tinta }}">
+    <p class="lema">{{ apartado.lema|traducido }}</p>
+    {% for bloque in bloques %}
+    <section class="bloque" id="{{ bloque.clave }}">
+      <div class="explica">
+        <h2>{{ bloque.titulo|traducido }}</h2>
+        <p class="para">{{ bloque.para|traducido }}</p>
+        <ol>{% for paso in bloque.pasos %}<li>{{ paso|traducido }}</li>{% endfor %}</ol>
+        {% if bloque.notas %}<ul>{% for nota in bloque.notas %}<li>{{ nota|traducido }}</li>{% endfor %}</ul>{% endif %}
+        <p><a class="boton suave" href="{{ raiz }}{{ bloque.enlace.1 }}">{{ bloque.enlace.0|traducido }}</a></p>
+      </div>
+      <div class="demo" hidden>
+        <div class="lienzo" aria-hidden="true" inert>{% include bloque.demostracion %}<svg class="mano" viewBox="0 0 24 24"><path d="M5 2.500 19 13.500 12.500 14.300 16 21 13 22.500 9.700 15.700 5 20Z"/></svg></div>
+        <button type="button" class="pausa"></button>
+      </div>
+    </section>
+    {% endfor %}
+    <p class="sigue"><a href="{{ raiz }}/guia{% if siguiente != "buscar" %}/{{ siguiente }}{% endif %}">{% t "Siguiente:" %} {{ titulo_siguiente|traducido }} <span aria-hidden="true">❯</span></a></p>
+  </div>
+</main>
+{% include "comandantes/pie.html" %}
+</body>
+</html>

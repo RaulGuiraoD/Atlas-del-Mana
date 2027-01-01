@@ -1,4 +1,4 @@
 {% load static atlas %}{% if lema %}<p class="lema">{{ lema|traducido }}</p>{% endif %}
-    <div class="ex-libris"><span>Ex libris</span><img src="{% static 'comandantes/logo/logo.webp' %}" alt="" width="240" height="256"></div>
+    <div class="ex-libris"><span>Ex libris</span>{% if avatar %}<svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><use href="#avatar-{{ avatar }}"/></svg>{% else %}<img src="{% static 'comandantes/logo/logo.webp' %}" alt="" width="240" height="256">{% endif %}</div>
     <p class="rotulo">{{ titulo|traducido }}</p>
     <p>{{ texto|traducido }}</p>

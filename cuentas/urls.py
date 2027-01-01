@@ -71,6 +71,8 @@ def _entrada(vista):
 
 urlpatterns = [
     path("cuenta", _con_boton(_pagina(paginas.mi_cuenta)), name="account_email"),
+    path("cuenta/perfil", _pagina(paginas.guardar_perfil), name="cuenta_perfil"),
+    path("cuenta/tuyo", _con_boton(_pagina(paginas.tuyo)), name="cuenta_guardado"),
     path("cuenta/acceso", _con_boton(_pagina(paginas.acceso)), name="cuenta_acceso"),
     path("cuenta/sesiones", _con_boton(_pagina(paginas.sesiones_abiertas)), name="cuenta_sesiones"),
     path("cuenta/datos", _con_boton(_pagina(paginas.tus_datos)), name="cuenta_datos"),

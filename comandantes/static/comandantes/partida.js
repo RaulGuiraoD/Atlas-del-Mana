@@ -228,7 +228,7 @@ function abrirAbanico(n) {
 
 for (let n = 1; n <= MAXIMO; n++) {
   const numero = boton(String(n), "suave", () => {
-    while (mesa.jugadores.length < n) mesa.jugadores.push({ nombre: "", comandantes: [], elegido: null, reroll: false });
+    while (mesa.jugadores.length < n) mesa.jugadores.push({ nombre: mesa.jugadores.length ? "" : preparar.dataset.apodo ?? "", comandantes: [], elegido: null, reroll: false });
     mesa.jugadores.length = n;
     guardar();
   });

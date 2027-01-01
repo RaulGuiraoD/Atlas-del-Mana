@@ -83,12 +83,6 @@ class Grimorios(TestCase):
     def test_el_fondo_se_puede_parar(self):
         self.assertContains(self.client.get("/"), 'class="fondo-vivo"', count=1)
 
-    def test_cada_interrogante_va_unido_a_su_boton(self):
-        pagina = self.client.get("/").content.decode()
-        for ruta, pista in (("/partida", "pista-partida"), ("/glosario", "pista-glosario")):
-            grupo = next(g for g in pagina.split('class="con-ayuda"')[1:] if f'href="{ruta}"' in g.split("</button>")[0])
-            self.assertIn(f'aria-describedby="{pista}"', grupo.split("</button>")[0])
-
     def test_sin_estilos_en_linea(self):
         """La política de seguridad los bloquearía."""
         self.assertNotIn("style=", self.client.get("/").content.decode())

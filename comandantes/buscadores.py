@@ -9,7 +9,7 @@ from .comandante import direcciones
 from .idioma import INGLES
 from .popularidad import hay as hay_popularidad
 
-RUTAS = ("/", "/glosario", "/cedh", "/cuestionario", "/partida", "/sugerencias", "/privacidad", "/cookies", "/condiciones")
+RUTAS = ("/", "/glosario", "/cedh", "/cuestionario", "/partida", "/guia", "/guia/comandantes", "/guia/jugar", "/guia/glosario", "/guia/tuyo", "/sugerencias", "/privacidad", "/cookies", "/condiciones")
 
 
 @require_GET

@@ -25,7 +25,7 @@ OTRO = "ana.nueva@ejemplo.com"
 NUEVA = "otra frase larga y distinta"
 CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36"
 IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Version/18.0 Mobile Safari/604.1"
-PARTES = ("", "/acceso", "/sesiones", "/datos")
+PARTES = ("", "/tuyo", "/acceso", "/sesiones", "/datos")
 SOLO_POST = ("descargar", "sesiones/cerrar", "artes/quitar")
 
 
@@ -52,7 +52,7 @@ class Base(ConCuentas):
 
 
 class Paginas(Base):
-    def test_las_cuatro_en_los_dos_idiomas(self):
+    def test_las_cinco_en_los_dos_idiomas(self):
         for raiz in ("", "/en"):
             for parte in PARTES:
                 with self.subTest(raiz + parte):
@@ -107,7 +107,7 @@ class LoGuardado(Base):
         otra = self.crear("berta@ejemplo.com")
         for usuario in (self.usuario, otra):
             ArteElegido.objects.create(usuario=usuario, carta=self.ana, arte="x")
-        self.assertRedirects(self.client.post("/cuenta/artes/quitar"), "/cuenta")
+        self.assertRedirects(self.client.post("/cuenta/artes/quitar"), "/cuenta/tuyo#guardado", fetch_redirect_response=False)
         self.assertEqual(ArteElegido.objects.get().usuario, otra)
 
 

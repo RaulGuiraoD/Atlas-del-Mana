@@ -21,6 +21,7 @@
 :root:not([data-grimorio]) .libro [data-clave="habilidad"] { --capitulo: #2f4a5c; }
 :root:not([data-grimorio]) .libro [data-clave="mecanica"] { --capitulo: #4c5634; }
 :root:not([data-grimorio]) .libro [data-clave="raza"] { --capitulo: #62442F; }
+:root:not([data-grimorio]) .libro [data-clave="pareja"] { --capitulo: #573650; }
 .marcas-cuenta .marca { text-decoration: none; }
 .marcas-cuenta .marca[data-clave="estilo"] { --dibujo: url(../fondo/llave.svg); }
 .marcas-cuenta .marca[data-clave="habilidad"] { --dibujo: url(../fondo/pluma.svg); }
@@ -66,7 +67,8 @@
 .cuenta .o-tu-correo { display: flex; align-items: center; gap: .9rem; width: min(28rem, 100%); margin: 1rem 0 0; color: var(--cuero); }
 .o-tu-correo::before, .o-tu-correo::after { content: ""; flex: 1; border-top: 1px solid var(--linea); }
 .trampa { position: absolute; left: -200vw; margin: 0; }
-/* Mi cuenta: en el ordenador, la parte elegida; en el móvil, las cuatro seguidas. */
+/* Mi cuenta: en el ordenador, la parte elegida; en el móvil, las cinco seguidas. */
+.marcas-mias .marca[data-clave="pareja"] { --dibujo: url(../fondo/persona.svg); }
 .marcas-mias .marca[data-clave="estilo"] { --dibujo: url(../fondo/corazon.svg); }
 .marcas-mias .marca[data-clave="habilidad"] { --dibujo: url(../fondo/llave.svg); }
 .marcas-mias .marca[data-clave="mecanica"] { --dibujo: url(../fondo/aparatos.svg); }
@@ -79,7 +81,17 @@
 .fila form { margin: 0; }
 .fila .boton { flex: none; min-width: 8rem; }
 .cuenta .parte > form { display: block; max-width: none; margin: 0; }
-.listo { display: block; color: var(--tinta); }
+.listo { display: block; color: var(--tinta); font-weight: 700; }
+.ex-libris .avatar { width: 6.5rem; height: 6.5rem; fill: none; stroke: var(--capitulo); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.parte h3 { margin: 1.5rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--sepia); font-size: 1.15rem; color: var(--capitulo); }
+.parte .avatares { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.1rem; padding: 0; border: 0; }
+.avatares legend { margin-bottom: .4rem; padding: 0; font-weight: 700; }
+.avatares label { position: relative; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border: 1px solid var(--sepia); border-radius: 50%; color: var(--cuero); cursor: pointer; transition: color .2s, background-color .2s, border-color .2s; }
+.avatares input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.avatares svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.avatares label:hover { color: var(--granate); border-color: var(--granate); }
+.avatares label:has(:checked) { background: var(--sello); border-color: var(--sello); color: var(--sobre); }
+.avatares label:has(:focus-visible) { outline: 2px solid var(--granate); outline-offset: 3px; }
 .ventana.borrar form { justify-items: stretch; margin: 0; text-align: left; }
 .ventana.borrar .campo { width: 100%; }
 @media (min-width: 900px) { .parte:not(.esta) { display: none; } .parte { scroll-margin-top: 30rem; } }

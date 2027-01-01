@@ -51,11 +51,18 @@
 [data-grimorio] .sigilo, [data-grimorio] .brillo, [data-grimorio] .magia i { display: none; }
 [data-grimorio] .figura { opacity: .16; }
 
-/* Sin sitio para todo, favoritos y grimorio se quedan en su icono. */
-@media (min-width: 900px) and (max-width: 1250px) { .a-favoritos span, .a-estanteria span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+/* Sin sitio para todo, favoritos se queda en su icono. */
+@media (min-width: 900px) and (max-width: 1250px) { .a-favoritos span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 /* Estantería: un lomo por grimorio, cada uno con sus colores. */
-.a-estanteria { position: relative; }
-@media (min-width: 900px) { .con-pista .a-estanteria { grid-column: auto; margin-left: .3rem; } }
+/* Su acceso es discreto: un icono junto al idioma. En el móvil, a la altura de él. */
+.a-estanteria { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--cuero); cursor: pointer; transition: color .2s, background-color .2s; }
+.a-estanteria:hover { background: var(--papel); color: var(--granate); }
+.a-estanteria svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.a-estanteria span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 899px) {
+  .a-estanteria { position: absolute; top: .45rem; left: 0; }
+  .suelta .a-estanteria { left: auto; right: 1.95rem; } /* a la izquierda está «Volver» */
+}
 .estanteria { width: min(34rem, calc(100vw - 1.5rem)); padding: 1.25rem 1.25rem 1.5rem; border: 1px solid var(--sepia); border-radius: 6px; background: var(--papel); color: var(--tinta); text-align: center; box-shadow: 0 18px 50px #000a; }
 .estanteria::backdrop { background: #0009; }
 .estanteria[open] { animation: asoma .3s ease-out; }

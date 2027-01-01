@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from comandantes.models import Arte
 
-from . import guardado, sesiones
+from . import guardado, perfil, sesiones
 from .models import ArteElegido, Favorito, Preferencias, Sesion
 
 
@@ -21,10 +21,13 @@ def todo(usuario):
     """Lo que hay de alguien, menos lo que serviría para entrar en su cuenta."""
     preferencias = Preferencias.objects.filter(usuario=usuario).first() or Preferencias()
     elegidos = ArteElegido.objects.filter(usuario=usuario).select_related("carta")
+    suyo = perfil.de(usuario)
     artes = {(a.carta_id, a.ilustracion): a.imagen for a in Arte.objects.filter(carta__in=[e.carta_id for e in elegidos])}
     return {
         "web": "El Atlas del Maná",
         "descargado": _fecha(timezone.now()),
+        "apodo": suyo.apodo or None,
+        "avatar": suyo.avatar or None,
         "correo": usuario.email,
         "correo_verificado": EmailAddress.objects.filter(user=usuario, email=usuario.email, verified=True).exists(),
         "alta": _fecha(usuario.date_joined),

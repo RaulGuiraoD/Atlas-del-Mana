@@ -3,13 +3,36 @@
 {% block titulo %}{% t "Tu cuenta" %}{% endblock %}
 {% block pagina %}<main class="libro mia">
   {% include "cuentas/marcas_mias.html" %}
-  <div class="tomo cuenta" data-clave="{% if parte == "guardado" %}estilo{% elif parte == "acceso" %}habilidad{% elif parte == "sesiones" %}mecanica{% else %}raza{% endif %}">
+  <div class="tomo cuenta" data-clave="{% if parte == "perfil" %}pareja{% elif parte == "guardado" %}estilo{% elif parte == "acceso" %}habilidad{% elif parte == "sesiones" %}mecanica{% else %}raza{% endif %}">
   <section class="pagina-placa">
-    {% include "cuentas/placa.html" with titulo=user.email texto="Este grimorio ya tiene dueño." %}
+    {% if apodo %}{% include "cuentas/placa.html" with titulo=apodo texto=user.email %}{% else %}{% include "cuentas/placa.html" with titulo=user.email texto="Este grimorio ya tiene dueño." %}{% endif %}
     <form data-salir method="post" action="{% url "account_logout" %}">{% csrf_token %}<button class="boton suave">{% t "Cerrar sesión" %}</button></form>
   </section>
   <div class="pagina-datos">
     {% include "cuentas/mensajes.html" %}
+    <section class="parte{% if parte == "perfil" %} esta{% endif %}" id="perfil">
+      <h2>{% t "Tu perfil" %}</h2>
+      {% if listo %}<p class="listo" role="status">{% t "Guardado. Solo lo ves tú." %}</p>{% endif %}
+      <form method="post" action="{% url "cuenta_perfil" %}">{% csrf_token %}
+        <div class="campo"><label for="apodo">{% t "Apodo" %}</label>
+          <input type="text" id="apodo" name="apodo" value="{{ form_perfil.apodo.value|default:"" }}" maxlength="{{ largo_apodo }}" autocomplete="off" spellcheck="false" placeholder="{% t "¿Cómo quieres que te llame el Atlas?" %}"{% if form_perfil.apodo.errors %} aria-invalid="true" aria-describedby="falla-apodo"{% endif %}>
+          {% for error in form_perfil.apodo.errors %}<p class="falta-campo" id="falla-apodo" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+        <fieldset class="avatares"><legend>{% t "Avatar" %}</legend>
+          <label data-pista="{% t "Sin avatar" %}"><input type="radio" name="avatar" value="" aria-label="{% t "Sin avatar" %}"{% if not form_perfil.avatar.value %} checked{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c.6-4.300 3.700-6.500 8-6.500s7.400 2.200 8 6.500"/></svg></label>
+          {% for clave, nombre in avatares.items %}<label data-pista="{{ nombre }}"><input type="radio" name="avatar" value="{{ clave }}" aria-label="{{ nombre }}"{% if form_perfil.avatar.value == clave %} checked{% endif %}><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#avatar-{{ clave }}"/></svg></label>
+          {% endfor %}
+        </fieldset>
+        <button class="boton">{% t "Guardar" %}</button>
+      </form>
+      <h3>{% t "Personalización" %}</h3>
+      <div class="filas" id="aspecto">
+        <div class="fila"><p><b>{% t "Grimorio:" %} <span data-libro-actual>{{ grimorio|traducido }}</span></b> {% t "Se abre así donde entres" %}</p>
+          <button type="button" class="boton suave" data-grimorio-abrir aria-haspopup="dialog" hidden>{% t "Cambiar" %}</button></div>
+        <div class="fila"><p><b>{% t "Fondo en movimiento" %}</b> <span data-fondo-actual>{% if quieto %}{% t "Parado" %}{% else %}{% t "Encendido" %}{% endif %}</span></p>
+          <button type="button" class="boton suave" data-fondo hidden>{% if quieto %}{% t "Encender" %}{% else %}{% t "Parar" %}{% endif %}</button></div>
+      </div>
+    </section>
     <section class="parte{% if parte == "guardado" %} esta{% endif %}" id="guardado">
       <h2>{% t "Lo que guardas" %}</h2>
       <div class="filas">
@@ -17,9 +40,6 @@
           <a class="boton suave" href="{{ raiz }}/favoritos">{% t "Ver favoritos" %}</a></div>
         <div class="fila"><p><b>{% if artes %}{% cuantos artes "{n} arte elegido" "{n} artes elegidos" %}{% else %}{% t "Ningún arte elegido" %}{% endif %}</b> {% t "La ilustración que prefieres en cada carta" %}</p>
           {% if artes %}<form data-artes method="post" action="{% url "cuenta_quitar_artes" %}">{% csrf_token %}<button class="boton suave">{% t "Volver a los de siempre" %}</button></form>{% endif %}</div>
-        <div class="fila"><p><b>{% t "Grimorio:" %} {{ grimorio|traducido }}</b> {% t "Se abre así donde entres" %}</p>
-          <button type="button" class="boton suave" data-grimorio-abrir aria-haspopup="dialog" hidden>{% t "Cambiar" %}</button></div>
-        <div class="fila"><p><b>{% t "Fondo en movimiento" %}</b> {% if quieto %}{% t "Parado" %}{% else %}{% t "Encendido" %}{% endif %}</p></div>
       </div>
     </section>
     <section class="parte{% if parte == "acceso" %} esta{% endif %}" id="acceso">

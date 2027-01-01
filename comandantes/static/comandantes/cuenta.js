@@ -27,6 +27,7 @@ document.querySelector("[data-google]")?.addEventListener("submit", (e) => {
   const ventana = document.querySelector("dialog.borrar");
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-grimorio-abrir]")) document.querySelector("[data-abre-estanteria]").click();
+    if (e.target.closest("[data-fondo]")) document.querySelector(".fondo-vivo").click();
     if (!ventana?.showModal) return;
     if (e.target.closest("[data-abre-borrar]")) {
       e.preventDefault();
@@ -38,22 +39,33 @@ document.querySelector("[data-google]")?.addEventListener("submit", (e) => {
   });
   ventana?.addEventListener("close", () => ventana.querySelector("form").reset());
 
-  // Lo que cambia mientras se mira: al entrar se suma lo del navegador, y el grimorio se elige aquí mismo.
-  const guardado = document.getElementById("guardado");
-  if (!guardado) return;
-  const alDia = () => { for (const boton of guardado.querySelectorAll("[data-grimorio-abrir]")) boton.hidden = false; };
+  // El aspecto se elige aquí mismo: se dice el que se está viendo.
+  const aspecto = document.getElementById("aspecto");
+  if (aspecto) {
+    const raiz = document.documentElement;
+    const [libro, fondo] = [aspecto.querySelector("[data-libro-actual]"), aspecto.querySelector("[data-fondo-actual]")];
+    const mando = aspecto.querySelector("[data-fondo]");
+    const decir = () => {
+      const quieto = "quieto" in raiz.dataset;
+      libro.textContent = document.querySelector(`.lomo[data-libro="${raiz.dataset.grimorio || "atlas"}"] b`).textContent;
+      fondo.textContent = quieto ? Idioma.t("Parado") : Idioma.t("Encendido");
+      mando.textContent = quieto ? Idioma.t("Encender") : Idioma.t("Parar");
+    };
+    decir();
+    new MutationObserver(decir).observe(raiz, { attributeFilter: ["data-grimorio", "data-quieto"] });
+    for (const boton of aspecto.querySelectorAll("button")) boton.hidden = false;
+  }
+
+  // Lo guardado cambia mientras se mira: al entrar se suma lo del navegador.
+  const zona = document.getElementById("guardado");
+  if (!zona) return;
   async function repasar() {
     try {
       const respuesta = await fetch(location.pathname, { cache: "no-store" });
-      const nuevo = new DOMParser().parseFromString(await respuesta.text(), "text/html").getElementById("guardado");
-      if (!nuevo || nuevo.innerHTML === guardado.innerHTML) return;
-      const tenia = guardado.contains(document.activeElement);
-      guardado.replaceChildren(...nuevo.childNodes);
-      alDia();
-      if (tenia) guardado.querySelector("[data-grimorio-abrir]").focus();
+      const nueva = new DOMParser().parseFromString(await respuesta.text(), "text/html").getElementById("guardado");
+      if (nueva && nueva.textContent !== zona.textContent) zona.replaceChildren(...nueva.childNodes);
     } catch { /* sin conexión: se ve al volver a entrar */ }
   }
-  alDia();
   document.addEventListener("guardado", repasar);
   document.addEventListener("enviado", repasar);
 })();

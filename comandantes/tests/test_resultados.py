@@ -80,9 +80,3 @@ class Botones(Base):
 
     def test_en_su_propia_pagina_no_sale(self):
         self.assertNotContains(self.client.get("/comandante/abeja"), "ver-comandante")
-
-
-class CabeceraDelGlosario(TestCase):
-    def test_el_idioma_no_pisa_el_buscador(self):
-        # El hueco que deja el buscador cuenta con el idioma en vertical.
-        self.assertIn(".idiomas { flex-direction: column", (CSS / "glosario.css").read_text(encoding="utf-8"))
